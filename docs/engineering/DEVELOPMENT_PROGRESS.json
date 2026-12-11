@@ -4,9 +4,9 @@
   "as_of": "2026-12-11",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 15,
-  "overall_percent": 15,
-  "source_revision": "e6978a8f157e2b7e9bbb31a8b52875f3f482f967",
+  "earned_points": 17,
+  "overall_percent": 17,
+  "source_revision": "01b6eaea65afbd6a77b5f346ea3578f6c90a009f",
   "phases": [
     {
       "id": "BOOT",
@@ -124,22 +124,22 @@
           "id": "D1-01",
           "weight": 2,
           "criterion": "Three substantially distinct coherent visual concepts",
-          "status": "pending",
-          "evidence": null
+          "status": "accepted",
+          "evidence": "D1 concept v0.1, docs/design/concepts/d1-v01/README.md and ASSET_HASHES.tsv; verified parent 01b6eaea65afbd6a77b5f346ea3578f6c90a009f. Three distinct overview compositions (compact dark rail, light table-first horizontal navigation, dark expanded shell/readiness-first); 21 static SVGs generated, rasterized, reviewed and geometry/text checked, 22 Git blob IDs match local source and renders. Engineering concept existence/coherence only; full rubric, asset fidelity, additional states and owner selection pending."
         },
         {
           "id": "D1-02",
           "weight": 3,
           "criterion": "Overview, fleet and rental/booking screens across concepts",
           "status": "pending",
-          "evidence": null
+          "evidence": "21 core-size frames exist; mandatory alternate gallery/table, unselected inspector, fidelity and isolated Lab state/annotations incomplete. See D1 concept v0.1 README."
         },
         {
           "id": "D1-03",
           "weight": 2,
           "criterion": "Compact layouts and key state variants reviewed",
           "status": "pending",
-          "evidence": null
+          "evidence": "Wide/compact core frames rendered and text checked; 1024x660 and state matrix incomplete."
         },
         {
           "id": "D1-04",

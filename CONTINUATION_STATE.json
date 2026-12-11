@@ -10,27 +10,27 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-rapid-adopted-15",
-  "status": "ready_for_D1_concept_exploration",
-  "last_verified_parent": "bd83b32b901e598dd08ad4acf4c4c089c3d622d6",
+  "checkpoint": "D1-editable-concepts-16",
+  "status": "D1_concepts_created_refinement_pending",
+  "last_verified_parent": "01b6eaea65afbd6a77b5f346ea3578f6c90a009f",
   "next_task": {
-    "id": "D1-01",
-    "action": "Deliver D1-01: establish a verified free editable design workflow and actually create, review and archive three substantially distinct high-fidelity overview concepts with common fictional content and provisional RENTinMOTION identity. Continue related authorised D1 tasks where feasible; final name and D1-04 direction selection remain owner gates.",
+    "id": "D1-02",
+    "action": "Refine and complete the archived D1 v0.1 concept set: alternate gallery/table and selected/unselected inspectors, asset fidelity with verified local references, isolated SQLite Lab state, safe action annotations, then batch D1-03 key states, 1024x660 feasibility, contrast and keyboard paths. Review rubric before D1-04 owner selection.",
     "owner_action_required": false
   },
   "subsequent_task": {
-    "id": "D1-02",
-    "action": "Expand each concept to overview, fleet, rentals and booking per approved brief.",
-    "owner_action_required": false
+    "id": "D1-04",
+    "action": "After D1-02 and D1-03 criteria and scored review are complete, present three directions and request explicit owner selection. Final brand remains separate.",
+    "owner_action_required": true
   },
   "progress": {
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "Approved design brief; leading RENTinMOTION identity and exact generated PNG archived and verified; no accepted D1 concepts",
+    "aesthetic": "Three distinct editable static concept directions, 21 core-size SVG frames archived; asset refinement, state coverage, scored rubric and owner selection pending.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "destination baseline CI passed; logs verified",
+    "verification": "Historical destination CI passed; new static SVG generation, raster dimensions, text geometry and remote blob parity verified. No new native run.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -66,7 +66,10 @@
     "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png",
     "docs/engineering/RECOVERY_TEST_EVIDENCE.md",
     "docs/engineering/RAPID_DIRECTIVE.md",
-    "docs/engineering/MASTER_CONTINUATION_PROMPT.md"
+    "docs/engineering/MASTER_CONTINUATION_PROMPT.md",
+    "docs/design/concepts/d1-v01/README.md",
+    "docs/design/concepts/d1-v01/ASSET_HASHES.tsv",
+    "docs/design/concepts/d1-v01/generate.mjs"
   ],
   "blockers": [],
   "updated": "2026-12-11",
@@ -88,21 +91,23 @@
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
-    "earned_points": 15,
+    "earned_points": 17,
     "total_points": 100,
-    "overall_percent": 15,
+    "overall_percent": 17,
     "current_phase": "D1",
-    "phase_earned": 0,
+    "phase_earned": 2,
     "phase_total": 10,
-    "phase_percent": 0,
+    "phase_percent": 20,
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 0,
-    "phase_percentage_points": 0,
-    "accepted_checks": []
+    "overall_percentage_points": 2,
+    "phase_percentage_points": 20,
+    "accepted_checks": [
+      "D1-01"
+    ]
   },
-  "approval_gate": "D0-02 accepted. D1-04 final direction selection remains owner-only.",
+  "approval_gate": "D0-02 accepted; D1-01 engineering concept criterion accepted only. D1-04 final direction and final brand remain owner-only.",
   "design_brief_approval": {
     "version": "0.1",
     "approved_revision": "e6978a8f157e2b7e9bbb31a8b52875f3f482f967",
@@ -111,7 +116,7 @@
   },
   "design_workspace": {
     "url": "https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78",
-    "status": "Read access and empty Page 1 reported again in owner-returned recovery diagnostic; authoring and durable editable exports not verified"
+    "status": "Existing Figma workspace preserved; authoring not verified. R0 alternative editable SVG generator and exact frames archived in repository."
   },
   "brand": {
     "working_codename": "Rental Studio",
@@ -166,6 +171,9 @@
       "CONTINUATION_STATE.json"
     ],
     "current_task": [
+      "docs/design/concepts/d1-v01/README.md",
+      "docs/design/concepts/d1-v01/ASSET_HASHES.tsv",
+      "docs/design/concepts/d1-v01/generate.mjs",
       "docs/design/MASTER_DESIGN_BRIEF.md",
       "docs/design/BRAND_EXPLORATION.md",
       "docs/design/VISUAL_BASELINE_AUDIT.md",
@@ -177,5 +185,19 @@
       "docs/engineering/DECISION_REGISTER.md"
     ],
     "retrieval_rule": "Read current task requirements and relevant evidence only; references remain the full integrity inventory. Refresh this routing when active task changes."
+  },
+  "design_concepts": {
+    "version": "0.1",
+    "path": "docs/design/concepts/d1-v01/README.md",
+    "hashes": "docs/design/concepts/d1-v01/ASSET_HASHES.tsv",
+    "source_blob": "fcaa1f4f3a6f3fa5f1502758934f8b82a27e5241",
+    "source_sha256": "c0ae3bee7e9c523c2f6452f56a0bd687c56a25570d520aee69a6bfd2069a6147",
+    "frames": 21,
+    "dimensions": [
+      "1500x860",
+      "1280x720"
+    ],
+    "status": "static provisional first iteration; no direction selected",
+    "verification": "21 rasterized, zero text viewport/overlap violations in stated check, 22 blob hashes match local; remaining fidelity/state/rubric requirements not accepted"
   }
 }

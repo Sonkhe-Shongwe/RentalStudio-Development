@@ -1,6 +1,6 @@
 # Development progress | plan v0.1 (provisional)
 
-**Overall accepted development: 15.0% (15/100 weighted points).** R0: 100% (5/5); D0: 100% (5/5); current D1: 0% (0/10). This measures the proposed upgrade roadmap, not the original application's feature completeness. 53 points are allocated to design research, concepts, design system, redesigned workspaces and final refinement (D0+D1+D2+E1+E4). Weights are a proposed initial allocation, not final scope approval.
+**Overall accepted development: 17.0% (17/100 weighted points).** R0: 100% (5/5); D0: 100% (5/5); current D1: 20% (2/10). This measures the proposed upgrade roadmap, not the original application's feature completeness. 53 points are allocated to design research, concepts, design system, redesigned workspaces and final refinement (D0+D1+D2+E1+E4). Weights are a proposed initial allocation, not final scope approval.
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -8,7 +8,7 @@
 | M0 | Source migration | 3 | 3 | 100.0% |
 | R0 | Comprehensive reconciliation | 5 | 5 | 100.0% |
 | D0 | Identity and design research | 5 | 5 | 100.0% |
-| D1 | High-fidelity concepts | 10 | 0 | 0.0% |
+| D1 | High-fidelity concepts | 10 | 2 | 20.0% |
 | D2 | Design system and motion | 10 | 0 | 0.0% |
 | E0 | Engineering foundation | 10 | 0 | 0.0% |
 | E1 | Core workspace redesign | 18 | 0 | 0.0% |
@@ -16,7 +16,7 @@
 | E3 | Expanded operations (provisional) | 12 | 0 | 0.0% |
 | E4 | Visual refinement and performance | 10 | 0 | 0.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 15 | 15.0% |
+| Total | | 100 | 17 | 17.0% |
 
 ## Rules
 Overall = sum of weights of accepted checks / total weights × 100. Phase = accepted check weights / phase weight × 100. No credit for pending, blocked, partially implemented or unverified checks. Revoked acceptance reduces progress. A check is credited only after its full criterion and evidence are recorded. Test pass rate and source migration parity are separate from overall product development. Changes to weights/scope require owner approval, versioned before/after totals and preserved history. No arbitrary percentage estimates. Update JSON, readable report and continuation state together at each checkpoint; report delta, current phase, blockers, evidence and next action. Design/visual gates require actual approved references and appropriate owner signoff; no inferred acceptance from CI screenshots. Additional scope in E3 is provisional.
@@ -58,9 +58,9 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
-| D1-01 | 2 | Three substantially distinct coherent visual concepts | pending | Pending |
-| D1-02 | 3 | Overview, fleet and rental/booking screens across concepts | pending | Pending |
-| D1-03 | 2 | Compact layouts and key state variants reviewed | pending | Pending |
+| D1-01 | 2 | Three substantially distinct coherent visual concepts | accepted | D1 concept v0.1, docs/design/concepts/d1-v01/README.md and ASSET_HASHES.tsv; verified parent 01b6eaea65afbd6a77b5f346ea3578f6c90a009f. Three distinct overview compositions (compact dark rail, light table-first horizontal navigation, dark expanded shell/readiness-first); 21 static SVGs generated, rasterized, reviewed and geometry/text checked, 22 Git blob IDs match local source and renders. Engineering concept existence/coherence only; full rubric, asset fidelity, additional states and owner selection pending. |
+| D1-02 | 3 | Overview, fleet and rental/booking screens across concepts | pending | 21 core slots created; remaining mandatory coverage and fidelity documented in concept README. |
+| D1-03 | 2 | Compact layouts and key state variants reviewed | pending | Compact core sizes rendered; 1024x660 and key state variants remain. |
 | D1-04 | 3 | Owner approves direction and records rationale | pending | Pending |
 
 ### D2 | Design system and motion
@@ -152,3 +152,5 @@ Checkpoint D1-asset-archived-13: exact logo archived by owner, Git blob identity
 Checkpoint D1-recovery-verified-14: owner-returned recovery diagnostic reconciled with live state; practical recovery passed, isolation limitation retained. No development points added; 15%, D1 0%. Next D1-01 editable workflow and concepts.
 
 Checkpoint D1-rapid-adopted-15: compact launcher and RAPID execution directive adopted; current-context routing added. No product credit, 15% overall, D1 0%. Next actual editable concept delivery.
+
+Checkpoint D1-editable-concepts-16: +2 accepted points; 17% overall, D1 20%. Three distinct static editable concepts, 21 core-size frames, exact source/visual blob parity. D1-02/03 incomplete; no final rubric, owner selection, brand, prototype or native acceptance. See [concept pack](../design/concepts/d1-v01/README.md).

@@ -44,3 +44,7 @@ PASS (owner approval): Explicit owner approval on 2026-12-11 of MASTER_DESIGN_BR
 
 ## Continuation recovery exercise
 PASS within inspected scope on owner-supplied diagnostic and live corroboration. See [recovery evidence](../engineering/RECOVERY_TEST_EVIDENCE.md). Independence from memory cannot be externally certified; no development points or new native acceptance.
+
+## D1-01 concept generation
+PASS (narrow engineering criterion): D1 concept v0.1, docs/design/concepts/d1-v01/README.md and ASSET_HASHES.tsv; verified parent 01b6eaea65afbd6a77b5f346ea3578f6c90a009f. Three distinct overview compositions (compact dark rail, light table-first horizontal navigation, dark expanded shell/readiness-first); 21 static SVGs generated, rasterized, reviewed and geometry/text checked, 22 Git blob IDs match local source and renders. Engineering concept existence/coherence only; full rubric, asset fidelity, additional states and owner selection pending.
+D1-02 and D1-03 remain pending. Native, final visual, accessibility and motion checks remain unchanged. No new CI or runtime results.

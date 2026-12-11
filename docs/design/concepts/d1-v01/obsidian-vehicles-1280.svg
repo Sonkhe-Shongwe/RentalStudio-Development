@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Obsidian Vehicles, fictional static design concept"><title>Obsidian | Vehicles</title><desc>Provisional RENTinMOTION D1 design, 13 November 2026 comparison. Static controls; no transactions.</desc>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#12171c" stroke="none"/>
+<rect x="0" y="0" width="1280" height="34" rx="0" fill="#0b1014" stroke="none"/>
+<text x="18" y="22" font-family="Inter, Arial, sans-serif" font-size="12" fill="#e4ecee" font-weight="600" text-anchor="start">RENTinMOTION  /  Operations workbench</text>
+<text x="1258" y="22" font-family="Inter, Arial, sans-serif" font-size="15" fill="#e4ecee" font-weight="500" text-anchor="end">−     □     ×</text>
+<rect x="0" y="34" width="76" height="686" rx="0" fill="#0b1014" stroke="none"/>
+<text x="38" y="81" font-family="Inter, Arial, sans-serif" font-size="20" fill="#97ecac" font-weight="800" text-anchor="middle">R/M</text>
+<text x="38" y="125" font-family="Inter, Arial, sans-serif" font-size="16" fill="#e4ecee" font-weight="650" text-anchor="middle">01</text>
+<text x="38" y="139" font-family="Inter, Arial, sans-serif" font-size="9" fill="#e4ecee" font-weight="400" text-anchor="middle">Home</text>
+<rect x="8" y="155" width="60" height="44" rx="8" fill="#242e36" stroke="none"/>
+<text x="38" y="179" font-family="Inter, Arial, sans-serif" font-size="16" fill="#97ecac" font-weight="650" text-anchor="middle">02</text>
+<text x="38" y="193" font-family="Inter, Arial, sans-serif" font-size="9" fill="#e4ecee" font-weight="400" text-anchor="middle">Fleet</text>
+<text x="38" y="233" font-family="Inter, Arial, sans-serif" font-size="16" fill="#e4ecee" font-weight="650" text-anchor="middle">03</text>
+<text x="38" y="247" font-family="Inter, Arial, sans-serif" font-size="9" fill="#e4ecee" font-weight="400" text-anchor="middle">Rentals</text>
+<text x="38" y="287" font-family="Inter, Arial, sans-serif" font-size="16" fill="#e4ecee" font-weight="650" text-anchor="middle">04</text>
+<text x="38" y="301" font-family="Inter, Arial, sans-serif" font-size="9" fill="#e4ecee" font-weight="400" text-anchor="middle">Lab</text>
+<text x="38" y="659" font-family="Inter, Arial, sans-serif" font-size="11" fill="#e4ecee" font-weight="600" text-anchor="middle">DEMO</text>
+<rect x="76" y="34" width="1204" height="36" rx="0" fill="#12171c" stroke="none"/>
+<text x="104" y="57" font-family="Inter, Arial, sans-serif" font-size="11" fill="#a5b4bd" font-weight="650" text-anchor="start">WORKSPACE  /  VEHICLES</text>
+<rect x="1120" y="35" width="132" height="36" rx="7" fill="#97ecac" stroke="none"/>
+<text x="1186" y="58" font-family="Inter, Arial, sans-serif" font-size="13" fill="#122519" font-weight="650" text-anchor="middle">+ New rental</text>
+<rect x="76" y="691" width="1204" height="29" rx="0" fill="#1b2229" stroke="#35424c"/>
+<text x="104" y="710" font-family="Inter, Arial, sans-serif" font-size="11" fill="#a5b4bd" font-weight="550" text-anchor="start">FICTIONAL DEMO  ·  Static concept  ·  13 Nov 2026</text>
+<text x="1252" y="710" font-family="Inter, Arial, sans-serif" font-size="11" fill="#a5b4bd" font-weight="650" text-anchor="end">OBSIDIAN  /  D1</text>
+<text x="104" y="112" font-family="Inter, Arial, sans-serif" font-size="30" fill="#f0f4f5" font-weight="700" text-anchor="start">Fleet</text>
+<text x="104" y="137" font-family="Inter, Arial, sans-serif" font-size="13" fill="#a5b4bd" font-weight="400" text-anchor="start">131 records  ·  130 available  ·  1 rented</text>
+<rect x="104" y="162" width="1148" height="50" rx="12" fill="#1b2229" stroke="#35424c"/>
+<text x="119" y="193" font-family="Inter, Arial, sans-serif" font-size="13" fill="#a5b4bd" font-weight="400" text-anchor="start">Search by ID, make or model</text>
+<rect x="762" y="169" width="86" height="36" rx="7" fill="#1b2229" stroke="#35424c"/>
+<text x="805" y="192" font-family="Inter, Arial, sans-serif" font-size="13" fill="#f0f4f5" font-weight="650" text-anchor="middle">Sort: ID</text>
+<rect x="860" y="169" width="108" height="36" rx="7" fill="#1b2229" stroke="#35424c"/>
+<text x="914" y="192" font-family="Inter, Arial, sans-serif" font-size="13" fill="#f0f4f5" font-weight="650" text-anchor="middle">All statuses</text>
+<rect x="976" y="169" width="106" height="36" rx="7" fill="#1b2229" stroke="#35424c"/>
+<text x="1029" y="192" font-family="Inter, Arial, sans-serif" font-size="13" fill="#f0f4f5" font-weight="650" text-anchor="middle">Gallery / Table</text>
+<rect x="1090" y="169" width="146" height="36" rx="7" fill="#97ecac" stroke="none"/>
+<text x="1163" y="192" font-family="Inter, Arial, sans-serif" font-size="13" fill="#122519" font-weight="650" text-anchor="middle">+ Add vehicle</text>
+<rect x="104" y="228" width="844" height="450" rx="12" fill="#1b2229" stroke="#35424c"/>
+<rect x="964" y="228" width="288" height="450" rx="12" fill="#1b2229" stroke="#35424c"/>
+<text x="982" y="254" font-family="Inter, Arial, sans-serif" font-size="11" fill="#a5b4bd" font-weight="650" text-anchor="start">SELECTED VEHICLE</text>
+<rect x="982" y="273" width="252" height="77" rx="8" fill="#242e36" stroke="none"/>
+<g transform="translate(1022.6583333333333 282.24) scale(0.6095833333333334)"><path d="M6 77H274" stroke="#35424c"/><path d="M12 57 26 43 77 38 109 11 181 11 213 39 255 46 269 57 269 70 11 70Z" fill="#4c626e" stroke="#9fb4bd" stroke-width="1.5"/><path d="M87 38 114 17H177L200 38Z" fill="#172028"/><path d="M146 18V38M25 52H63M218 51H258" stroke="#a5b4bd" stroke-width="2"/><circle cx="64" cy="70" r="18" fill="#26332f"/><circle cx="220" cy="70" r="18" fill="#26332f"/><circle cx="64" cy="70" r="9" fill="#a1afa9"/><circle cx="220" cy="70" r="9" fill="#a1afa9"/></g>
+<text x="982" y="366" font-family="Inter, Arial, sans-serif" font-size="23" fill="#f0f4f5" font-weight="700" text-anchor="start">Toyota Corolla</text>
+<text x="982" y="390" font-family="Inter, Arial, sans-serif" font-size="13" fill="#a5b4bd" font-weight="400" text-anchor="start">C001  ·  Car  ·  4 doors</text>
+<rect x="982" y="405" width="85" height="24" rx="5" fill="#242e36" stroke="none"/>
+<text x="993" y="421" font-family="Inter, Arial, sans-serif" font-size="11" fill="#a5b4bd" font-weight="650" text-anchor="start">Available</text>
+<text x="982" y="461" font-family="Inter, Arial, sans-serif" font-size="25" fill="#f0f4f5" font-weight="700" text-anchor="start">R450.00 / day</text>
+<text x="982" y="488" font-family="Inter, Arial, sans-serif" font-size="10" fill="#a5b4bd" font-weight="400" text-anchor="start">Illustrative placeholder, not unit photo</text>
+<rect x="982" y="509" width="252" height="36" rx="7" fill="#97ecac" stroke="none"/>
+<text x="1108" y="532" font-family="Inter, Arial, sans-serif" font-size="13" fill="#122519" font-weight="650" text-anchor="middle">New rental</text>
+<rect x="982" y="553" width="123" height="36" rx="7" fill="#1b2229" stroke="#35424c"/>
+<text x="1043.5" y="576" font-family="Inter, Arial, sans-serif" font-size="13" fill="#f0f4f5" font-weight="650" text-anchor="middle">Photo options</text>
+<rect x="1111" y="553" width="123" height="36" rx="7" fill="#1b2229" stroke="#35424c"/>
+<text x="1172.5" y="576" font-family="Inter, Arial, sans-serif" font-size="13" fill="#f0f4f5" font-weight="650" text-anchor="middle">Remove</text>
+<rect x="116" y="240" width="404" height="204" rx="8" fill="#12171c" stroke="#97ecac"/>
+<rect x="124" y="248" width="388" height="134" rx="8" fill="#242e36" stroke="none"/>
+<g transform="translate(169.48333333333335 264.08) scale(1.0608333333333333)"><path d="M6 77H274" stroke="#35424c"/><path d="M12 57 26 43 77 38 109 11 181 11 213 39 255 46 269 57 269 70 11 70Z" fill="#4c626e" stroke="#9fb4bd" stroke-width="1.5"/><path d="M87 38 114 17H177L200 38Z" fill="#172028"/><path d="M146 18V38M25 52H63M218 51H258" stroke="#a5b4bd" stroke-width="2"/><circle cx="64" cy="70" r="18" fill="#26332f"/><circle cx="220" cy="70" r="18" fill="#26332f"/><circle cx="64" cy="70" r="9" fill="#a1afa9"/><circle cx="220" cy="70" r="9" fill="#a1afa9"/></g>
+<text x="126" y="401" font-family="Inter, Arial, sans-serif" font-size="14" fill="#f0f4f5" font-weight="650" text-anchor="start">Toyota Corolla</text>
+<text x="126" y="420" font-family="Inter, Arial, sans-serif" font-size="12" fill="#a5b4bd" font-weight="400" text-anchor="start">C001 · R450.00</text>
+<text x="126" y="435" font-family="Inter, Arial, sans-serif" font-size="10" fill="#97ecac" font-weight="650" text-anchor="start">Available</text>
+<rect x="532" y="240" width="404" height="204" rx="8" fill="#12171c" stroke="#35424c"/>
+<rect x="540" y="248" width="388" height="134" rx="8" fill="#242e36" stroke="none"/>
+<g transform="translate(585.4833333333333 264.08) scale(1.0608333333333333)"><path d="M6 77H274" stroke="#35424c"/><path d="M12 57 26 43 77 38 109 11 181 11 213 39 255 46 269 57 269 70 11 70Z" fill="#4c626e" stroke="#9fb4bd" stroke-width="1.5"/><path d="M87 38 114 17H177L200 38Z" fill="#172028"/><path d="M146 18V38M25 52H63M218 51H258" stroke="#a5b4bd" stroke-width="2"/><circle cx="64" cy="70" r="18" fill="#26332f"/><circle cx="220" cy="70" r="18" fill="#26332f"/><circle cx="64" cy="70" r="9" fill="#a1afa9"/><circle cx="220" cy="70" r="9" fill="#a1afa9"/></g>
+<text x="542" y="401" font-family="Inter, Arial, sans-serif" font-size="14" fill="#f0f4f5" font-weight="650" text-anchor="start">Hyundai i20</text>
+<text x="542" y="420" font-family="Inter, Arial, sans-serif" font-size="12" fill="#a5b4bd" font-weight="400" text-anchor="start">C003 · R400.00</text>
+<text x="542" y="435" font-family="Inter, Arial, sans-serif" font-size="10" fill="#97ecac" font-weight="650" text-anchor="start">Available</text>
+<rect x="116" y="454" width="404" height="204" rx="8" fill="#12171c" stroke="#35424c"/>
+<rect x="124" y="462" width="388" height="134" rx="8" fill="#242e36" stroke="none"/>
+<g transform="translate(169.48333333333335 478.08) scale(1.0608333333333333)"><path d="M6 77H274" stroke="#35424c"/><path d="M12 57 26 43 77 38 109 11 181 11 213 39 255 46 269 57 269 70 11 70Z" fill="#4c626e" stroke="#9fb4bd" stroke-width="1.5"/><path d="M87 38 114 17H177L200 38Z" fill="#172028"/><path d="M146 18V38M25 52H63M218 51H258" stroke="#a5b4bd" stroke-width="2"/><circle cx="64" cy="70" r="18" fill="#26332f"/><circle cx="220" cy="70" r="18" fill="#26332f"/><circle cx="64" cy="70" r="9" fill="#a1afa9"/><circle cx="220" cy="70" r="9" fill="#a1afa9"/></g>
+<text x="126" y="615" font-family="Inter, Arial, sans-serif" font-size="14" fill="#f0f4f5" font-weight="650" text-anchor="start">Suzuki Swift</text>
+<text x="126" y="634" font-family="Inter, Arial, sans-serif" font-size="12" fill="#a5b4bd" font-weight="400" text-anchor="start">C004 · R350.00</text>
+<text x="126" y="649" font-family="Inter, Arial, sans-serif" font-size="10" fill="#97ecac" font-weight="650" text-anchor="start">Available</text>
+<rect x="532" y="454" width="404" height="204" rx="8" fill="#12171c" stroke="#35424c"/>
+<rect x="540" y="462" width="388" height="134" rx="8" fill="#242e36" stroke="none"/>
+<g transform="translate(585.4833333333333 478.08) scale(1.0608333333333333)"><path d="M6 77H274" stroke="#35424c"/><path d="M12 57 26 43 77 38 109 11 181 11 213 39 255 46 269 57 269 70 11 70Z" fill="#4c626e" stroke="#9fb4bd" stroke-width="1.5"/><path d="M87 38 114 17H177L200 38Z" fill="#172028"/><path d="M146 18V38M25 52H63M218 51H258" stroke="#a5b4bd" stroke-width="2"/><circle cx="64" cy="70" r="18" fill="#26332f"/><circle cx="220" cy="70" r="18" fill="#26332f"/><circle cx="64" cy="70" r="9" fill="#a1afa9"/><circle cx="220" cy="70" r="9" fill="#a1afa9"/></g>
+<text x="542" y="615" font-family="Inter, Arial, sans-serif" font-size="14" fill="#f0f4f5" font-weight="650" text-anchor="start">Ford Ranger</text>
+<text x="542" y="634" font-family="Inter, Arial, sans-serif" font-size="12" fill="#a5b4bd" font-weight="400" text-anchor="start">C002 · R700.00</text>
+<text x="542" y="649" font-family="Inter, Arial, sans-serif" font-size="10" fill="#ffba8a" font-weight="650" text-anchor="start">Rented</text>
+<text x="120" y="668" font-family="Inter, Arial, sans-serif" font-size="10" fill="#a5b4bd" font-weight="400" text-anchor="start">Showing fixture excerpt  ·  Gallery imagery is illustrative</text>
+</svg>

@@ -19,3 +19,4 @@
 | DEC-015 | Preserve exact generated RENTinMOTION concept PNG as a durable design reference | Archive verified; not final logo approval |
 | DEC-016 | Repository-based recovery exercise passed on owner-returned diagnostic, corroborated against live state | Accepted within inspected scope; conversation isolation not independently certified; no progress change |
 | DEC-017 | Adopt compact outcome-first RAPID continuation and repository-owned execution policy | Owner directed; existing authority, scope and acceptance gates unchanged |
+| DEC-018 | Use dependency-free editable SVG source and deterministic generation for D1 studies as R0 fallback; preserve existing Figma and original PNG | Engineering decision within exploration authority; first-iteration concepts, no final brand, toolchain or direction approval |
