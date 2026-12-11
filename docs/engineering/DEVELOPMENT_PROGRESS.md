@@ -166,3 +166,5 @@ Checkpoint D1-figma-rentals-v02-20: 15 additional editable Figma frames/boards (
 Checkpoint D1-figma-adaptive-lab-v02-21: 12 new editable Figma frames/boards and actual PNGs archived. All 21 core slots represented, 42 total; 1024×660 overview only, Lab READY plus lifecycle spec, inspector states. No new weighted points: 17% overall, D1 20%. [Evidence](../design/concepts/d1-figma-adaptive-lab-v02/README.md).
 
 Checkpoint D1-figma-quality-v02-22: 12 new frames; 70 Atelier text corrections and rerun 2871 checked/0 below threshold. Nine focus examples measured. 54 total frames/boards; no new weighted points (17% overall, D1 20%). [Evidence](../design/concepts/d1-figma-quality-v02/README.md). Original imagery/identity and formal design review pending.
+
+Checkpoint D1-flagship-v03-23: three asset-integrated flagship SVG studies, exact original asset bytes verified in self-contained board. Owner preference against routine manual transfers recorded; composite render and rubric pending. No weighted change (17% overall, D1 20%). [Evidence](../design/concepts/d1-flagship-v03/README.md).

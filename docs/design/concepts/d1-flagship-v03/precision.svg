@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1500" height="860" viewBox="0 0 1500 860"><title>RENTinMOTION D1 v0.3 flagship concepts</title><desc>Editable static designs with original model-reference photo and provisional logo. Fixed fictional comparison, no transactions.</desc><defs><image id="ranger" width="1280" height="720" href="../../../../assets/ford_ranger.jpg" xlink:href="../../../../assets/ford_ranger.jpg"/><image id="brand" width="1448" height="1086" href="../../brand/references/rent_in_motion_precision_in_every_mile.png" xlink:href="../../brand/references/rent_in_motion_precision_in_every_mile.png"/><linearGradient id="shade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#081017" stop-opacity=".38"/><stop offset="1" stop-color="#081017" stop-opacity="0"/></linearGradient></defs>
+<g id="precision" transform="translate(0 0)">
+<rect x="0" y="0" width="1500" height="860" rx="0" fill="#F2F4F2" stroke="none"/>
+<rect x="0" y="0" width="1500" height="32" rx="0" fill="#FFFFFF" stroke="none"/>
+<text x="18" y="21" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="600" text-anchor="start" letter-spacing="0">RENTinMOTION  /  Operations workbench</text>
+<text x="1478" y="21" font-family="Inter, Arial, sans-serif" font-size="14" fill="#4D6159" font-weight="500" text-anchor="end" letter-spacing="0">−    □    ×</text>
+<rect x="0" y="32" width="1500" height="82" rx="0" fill="#FFFFFF" stroke="#D2DCD5"/>
+<rect x="24" y="40" width="216" height="66" rx="6" fill="#0C1014" stroke="none"/>
+<svg x="31" y="46" width="202" height="54" viewBox="88 292 1280 445" preserveAspectRatio="xMidYMid meet"><use href="#brand" xlink:href="#brand"/></svg>
+<text x="290" y="76" font-family="Inter, Arial, sans-serif" font-size="14" fill="#086447" font-weight="700" text-anchor="start" letter-spacing="0">Overview</text>
+<rect x="290" y="96" width="80" height="3" rx="0" fill="#086447" stroke="none"/>
+<text x="422" y="76" font-family="Inter, Arial, sans-serif" font-size="14" fill="#4D6159" font-weight="700" text-anchor="start" letter-spacing="0">Vehicles</text>
+<text x="554" y="76" font-family="Inter, Arial, sans-serif" font-size="14" fill="#4D6159" font-weight="700" text-anchor="start" letter-spacing="0">Rentals</text>
+<text x="686" y="76" font-family="Inter, Arial, sans-serif" font-size="14" fill="#4D6159" font-weight="700" text-anchor="start" letter-spacing="0">SQLite Lab</text>
+<rect x="1314" y="51" width="150" height="44" rx="7" fill="#086447" stroke="none"/>
+<text x="1389" y="79" font-family="Inter, Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" letter-spacing="0">+ New rental</text>
+<text x="36" y="175" font-family="Inter, Arial, sans-serif" font-size="40" fill="#142C27" font-weight="700" text-anchor="start" letter-spacing="0">Fleet overview</text>
+<text x="36" y="199" font-family="Inter, Arial, sans-serif" font-size="13" fill="#4D6159" font-weight="400" text-anchor="start" letter-spacing="0">Friday, 13 November 2026  ·  Fixed fictional comparison</text>
+<text x="1464" y="167" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="700" text-anchor="end" letter-spacing="1">D1  /  PRECISION</text>
+<text x="44" y="241" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="700" text-anchor="start" letter-spacing="1.3">TOTAL FLEET</text>
+<text x="44" y="284" font-family="Inter, Arial, sans-serif" font-size="48" fill="#142C27" font-weight="700" text-anchor="start" letter-spacing="0">131</text>
+<text x="44" y="307" font-family="Inter, Arial, sans-serif" font-size="12" fill="#4D6159" font-weight="400" text-anchor="start" letter-spacing="0">All vehicles</text>
+<text x="401" y="241" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="700" text-anchor="start" letter-spacing="1.3">AVAILABLE</text>
+<text x="401" y="284" font-family="Inter, Arial, sans-serif" font-size="48" fill="#142C27" font-weight="700" text-anchor="start" letter-spacing="0">130</text>
+<text x="401" y="307" font-family="Inter, Arial, sans-serif" font-size="12" fill="#4D6159" font-weight="400" text-anchor="start" letter-spacing="0">99.2% ready</text>
+<path d="M379 224 L379 314" stroke="#D2DCD5" fill="none"/>
+<text x="758" y="241" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="700" text-anchor="start" letter-spacing="1.3">ACTIVE RENTALS</text>
+<text x="758" y="284" font-family="Inter, Arial, sans-serif" font-size="48" fill="#142C27" font-weight="700" text-anchor="start" letter-spacing="0">1</text>
+<text x="758" y="307" font-family="Inter, Arial, sans-serif" font-size="12" fill="#4D6159" font-weight="400" text-anchor="start" letter-spacing="0">1 overdue</text>
+<path d="M736 224 L736 314" stroke="#D2DCD5" fill="none"/>
+<text x="1115" y="241" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="700" text-anchor="start" letter-spacing="1.3">ACTIVE BOOKED</text>
+<text x="1115" y="284" font-family="Inter, Arial, sans-serif" font-size="36" fill="#142C27" font-weight="700" text-anchor="start" letter-spacing="0">R1,400.00</text>
+<text x="1115" y="307" font-family="Inter, Arial, sans-serif" font-size="12" fill="#4D6159" font-weight="400" text-anchor="start" letter-spacing="0">Not revenue</text>
+<path d="M1093 224 L1093 314" stroke="#D2DCD5" fill="none"/>
+<path d="M36 324 L1464 324" stroke="#D2DCD5" fill="none"/>
+<rect x="36" y="343" width="968" height="180" rx="10" fill="#FFFFFF" stroke="#D2DCD5"/>
+<text x="56" y="375" font-family="Inter, Arial, sans-serif" font-size="20" fill="#142C27" font-weight="700" text-anchor="start" letter-spacing="0">Recent contracts</text>
+<text x="984" y="374" font-family="Inter, Arial, sans-serif" font-size="12" fill="#086447" font-weight="700" text-anchor="end" letter-spacing="0">View rentals ›</text>
+<text x="56" y="404" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="700" text-anchor="start" letter-spacing="1.3">ID</text>
+<text x="220" y="404" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="700" text-anchor="start" letter-spacing="1.3">VEHICLE</text>
+<text x="549" y="404" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="700" text-anchor="start" letter-spacing="1.3">BOOKED VALUE</text>
+<text x="781" y="404" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="700" text-anchor="start" letter-spacing="1.3">STATUS</text>
+<path d="M56 418 L984 418" stroke="#D2DCD5" fill="none"/>
+<text x="56" y="445" font-family="Inter, Arial, sans-serif" font-size="13" fill="#142C27" font-weight="700" text-anchor="start" letter-spacing="0">R001</text>
+<text x="220" y="445" font-family="Inter, Arial, sans-serif" font-size="13" fill="#142C27" font-weight="500" text-anchor="start" letter-spacing="0">Ford Ranger · C002</text>
+<text x="549" y="445" font-family="Inter, Arial, sans-serif" font-size="13" fill="#142C27" font-weight="500" text-anchor="start" letter-spacing="0">R1,400.00</text>
+<text x="781" y="445" font-family="Inter, Arial, sans-serif" font-size="13" fill="#9A3A20" font-weight="700" text-anchor="start" letter-spacing="0">Overdue</text>
+<path d="M56 462 L984 462" stroke="#D2DCD5" fill="none"/>
+<text x="56" y="489" font-family="Inter, Arial, sans-serif" font-size="13" fill="#142C27" font-weight="700" text-anchor="start" letter-spacing="0">R002</text>
+<text x="220" y="489" font-family="Inter, Arial, sans-serif" font-size="13" fill="#142C27" font-weight="500" text-anchor="start" letter-spacing="0">Toyota Corolla · C001</text>
+<text x="549" y="489" font-family="Inter, Arial, sans-serif" font-size="13" fill="#142C27" font-weight="500" text-anchor="start" letter-spacing="0">R900.00</text>
+<text x="781" y="489" font-family="Inter, Arial, sans-serif" font-size="13" fill="#142C27" font-weight="700" text-anchor="start" letter-spacing="0">Returned</text>
+<rect x="36" y="539" width="968" height="145" rx="10" fill="#FFFFFF" stroke="#D2DCD5"/>
+<text x="58" y="565" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="700" text-anchor="start" letter-spacing="1.3">FLEET READINESS</text>
+<text x="58" y="618" font-family="Inter, Arial, sans-serif" font-size="48" fill="#142C27" font-weight="700" text-anchor="start" letter-spacing="0">130</text>
+<text x="151" y="616" font-family="Inter, Arial, sans-serif" font-size="24" fill="#4D6159" font-weight="500" text-anchor="start" letter-spacing="0">/ 131</text>
+<text x="58" y="647" font-family="Inter, Arial, sans-serif" font-size="14" fill="#086447" font-weight="700" text-anchor="start" letter-spacing="0">99.2% available</text>
+<rect x="58" y="661" width="924" height="7" rx="3" fill="#E6ECE8" stroke="none"/>
+<rect x="58" y="661" width="916.9465648854962" height="7" rx="3" fill="#086447" stroke="none"/>
+<rect x="36" y="700" width="968" height="132" rx="10" fill="#FFFFFF" stroke="#D2DCD5"/>
+<text x="56" y="729" font-family="Inter, Arial, sans-serif" font-size="18" fill="#142C27" font-weight="700" text-anchor="start" letter-spacing="0">Available units</text>
+<text x="984" y="728" font-family="Inter, Arial, sans-serif" font-size="12" fill="#086447" font-weight="700" text-anchor="end" letter-spacing="0">Fleet ›</text>
+<path d="M56 749 L984 749" stroke="#D2DCD5" fill="none"/>
+<text x="56" y="768" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="600" text-anchor="start" letter-spacing="0">C001</text>
+<text x="105" y="768" font-family="Inter, Arial, sans-serif" font-size="13" fill="#142C27" font-weight="600" text-anchor="start" letter-spacing="0">Toyota Corolla</text>
+<text x="984" y="768" font-family="Inter, Arial, sans-serif" font-size="12" fill="#142C27" font-weight="600" text-anchor="end" letter-spacing="0">R450/day</text>
+<path d="M56 777 L984 777" stroke="#D2DCD5" fill="none"/>
+<text x="56" y="796" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="600" text-anchor="start" letter-spacing="0">C003</text>
+<text x="105" y="796" font-family="Inter, Arial, sans-serif" font-size="13" fill="#142C27" font-weight="600" text-anchor="start" letter-spacing="0">Hyundai i20</text>
+<text x="984" y="796" font-family="Inter, Arial, sans-serif" font-size="12" fill="#142C27" font-weight="600" text-anchor="end" letter-spacing="0">R400/day</text>
+<path d="M56 805 L984 805" stroke="#D2DCD5" fill="none"/>
+<text x="56" y="824" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="600" text-anchor="start" letter-spacing="0">C004</text>
+<text x="105" y="824" font-family="Inter, Arial, sans-serif" font-size="13" fill="#142C27" font-weight="600" text-anchor="start" letter-spacing="0">Suzuki Swift</text>
+<text x="984" y="824" font-family="Inter, Arial, sans-serif" font-size="12" fill="#142C27" font-weight="600" text-anchor="end" letter-spacing="0">R350/day</text>
+<rect x="1024" y="343" width="440" height="489" rx="10" fill="#FFFFFF" stroke="#D2DCD5"/>
+<rect x="1034" y="353" width="420" height="245" rx="8" fill="#E6ECE8" stroke="none"/>
+<svg x="1034" y="353" width="420" height="245" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"><use href="#ranger" xlink:href="#ranger"/></svg>
+<rect x="1034" y="571" width="420" height="27" rx="0" fill="#10171C" stroke="none"/>
+<text x="1046" y="589" font-family="Inter, Arial, sans-serif" font-size="10" fill="#E1E8EB" font-weight="600" text-anchor="start" letter-spacing="0">MODEL REFERENCE  /  NOT A UNIT PHOTO</text>
+<text x="1044" y="625" font-family="Inter, Arial, sans-serif" font-size="11" fill="#9A3A20" font-weight="700" text-anchor="start" letter-spacing="1.3">ACTION REQUIRED</text>
+<text x="1044" y="660" font-family="Inter, Arial, sans-serif" font-size="28" fill="#142C27" font-weight="700" text-anchor="start" letter-spacing="0">14 days overdue</text>
+<text x="1044" y="686" font-family="Inter, Arial, sans-serif" font-size="15" fill="#142C27" font-weight="600" text-anchor="start" letter-spacing="0">R001 · Ford Ranger / C002</text>
+<text x="1044" y="709" font-family="Inter, Arial, sans-serif" font-size="13" fill="#4D6159" font-weight="400" text-anchor="start" letter-spacing="0">Expected 30 Oct 2026</text>
+<rect x="1044" y="773" width="400" height="44" rx="7" fill="#086447" stroke="none"/>
+<text x="1244" y="801" font-family="Inter, Arial, sans-serif" font-size="13" fill="#FFFFFF" font-weight="700" text-anchor="middle" letter-spacing="0">Review return ›</text>
+<rect x="0" y="832" width="1500" height="28" rx="0" fill="#FFFFFF" stroke="#D2DCD5"/>
+<text x="36" y="850" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="600" text-anchor="start" letter-spacing="0">FICTIONAL DEMO  ·  Static concept  ·  No transactions</text>
+<text x="1464" y="850" font-family="Inter, Arial, sans-serif" font-size="11" fill="#4D6159" font-weight="600" text-anchor="end" letter-spacing="0">PROVISIONAL  /  v0.3</text>
+</g>
+</svg>

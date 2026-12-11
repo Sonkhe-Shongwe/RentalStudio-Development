@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "name": "obsidian",
+      "sha": "d6882cdf1b5c1376bc2496de98c428cccbdf644f",
+      "deterministic": true,
+      "rectangles": 19,
+      "photoLogoViewports": 2,
+      "textLayers": 65,
+      "outside": [],
+      "invalidTextOrigins": 0,
+      "fixture": true
+    },
+    {
+      "name": "precision",
+      "sha": "144594f7d7a196b69c8475f2ef5f6ebf6fcf56dc",
+      "deterministic": true,
+      "rectangles": 16,
+      "photoLogoViewports": 2,
+      "textLayers": 59,
+      "outside": [],
+      "invalidTextOrigins": 0,
+      "fixture": true
+    },
+    {
+      "name": "atelier",
+      "sha": "075b69be464719358cdc9639ddef5ae2f8c9e540",
+      "deterministic": true,
+      "rectangles": 18,
+      "photoLogoViewports": 2,
+      "textLayers": 66,
+      "outside": [],
+      "invalidTextOrigins": 0,
+      "fixture": true
+    }
+  ],
+  "verified": [
+    {
+      "id": "ranger",
+      "path": "assets/ford_ranger.jpg",
+      "sha": "b187e9365e9bdf49b461a307c2953c665f354ced",
+      "byteExact": true,
+      "base64Length": 327784
+    },
+    {
+      "id": "brand",
+      "path": "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png",
+      "sha": "a49e2b4871852dceccfb3f76a4798d04e4ca790b",
+      "byteExact": true,
+      "base64Length": 2075700
+    }
+  ],
+  "boardBytes": 2443158,
+  "threeFrames": true,
+  "method": "Readback exact generated SVGs and embedded original base64; rectangle/viewBox extents and text origins only; actual combined raster rendering unavailable."
+}

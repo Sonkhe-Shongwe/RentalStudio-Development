@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-figma-quality-v02-22",
-  "status": "D1_minimum_and_contrast_refined_asset_staging_pending",
-  "last_verified_parent": "1f378b7e435cb2f42fedefc79aa3787157382b8a",
+  "checkpoint": "D1-flagship-v03-23",
+  "status": "D1_flagship_asset_integration_source_verified_visual_review_pending",
+  "last_verified_parent": "1e2b98842fdda53f09b08f157bd2e8ceac2eebdc",
   "next_task": {
     "id": "D1-03",
-    "action": "Prioritize original asset staging and actual visual refinement; owner may drag seven pinned originals into existing Figma workspace using ASSET_STAGING.md, then reconcile image fills and mapped slots. Continue minimum gallery, complete destructive dialogs, keyboard and rendered-pixel/control contrast review, native feasibility and scored design rubric; no final selection until D1-02/03 gates met.",
+    "action": "Obtain automated R0 full composite render of v0.3 flagship board, review and correct actual visual quality against rubric, propagate successful refinements to existing required frames; no routine owner asset transfer. Preserve prior Figma and SVG evidence, complete D1-02/03 gates before D1-04.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "54 editable application frames/boards; all core slots represented; compact/minimum register designs, lifecycle and feedback studies; 70 Atelier text colors corrected. Original automotive photography and brand reference still not integrated; premium aesthetic criterion remains open.",
+    "aesthetic": "Three new asset-integrated repository-native flagship SVG studies, exact original model-reference photo and brand PNG embedded; 54 prior Figma frames preserved. Full visual render/review and design quality acceptance pending.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "12 new frames reviewed, six minimum layouts corrected; 2871 text fill pairs checked, 0 below applicable threshold after correction; 9 focus outlines measured. 14 affected roots captured, 3 representative corrected screenshots reinspected. Not rendered pixel, keyboard, native or OS scaling acceptance.",
+    "verification": "Three linked SVGs regenerated exactly, geometry and text-origin checks passed; original embedded asset byte equality verified. Original source images inspected individually. No actual composite renderer, native run, formal rubric or new Figma screenshot.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -89,10 +89,15 @@
     "docs/design/concepts/d1-figma-quality-v02/CONTRAST_AFTER.json",
     "docs/design/concepts/d1-figma-quality-v02/create-original.js",
     "docs/design/concepts/d1-figma-quality-v02/correct-minimum.js",
-    "docs/design/concepts/d1-figma-quality-v02/correct-contrast.js"
+    "docs/design/concepts/d1-figma-quality-v02/correct-contrast.js",
+    "docs/design/concepts/d1-flagship-v03/README.md",
+    "docs/design/concepts/d1-flagship-v03/flagships.svg",
+    "docs/design/concepts/d1-flagship-v03/generate.mjs",
+    "docs/design/concepts/d1-flagship-v03/rebuild.mjs",
+    "docs/design/concepts/d1-flagship-v03/verification.json"
   ],
   "blockers": [
-    "R0 photo transfer into Figma not verified: repository JPEGs exist, container raw GitHub DNS failed; exact source/slot manifest preserved. Other D1 work can continue."
+    "Direct Figma photo transfer remains unverified; no owner manual transfer requested. Exact original photo/logo integrated in self-contained SVG board through connector. Automated full composite rendering and visual review remain unverified."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -136,7 +141,7 @@
   },
   "design_workspace": {
     "url": "https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78",
-    "status": "54 editable Figma application frames/boards. All 21 core slots present. Text-fill preflight corrected 70 Atelier labels; all 2871 checked pairs meet thresholds, nine focus examples measured. Original photo/logo transfer pending.",
+    "status": "54 existing editable Figma frames preserved; v0.3 three flagship SVG studies with exact embedded original photo and brand bytes, source verified, actual composite render pending. Figma remains secondary where transfer blocked.",
     "proof_node": "4:2",
     "proof_children": [
       "4:3",
@@ -501,7 +506,9 @@
         "git_blob": "fbad54692bae884a5ca49f89a62880f86324e1f3",
         "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-16-968.png"
       }
-    ]
+    ],
+    "flagship_archive": "docs/design/concepts/d1-flagship-v03/README.md",
+    "flagship_board": "docs/design/concepts/d1-flagship-v03/flagships.svg"
   },
   "brand": {
     "working_codename": "Rental Studio",
@@ -576,7 +583,10 @@
       "docs/design/concepts/d1-figma-adaptive-lab-v02/reconstruct.js",
       "docs/design/concepts/d1-figma-quality-v02/README.md",
       "docs/design/concepts/d1-figma-quality-v02/ASSET_STAGING.md",
-      "docs/design/concepts/d1-figma-quality-v02/CONTRAST_AFTER.json"
+      "docs/design/concepts/d1-figma-quality-v02/CONTRAST_AFTER.json",
+      "docs/design/concepts/d1-flagship-v03/README.md",
+      "docs/design/concepts/d1-flagship-v03/verification.json",
+      "docs/design/concepts/d1-flagship-v03/flagships.svg"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -598,5 +608,6 @@
     ],
     "status": "static provisional first iteration; no direction selected",
     "verification": "21 rasterized, zero text viewport/overlap violations in stated check, 22 blob hashes match local; remaining fidelity/state/rubric requirements not accepted"
-  }
+  },
+  "owner_workflow_preference": "Avoid routine owner downloads/uploads or moving files between systems. Automate asset handling where possible; reserve owner involvement for consequential approvals and unavoidable blockers."
 }

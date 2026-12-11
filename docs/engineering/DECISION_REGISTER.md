@@ -21,3 +21,5 @@
 | DEC-017 | Adopt compact outcome-first RAPID continuation and repository-owned execution policy | Owner directed; existing authority, scope and acceptance gates unchanged |
 | DEC-018 | Use dependency-free editable SVG source and deterministic generation for D1 studies as R0 fallback; preserve existing Figma and original PNG | Engineering decision within exploration authority; first-iteration concepts, no final brand, toolchain or direction approval |
 | DEC-019 | Use verified existing Figma authoring for higher-polish D1 exploration, retaining SVG v0.1 and R0 boundary | Owner requested access check and exceptional aesthetic quality; no final selection or paid plan approval |
+
+| DEC-020 | Avoid routine owner file transfers; concentrate refinement on three flagship screens, automate original asset handling with repository-native SVG where Figma transfer blocked | Owner preference and autonomous engineering workflow adjustment; no final design/brand selection, no scope/weight or spending change |

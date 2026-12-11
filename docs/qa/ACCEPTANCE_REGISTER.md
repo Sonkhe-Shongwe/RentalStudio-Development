@@ -63,3 +63,6 @@ Three editable 1500x860 frames produced and visually reviewed; corrected clippin
 
 ## D1 quality preflight
 12 new static designs visually inspected; minimum controls restored; 70 Atelier text contrast deficiencies corrected, rerun 2871 checked/0 below. Nine example focus rings above 3:1. Authored solid-fill analysis only; rendered pixel/control, keyboard, scaling and formal aesthetic acceptance not established. [Evidence](../design/concepts/d1-figma-quality-v02/README.md).
+
+## D1 flagship v0.3 source verification
+Three SVG source outputs deterministic; rectangle/image viewport geometry and text origins checked; exact embedded photo/logo bytes verified after GitHub readback. No actual composite render or aesthetic rubric pass; prior Figma and native acceptance unchanged. [Evidence](../design/concepts/d1-flagship-v03/verification.json).

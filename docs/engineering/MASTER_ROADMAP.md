@@ -46,3 +46,5 @@ D1 v0.2: [rentals and booking](../design/concepts/d1-figma-rentals-v02/README.md
 D1 v0.2: [compact/minimum overview, isolated Lab and inspector states](../design/concepts/d1-figma-adaptive-lab-v02/README.md). All 21 core slots now represented; photo/brand fidelity, remaining states, minimum workspace layouts, accessibility and rubric still open.
 
 D1 v0.2: [minimum layouts, feedback, Lab lifecycle and contrast correction](../design/concepts/d1-figma-quality-v02/README.md). Next original image/logo staging and actual visual polish, remaining feasibility/state and rubric checks before D1-04.
+
+D1 v0.3: [flagship refinement reset](../design/concepts/d1-flagship-v03/README.md); prioritize automated asset handling and quality over frame count, preserve all existing coverage and gates. Composite rendering pending.
