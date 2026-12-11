@@ -1,0 +1,45 @@
+name: D2 native Cobalt component lab
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'spikes/cobalt_d2/**'
+      - '.github/workflows/d2-native.yml'
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Linux display dependencies
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dev libxkbcommon-x11-0 libxcb-cursor0
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          cache: true
+      - name: Build isolated native component lab
+        run: |
+          cmake -S spikes/cobalt_d2 -B build-d2 -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-d2 --config Release --parallel 2
+      - name: Run native component tests (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" ctest --test-dir build-d2 -C Release --output-on-failure -V
+      - name: Run native component tests (Windows)
+        if: runner.os == 'Windows'
+        run: ctest --test-dir build-d2 -C Release --output-on-failure -V
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cobalt-native-${{ runner.os }}
+          path: build-d2/captures/*.png
+          retention-days: 2
+          if-no-files-found: warn

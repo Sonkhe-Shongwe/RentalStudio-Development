@@ -1,0 +1,143 @@
+{
+  "source": "462c2890458b58ca1b29cb329a5865b6b32911b1",
+  "run": 48853219912,
+  "job": 150223992883,
+  "report": {
+    "html_sha256": "0affb3976528cf5a423195cd940ef3ed7b9a4c2be4e7faba6c83536c44415a19",
+    "cases": [
+      {
+        "width": 1500,
+        "result": "pass",
+        "checks": [
+          "gallery keyboard and selection",
+          "disabled booking",
+          "table focus",
+          "reference focus return",
+          "duration validation",
+          "quote focus and edit preservation",
+          "failed write and receipt",
+          "return review",
+          "fixture invariant"
+        ]
+      },
+      {
+        "width": 1280,
+        "result": "pass",
+        "checks": [
+          "gallery keyboard and selection",
+          "disabled booking",
+          "table focus",
+          "reference focus return",
+          "duration validation",
+          "quote focus and edit preservation",
+          "failed write and receipt",
+          "return review",
+          "fixture invariant"
+        ]
+      },
+      {
+        "width": 1024,
+        "result": "pass",
+        "checks": [
+          "gallery keyboard and selection",
+          "disabled booking",
+          "table focus",
+          "reference focus return",
+          "duration validation",
+          "quote focus and edit preservation",
+          "failed write and receipt",
+          "return review",
+          "fixture invariant"
+        ]
+      }
+    ],
+    "captures": [
+      [
+        "d2-v02-selected-gallery-1500.png",
+        "f44750504da42b3acd7dfb2154e7409bd6383dc747bb1732fc6c8954959663ed"
+      ],
+      [
+        "d2-v02-table-focus-1500.png",
+        "3294bf519f6c930cd8f24205e46e974d9faf412e04d303704510818bf6b7207d"
+      ],
+      [
+        "d2-v02-motorcycle-1500.png",
+        "26c398d3f263ff7255f946c28e309b7723b22478d948be93d108fb8d9382cf60"
+      ],
+      [
+        "d2-v02-invalid-duration-1500.png",
+        "cc50d8475997ac974d7b88b706bebf611a2a3714e51231189ab52a056f51a813"
+      ],
+      [
+        "d2-v02-quote-focus-1500.png",
+        "9bc2ccc0ae8ca40a4f077254b04ecc7bef48b555076701130dd218cb193b2d10"
+      ],
+      [
+        "d2-v02-failed-write-1500.png",
+        "deb3d5ef2cd3fe3c4a0227015327f9c819cd96b07bd38035c646c25b411e586e"
+      ],
+      [
+        "d2-v02-return-review-1500.png",
+        "bf0e243ea8237056b19b1e923cd94a985f89bba262fa156b0a0f02631a97d358"
+      ],
+      [
+        "d2-v02-selected-gallery-1280.png",
+        "976dc6a69c006d3e1ba2bf9ea500f3e2cf2d9d27133186b173a6a1a933ee743b"
+      ],
+      [
+        "d2-v02-table-focus-1280.png",
+        "51e04276a329da15915389ae62db65320e74dc540a9f7a4e2516167435c0b134"
+      ],
+      [
+        "d2-v02-motorcycle-1280.png",
+        "99688f3ca0d0fdb815514e325748180c9b39f1c1ccdfeea352cafaad16a4ef80"
+      ],
+      [
+        "d2-v02-invalid-duration-1280.png",
+        "749f6d69aa62ef9aac327d22e34ceb82e49383e0f7629e4b7097b2e71ee794d1"
+      ],
+      [
+        "d2-v02-quote-focus-1280.png",
+        "055de78dd94abeab903d190cf596f46b0a84298bd720c105e23b37bc2fd31193"
+      ],
+      [
+        "d2-v02-failed-write-1280.png",
+        "0eac8658254cf3bd3855677776ac327c9a5166ef9d33a5f3d0e649027ab83ca3"
+      ],
+      [
+        "d2-v02-return-review-1280.png",
+        "41c1bfb22da9044952a32e0235f7b69518fe8594f1158fa6b9d4b2bfd4c7c233"
+      ],
+      [
+        "d2-v02-selected-gallery-1024.png",
+        "3c4053169b8294a9382e688a3ad5a0e59abf010642f6ff05d66b3e7ea3d71abd"
+      ],
+      [
+        "d2-v02-table-focus-1024.png",
+        "60556e2732f6ab4c5fe9c7c56d1701041dd8771e8aa4667baaa1ef9fc817dd8b"
+      ],
+      [
+        "d2-v02-motorcycle-1024.png",
+        "e609001a6c678d8cb11282f44295d81136f71639f9f8276c99aa63f53e47241a"
+      ],
+      [
+        "d2-v02-invalid-duration-1024.png",
+        "7d09d253b05fab7f28e7b023efcfa50fe8eb505211654e1e996f7c2015d4acda"
+      ],
+      [
+        "d2-v02-quote-focus-1024.png",
+        "1fc597d19eb96e9395a555c0733502752593e147ad93ef1ad713ba84e1fe4100"
+      ],
+      [
+        "d2-v02-failed-write-1024.png",
+        "a914133a51494253f8c1eda14bf5c5b8ba9b90300c66871cf87e9e2971b2b278"
+      ],
+      [
+        "d2-v02-return-review-1024.png",
+        "f52bc7fb22e84db1aa72a576999a0b52aa36176cf6b8ec416087b4eb0a5265f0"
+      ]
+    ],
+    "browser": "158.0.8127.88"
+  },
+  "scope": "Actual log report; artifact pixels not independently reviewed in this turn"
+}

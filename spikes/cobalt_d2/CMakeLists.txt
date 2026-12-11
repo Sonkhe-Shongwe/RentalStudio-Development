@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.21)
+project(CobaltD2 LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 Test)
+qt_standard_project_setup(REQUIRES 6.8)
+qt_add_executable(cobalt_d2 main.cpp ../qtquick_p2/motion_policy.cpp ../qtquick_p2/motion_policy.h)
+target_link_libraries(cobalt_d2 PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::Test)
+if(WIN32)
+ target_link_libraries(cobalt_d2 PRIVATE user32)
+endif()
+set_source_files_properties(Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+qt_add_qml_module(cobalt_d2 URI CobaltD2 VERSION 1.0 QML_FILES
+ Main.qml Theme.qml RimButton.qml RimField.qml RimStatus.qml RimMetric.qml RimVehicleCard.qml RimSidebar.qml RimPanel.qml RimNotice.qml RimInspector.qml RimSelect.qml RimDialog.qml)
+get_filename_component(REPO "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
+qt_add_resources(cobalt_d2 "d2_photos" PREFIX "/reference" BASE "${REPO}" FILES
+ "${REPO}/assets/toyota_corolla.jpg"
+ "${REPO}/assets/ford_ranger.jpg"
+ "${REPO}/catalogue_acquisition/batch09/images/honda_cb500f_2021.jpg")
+enable_testing()
+foreach(SIZE 1500x860 1280x720 1024x660)
+ foreach(MOTION normal reduced)
+  add_test(NAME cobalt_d2_${SIZE}_${MOTION} COMMAND cobalt_d2 --smoke --size ${SIZE} --motion ${MOTION} --output "${CMAKE_CURRENT_BINARY_DIR}/captures")
+  set_tests_properties(cobalt_d2_${SIZE}_${MOTION} PROPERTIES TIMEOUT 30 ENVIRONMENT "QT_QUICK_BACKEND=software")
+ endforeach()
+endforeach()

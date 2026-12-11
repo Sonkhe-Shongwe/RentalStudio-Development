@@ -1,0 +1,26 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+Rectangle {
+ id: root
+ property string modelName: ""
+ property string vehicleId: ""
+ property string rate: ""
+ property string availability: ""
+ property url photo
+ signal reviewRequested()
+ signal referenceRequested()
+ radius: Theme.panelRadius; color: Theme.shell
+ ColumnLayout {
+  anchors.fill: parent; anchors.margins: Theme.s3; spacing: Theme.s2
+  Label { text: "VEHICLE INSPECTOR"; color: Theme.mutedDark; font.pixelSize: Theme.captionSize }
+  Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 118; color: Theme.photoMatte; radius: Theme.controlRadius; Image { anchors.fill: parent; anchors.margins: 4; source: root.photo; fillMode: Image.PreserveAspectFit; sourceSize.width: 640; sourceSize.height: 480; asynchronous: true } }
+  Label { text: root.modelName; color: Theme.onDark; font.pixelSize: 22; font.weight: Font.DemiBold; Layout.fillWidth: true; wrapMode: Text.Wrap }
+  Label { text: root.vehicleId + " · Model reference only"; color: Theme.mutedDark; font.pixelSize: Theme.smallSize; Layout.fillWidth: true; wrapMode: Text.Wrap }
+  RimStatus { status: root.availability }
+  Label { text: root.rate; color: Theme.onDark; font.pixelSize: 27; font.weight: Font.DemiBold }
+  RimButton { objectName: "reviewButton"; text: "Review booking"; darkSurface: true; enabled: root.availability === "Available"; Layout.fillWidth: true; onClicked: root.reviewRequested() }
+  RimButton { objectName: "referenceButton"; text: "Reference details"; variant: "secondary"; darkSurface: true; Layout.fillWidth: true; onClicked: root.referenceRequested() }
+  Item { Layout.fillHeight: true }
+ }
+}
