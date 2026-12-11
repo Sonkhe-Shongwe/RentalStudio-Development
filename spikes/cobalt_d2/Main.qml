@@ -10,6 +10,12 @@ ApplicationWindow {
  property bool tableMode: false
  property int selectedIndex: 0
  property int bookingStage: 0
+ property bool quoteStale: false
+ readonly property bool bookingEligible: currentCar!==null && currentCar.state==="Available" && !days.invalid
+ readonly property bool quoteConfirmable: bookingStage===1 && !quoteStale && bookingEligible
+ readonly property string expectedReturn: days.invalid ? "" : Qt.formatDate(new Date(2026,10,13+Number(days.text)),"yyyy-MM-dd")
+ function discardQuote(){bookingStage=0;quoteStale=false}
+
  property bool sidebarExpanded: true
  readonly property bool reducedMotion: Theme.reducedMotion
  readonly property int panelDuration: Theme.duration(Theme.panelMs)
@@ -53,7 +59,7 @@ ApplicationWindow {
  }
  onFilteredCarsChanged: reconcileSelection()
  Component.onCompleted: reconcileSelection()
- function navigate(target) { workspace=target; if(target==="Booking") bookingStage=0 }
+ function navigate(target) { workspace=target; if(target==="Booking") discardQuote() }
  function money(rate) { return "R" + Number(rate).toLocaleString(Qt.locale("en_ZA"),"f",2) }
  RowLayout {
   anchors.fill: parent; spacing: 0
@@ -172,17 +178,28 @@ ApplicationWindow {
        id: bookingContent; anchors.fill: parent; anchors.margins: Theme.s4; spacing: Theme.s3
        Label { id: stageHeading; objectName: "bookingStageHeading"; activeFocusOnTab: false; text: win.bookingStage===0 ? "Booking details" : "Review the quote"; color: Theme.ink; font.pixelSize: Theme.headingSize; font.weight: Font.DemiBold }
        Label { text: win.currentCar ? win.currentCar.name+" · "+win.money(win.currentCar.rate)+" / day" : "Select an available vehicle in Vehicles."; color: Theme.muted; wrapMode: Text.Wrap; Layout.fillWidth: true }
-       RimField { objectName: "fictionalCustomer"; label: "Fictional customer (specimen)"; text: "Demo Customer"; enabled: win.bookingStage===0; Layout.fillWidth: true }
-       RimField { id: days; objectName: "durationField"; label: "Duration (days)"; text: "3"; errorText: /^[0-9]+$/.test(text) && Number(text)>=1 && Number(text)<=365 ? "" : "Enter a whole number from 1 to 365 days."; enabled: win.bookingStage===0; Layout.fillWidth: true }
-       RimNotice { Layout.fillWidth: true; message: days.invalid ? "Correct the duration before reviewing." : "Illustrative quote · "+win.money(Number(days.text)*(win.currentCar ? win.currentCar.rate : 0)); error: days.invalid }
        RowLayout {
-        RimButton { objectName: "quoteButton"; text: win.bookingStage===0 ? "Review quote" : "Edit details"; enabled: !days.invalid && win.currentCar!==null && win.currentCar.state==="Available"; onClicked: { win.bookingStage=1-win.bookingStage; stageHeading.forceActiveFocus(Qt.OtherFocusReason) } }
-        RimButton { id: receiptAction; objectName: "receiptAction"; visible: win.bookingStage===1; text: "Preview receipt"; variant: "secondary"; onClicked: { detail.returnFocus=receiptAction; detail.message="Not issued. Demonstration only. No record changed."; detail.open() } }
-        RimButton { id: failedAction; objectName: "failedAction"; visible: win.bookingStage===1; text: "Rehearse failed write"; variant: "secondary"; onClicked: { detail.returnFocus=failedAction; detail.message="Rehearsed write failure. No record changed."; detail.open() } }
+        Layout.fillWidth: true; spacing: Theme.s2
+        RimField { objectName: "fictionalCustomer"; label: "Fictional customer (fixed)"; text: "Fictional Demo Session"; enabled: false; Layout.fillWidth: true; Layout.minimumWidth: 0 }
+        RimField { objectName: "fictionalPhone"; label: "Fictional contact (fixed)"; text: "0000000000"; enabled: false; Layout.fillWidth: true; Layout.minimumWidth: 0 }
+       }
+       RimField { id: days; objectName: "durationField"; label: "Duration (days)"; text: "3"; errorText: /^[0-9]+$/.test(text) && Number(text)>=1 && Number(text)<=365 ? "" : "Enter a whole number from 1 to 365 days."; enabled: win.bookingStage===0; Layout.fillWidth: true }
+       Label { objectName: "expectedReturn"; text: win.expectedReturn ? "Expected return: "+win.expectedReturn+" · Pinned start: 2026-11-13" : "Expected return unavailable"; color: Theme.muted; font.pixelSize: Theme.smallSize; Layout.fillWidth: true; wrapMode: Text.Wrap }
+       RimNotice { objectName: "quoteNotice"; Layout.fillWidth: true; message: win.quoteStale ? "Quote changed. Preview again. No rental confirmed." : days.invalid ? "Correct the duration before reviewing." : !win.bookingEligible ? "Select an available vehicle before reviewing." : "Illustrative quote · "+win.money(Number(days.text)*win.currentCar.rate)+" · Not payment"; error: win.quoteStale || days.invalid || !win.bookingEligible }
+       RowLayout {
+        RimButton { objectName: "quoteButton"; text: win.bookingStage===0 ? "Review quote" : "Edit details"; enabled: win.bookingStage===1 || win.bookingEligible; onClicked: { if(win.bookingStage===1)win.discardQuote();else { win.quoteStale=false;win.bookingStage=1 } stageHeading.forceActiveFocus(Qt.OtherFocusReason) } }
+        RimButton { id: receiptAction; objectName: "receiptAction"; visible: win.bookingStage===1; enabled: win.quoteConfirmable; text: "Preview receipt"; variant: "secondary"; onClicked: { detail.returnFocus=receiptAction; detail.message="Not issued. Demonstration only. No record changed."; detail.open() } }
+        RimButton { id: failedAction; objectName: "failedAction"; visible: win.bookingStage===1; enabled: win.quoteConfirmable; text: "Rehearse failed write"; variant: "secondary"; onClicked: { detail.returnFocus=failedAction; detail.message="Rehearsed write failure. No record changed."; detail.open() } }
+       }
+       Flow {
+        Layout.fillWidth: true; spacing: Theme.s2
+        RimButton { id: confirmReview; objectName: "confirmReview"; text: "Review confirmation"; visible: win.bookingStage===1; enabled: win.quoteConfirmable; onClicked: { detail.returnFocus=confirmReview;detail.message="Confirmation specimen: "+win.selectedId+" · "+win.money(Number(days.text)*win.currentCar.rate)+" · Return "+win.expectedReturn+"\nThis laboratory cannot commit a booking. No record changed.";detail.open() } }
+        RimButton { objectName: "staleReview"; text: "Inspect stale quote"; variant: "secondary"; visible: win.bookingStage===1; enabled: win.quoteConfirmable; onClicked: { win.quoteStale=true;stageHeading.forceActiveFocus(Qt.OtherFocusReason) } }
+        RimButton { objectName: "cancelQuote"; text: "Cancel review"; variant: "secondary"; visible: win.bookingStage===1; onClicked: { win.discardQuote();stageHeading.forceActiveFocus(Qt.OtherFocusReason) } }
        }
       }
      }
-     RimNotice { visible: win.workspace==="SQLite Lab"; Layout.fillWidth: true; message: "Component laboratory only. Existing operational controllers and persisted records are not connected." }
+     RimLabSpecimens { id: labStates; objectName: "labStates"; visible: win.workspace==="SQLite Lab"; Layout.fillWidth: true }
      RimPanel {
       visible: win.workspace==="SQLite Lab"; Layout.fillWidth: true; implicitHeight: specimens.implicitHeight+32
       ColumnLayout {

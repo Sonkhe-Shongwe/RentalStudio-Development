@@ -230,6 +230,14 @@ int main(int argc, char **argv) {
  if(!click(quote)||!check(window->property("bookingStage").toInt()==1,"quote stage"))return fail(20);
  if(!check(item("bookingStageHeading")&&item("bookingStageHeading")->hasActiveFocus(),"quote stage focus"))return fail(52);
  if(!capture("quote"))return fail(53);
+ if(!check(window->property("expectedReturn").toString()=="2026-11-16","expected return pinned date"))return fail(93);
+ if(!click(item("confirmReview"))||!check(modal->property("message").toString().contains("No record changed"),"confirmation specimen no write"))return fail(94);
+ if(!capture("confirm-review"))return fail(95);
+ QTest::keyClick(window,Qt::Key_Escape);QTest::qWait(120);
+ if(!click(item("staleReview"))||!check(window->property("quoteStale").toBool()&&!window->property("quoteConfirmable").toBool()&&!item("receiptAction")->isEnabled(),"stale quote blocks receipt"))return fail(96);
+ if(!capture("stale-quote"))return fail(97);
+ if(!click(item("cancelQuote"))||!check(window->property("bookingStage").toInt()==0&&!window->property("quoteStale").toBool(),"cancel stale review"))return fail(98);
+ if(!click(quote)||!check(window->property("quoteConfirmable").toBool(),"fresh review"))return fail(99);
  auto *failedAction=item("failedAction");
  if(!click(failedAction)||!check(modal->property("visible").toBool(),"failed rehearsal opens"))return fail(65);
  if(!capture("failed-write"))return fail(66);
@@ -270,6 +278,23 @@ int main(int argc, char **argv) {
  QTest::keyClick(window,Qt::Key_Escape);QTest::qWait(120);
  if(!check(!item("deleteReview")->isEnabled(),"delete requires archive"))return fail(92);
  qInfo()<<"D2_STAGE overview and rental register passed";
+ if(!click(item("navSQLite Lab")))return fail(100);
+ auto *lab=item("labStates");
+ if(!check(lab&&lab->property("stage").toString()=="READY"&&lab->property("availableCount").toInt()==1&&lab->property("activeCount").toInt()==0,"lab initial specimen"))return fail(101);
+ if(!capture("lab-ready"))return fail(102);
+ const QStringList stages{"QUOTED","ACTIVE","RETURNED","ARCHIVED","RETIRED"};
+ for(int i=0;i<stages.size();i++){
+  if(!click(item("labNext"))||!check(lab->property("stage").toString()==stages[i],"lab specimen navigation"))return fail(103);
+  if(!check(lab->property("activeCount").toInt()==(i==1?1:0)&&lab->property("historyCount").toInt()==(i>=2?1:0)&&lab->property("availableCount").toInt()==((i==1||i==4)?0:1)&&lab->property("bookedValue").toDouble()==(i==1?1350:0),"lab specimen contract"))return fail(104);
+  if(i==1&&!capture("lab-active"))return fail(105);
+ }
+ if(!check(!item("labNext")->isEnabled(),"lab final specimen"))return fail(106);
+ if(!capture("lab-retired"))return fail(107);
+ if(!click(item("labUnavailable"))||!check(lab->property("availableCount").toInt()==-1&&lab->property("bookedValue").toDouble()==-1,"lab unavailable hides values"))return fail(108);
+ if(!capture("lab-unavailable"))return fail(109);
+ if(!click(item("labUnavailable"))||!check(lab->property("stage").toString()=="RETIRED","restore specimen not transaction"))return fail(110);
+ if(!check(window->property("catalogueCount").toInt()==131,"main fixture unchanged"))return fail(111);
+ qInfo()<<"D2_STAGE booking review and lab specimens passed";
  qInfo().noquote()<<"D2_NATIVE_PASS"<<tag<<"catalogue, pagination, sidebar reversal, gallery/table selection, search/filter/sort/empty, reference focus, eligibility, duration, quote, failed write and receipt rehearsal";
  return 0;
 }

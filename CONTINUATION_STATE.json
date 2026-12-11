@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D2-native-overview-rental-register-66",
-  "status": "D2_fleet_verified_overview_rentals_source_CI_pending",
-  "last_verified_parent": "110f1af3f3b7c39dfac62b60c0cb0ba7482631a2",
+  "checkpoint": "D2-native-booking-lab-state-specimens-67",
+  "status": "D2_booking_lab_specimen_source_CI_pending",
+  "last_verified_parent": "86c26f776ef6d4011485d50972d0a5807fd0b3be",
   "next_task": {
     "id": "D2-01",
-    "action": "Verify checkpoint 66 native builds/tests and rendered overview/rental states; correct concrete failures, complete remaining booking/Lab and visual/contrast system evidence before D2 acceptance.",
+    "action": "Recover checkpoint 66/67 native results and captures; correct actual failures, verify rendered overview/rental/booking/Lab state specimens, consolidate tokens and contrast evidence, reconcile D2 criteria against approved brief and prepare owner D2-04 gate.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
     "engineering": "R0 reconciliation accepted; 12 technical findings remain recorded, no unverified fixes credited. Native D2 laboratory compiled and passed targeted interactions.",
-    "aesthetic": "Selected Cobalt v1.8. Fleet increment native tests pass; overview/rental and compact refinements committed; actual new renders pending.",
+    "aesthetic": "Cobalt v1.8 selected; complete main workspace specimen source now includes booking and Lab states; actual new render review pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 66: checkpoint 65 native CI 48866553462 passed 6/6 per OS, 144 PNG hashes matched actual downloaded ZIP manifests; Linux 21 selected normal-motion captures reviewed, Windows larger requests still clamped. Added read-only native Overview and Rental register backed by exact demo/rentals.txt fixture, pinned 13 Nov 2026, active booked value (not revenue), overdue attention, ID-only filters/history, clear hidden selection, contract inspector, return/archive no-write rehearsals and disabled delete; new test cases and captures. Removed compact fleet KPI row, moved generic component specimens to Lab, added fictional customer field. New native runtime pending; prior baseline regression 48866553508 not yet complete at recovery cutoff. No production source/fixture change, no acceptance delta.",
+    "verification": "Checkpoint 67: recovered checkpoint 65 baseline regression run 48866553508; Windows job 150271326736 and Linux job 150271327543 each passed 150/150 (232.90s/207.78s). Checkpoint 66 overview/rental build verification at cutoff: native (ubuntu-24.04) completed success, build success; native (windows-2022) completed success, build success. Added native booking expected return date from pinned 13 Nov 2026, fixed fictional contact fields, explicit confirmation review, stale-quote state that blocks confirmation/receipt, cancel and fresh review. Added six read-only SQLite Lab lifecycle presentation specimens from original Lab contract plus unavailable snapshot with hidden metrics; no SQL, actual transactions or simulated successful writes. Native tests extended, static source preflight passed, new native CI pending. Existing application and original fixtures untouched, R0, accepted progress unchanged.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -256,10 +256,12 @@
     "spikes/cobalt_d2/RimRentalRegister.qml",
     "spikes/cobalt_d2/RimOverview.qml",
     "docs/design/system/d2-native-v01/verification-66.json",
-    "docs/design/system/d2-native-v01/component-contract-66.md"
+    "docs/design/system/d2-native-v01/component-contract-66.md",
+    "docs/design/system/d2-native-v01/component-contract-67.md",
+    "spikes/cobalt_d2/RimLabSpecimens.qml"
   ],
   "blockers": [
-    "New overview/rental specimens pending CI; complete D2 state coverage and owner acceptance pending.",
+    "Native booking/Lab state specimens pending new automatic CI; complete D2 criteria and owner approval outstanding.",
     "Windows hosted larger requests clamped (1028x749/1028x720); full target-size Windows visual evidence outstanding.",
     "Physical native OS scaling, assistive technology and hardware performance unmeasured; no release acceptance."
   ],
@@ -274,11 +276,11 @@
     "showcase_unchanged": true
   },
   "destination_ci": {
-    "run_id": 48856842467,
-    "source": "26a5bf59c52032c515fe005484a9c096120b9574",
+    "run_id": 48866553508,
+    "source": "110f1af3f3b7c39dfac62b60c0cb0ba7482631a2",
     "status_at_checkpoint": "completed_success",
     "logs_verified": true,
-    "evidence": "150/150 CTests per OS; see docs/design/system/d2-native-v01/verification-64.json"
+    "evidence": "150/150 per OS; Windows 232.90s, Linux 207.78s"
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
@@ -781,10 +783,11 @@
       "docs/qa/ACCEPTANCE_REGISTER.md",
       "spikes/cobalt_d2/RimRegisterHeader.qml",
       "spikes/cobalt_d2/RimRegisterRow.qml",
-      "docs/design/system/d2-native-v01/component-contract-66.md",
       "docs/design/system/d2-native-v01/verification-66.json",
       "spikes/cobalt_d2/RimOverview.qml",
-      "spikes/cobalt_d2/RimRentalRegister.qml"
+      "spikes/cobalt_d2/RimRentalRegister.qml",
+      "docs/design/system/d2-native-v01/component-contract-67.md",
+      "spikes/cobalt_d2/RimLabSpecimens.qml"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -941,9 +944,9 @@
   },
   "d2_system": {
     "path": "docs/design/system/d2-native-v01/README.md",
-    "status": "checkpoint 65 native verified; checkpoint 66 source pending CI",
+    "status": "checkpoint 65 native verified; checkpoint 66/67 source increments under verification",
     "evidence": "docs/design/system/d2-native-v01/verification-66.json",
-    "current_contract": "docs/design/system/d2-native-v01/component-contract-66.md",
+    "current_contract": "docs/design/system/d2-native-v01/component-contract-67.md",
     "selected_baseline": "87403d18ac71851f84a8140ed96f93105d884815"
   }
 }

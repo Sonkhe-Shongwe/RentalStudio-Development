@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 25,
   "overall_percent": 25,
-  "source_revision": "110f1af3f3b7c39dfac62b60c0cb0ba7482631a2",
+  "source_revision": "86c26f776ef6d4011485d50972d0a5807fd0b3be",
   "phases": [
     {
       "id": "BOOT",
@@ -159,21 +159,21 @@
           "weight": 3,
           "criterion": "Approved theme, typography, spacing, icon and semantic token system",
           "status": "pending",
-          "evidence": "Checkpoint 65 native fleet interaction tests passed on both OS; checkpoint 66 read-only overview/rental component source and new tests pending. See docs/design/system/d2-native-v01/verification-66.json and component-contract-66.md."
+          "evidence": "Checkpoint 65 native fleet tests passed; baseline 150/150 per OS verified. Checkpoint 66 overview/rental and checkpoint 67 booking/Lab source increment; new runtime pending. See docs/design/system/d2-native-v01/component-contract-67.md."
         },
         {
           "id": "D2-02",
           "weight": 3,
           "criterion": "Reusable components and states specified with accessibility",
           "status": "pending",
-          "evidence": "Checkpoint 65 native fleet interaction tests passed on both OS; checkpoint 66 read-only overview/rental component source and new tests pending. See docs/design/system/d2-native-v01/verification-66.json and component-contract-66.md."
+          "evidence": "Checkpoint 65 native fleet tests passed; baseline 150/150 per OS verified. Checkpoint 66 overview/rental and checkpoint 67 booking/Lab source increment; new runtime pending. See docs/design/system/d2-native-v01/component-contract-67.md."
         },
         {
           "id": "D2-03",
           "weight": 2,
           "criterion": "Interactive prototype of navigation, panels, booking and motion",
           "status": "pending",
-          "evidence": "Checkpoint 65 native fleet interaction tests passed on both OS; checkpoint 66 read-only overview/rental component source and new tests pending. See docs/design/system/d2-native-v01/verification-66.json and component-contract-66.md."
+          "evidence": "Checkpoint 65 native fleet tests passed; baseline 150/150 per OS verified. Checkpoint 66 overview/rental and checkpoint 67 booking/Lab source increment; new runtime pending. See docs/design/system/d2-native-v01/component-contract-67.md."
         },
         {
           "id": "D2-04",
