@@ -3,7 +3,7 @@ import QtQuick
 QtObject {
     readonly property color navy: "#17324D"
     readonly property color teal: "#0F766E"
-    readonly property color canvas: "#F7F8FA"
+    readonly property color canvas: "#F5F7FA"
     readonly property color surface: "#FFFFFF"
     readonly property color ice: "#EAF0F4"
     readonly property color mint: "#E8F5F0"
@@ -12,34 +12,40 @@ QtObject {
     readonly property color rented: "#1D4ED8"
     readonly property color sidebarSelected: "#D7F0E5"
     readonly property color quietSurface: "#F1F5F8"
-    readonly property color pageHeading: "#14202A"
-    readonly property color secondaryText: "#5F6F78"
+    readonly property color pageHeading: "#111318"
+    readonly property color secondaryText: "#535861"
     // Sidebar colours.
-    readonly property color shell: "#151B1B"
-    readonly property color shellText: "#F7FAF9"
-    readonly property color shellMuted: "#B9C9C5"
-    readonly property color shellBorder: "#2C3B39"
-    readonly property color shellHover: "#263734"
-    readonly property color shellSelected: "#D7F0E5"
-    readonly property color shellSelectedInk: "#0B4B3D"
-    readonly property color shellSelectedBorder: "#9DD4BF"
-    readonly property color shellFocus: "#78E6CF"
-    readonly property color shellAction: "#087A5C"
-    // M2: white command text needs >=4.5:1 contrast on hover.
-    // #07805F maintains restrained emerald feedback (about 4.93:1).
-    readonly property color shellActionHover: "#07805F"
+    readonly property color shell: "#101114"
+    readonly property color shellText: "#EDF2FA"
+    readonly property color shellMuted: "#C3CAD5"
+    readonly property color shellBorder: "#343943"
+    readonly property color shellHover: "#22252C"
+    readonly property color shellSelected: "#25334A"
+    readonly property color shellSelectedInk: "#EDF2FA"
+    readonly property color shellSelectedBorder: "#43536C"
+    readonly property color shellFocus: "#90B9FF"
+    readonly property color shellAction: "#174DAB"
+    // Cobalt D2: white command text on the approved darker blue hover.
+    readonly property color shellActionHover: "#103B86"
     // M2 shared feedback: no geometric movement, no change to focus borders.
-    readonly property color shellActionPressed: "#06674E"
-    readonly property color shellNavPressed: "#355048"
-    readonly property color shellSelectedPressed: "#BFE7D6"
-    readonly property int hoverFeedbackMs: 100
-    readonly property int pressFeedbackMs: 70
-    readonly property color shellFooterWave: "#0B3E33"
+    readonly property color shellActionPressed: "#0D3273"
+    readonly property color shellNavPressed: "#303846"
+    readonly property color shellSelectedPressed: "#303F58"
+    readonly property int hoverFeedbackMs: 120
+    readonly property int pressFeedbackMs: 80
+    readonly property color shellFooterWave: "#262D38"
     // The explicit R2 typography trial uses the C++-registered Inter family.
     // Normal builds keep Windows Segoe UI with system sans fallback unchanged.
     readonly property string shellFontFamily:
-        r2FontTrialFamily !== "" ? r2FontTrialFamily : "Segoe UI"
-    readonly property int sidebarExpandedWidth: 218
+        r2FontTrialFamily !== "" ? r2FontTrialFamily :
+        (Qt.platform.os === "windows" ? "Segoe UI" : Qt.application.font.family)
+    readonly property int sidebarExpandedWidth: 236
+    readonly property int sidebarCompactWidth: 180
+    readonly property int sidebarIntermediateWidth: 218
+    readonly property int shellControlRadius: 6
+    readonly property int shellPanelMotionMs: 240
+    readonly property int shellWorkspaceMotionMs: 200
+    readonly property color shellActionBorder: "#426CB4"
     readonly property int sidebarCollapsedWidth: 76
     readonly property int pageHeadingSizeWide: 32
     readonly property int pageHeadingSizeCompact: 28

@@ -20,7 +20,7 @@ RowLayout {
         spacing: 3
         Label {
             objectName: "workspacePageHeading"
-            text: workspaceHeader.activeWorkspace === 0 ? "Rental <font color='#0F766E'>Operations.</font>" :
+            text: workspaceHeader.activeWorkspace === 0 ? "Rental <font color='#174DAB'>Operations.</font>" :
                   workspaceHeader.activeWorkspace === 1 ? "Vehicle Management" :
                   workspaceHeader.activeWorkspace === 2 ? "Rentals" : "SQLite Lab"
             textFormat: Text.StyledText
@@ -53,7 +53,7 @@ RowLayout {
         Layout.alignment: Qt.AlignTop
         Layout.preferredHeight: 34
         Layout.preferredWidth: sessionModeNotice.implicitWidth + 22
-        radius: 9
+        radius: 6
         color: workspaceHeader.tokens.quietSurface
         border.width: 1
         border.color: workspaceHeader.tokens.border

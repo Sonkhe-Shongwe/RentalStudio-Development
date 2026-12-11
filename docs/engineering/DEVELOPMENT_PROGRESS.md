@@ -1,6 +1,6 @@
 # Development progress | plan v0.1 (provisional)
 
-**42/100 accepted points (42%).** D2 complete (10/10); active E0 7/10. Checkpoint 78 earns 2 points for E0-04 on verified checkpoint 77 regression and maintainability. Physical E0-03 remains open; new cache/diagnostic correction pending CI. This is upgrade-roadmap progress, not original application feature completeness or test pass rate. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
+**42/100 accepted points (42%).** D2 complete (10/10); E0 7/10 with 3 points outstanding, E1 active 0/18. DEC-027 sequences physical E0-03 verification to E4, not waived. Checkpoint 79 Cobalt shell source pending native verification. Delta 0. This is upgrade-roadmap progress, not original application feature completeness or test pass rate. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -80,14 +80,14 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 |---|---:|---|---|---|
 | E0-01 | 3 | Application and test orchestration modularized without regression | accepted | Verified checkpoint 75 e2001cb38401d655a97b81a33c38138d68cdcf91; run 48879046643, both native jobs exact 150-name inventory and 150/150 tests, screenshots, Windows 54-frame walkthrough and relocation. Main reduced to 462 lines; test orchestration independently compiled. E0_VERIFICATION_75.json. |
 | E0-02 | 2 | Reusable native UI architecture and domain boundaries established | accepted | Checkpoint 76 81e98eee2b5334e949e876d088f71106a78e5e13 native run 48881389224: exact 150-name inventory and 150/150 per OS, shell, motion, startup fit, screenshots, Windows walkthrough and relocation. Reusable sidebar/header and explicit domain bindings established. E0_VERIFICATION_76.json. |
-| E0-03 | 3 | Representative runtime performance baseline measured and documented | pending | Checkpoint 77 hosted 240/240 diagnostic trials, verified archive and summary; E0_VERIFICATION_77.json. Checkpoint 78 cache/direct timestamp source pending CI. Representative actual physical viewport, input-to-visible, presented frames and cold/warm measurement remain outstanding. |
+| E0-03 | 3 | Representative runtime performance baseline measured and documented | pending | DEC-027 explicit owner approval sequences outstanding physical evidence to E4 without waiver or credit. Hosted diagnostics verified checkpoint 77; checkpoint 78 CI pending. Original criteria/weight unchanged. |
 | E0-04 | 2 | Regression parity and maintainability acceptance verified | accepted | Checkpoint 77 33f1439d67c06c80f228b03c74137bc18718f936 native run 48885574347: exact 150-name inventory and 150/150 per OS, screenshots, Windows 54-frame walkthrough/relocation, 240/240 hosted diagnostic operations. Maintainability of modular orchestration and reusable shell/service boundaries verified at checkpoints 75–77. E0_VERIFICATION_77.json. New checkpoint 78 parity pending; physical E0-03 separate. |
 
 ### E1 | Core workspace redesign
 
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
-| E1-01 | 4 | Approved native shell/navigation and adaptive layout implemented and accepted | pending | Pending |
+| E1-01 | 4 | Approved native shell/navigation and adaptive layout implemented and accepted | pending | Checkpoint 79 source integration of Cobalt default native shell, palette, adaptive rail and motion. Native compilation, 150-test parity, actual screenshot review and complete adaptive fidelity pending; E1_COBALT_IMPLEMENTATION.md. |
 | E1-02 | 4 | Overview redesign accepted against approved visual and behavior criteria | pending | Pending |
 | E1-03 | 4 | Fleet gallery/table/inspector redesign accepted | pending | Pending |
 | E1-04 | 4 | Rentals, booking and return flow redesign accepted | pending | Pending |

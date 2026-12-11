@@ -5013,17 +5013,19 @@ int runNativeUiSmoke(
                !heading||!subtitle||!bookingField||!dialog||
                !newRental->isVisible()||!logoActionIcon->isVisible()||
                newRental->property("text").toString()!="New rental"||
-               heading->property("text").toString()!="Rental <font color='#0F766E'>Operations.</font>"||
-               sidebar->width()<210) {
+               heading->property("text").toString()!="Rental <font color='#174DAB'>Operations.</font>"||
+               std::abs(sidebar->width()-(window->width()<=1060?180:window->width()<1400?218:236))>3) {
                 qCritical()<<"Precision Automotive initial real Qt shell missing";
                 app.exit(1002);return;
             }
             // Real native Qt geometry and colour assertions prevent the
             // reference's charcoal shell and white canvas from degenerating
             // into all-dark or earlier all-light variants.
-            if(sidebar->property("color").value<QColor>()!=QColor("#151B1B") ||
-               window->color()!=QColor("#F7F8FA") ||
+            if(sidebar->property("color").value<QColor>()!=QColor("#101114") ||
+               window->color()!=QColor("#F5F7FA") ||
                !overviewNav->property("currentWorkspace").toBool() ||
+               overviewNav->property("feedbackSurface").value<QColor>()!=QColor("#25334A") ||
+               newRental->property("feedbackSurface").value<QColor>()!=QColor("#174DAB") ||
                !decorativeWave->isVisible()) {
                 qCritical()<<"Editorial Contrast hybrid shell or selected workspace absent";
                 app.exit(1012);return;
@@ -5143,7 +5145,7 @@ int runNativeUiSmoke(
             toggle->forceActiveFocus(Qt::TabFocusReason);
             QTest::keyClick(window,Qt::Key_Space);
             // Full source-visible state is instant, but ordinary-mode cosmetic
-            // sidebar width settles over 220ms. Await its real final geometry.
+            // sidebar width settles over 240ms. Await its real final geometry.
             QTest::qWait(280);
             if(!window->property("sidebarCollapsed").toBool() ||
                sidebar->width()>82 || !newRental->isVisible() ||
@@ -5218,7 +5220,7 @@ int runNativeUiSmoke(
                !fleetIcon||!search||!status||!sort ||
                !fleetIcon->isVisible() ||
                window->property("sidebarCollapsed").toBool() ||
-               sidebar->width()<210) {
+               std::abs(sidebar->width()-(window->width()<=1060?180:window->width()<1400?218:236))>3) {
                 qCritical()<<"UX-SHELL-004 expanded UI/accessible icons missing";
                 app.exit(981);return;
             }
@@ -5276,7 +5278,7 @@ int runNativeUiSmoke(
             key(Qt::Key_Space);
             QTest::qWait(280);
             if(window->property("sidebarCollapsed").toBool() ||
-               sidebar->width()<210 ||
+               std::abs(sidebar->width()-(window->width()<=1060?180:window->width()<1400?218:236))>3 ||
                toggle->property("text").toString()!="Collapse sidebar") {
                 qCritical()<<"UX-SHELL-004 expanded sidebar restoration failed";
                 app.exit(988);return;
@@ -7667,8 +7669,8 @@ int runNativeUiSmoke(
                 return window->property("sidebarCollapseProgress").toDouble();
             };
             if (!sidebar || !toggle || !fleetNav ||
-                window->property("sidebarMotionMs").toInt()!=(reduce ? 0 : 220) ||
-                sidebar->width()<210 || progress()>0.01 ||
+                window->property("sidebarMotionMs").toInt()!=(reduce ? 0 : 240) ||
+                std::abs(sidebar->width()-(window->width()<=1060?180:window->width()<1400?218:236))>3 || progress()>0.01 ||
                 window->property("sidebarCollapsed").toBool()) {
                 qCritical()<<"M1 sidebar animation initial state invalid"
                            <<reduce<<progress();
@@ -7690,7 +7692,7 @@ int runNativeUiSmoke(
             if (!reduce) {
                 QTest::qWait(65);
                 if(progress()<=0.04 || progress()>=0.99 ||
-                   sidebar->width()>=214 || sidebar->width()<=77) {
+                   sidebar->width()>=(window->width()<=1060?180:window->width()<1400?218:236)-4 || sidebar->width()<=77) {
                     qCritical()<<"M1 ordinary sidebar has no intermediate motion"
                                <<progress()<<sidebar->width();
                     app.exit(289);return;
@@ -7735,7 +7737,7 @@ int runNativeUiSmoke(
             }
             QTest::qWait(reduce ? 25 : 275);
             if(window->property("sidebarCollapsed").toBool() ||
-               sidebar->width()<210 || progress()>0.01 ||
+               std::abs(sidebar->width()-(window->width()<=1060?180:window->width()<1400?218:236))>3 || progress()>0.01 ||
                !toggle->hasActiveFocus() ||
                !fleetNav->property("currentWorkspace").toBool() ||
                window->property("workspace").toInt()!=1) {
@@ -7750,7 +7752,7 @@ int runNativeUiSmoke(
             auto *rentalsNav=find(find,window->contentItem(),"workspaceNavRentals");
             auto *heading=find(find,window->contentItem(),"workspacePageHeading");
             if(!pages||!rentalsNav||!heading ||
-               window->property("workspaceArrivalMs").toInt()!=(reduce?0:165)) {
+               window->property("workspaceArrivalMs").toInt()!=(reduce?0:200)) {
                 qCritical()<<"M3-A navigation transition controls or duration missing";
                 app.exit(296);return;
             }
@@ -7779,7 +7781,7 @@ int runNativeUiSmoke(
                            <<pages->opacity();
                 app.exit(299);return;
             }
-            QTest::qWait(reduce?20:200);
+            QTest::qWait(reduce?20:240);
             if(pages->opacity()<0.999) {
                 qCritical()<<"M3-A destination opacity did not finish"
                            <<pages->opacity();
@@ -7794,7 +7796,7 @@ int runNativeUiSmoke(
             }
             if(!reduce) QTest::qWait(40);
             activateNav(rentalsNav);
-            QTest::qWait(reduce?20:210);
+            QTest::qWait(reduce?20:250);
             if(window->property("workspace").toInt()!=2 ||
                !rentalsNav->property("currentWorkspace").toBool() ||
                pages->opacity()<0.999) {
@@ -7802,7 +7804,7 @@ int runNativeUiSmoke(
                 app.exit(302);return;
             }
             activateNav(fleetNav);
-            QTest::qWait(reduce?20:210);
+            QTest::qWait(reduce?20:250);
             if(window->property("workspace").toInt()!=1 ||
                !fleetNav->property("currentWorkspace").toBool() ||
                pages->opacity()<0.999) {
@@ -7829,10 +7831,10 @@ int runNativeUiSmoke(
             auto *overviewSurface=overviewNav
                 ? find(find,overviewNav,"workspaceNavFeedbackSurface") : nullptr;
             if (!primary || !primarySurface || !overviewNav || !overviewSurface ||
-                primary->property("hoverFeedbackMs").toInt()!=(reduce?0:100) ||
-                primary->property("pressFeedbackMs").toInt()!=(reduce?0:70) ||
-                overviewNav->property("hoverFeedbackMs").toInt()!=(reduce?0:100) ||
-                overviewNav->property("pressFeedbackMs").toInt()!=(reduce?0:70)) {
+                primary->property("hoverFeedbackMs").toInt()!=(reduce?0:120) ||
+                primary->property("pressFeedbackMs").toInt()!=(reduce?0:80) ||
+                overviewNav->property("hoverFeedbackMs").toInt()!=(reduce?0:120) ||
+                overviewNav->property("pressFeedbackMs").toInt()!=(reduce?0:80)) {
                 qCritical()<<"M2 feedback controls or motion policy missing";
                 m2Fail(304);return;
             }
@@ -7865,7 +7867,7 @@ int runNativeUiSmoke(
             };
             const double hoverContrast=1.05/(relativeLuminance(primaryHover)+0.05);
             if (!primary->property("hovered").toBool() ||
-                primaryHover!=QColor("#07805F") ||
+                primaryHover!=QColor("#103B86") ||
                 hoverContrast<4.5) {
                 qCritical()<<"M2 primary hover token or white-text contrast invalid"
                            <<primaryHover<<hoverContrast;
@@ -7873,7 +7875,7 @@ int runNativeUiSmoke(
             }
             // Windows software-QPA frame delivery is not synchronised to an
             // arbitrary 40ms sleep. Sample successive REAL rendered colours
-            // over the permitted 100ms animation instead of demanding one
+            // over the permitted 120ms animation instead of demanding one
             // exact frame time. Do not weaken the intermediate-state gate.
             bool sawIntermediate=false;
             QColor sampled=paintedColor(primarySurface);
@@ -7895,10 +7897,10 @@ int runNativeUiSmoke(
                 m2Fail(307);return;
             }
             QTest::mouseMove(window,center(overviewNav));
-            QTest::qWait(reduce?10:130);
+            QTest::qWait(reduce?10:160);
             if (!overviewNav->property("hovered").toBool() ||
-                overviewNav->property("feedbackSurface").value<QColor>()!=QColor("#263734") ||
-                paintedColor(overviewSurface)!=QColor("#263734")) {
+                overviewNav->property("feedbackSurface").value<QColor>()!=QColor("#22252C") ||
+                paintedColor(overviewSurface)!=QColor("#22252C")) {
                 qCritical()<<"M2 nav hover is not aligned to shell tokens";
                 m2Fail(308);return;
             }
@@ -7906,17 +7908,17 @@ int runNativeUiSmoke(
                               center(overviewNav));
             QCoreApplication::processEvents();
             if (!overviewNav->property("down").toBool() ||
-                overviewNav->property("feedbackSurface").value<QColor>()!=QColor("#355048") ||
+                overviewNav->property("feedbackSurface").value<QColor>()!=QColor("#303846") ||
                 window->property("workspace").toInt()!=1) {
                 qCritical()<<"M2 pressed feedback delayed selection or domain";
                 m2Fail(309);return;
             }
             // The Windows software-QPA failure capture sampled RGB(52,79,71)
-            // just before the exact #355048 final frame. The 70ms animation
+            // just before the exact #303846 final frame. The 80ms animation
             // duration is a design target, not a guarantee of host frame
             // delivery within a single QTest::qWait(110) call. Keep STRICT
             // final RGBA equality and poll the actual rendered QML property.
-            const QColor expectedPress("#355048");
+            const QColor expectedPress("#303846");
             QColor observedPress=paintedColor(overviewSurface);
             if (!reduce) {
                 // The timeout is bounded; a stuck or inaccurate color fails.

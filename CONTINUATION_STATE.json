@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E0-photo-cache-and-diagnostic-78",
-  "status": "E0_cache_source_CI_pending_physical_evidence_open",
-  "last_verified_parent": "33f1439d67c06c80f228b03c74137bc18718f936",
+  "checkpoint": "E1-cobalt-shell-source-79",
+  "status": "E1_01_shell_source_CI_pending",
+  "last_verified_parent": "0e5ed119c4c1244aabaef1a480a2be9d36eabe94",
   "next_task": {
-    "id": "E0-03",
-    "action": "Recover checkpoint 78 native CI and direct-signal hosted diagnostic; correct failures and compare inspector/booking state metrics against E0_VERIFICATION_77.json without claiming physical timing. Obtain representative Windows physical measurements per E0_RUNTIME_PROBE.md or explicit owner decision on sequencing the outstanding E0-03 gate; do not waive targets or award points.",
+    "id": "E1-01",
+    "action": "Recover checkpoint 78 run 48887921762 and checkpoint 79 native CI, verify full inventory, diagnostic/pixel parity and actual Cobalt shell screenshots, correct failures, finish approved adaptive shell and continue Overview. Physical E0-03 deferred to E4, remains unearned.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -27,10 +27,10 @@
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
-    "engineering": "Checkpoint 78: checkpoint 77 full native parity and hosted diagnostic verified, 240/240 successful trials, artifact archive and per-entry SHA-256 verified; independent timing summary checked. E0-04 accepted +2 points on the verified maintainable architecture and unchanged baseline. Implemented 32 MiB bounded decoded immutable reference-photo cache (mutable sidecars unchanged), added pixel parity assertions within existing photo smoke, corrected diagnostic timestamp capture from queued delivery to direct Qt signal emission. Source checks passed; new native CI pending. Physical E0-03 remains open.",
+    "engineering": "Checkpoint 79: owner explicitly authorized sequencing outstanding E0-03 physical verification to E4, no waiver, no credit, no reweight. Began E1-01 actual application Cobalt shell integration: approved graphite/porcelain and cobalt navigation/action palette, flat footer, provisional wordmark, adaptive 236/218/180 expanded and 76 collapsed rail, D2 240/200/120/80 motion, existing C++ services and keyboard/modal paths retained. Updated intentional shell visual and duration expectations, not test names or functional criteria. Checkpoint 78 CI was compiling on both OS when work began; no pass claim. Checkpoint 79 native and visual verification pending.",
     "aesthetic": "D2 design and motion system explicitly approved; production E1 and final visual acceptance remain pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 78: checkpoint 77 full native parity and hosted diagnostic verified, 240/240 successful trials, artifact archive and per-entry SHA-256 verified; independent timing summary checked. E0-04 accepted +2 points on the verified maintainable architecture and unchanged baseline. Implemented 32 MiB bounded decoded immutable reference-photo cache (mutable sidecars unchanged), added pixel parity assertions within existing photo smoke, corrected diagnostic timestamp capture from queued delivery to direct Qt signal emission. Source checks passed; new native CI pending. Physical E0-03 remains open.",
+    "verification": "Checkpoint 77 verified; checkpoint 78 and 79 native verification outstanding.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -295,11 +295,16 @@
     "docs/engineering/E0_VERIFICATION_76.json",
     "docs/engineering/E0_RUNTIME_PROBE.md",
     "spikes/qtquick_p2/fleet_photo_store.cpp",
-    "docs/engineering/E0_VERIFICATION_77.json"
+    "docs/engineering/E0_VERIFICATION_77.json",
+    "docs/engineering/E1_COBALT_IMPLEMENTATION.md",
+    "spikes/qtquick_p2/DesignTokens.qml",
+    "spikes/qtquick_p2/WorkspaceNavButton.qml",
+    "spikes/qtquick_p2/PrecisionPrimaryButton.qml",
+    "spikes/qtquick_p2/Main.qml"
   ],
   "blockers": [
-    "Hosted Windows diagnostic actual 1500x860 at DPR 1 verified; physical Windows 1500x860/1280x720 and real 100/125/150% scaling proof still required.",
-    "Representative physical Windows display, actual presented frames and input-to-visible measurement unavailable through current hosted runner; E0-03 remains open; full assistive technology and release acceptance pending."
+    "E0-03 physical measurement and actual viewport/scaling evidence explicitly sequenced to E4 by DEC-027; all requirements and 3 unearned points retained.",
+    "Checkpoint 78 and checkpoint 79 native parity/diagnostic and shell visual evidence pending; final design, brand, assistive technology and release separate."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -312,31 +317,29 @@
     "showcase_unchanged": true
   },
   "destination_ci": {
-    "run_id": 48885574347,
-    "source": "33f1439d67c06c80f228b03c74137bc18718f936",
-    "status_at_checkpoint": "completed_success",
-    "logs_verified": true,
-    "evidence": "Exact inventory and 150/150 per OS; Windows 227.46s, Linux 203.39s; screenshot, walkthrough, relocated and 240/240 hosted diagnostics passed."
+    "run_id": 48887921762,
+    "source": "0e5ed119c4c1244aabaef1a480a2be9d36eabe94",
+    "status_at_checkpoint": "in_progress",
+    "logs_verified": false,
+    "evidence": "Both OS compilation in progress at last observation; no new test result asserted."
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
     "earned_points": 42,
     "total_points": 100,
     "overall_percent": 42,
-    "current_phase": "E0",
-    "phase_earned": 7,
-    "phase_total": 10,
-    "phase_percent": 70,
+    "current_phase": "E1",
+    "phase_earned": 0,
+    "phase_total": 18,
+    "phase_percent": 0,
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 2,
-    "phase_percentage_points": 20,
-    "accepted_checks": [
-      "E0-04"
-    ]
+    "overall_percentage_points": 0,
+    "phase_percentage_points": 0,
+    "accepted_checks": []
   },
-  "approval_gate": "D1-04 and D2 owner approvals accepted and consumed; larger Windows viewport verification transferred to E0/E4, not waived; final brand/product, scope, data policy, spend, manual CI and release separate.",
+  "approval_gate": "D1/D2 consumed; DEC-027 explicit E0-03 physical verification sequencing to E4 and E1 implementation approval consumed. No requirements waived or points awarded. Final brand/product, scope, data policy, spending, manual CI and release separate.",
   "design_brief_approval": {
     "version": "0.1",
     "approved_revision": "e6978a8f157e2b7e9bbb31a8b52875f3f482f967",
@@ -806,43 +809,23 @@
       "CONTINUATION_STATE.json"
     ],
     "current_task": [
-      "docs/engineering/E0_FOUNDATION.md",
-      "docs/engineering/TECHNICAL_DEBT_REGISTER.md",
-      "docs/engineering/CAPABILITY_REGISTER.md",
-      "docs/qa/BASELINE_TEST_INVENTORY.md",
-      "CMakeLists.txt",
-      "spikes/qtquick_p2/CMakeLists.txt",
-      "spikes/qtquick_p2/main.cpp",
-      "spikes/qtquick_p2/fleet_presentation.h",
-      "spikes/qtquick_p2/NativeTests.cmake",
-      "cmake/LegacyTests.cmake",
-      "tests/verify_ctest_inventory.py",
-      ".github/workflows/native.yml",
-      "docs/design/MASTER_DESIGN_BRIEF.md",
-      "spikes/qtquick_p2/launch_options.h",
-      "spikes/qtquick_p2/launch_options.cpp",
-      "spikes/qtquick_p2/portfolio_walkthrough.h",
-      "spikes/qtquick_p2/portfolio_walkthrough.cpp",
-      "spikes/qtquick_p2/process_test_harness.h",
-      "spikes/qtquick_p2/process_test_harness.cpp",
-      "docs/engineering/E0_VERIFICATION_73.json",
-      "spikes/qtquick_p2/native_smoke.h",
-      "spikes/qtquick_p2/reject_write_storage.h",
-      "spikes/qtquick_p2/native_preflight_tests.cpp",
-      "spikes/qtquick_p2/native_ui_smoke.cpp",
-      "docs/engineering/E0_VERIFICATION_74.json",
+      "docs/engineering/E1_COBALT_IMPLEMENTATION.md",
+      "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md",
+      "docs/design/concepts/d1-cobalt-photo-v18/DESIGN_REVIEW.md",
+      "spikes/qtquick_p2/DesignTokens.qml",
       "spikes/qtquick_p2/WorkspaceSidebar.qml",
       "spikes/qtquick_p2/WorkspaceHeader.qml",
-      "spikes/qtquick_p2/workspace_bindings.h",
-      "spikes/qtquick_p2/workspace_bindings.cpp",
-      "docs/engineering/E0_VERIFICATION_75.json",
-      "spikes/qtquick_p2/runtime_probe.h",
-      "spikes/qtquick_p2/runtime_probe.cpp",
-      "tools/run_e0_baseline.py",
-      "docs/engineering/E0_VERIFICATION_76.json",
+      "spikes/qtquick_p2/WorkspaceNavButton.qml",
+      "spikes/qtquick_p2/PrecisionPrimaryButton.qml",
+      "spikes/qtquick_p2/Main.qml",
+      "spikes/qtquick_p2/native_ui_smoke.cpp",
       "docs/engineering/E0_RUNTIME_PROBE.md",
+      "docs/engineering/E0_VERIFICATION_77.json",
+      "spikes/qtquick_p2/runtime_probe.cpp",
       "spikes/qtquick_p2/fleet_photo_store.cpp",
-      "docs/engineering/E0_VERIFICATION_77.json"
+      ".github/workflows/native.yml",
+      "docs/qa/BASELINE_TEST_INVENTORY.md",
+      "docs/design/MASTER_DESIGN_BRIEF.md"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

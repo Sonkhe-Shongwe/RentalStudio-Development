@@ -7,8 +7,8 @@
 | D0 (accepted) | Identity and design research | Owner-reviewed design brief and evaluation criteria |
 | D1 (accepted) | Three high-fidelity directions | Coherent core screens and interaction paths; explicit owner selection |
 | D2 (accepted) | Design system and motion prototypes | Approved tokens/components, keyboard/reduced motion and native feasibility |
-| E0 (in progress) | Engineering foundation | Gradual modularization, regression parity, measured performance baseline |
-| E1 | Redesigned core workspaces | Overview, fleet, rentals and booking approved against reference; regression suite |
+| E0 (7/10; physical check deferred to E4) | Engineering foundation | Gradual modularization, regression parity, measured performance baseline |
+| E1 (active) | Redesigned core workspaces | Overview, fleet, rentals and booking approved against reference; regression suite |
 | E2 | Unified persistence | Reviewed migration, data integrity, exact money, IDs, recovery, no data loss |
 | E3 | Expanded product operations | Approved reservations/customer/fleet/maintenance/reporting slices with tests |
 | E4 | Polish and performance | Real hardware profiling, accessibility, visual regression and owner signoff |
@@ -16,15 +16,15 @@
 
 M0, R0 and D0 are accepted. Cobalt v1.8 direction explicitly accepted; final brand, expanded scope and release remain owner decisions. Keep separate evidence for functional, engineering, aesthetics, fluidity, verification and release; do not invent percentages.
 
-## Active delivery path: E0
+## Active delivery path: E1
 
-D2 10/10 accepted; overall 42/100; E0 7/10. E0-01/02/04 accepted on verified native evidence; E0-03 hosted diagnostics complete but representative physical evidence outstanding. DEC-026 transferred larger Windows viewport validation to E0/E4 without weakening requirements. [E0 foundation](E0_FOUNDATION.md).
+D2 10/10 accepted; overall 42/100; E0 7/10; E1 0/18 active. DEC-027 explicitly sequences remaining E0-03 physical verification at E4 without waiver or reweighting. [E1 implementation](E1_COBALT_IMPLEMENTATION.md).
 
 | Check | Points | Current action |
 |---|---:|---|
 | E0-01 | 3 | Modularize application and test orchestration; prove regression parity |
 | E0-02 | 2 | Establish reusable native UI architecture and domain boundaries |
-| E0-03 | 3 | Measure representative runtime and transferred viewport evidence |
+| E0-03 | 3 | Deferred verification at E4; unearned; original requirements retained |
 | E0-04 | 2 | Verify regression parity and maintainability |
 
-E1–REL pending. [Progress](DEVELOPMENT_PROGRESS.md) · [current state](../../CONTINUATION_STATE.json).
+E1-01 shell source initiated; native and visual acceptance pending. E2–REL pending. [Progress](DEVELOPMENT_PROGRESS.md) · [current state](../../CONTINUATION_STATE.json).

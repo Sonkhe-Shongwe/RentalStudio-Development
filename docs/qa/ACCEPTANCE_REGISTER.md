@@ -1,4 +1,4 @@
-# Acceptance register | E0 active
+# Acceptance register | E1 active
 
 The [weighted register](../engineering/DEVELOPMENT_PROGRESS.json) defines unchanged criteria and earned points. Test success, implementation, design approval and release are separate.
 
@@ -24,4 +24,4 @@ Evidence must contain source revision, environment, command, outcome and limitat
 
 All previous migration, R0, D0, D1 and failed/passed D2 notes preserved in [pinned pre-audit register](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/docs/qa/ACCEPTANCE_REGISTER.md) and [checkpoint history](../engineering/CHECKPOINT_HISTORY.md). No criteria removed, no source or acceptance change in checkpoint 64. Windows larger screenshot requests clamped; full native quality acceptance not inferred. [Live state](../../CONTINUATION_STATE.json).
 
-E0-01/02/04 accepted (7/10 phase points). E0-03 actual physical evidence remains outstanding; checkpoint 78 cache and corrected diagnostic pending CI. [Foundation](../engineering/E0_FOUNDATION.md).
+E0-01/02/04 accepted (7/10 phase points). DEC-027 sequences E0-03 physical verification to E4 without credit/waiver. Checkpoint 78 cache and 79 Cobalt shell native verification pending. E1-01 source only.

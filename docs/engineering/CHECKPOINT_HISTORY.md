@@ -190,3 +190,7 @@ Checkpoint 77: checkpoint 76 native parity verified (150/150 exact names and pas
 ## Checkpoint 78 | Verified runtime diagnostic and immutable photo caching
 
 Checkpoint 78: checkpoint 77 full native parity and hosted diagnostic verified, 240/240 successful trials, artifact archive and per-entry SHA-256 verified; independent timing summary checked. E0-04 accepted +2 points on the verified maintainable architecture and unchanged baseline. Implemented 32 MiB bounded decoded immutable reference-photo cache (mutable sidecars unchanged), added pixel parity assertions within existing photo smoke, corrected diagnostic timestamp capture from queued delivery to direct Qt signal emission. Source checks passed; new native CI pending. Physical E0-03 remains open.
+
+## Checkpoint 79 | Owner-approved E1 start and Cobalt shell source
+
+Checkpoint 79: owner explicitly authorized sequencing outstanding E0-03 physical verification to E4, no waiver, no credit, no reweight. Began E1-01 actual application Cobalt shell integration: approved graphite/porcelain and cobalt navigation/action palette, flat footer, provisional wordmark, adaptive 236/218/180 expanded and 76 collapsed rail, D2 240/200/120/80 motion, existing C++ services and keyboard/modal paths retained. Updated intentional shell visual and duration expectations, not test names or functional criteria. Checkpoint 78 CI was compiling on both OS when work began; no pass claim. Checkpoint 79 native and visual verification pending.

@@ -8,7 +8,7 @@ ApplicationWindow {
     width: 1500; height: 860
     minimumWidth: 1024; minimumHeight: 660
     visible: true
-    title: p7SqlLabEnabled ? "Rental Studio 2.0 · SQLite Lab" : "Rental Studio 2.0"
+    title: p7SqlLabEnabled ? "RENTinMOTION · SQLite Lab" : "RENTinMOTION"
 
     DesignTokens { id: designTokens }
     // Keep the native Windows titlebar to preserve window accessibility.
@@ -27,7 +27,7 @@ ApplicationWindow {
     property bool sidebarCollapsed: false
     // Animate one presentation-only progress value, never the workspace or
     // domain state. The P4 OS motion policy disables all decorative motion.
-    readonly property int sidebarMotionMs: window.reducedMotion ? 0 : 220
+    readonly property int sidebarMotionMs: window.reducedMotion ? 0 : designTokens.shellPanelMotionMs
     property real sidebarCollapseProgress: window.sidebarCollapsed ? 1 : 0
     Behavior on sidebarCollapseProgress {
         enabled: !window.reducedMotion
@@ -39,7 +39,7 @@ ApplicationWindow {
     // M3-A: destination content comes into view gently, but the route, heading,
     // selected sidebar radio and C++ authority all change immediately.
     // No delayed input, modal transition or fabricated loading state.
-    readonly property int workspaceArrivalMs: window.reducedMotion ? 0 : 165
+    readonly property int workspaceArrivalMs: window.reducedMotion ? 0 : designTokens.shellWorkspaceMotionMs
     NumberAnimation {
         id: workspaceArrival
         target: workspacePages
@@ -970,6 +970,7 @@ ApplicationWindow {
             shellCollapsed: window.sidebarCollapsed
             shellProgress: window.sidebarCollapseProgress
             activeWorkspace: window.workspace
+            viewportWidth: window.width
             viewportHeight: window.height
             sqlLab: p7SqlLabEnabled
             showcaseMode: portfolioShowcase

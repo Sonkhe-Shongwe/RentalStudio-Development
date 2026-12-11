@@ -64,7 +64,7 @@ Button {
     }
     background: Rectangle {
         objectName: "workspaceNavFeedbackSurface"
-        radius: colors.componentRadius
+        radius: colors.shellControlRadius
         // Active selection/accessible state remains instant; only nonactive
         // hover and press feedback is gently blended on the dark shell.
         color: nav.feedbackSurface
@@ -86,7 +86,7 @@ Button {
             width: 3
             height: 24
             radius: 2
-            color: colors.shellAction
+            color: colors.shellFocus
         }
     }
     contentItem: Item {
@@ -95,7 +95,7 @@ Button {
             visible: nav.modelData !== "SQLite Lab"
             iconName: nav.modelData === "Fleet" ? "car-front" :
                       nav.modelData === "Rentals" ? "clipboard-list" : "layout-grid"
-            tone: nav.currentWorkspace ? "active" : "inverse"
+            tone: "inverse"
             width: 22
             height: 22
             x: 12 + ((parent.width - width) / 2 - 12) * nav.collapseProgress

@@ -42,3 +42,11 @@ Owner explicit approval, 2026-12-11, reviewed checkpoint 71 5ab0f8a31da07d1e5a0f
 > I approve the Cobalt D2 design system and motion specification. Accept D2-01 and D2-04, transfer the outstanding larger Windows viewport verification to E0/E4 without weakening the original requirements, and proceed to E0. Final brand and product acceptance remain separate.
 
 D2-01 and D2-04 accepted, +5 points. D2 10/10; overall 35/100. Larger Windows viewport verification transferred to E0/E4, not waived; original requirements, weights, final brand, product acceptance, expanded scope, primary persistence and release boundaries unchanged. [E0 contract](E0_FOUNDATION.md).
+
+## DEC-027 | E0-03 physical verification sequencing and E1 start
+
+Owner explicit approval:
+
+> I approve transferring the outstanding E0-03 physical performance verification to E4 without weakening requirements or awarding unearned points. Verify checkpoint 78 and proceed to E1 Cobalt implementation.
+
+Accepted and consumed at checkpoint 79. E0-03 remains 0/3, E0 remains 7/10; no criteria, weights or approved targets weakened. E4 must satisfy original E0-03 and separate E4 checks with representative physical evidence; no double credit. E1 implementation may proceed with E0-03 open. Checkpoint 78 CI not yet complete at initial inspection; verification remains required. Final brand, product acceptance, data policy, scope, spending, manual CI and release remain separate.

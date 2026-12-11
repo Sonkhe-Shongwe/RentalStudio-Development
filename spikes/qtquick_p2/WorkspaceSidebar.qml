@@ -9,6 +9,7 @@ Rectangle {
     required property bool shellCollapsed
     required property real shellProgress
     required property int activeWorkspace
+    required property int viewportWidth
     required property int viewportHeight
     required property bool sqlLab
     required property bool showcaseMode
@@ -24,35 +25,25 @@ Rectangle {
 
     objectName: "appSidebar"
     Layout.fillHeight: true
-    Layout.preferredWidth: appSidebar.tokens.sidebarExpandedWidth -
-        (appSidebar.tokens.sidebarExpandedWidth - appSidebar.tokens.sidebarCollapsedWidth) *
-        appSidebar.shellProgress
+    readonly property int expandedWidth: viewportWidth <= 1060
+        ? tokens.sidebarCompactWidth : viewportWidth < 1400
+        ? tokens.sidebarIntermediateWidth : tokens.sidebarExpandedWidth
+    Layout.preferredWidth: expandedWidth -
+        (expandedWidth - tokens.sidebarCollapsedWidth) * shellProgress
     color: appSidebar.tokens.shell
     border.width: 1
     border.color: appSidebar.tokens.shellBorder
     clip: true
-    // Approved reference: discreet evergreen footer sweeps only.
-    // Decorations are clipped and sit behind the real controls.
+    // Flat graphite footer rule; keep the historical object name for
+    // baseline lookup while replacing the old decorative emerald sweeps.
     Rectangle {
         id: editorialSidebarWave
         objectName: "editorialSidebarWave"
-        width: 475; height: 240
-        x: -165
-        y: appSidebar.height - 181
-        rotation: -14
-        radius: 120
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        height: 4
         color: appSidebar.tokens.shellFooterWave
-        opacity: 0.68
-        Accessible.ignored: true
-    }
-    Rectangle {
-        width: 450; height: 170
-        x: -200
-        y: appSidebar.height - 101
-        rotation: -14
-        radius: 85
-        color: "#082F2A"
-        opacity: 0.52
         Accessible.ignored: true
     }
     ColumnLayout {
@@ -70,15 +61,15 @@ Rectangle {
                 Layout.preferredWidth: visible ? 36 : 0
                 Layout.preferredHeight: 36
                 radius: 10
-                color: "#075A48"
+                color: appSidebar.tokens.shellAction
                 border.width: 1
-                border.color: "#1C896F"
+                border.color: appSidebar.tokens.shellActionBorder
                 Label {
                     anchors.centerIn: parent
                     text: "R"
                     font.pixelSize: 20
                     font.bold: true
-                    color: "#A2F6DB"
+                    color: "#FFFFFF"
                     font.family: appSidebar.tokens.shellFontFamily
                 }
             }
@@ -89,11 +80,11 @@ Rectangle {
                 Layout.minimumWidth: 0
                 spacing: 1
                 Label {
-                    text: "Rental Studio"
+                    text: appSidebar.viewportWidth <= 1060 ? "R/M" : "RENTinMOTION"
                     Layout.fillWidth: true
                     elide: Text.ElideRight
                     color: appSidebar.tokens.shellText
-                    font.pixelSize: 14
+                    font.pixelSize: appSidebar.viewportWidth < 1400 ? 12 : 14
                     font.family: appSidebar.tokens.shellFontFamily
                     font.bold: true
                 }
@@ -123,8 +114,8 @@ Rectangle {
                 Accessible.name: text
                 Accessible.description: "Toggle navigation labels. Workspace and record selection remain unchanged."
                 background: Rectangle {
-                    radius: 10
-                    color: sidebarToggle.hovered ? appSidebar.tokens.shellHover : "#1B2826"
+                    radius: appSidebar.tokens.shellControlRadius
+                    color: sidebarToggle.hovered ? appSidebar.tokens.shellHover : appSidebar.tokens.shell
                     border.width: sidebarToggle.activeFocus ? 3 : 1
                     border.color: sidebarToggle.activeFocus ? appSidebar.tokens.shellFocus : appSidebar.tokens.shellBorder
                 }
@@ -244,7 +235,7 @@ Rectangle {
                     font.family: appSidebar.tokens.shellFontFamily
                     font.pixelSize: appSidebar.viewportHeight < 760 ? 30 : 34
                     font.weight: Font.Medium
-                    color: "#79E6BD"
+                    color: appSidebar.tokens.shellFocus
                     Accessible.ignored: true
                 }
                 Label {
@@ -287,7 +278,7 @@ Rectangle {
                 implicitWidth: 7
                 implicitHeight: 7
                 radius: 4
-                color: appSidebar.tokens.teal
+                color: appSidebar.tokens.shellFocus
             }
             Label {
             objectName: "sessionModeSidebar"

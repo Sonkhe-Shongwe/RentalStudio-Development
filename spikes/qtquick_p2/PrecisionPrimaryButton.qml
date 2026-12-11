@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
-// Precision Automotive Light: one persistent primary command, not a page.
+// Cobalt: one persistent primary command, not a page.
 // Reuses the existing native booking flow; this component has no domain logic.
 Button {
     id: action
@@ -28,7 +28,7 @@ Button {
     ToolTip.text: "New rental"
     background: Rectangle {
         objectName: "primaryActionFeedbackSurface"
-        radius: colors.componentRadius
+        radius: colors.shellControlRadius
         color: action.feedbackSurface
         // Cosmetic color only. The command, focus border and accessibility
         // state remain immediate. Reduced motion has no animation frame.
@@ -40,7 +40,7 @@ Button {
             }
         }
         border.width: action.activeFocus ? colors.focusWidth : 1
-        border.color: action.activeFocus ? colors.shellFocus : "#159473"
+        border.color: action.activeFocus ? colors.shellFocus : colors.shellActionBorder
     }
     contentItem: Item {
         R2LucideIcon {

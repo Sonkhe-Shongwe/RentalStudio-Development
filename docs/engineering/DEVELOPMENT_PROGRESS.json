@@ -207,7 +207,7 @@
           "weight": 3,
           "criterion": "Representative runtime performance baseline measured and documented",
           "status": "pending",
-          "evidence": "Checkpoint 77 hosted 240/240 diagnostic trials, verified archive and summary; E0_VERIFICATION_77.json. Checkpoint 78 cache/direct timestamp source pending CI. Representative actual physical viewport, input-to-visible, presented frames and cold/warm measurement remain outstanding."
+          "evidence": "DEC-027 explicit owner approval sequences outstanding physical evidence to E4 without waiver or credit. Hosted diagnostics verified checkpoint 77; checkpoint 78 CI pending. Original criteria/weight unchanged."
         },
         {
           "id": "E0-04",
@@ -227,7 +227,7 @@
           "weight": 4,
           "criterion": "Approved native shell/navigation and adaptive layout implemented and accepted",
           "status": "pending",
-          "evidence": null
+          "evidence": "Checkpoint 79 source integration of Cobalt default native shell, palette, adaptive rail and motion. Native compilation, 150-test parity, actual screenshot review and complete adaptive fidelity pending; E1_COBALT_IMPLEMENTATION.md."
         },
         {
           "id": "E1-02",
