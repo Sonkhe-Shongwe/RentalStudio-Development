@@ -78,3 +78,5 @@ Automatic run 48792444074, job 150008788518, source ad73d8f47e68e308c983c7576146
 D1 v0.5 source checkpoint: 36 frame specifications; browser evidence and review pending, no acceptance.
 
 D1 v0.5 36/36 browser pass (run 48798757447), inner compact clipping found by visual review. v0.6 corrective source and expanded checks pending; no acceptance.
+
+D1 v0.6 failure report archived; six gallery visibility failures. v0.7 focused cobalt and regression render pending; no new acceptance.

@@ -3,8 +3,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'docs/design/concepts/d1-workspaces-v06/generate.py'
-      - 'docs/design/concepts/d1-workspaces-v06/render.py'
+      - 'docs/design/concepts/d1-cobalt-v07/generate.py'
+      - 'docs/design/concepts/d1-cobalt-v07/render.py'
       - '.github/workflows/design-workspaces.yml'
 permissions:
   contents: read
@@ -21,13 +21,13 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright==1.55.0 Pillow==11.3.0
       - name: Render cross-workspace studies
-        run: python docs/design/concepts/d1-workspaces-v06/render.py
+        run: python docs/design/concepts/d1-cobalt-v07/render.py
         env:
           VISUAL_OUT: ${{ runner.temp }}/rentinmotion-workspaces
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: workspace-visual-evidence
+          name: cobalt-visual-evidence
           path: ${{ runner.temp }}/rentinmotion-workspaces
           retention-days: 1
           if-no-files-found: warn

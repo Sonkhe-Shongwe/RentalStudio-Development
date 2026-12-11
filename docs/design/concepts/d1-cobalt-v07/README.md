@@ -1,0 +1,9 @@
+# RENTinMOTION | Cobalt v0.7 focused design candidate
+
+Provisional owner-led refinement, not final brand or design approval. Owner prefers expanded sidebar, luxury automotive, dominant black and white and cobalt blue #174DAB. This candidate uses carbon black #101114, white #FFFFFF, porcelain #F4F5F7 and semantic status colours. Original provisional brand artwork is retained unchanged; its existing colour treatment is not a final cobalt logo. Original mapped vehicle photos embedded with model-reference disclosure. Fictional fixture and comparison date preserved.
+
+15 candidate frames: Overview, fleet and rentals at 1500/1280/1024; booking, wide selected/unselected tables, states, return review and isolated Lab. Six previous gallery failure cases re-rendered with tighter photo heights and card spacing (no relaxed bounds checks). Total 21 frames. Previous concepts remain unmodified; no fourth independent direction exploration. No Qt source changes.
+
+Design choices: black expanded sidebar with original artwork and outlined icons; white operational workspace, dark contextual inspector, strong type and precise rows, restrained cobalt controls. Minimum rail narrows but retains labels. Primary urgency card prioritises overdue return with actual contract details. Candidate source uses existing generator patterns and preserves nonfunctional static buttons. No claim of actual focus, motion, accessibility, transaction or native performance acceptance.
+
+Run python generate.py and python render.py. Automatic hosted Chrome workflow checks image decoding, viewport, individual cards, inspector actions, text overflow and disclosure; source-only checkpoint until actual render and review. Full screenshots and contact sheet temporary; preview chunks in job logs support archival. v0.6 failure report archived without rewriting history. All weights remain unchanged. Final direction selection remains owner-only.

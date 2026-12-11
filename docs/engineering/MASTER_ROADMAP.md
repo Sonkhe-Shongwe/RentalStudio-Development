@@ -56,3 +56,5 @@ D1 v0.4: post-fix browser run 48792444074 passes (all three wide concepts, zero 
 D1 v0.5: additive 36-frame source and automatic render route; visual review and D1-02/03 pending.
 
 D1 v0.6: corrected compact card visibility and photo framing, added return/Lab studies, stronger visual checks pending. D1-02/03 still open.
+
+D1 v0.7: owner-led cobalt candidate (15 frame specs) and six targeted historical gallery regressions; final creative review and acceptance pending.

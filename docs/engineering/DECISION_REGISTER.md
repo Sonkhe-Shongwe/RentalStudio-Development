@@ -31,3 +31,5 @@ D1 v0.6 review decision: use full-image contain, compact horizontal gallery card
 Owner creative preference (2026-12-11): expanded sidebar, luxury automotive, prominent black and white plus undecided commercial accent. [Discussion and proposal](../design/OWNER_CREATIVE_DIRECTION_2026-12-11.md). Not final direction, theme or brand approval; no acceptance changes.
 
 Owner selected blue (Cobalt #174DAB) for the next monochrome luxury candidate. Preference only; final direction and brand gates remain open. No weighted delta.
+
+D1 v0.7: owner-preferred cobalt, expanded black sidebar, white workspace and dark contextual inspector, preserve original logo; engineering interpretation only, not final approval.

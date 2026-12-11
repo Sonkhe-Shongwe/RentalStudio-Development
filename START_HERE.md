@@ -27,3 +27,5 @@ Current [v0.5 cross-workspace studies](docs/design/concepts/d1-workspaces-v05/RE
 Current [v0.6 correction](docs/design/concepts/d1-workspaces-v06/README.md): v0.5 successful render and visual findings archived; 42 refined frame specifications pending automatic review.
 
 Current creative discussion: [owner preferences and monochrome proposal](docs/design/OWNER_CREATIVE_DIRECTION_2026-12-11.md); final selection and D1 acceptance remain open.
+
+Current [focused Cobalt v0.7 candidate](docs/design/concepts/d1-cobalt-v07/README.md): 15 candidate designs and six gallery regression cases; automatic render and creative review pending.
