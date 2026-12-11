@@ -1,0 +1,9 @@
+/* Restrained common photographic matte; originals remain viewable, no fake crops. */
+.studio-reference{background:linear-gradient(150deg,#303947,#151b24);padding:5px}
+.studio-reference::before,.studio-art::before{display:none}
+.studio-reference img{filter:saturate(.86) contrast(1.025);object-fit:contain}
+.studio-art{background:#1c2633}
+.studio-art img{filter:none;object-fit:contain}
+.hero-image .studio-art img{object-fit:contain}
+.disclosure{font-size:10px;line-height:1.35;color:#edf2fa;background:#191c24}
+.car .disclosure{min-height:28px;display:flex;align-items:center}
