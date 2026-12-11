@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-complete-photo-source-v17-54",
-  "status": "D1_v17_full_model_mapping_committed_CI_pending",
-  "last_verified_parent": "a135d7fb0bea1edc81214f162eb3fbaac541e84f",
+  "checkpoint": "D1-v17-verified-legacy-correction-55",
+  "status": "D1_v17_browser_verified_CB500F_correction_pending",
+  "last_verified_parent": "84f7a758507cc6643d05d76ec930975429515ef1",
   "next_task": {
     "id": "D1-02",
-    "action": "Verify v1.7 automatic CI and gallery/inspector screenshots, reconcile historical 28 references and complete D1-02/03 rubric before D1-04 owner selection.",
+    "action": "Recover Batch09 automatic source results and actual CB500F JPEG; resolve any actual licence/identity discrepancies, integrate corrected reference and credits in successor prototype, review and complete D1 rubric before owner selection.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -30,7 +30,7 @@
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
     "aesthetic": "Current owner-led Quiet Luxury v1.1 browser candidate: integrated provisional emblem/wordmark, expanded graphite rail, porcelain ambient background and cobalt #174DAB; original assets preserved. Actual wide overview and minimum gallery reviewed. Tiny compact tagline, contour visibility and ordinary source photo quality noted. Prior three directions, 54 Figma studies and all concept iterations preserved via historical index. v1.0 preliminary rubric 69/100 below 80; no final design or brand approval. v1.2 derives v1.1 with integrated state rehearsals, contract register and original labeled category illustration option. No visual evidence or final score yet. v1.3 24 new captures reviewed; full catalogue and original-only variant confirmed. Preliminary approved-rubric score 72/100, threshold 80. Repetitive generic art and heterogeneous source photo finish remain. No approval. Ten distinct generic body-style studies covering 70 families, common no-blur matte, wide original and minimum reference gallery reviewed; last complete rubric 72/100. Original-only v1.4 qualitative score 80/100; numerical concept threshold met, automatic repeat/hard-gate reconciliation pending; photo-containing variant not cleared. Owner clarified every vehicle should have an image; model-matched coverage target 131/131 and 70/70 families; 42 missing families, prior generic fallback rating historical. v1.6 source mapped 130/131 records and 69/70 families; final visual and owner approval pending. v1.7 source maps 131/131 and 70/70; approval pending.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "v1.1 browser run 48812263261/job 150078504620 passed three viewport sequences; local ZIP CRC/SHA256, HTML and 21 PNG hashes reverified, photo manifest byte-identical to v1.0. Input baseline parity 208/208, all 99 state references and 87 relative file links resolve. Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit. Detailed historical evidence in CHECKPOINT_HISTORY.md; native timing, full accessibility and release not accepted. Later Windows job 150078502973 completed success; actual log 150/150 CTests, 242.51 seconds. v1.2 closure source added; new browser results pending. Initial v1.2 run 48816523510/job 150093589158 succeeded, Chrome 158.0.8127.88, 36 new captures plus original v1.1 21 captures; actual log report archived. Source-parity audit found History incorrectly included active and search used model text. Corrected ID-only and non-active History, add rate/spec limits, scoped illustration preview, hypothetical archived R002 exact delete rehearsal. 14 eligibility and 11 filter/search direct JS checks passed; corrected browser run pending. Corrected v1.2 run 48817017028/job 150095314421 passed 39+21 captures; ZIP CRC and all 60 PNG/2 HTML hashes independently verified. Eight frames sampled. v1.3 source adds catalogue and original-only alternative; browser proof pending. Checkpoint 45: v1.3 run 48826838800/job 150130249342 succeeded, all 84 PNG/4 HTML hashes and ZIP CRC independently matched. Local contrast sample 744 solid and 168 overview rendered text occurrences passed; dark reference focus defect 2.30:1 corrected locally 9.03:1; corrected CI pending. Checkpoint 46: corrected v1.3 run 48829091778 87 captures independently verified; v1.4 exact art/CSS locally rendered 24 captures; 2304 solid text checks pass across 48 views, 660 excluded; CI pending. Checkpoint 47: v1.4 CI 111 captures and six HTML hashes independently verified; 24 captures and ten art classes inspected. 1216 rendered text ranges/48 views pass; 159 excluded. Ten focus failures fixed, local repeat 39 focus and 18 field boundary samples pass; exact audit/CSS committed; automatic repeat pending. Checkpoint 50: prior corrected quality workflow 48833080068 and native 48833080261 concluded success (job logs not yet inspected). Local DNS and direct web download blocked; 19 pinned Commons candidates, read-only automatic staging workflow added. Checkpoint 51: 17 new JPEGs actual ZIP/manifest/bytes verified and visually reviewed, 42 newly mapped records; v1.5 source and test pending CI. Checkpoint 52: v1.5 browser run 48836412558/job 150164279870 success; 9 new captures, 51 reference interactions across 3 widths, all 131 IDs exercised; v1.4 corrected quality audit 1216 text ranges, 159 excluded, 39 focus and 18 boundary samples passed (min 5.664/3.923/3.45). Actual log reports archived; artifact metadata only, not independent ZIP/readback. Batch07 run 48836944343/job 150166171033 acquired 25/25 JPEGs; all log-chunk SHA256 and JPEG markers independently checked and all photographs visually inspected. 24 mapped (28 new records); Toyota Quantum withheld due prominent competing minibus; GR Yaris open bonnet quality caveat. v1.6 source integrates 130/131 records and 69/70 families; new browser run pending. No native change or acceptance-point delta. Checkpoint 53: v1.6 browser CI run 48838359078/job 150171173682 succeeded; actual log records 72 reference interactions, all 131 IDs at three widths, nine capture hashes and HTML hash b730799bad8d7f3b67cbee7be9ebce6ec03aa667a62aab03d02a95de7b8f14ee. Artifact 16552164013 metadata only, not independently extracted/visually reviewed. Four Batch 08 candidates pinned for Toyota Quantum C120 and GR Yaris C102; direct local DNS blocked, existing read-only staging engine reused. Source mappings remain 130/131 records and 69/70 families until actual image review/integration; 28 historical references still require revalidation. No native change or accepted-point delta. Checkpoint 54: Batch 08 run 48839495116/job 150175265251 succeeded; four JPEGs visually inspected and independently SHA256 checked. Quantum C120 and closed-bonnet GR Yaris C102 committed and integrated in v1.7 source, 131/131 records and 70/70 model families. New browser proof, actual gallery review and historical 28 reference checks pending. No native or acceptance-point delta.",
+    "verification": "v1.1 browser run 48812263261/job 150078504620 passed three viewport sequences; local ZIP CRC/SHA256, HTML and 21 PNG hashes reverified, photo manifest byte-identical to v1.0. Input baseline parity 208/208, all 99 state references and 87 relative file links resolve. Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit. Detailed historical evidence in CHECKPOINT_HISTORY.md; native timing, full accessibility and release not accepted. Later Windows job 150078502973 completed success; actual log 150/150 CTests, 242.51 seconds. v1.2 closure source added; new browser results pending. Initial v1.2 run 48816523510/job 150093589158 succeeded, Chrome 158.0.8127.88, 36 new captures plus original v1.1 21 captures; actual log report archived. Source-parity audit found History incorrectly included active and search used model text. Corrected ID-only and non-active History, add rate/spec limits, scoped illustration preview, hypothetical archived R002 exact delete rehearsal. 14 eligibility and 11 filter/search direct JS checks passed; corrected browser run pending. Corrected v1.2 run 48817017028/job 150095314421 passed 39+21 captures; ZIP CRC and all 60 PNG/2 HTML hashes independently verified. Eight frames sampled. v1.3 source adds catalogue and original-only alternative; browser proof pending. Checkpoint 45: v1.3 run 48826838800/job 150130249342 succeeded, all 84 PNG/4 HTML hashes and ZIP CRC independently matched. Local contrast sample 744 solid and 168 overview rendered text occurrences passed; dark reference focus defect 2.30:1 corrected locally 9.03:1; corrected CI pending. Checkpoint 46: corrected v1.3 run 48829091778 87 captures independently verified; v1.4 exact art/CSS locally rendered 24 captures; 2304 solid text checks pass across 48 views, 660 excluded; CI pending. Checkpoint 47: v1.4 CI 111 captures and six HTML hashes independently verified; 24 captures and ten art classes inspected. 1216 rendered text ranges/48 views pass; 159 excluded. Ten focus failures fixed, local repeat 39 focus and 18 field boundary samples pass; exact audit/CSS committed; automatic repeat pending. Checkpoint 50: prior corrected quality workflow 48833080068 and native 48833080261 concluded success (job logs not yet inspected). Local DNS and direct web download blocked; 19 pinned Commons candidates, read-only automatic staging workflow added. Checkpoint 51: 17 new JPEGs actual ZIP/manifest/bytes verified and visually reviewed, 42 newly mapped records; v1.5 source and test pending CI. Checkpoint 52: v1.5 browser run 48836412558/job 150164279870 success; 9 new captures, 51 reference interactions across 3 widths, all 131 IDs exercised; v1.4 corrected quality audit 1216 text ranges, 159 excluded, 39 focus and 18 boundary samples passed (min 5.664/3.923/3.45). Actual log reports archived; artifact metadata only, not independent ZIP/readback. Batch07 run 48836944343/job 150166171033 acquired 25/25 JPEGs; all log-chunk SHA256 and JPEG markers independently checked and all photographs visually inspected. 24 mapped (28 new records); Toyota Quantum withheld due prominent competing minibus; GR Yaris open bonnet quality caveat. v1.6 source integrates 130/131 records and 69/70 families; new browser run pending. No native change or acceptance-point delta. Checkpoint 53: v1.6 browser CI run 48838359078/job 150171173682 succeeded; actual log records 72 reference interactions, all 131 IDs at three widths, nine capture hashes and HTML hash b730799bad8d7f3b67cbee7be9ebce6ec03aa667a62aab03d02a95de7b8f14ee. Artifact 16552164013 metadata only, not independently extracted/visually reviewed. Four Batch 08 candidates pinned for Toyota Quantum C120 and GR Yaris C102; direct local DNS blocked, existing read-only staging engine reused. Source mappings remain 130/131 records and 69/70 families until actual image review/integration; 28 historical references still require revalidation. No native change or accepted-point delta. Checkpoint 54: Batch 08 run 48839495116/job 150175265251 succeeded; four JPEGs visually inspected and independently SHA256 checked. Quantum C120 and closed-bonnet GR Yaris C102 committed and integrated in v1.7 source, 131/131 records and 70/70 model families. New browser proof, actual gallery review and historical 28 reference checks pending. No native or acceptance-point delta. Checkpoint 55: v1.7 browser run 48840291981/job 150178097208 passed 131 catalogue IDs at each of three widths, 6 new reference interactions and 15 captures; downloaded artifact 16552178943 ZIP CRC/SHA256 and all 15 v1.7 PNGs and HTML independently verified; sampled actual gallery/inspector and all 28 historical reference images. Honda M001 CB500F incorrect older CB500 reference discovered; 131/131 source mappings remain but exact identity not accepted. Windows job 150178096180 and Linux 150178096823 actual logs each 150/150 CTests pass. Batch09 stages exact CB500F alternatives and revalidates 28 historical sources using read-only Commons metadata. No native changes or earned-point delta.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -197,10 +197,16 @@
     "catalogue_acquisition/batch08/model_photo_map.tsv",
     "catalogue_acquisition/batch08/images/toyota_quantum_sesfikile.jpg",
     "catalogue_acquisition/batch08/images/toyota_gr_yaris_front.jpg",
-    ".github/workflows/design-experience.yml"
+    ".github/workflows/design-experience.yml",
+    "docs/design/concepts/d1-cobalt-photo-v17/evidence/verification-55.json",
+    "catalogue_acquisition/batch09/legacy_sources.json",
+    "catalogue_acquisition/batch09/reconcile.py",
+    "catalogue_acquisition/batch09/candidates.json",
+    ".github/workflows/vehicle-reference-batch09.yml",
+    "catalogue_acquisition/batch09/README.md"
   ],
   "blockers": [
-    "Full source mapping committed; v1.7 runtime/visual proof, 28 historical references and D1-02/03 rubric pending.",
+    "Honda M001 historical CB500 image does not match CB500F; Batch09 staging and 28 historical licence/source metadata reconciliation pending; D1-02/03 rubric not accepted.",
     "Native OS scaling, assistive technology and hardware performance unmeasured; no release acceptance."
   ],
   "updated": "2026-12-11",
@@ -766,7 +772,13 @@
       "catalogue_acquisition/batch08/README.md",
       "catalogue_acquisition/batch08/images/toyota_quantum_sesfikile.jpg",
       "catalogue_acquisition/batch08/images/toyota_gr_yaris_front.jpg",
-      ".github/workflows/design-experience.yml"
+      ".github/workflows/design-experience.yml",
+      "docs/design/concepts/d1-cobalt-photo-v17/evidence/verification-55.json",
+      "catalogue_acquisition/batch09/legacy_sources.json",
+      "catalogue_acquisition/batch09/reconcile.py",
+      "catalogue_acquisition/batch09/candidates.json",
+      ".github/workflows/vehicle-reference-batch09.yml",
+      "catalogue_acquisition/batch09/README.md"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -850,7 +862,7 @@
     "mapped_families": 70,
     "missing_records": 0,
     "missing_families": 0,
-    "rights": "pending independent verification",
+    "rights": "42 current newly reviewed references; 28 legacy source metadata checks pending, one known legacy model mismatch",
     "target": "131/131 model-matched records, 70/70 families; generic fallback not sufficient",
     "batch06": {
       "path": "catalogue_acquisition/batch06/README.md",
@@ -885,6 +897,11 @@
       "new_records": 1,
       "replacement_records": 1,
       "status": "reviewed source integrated; CI pending"
+    },
+    "v17_evidence": "docs/design/concepts/d1-cobalt-photo-v17/evidence/verification-55.json",
+    "batch09": {
+      "path": "catalogue_acquisition/batch09/README.md",
+      "status": "staging and legacy reconciliation pending"
     }
   },
   "portfolio_engineering": {

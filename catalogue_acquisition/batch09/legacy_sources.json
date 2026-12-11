@@ -1,0 +1,226 @@
+[
+  {
+    "model": "Audi Q5",
+    "path": "catalogue_acquisition/batch05/images/audi_q5.jpg",
+    "title": "File:Moscow, Audi Q5 blue, Mar 2026 01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Moscow%2C_Audi_Q5_blue%2C_Mar_2026_01.jpg",
+    "declared_creator": "Retired electrician",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Audi R8",
+    "path": "catalogue_acquisition/batch04/images/audi_r8.jpg",
+    "title": "File:Audi r8.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Audi_r8.jpg",
+    "declared_creator": "Iorisrandombses5001",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "BMW 320i",
+    "path": "assets/portfolio/bmw_3series.jpg",
+    "title": "File:BMW3Series2025.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:BMW3Series2025.jpg",
+    "declared_creator": "Nulldayo",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "BMW M3",
+    "path": "catalogue_acquisition/batch04/images/bmw_m3.jpg",
+    "title": "File:BMW M3.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:BMW_M3.jpg",
+    "declared_creator": "Thomas Wolf (Der Wolf im Wald)",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Chery Tiggo 4",
+    "path": "catalogue_acquisition/batch02/images/chery_tiggo4.jpg",
+    "title": "File:2025 Chery Tiggo 4 silver front.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2025_Chery_Tiggo_4_silver_front.jpg",
+    "declared_creator": "Throwawayacc222",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Ford EcoSport",
+    "path": "catalogue_acquisition/batch02/images/ford_ecosport.jpg",
+    "title": "File:Ford EcoSport 183608225.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ford_EcoSport_183608225.jpg",
+    "declared_creator": "Trop86",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Ford Mustang GT",
+    "path": "catalogue_acquisition/batch04/images/ford_mustang_gt.jpg",
+    "title": "File:Ford S550 Mustang GT.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Ford_S550_Mustang_GT.jpg",
+    "declared_creator": "Ziongarage",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Ford Ranger",
+    "path": "assets/ford_ranger.jpg",
+    "title": "File:2nd Gen 2025 Ford Ranger T6 RA XLT 4WD P789 China Front Three Quarter View.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:2nd_Gen_2025_Ford_Ranger_T6_RA_XLT_4WD_P789_China_Front_Three_Quarter_View.jpg",
+    "declared_creator": "Hyins",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Honda Civic",
+    "path": "assets/portfolio/honda_civic.jpg",
+    "title": "File:Honda Civic 075226749.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Honda_Civic_075226749.jpg",
+    "declared_creator": "Trop86",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Hyundai i20",
+    "path": "assets/hyundai_i20.jpg",
+    "title": "File:Hyundai i20 133151.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Hyundai_i20_133151.jpg",
+    "declared_creator": "Trop86",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Hyundai Staria",
+    "path": "assets/portfolio/hyundai_staria.jpg",
+    "title": "File:Hyundai Staria in Basel.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Hyundai_Staria_in_Basel.jpg",
+    "declared_creator": "Calreyn88",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Isuzu D-Max",
+    "path": "catalogue_acquisition/batch01/images/isuzu_dmax.jpg",
+    "title": "File:Isuzu D-Max (45114138465).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Isuzu_D-Max_%2845114138465%29.jpg",
+    "declared_creator": "Guillaume Vachey from Chalon sur Saone, France",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Kia Picanto",
+    "path": "assets/portfolio/kia_picanto.jpg",
+    "title": "File:Kia Picanto 143619.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Kia_Picanto_143619.jpg",
+    "declared_creator": "Trop86",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Land Rover Defender",
+    "path": "catalogue_acquisition/batch04/images/land_rover_defender.jpg",
+    "title": "File:Land Rover Defender (CAL 24G) - 7 June 2026.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Land_Rover_Defender_%28CAL_24G%29_-_7_June_2026.jpg",
+    "declared_creator": "Aethonatic",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Nissan Almera",
+    "path": "catalogue_acquisition/batch02/images/nissan_almera.jpg",
+    "title": "File:Nissan Almera 115030.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Nissan_Almera_115030.jpg",
+    "declared_creator": "Trop86",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Suzuki Jimny",
+    "path": "catalogue_acquisition/batch02/images/suzuki_jimny.jpg",
+    "title": "File:Jimny Front.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Jimny_Front.jpg",
+    "declared_creator": "LacanJust1",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Suzuki Swift",
+    "path": "assets/portfolio/suzuki_swift.jpg",
+    "title": "File:Suzuki Swift Sport ZC33S.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Suzuki_Swift_Sport_ZC33S.jpg",
+    "declared_creator": "TTTNIS",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Toyota Corolla",
+    "path": "assets/toyota_corolla.jpg",
+    "title": "File:Toyota Corolla IMG 6391.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_IMG_6391.JPG",
+    "declared_creator": "01x07x2022000",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Toyota Corolla Cross",
+    "path": "assets/portfolio/toyota_corolla_cross.jpg",
+    "title": "File:Toyota Corolla Cross Z '25 (2).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Toyota_Corolla_Cross_Z_%2725_%282%29.jpg",
+    "declared_creator": "Oq10pass",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Toyota Fortuner",
+    "path": "assets/portfolio/toyota_fortuner.jpg",
+    "title": "File:Toyota Fortuner.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Toyota_Fortuner.jpg",
+    "declared_creator": "TTTNIS",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Toyota Hilux",
+    "path": "assets/portfolio/toyota_hilux.jpg",
+    "title": "File:Toyota Hilux (50722639491).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Toyota_Hilux_%2850722639491%29.jpg",
+    "declared_creator": "crash71100",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Toyota Land Cruiser Prado",
+    "path": "catalogue_acquisition/batch05/images/toyota_land_cruiser_prado.jpg",
+    "title": "File:Moscow, Toyota Land Cruiser Prado (J250) July 2026 01.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Moscow%2C_Toyota_Land_Cruiser_Prado_%28J250%29_July_2026_01.jpg",
+    "declared_creator": "Retired electrician",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Volkswagen Golf GTI",
+    "path": "catalogue_acquisition/batch01/images/volkswagen_golf_gti.jpg",
+    "title": "File:Volkswagen GOLF GTI (7BA-CDDNP) front.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Volkswagen_GOLF_GTI_%287BA-CDDNP%29_front.jpg",
+    "declared_creator": "Tokumeigakarinoaoshima",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Volkswagen Polo",
+    "path": "catalogue_acquisition/batch01/images/volkswagen_polo.jpg",
+    "title": "File:VW Polo (32865914808).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:VW_Polo_%2832865914808%29.jpg",
+    "declared_creator": "Guillaume Vachey from Chalon sur Saone, France",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Volvo XC60",
+    "path": "catalogue_acquisition/batch04/images/volvo_xc60.jpg",
+    "title": "File:Volvo XC60 II 2025 facelift 001.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Volvo_XC60_II_2025_facelift_001.jpg",
+    "declared_creator": "JustAnotherCarDesigner",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Honda CB500F",
+    "path": "assets/portfolio/honda_cb500.jpg",
+    "title": "File:Honda CB500 (47070844324).jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Honda_CB500_%2847070844324%29.jpg",
+    "declared_creator": "Guillaume Vachey from Chalon sur Saone, France",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "KTM Duke 390",
+    "path": "assets/portfolio/ktm_duke.jpg",
+    "title": "File:Moscow, KTM Duke 390 with Crazy Iron cage, Oct 2026 05.jpg",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Moscow%2C_KTM_Duke_390_with_Crazy_Iron_cage%2C_Oct_2026_05.jpg",
+    "declared_creator": "Retired electrician",
+    "declared_licence": "CC0"
+  },
+  {
+    "model": "Yamaha MT-07",
+    "path": "assets/portfolio/yamaha_mt07.jpg",
+    "title": "File:YAMAHA MT-07.JPG",
+    "source_page": "https://commons.wikimedia.org/wiki/File:YAMAHA_MT-07.JPG",
+    "declared_creator": "Tokumeigakarinoaoshima",
+    "declared_licence": "CC0"
+  }
+]

@@ -1,0 +1,43 @@
+name: Final reference correction and legacy source reconciliation
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/vehicle-reference-batch09.yml'
+      - 'catalogue_acquisition/batch09/candidates.json'
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 Pillow==11.3.0
+      - name: Reconcile pinned legacy references and hashes
+        run: python catalogue_acquisition/batch09/reconcile.py
+      - name: Stage exact CB500F alternatives
+        env:
+          ACQUISITION_OUT: ${{ runner.temp }}/vehicle-references-batch09
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          work=Path(os.environ['RUNNER_TEMP'])/'batch09-engine'
+          work.mkdir()
+          (work/'candidates.json').write_bytes(Path('catalogue_acquisition/batch09/candidates.json').read_bytes())
+          (work/'acquire.py').write_text(Path('catalogue_acquisition/batch06/acquire.py').read_text().replace('catalogue_acquisition/batch06/images/','catalogue_acquisition/batch09/images/'))
+          PY
+          python "$RUNNER_TEMP/batch09-engine/acquire.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch09-vehicle-references
+          path: ${{ runner.temp }}/vehicle-references-batch09
+          retention-days: 2
+          if-no-files-found: warn

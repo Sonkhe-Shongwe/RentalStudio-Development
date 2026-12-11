@@ -1,0 +1,158 @@
+{
+  "source": "84f7a758507cc6643d05d76ec930975429515ef1",
+  "run": 48840291981,
+  "job": 150178097208,
+  "artifact": {
+    "id": 16552178943,
+    "sha256": "79f823f11ffa032b0c94af1093a3618264dde9ef0b6750b18201154368094c7c",
+    "bytes": 132606123,
+    "crc": "pass",
+    "v17_png_hashes": "15/15 pass",
+    "v17_html_hash": "pass"
+  },
+  "photo": {
+    "source": "84f7a758507cc6643d05d76ec930975429515ef1",
+    "scenarios": [
+      {
+        "name": "gallery",
+        "width": 1500,
+        "sha256": "da9751501d5180a12dfcf4a28af2a6e66bfa96b791e69254434bce994164e41a"
+      },
+      {
+        "name": "C120-gallery-inspector",
+        "width": 1500,
+        "sha256": "824f6da66eefc19561cad978897a5aa0b1f5a549f211ea4fcf9ea18e0e5a857a"
+      },
+      {
+        "name": "C120-reference",
+        "width": 1500,
+        "sha256": "3f8917ea57bc993727479cec7afcc8b13de1d00b5f45768b382e9dcc91daad16"
+      },
+      {
+        "name": "C102-gallery-inspector",
+        "width": 1500,
+        "sha256": "4b41e2ae687335006abf346102af4ab4641d5237fbca4e0ddd8e3dc91437950c"
+      },
+      {
+        "name": "C102-reference",
+        "width": 1500,
+        "sha256": "7c0b80dea833f2446e35080434ac92140d478501bd29ec645f1209a781fa6352"
+      },
+      {
+        "name": "gallery",
+        "width": 1280,
+        "sha256": "2ed7eb2fee3c363a1ad8a6cca462925a145f02b33e7063260d21de5c83c38653"
+      },
+      {
+        "name": "C120-gallery-inspector",
+        "width": 1280,
+        "sha256": "01a7430d86d343d523ac5ee32f9a066def12e2fec9d3e228e907f29f7c85f94b"
+      },
+      {
+        "name": "C120-reference",
+        "width": 1280,
+        "sha256": "b5796f6027d1dd44ee4f9708e3267639d485a28fa7a4391b8be4e325af411e10"
+      },
+      {
+        "name": "C102-gallery-inspector",
+        "width": 1280,
+        "sha256": "e7620e60de55022b38b6ba696c13846d54ee9d546b60b874664246929526ecb2"
+      },
+      {
+        "name": "C102-reference",
+        "width": 1280,
+        "sha256": "7372dbfa141636f7491e21c825bf8d3186a534ead8f1d425eff2ae49a8602443"
+      },
+      {
+        "name": "gallery",
+        "width": 1024,
+        "sha256": "af8efb0d8f398692414c45533129a30e2b5444bda19483e805fcb89d3a54a6ae"
+      },
+      {
+        "name": "C120-gallery-inspector",
+        "width": 1024,
+        "sha256": "b576c23d8fe022c91ccb8c5865ac99f0eb93529ebaab70905d7dfa8b828e2c26"
+      },
+      {
+        "name": "C120-reference",
+        "width": 1024,
+        "sha256": "eac27f527e54548b082d3e5edc9ee849985bd5fed2d50e2a47639246753dcdcf"
+      },
+      {
+        "name": "C102-gallery-inspector",
+        "width": 1024,
+        "sha256": "eba4b764c030326d55b16ca386c1a28ebb3f173eceb204adf1190f6b50077e25"
+      },
+      {
+        "name": "C102-reference",
+        "width": 1024,
+        "sha256": "d8191a562cee0071fc5e39a9c2284fbf1cf5156a4a519b370d0f9f2424f2c6a4"
+      }
+    ],
+    "checks": [
+      {
+        "width": 1500,
+        "id": "C120",
+        "model": "Toyota Quantum"
+      },
+      {
+        "width": 1500,
+        "id": "C102",
+        "model": "Toyota GR Yaris"
+      },
+      {
+        "width": 1280,
+        "id": "C120",
+        "model": "Toyota Quantum"
+      },
+      {
+        "width": 1280,
+        "id": "C102",
+        "model": "Toyota GR Yaris"
+      },
+      {
+        "width": 1024,
+        "id": "C120",
+        "model": "Toyota Quantum"
+      },
+      {
+        "width": 1024,
+        "id": "C102",
+        "model": "Toyota GR Yaris"
+      }
+    ],
+    "prototype_sha256": "32ee88d4da58867821dd2c5d365442bf8f7af989297946c63b28f83876457a4b",
+    "browser": "158.0.8127.88"
+  },
+  "quality": {
+    "browser": "158.0.8127.88",
+    "html_sha256": "511df03a536ab2c32827d8701fe4bbea310dd92e9639ce6290000f176840062b",
+    "text_views": 48,
+    "text_ranges": 1216,
+    "clipped_ranges": 159,
+    "minimum_text": 5.664,
+    "focus_samples": 39,
+    "minimum_focus": 3.923,
+    "boundary_samples": 18,
+    "minimum_boundary": 3.45,
+    "all_art_sha256": "b3d7f08cba74c0424a477e43ea865aaa5d0c709841af4ae6f3089c9a270b7124"
+  },
+  "native": {
+    "run": 48840291672,
+    "windows": {
+      "job": 150178096180,
+      "passed": 150,
+      "seconds": 236.14
+    },
+    "linux": {
+      "job": 150178096823,
+      "passed": 150,
+      "seconds": 203.09
+    }
+  },
+  "visual": {
+    "legacy_images_inspected": 28,
+    "defect": "M001 CB500F mapped to older CB500; replace with exact source",
+    "gallery": "actual wide and compact gallery/inspector sampled; mixed photo framing remains"
+  }
+}

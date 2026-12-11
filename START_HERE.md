@@ -34,3 +34,6 @@ Checkpoint 53: v1.6 browser CI run 48838359078/job 150171173682 succeeded; actua
 
 ## Checkpoint 54 | Complete model mapping
 Checkpoint 54: Batch 08 run 48839495116/job 150175265251 succeeded; four JPEGs visually inspected and independently SHA256 checked. Quantum C120 and closed-bonnet GR Yaris C102 committed and integrated in v1.7 source, 131/131 records and 70/70 model families. New browser proof, actual gallery review and historical 28 reference checks pending. No native or acceptance-point delta.
+
+## Checkpoint 55 | v1.7 runtime proof and legacy correction
+Checkpoint 55: v1.7 browser run 48840291981/job 150178097208 passed 131 catalogue IDs at each of three widths, 6 new reference interactions and 15 captures; downloaded artifact 16552178943 ZIP CRC/SHA256 and all 15 v1.7 PNGs and HTML independently verified; sampled actual gallery/inspector and all 28 historical reference images. Honda M001 CB500F incorrect older CB500 reference discovered; 131/131 source mappings remain but exact identity not accepted. Windows job 150178096180 and Linux 150178096823 actual logs each 150/150 CTests pass. Batch09 stages exact CB500F alternatives and revalidates 28 historical sources using read-only Commons metadata. No native changes or earned-point delta.
