@@ -82,6 +82,23 @@ jobs:
         run: python tests/verify_ctest_inventory.py build/ci --config Release
       - name: Run native CTests
         run: ctest --test-dir build/ci -C Release --output-on-failure
+      - name: Run E0 diagnostic harness on hosted Windows (not physical acceptance)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python tools/run_e0_baseline.py --exe build/ci/spikes/qtquick_p2/Release/rental_studio_qtquick_spike.exe --output build/e0-hosted-runtime --mode runtime --condition hosted
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/run_e0_baseline.py --exe build/ci/spikes/qtquick_p2/Release/rental_studio_qtquick_spike.exe --output build/e0-hosted-startup --mode startup --condition hosted
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Upload E0 diagnostic JSON
+        if: runner.os == 'Windows' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rental-studio-e0-hosted-diagnostic
+          path: |
+            build/e0-hosted-runtime/*.json
+            build/e0-hosted-startup/*.json
+          if-no-files-found: warn
       - name: Verify the screenshot files
         shell: bash
         run: |

@@ -3,6 +3,8 @@
 
 void registerLaunchOptions(QCommandLineParser &parser) {
     parser.addHelpOption();
+    parser.addOption({"e0-runtime-probe", "Measure disposable portfolio commands and Qt swap notifications; diagnostic only."});
+    parser.addOption({"e0-startup-probe", "Record first observed Qt swap in disposable portfolio; diagnostic only."});
     parser.addOption({"self-test", "Test model, filtering, selection, and fixture integrity without a GUI."});
     parser.addOption({"ui-smoke", "Load the native QML scene and capture actual Gallery/Table views."});
     parser.addOption({"startup-fit-smoke", "Verify default real Qt window fits the available desktop without changing OS scaling."});

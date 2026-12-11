@@ -1,0 +1,18 @@
+{
+  "source": "81e98eee2b5334e949e876d088f71106a78e5e13",
+  "run": 48881389224,
+  "windows": {
+    "job": 150323596415,
+    "tests": 150,
+    "seconds": 236.12
+  },
+  "linux": {
+    "job": 150323595852,
+    "tests": 150,
+    "seconds": 203.06
+  },
+  "verification": "Both exact inventory checks and 150/150 CTests; shell wide/compact, ordinary/reduced motion, startup fit, screenshot verification, Windows walkthrough and relocation all passed. E0-02 reusable shell and domain binding criterion satisfied.",
+  "environment": "Qt 6.8.3 hosted Windows MSVC and Linux GCC; software rendering",
+  "command": "ctest --test-dir build/ci -C Release --output-on-failure",
+  "limitation": "Not physical presentation or final design approval. New E0 diagnostic not yet compiled/run."
+}

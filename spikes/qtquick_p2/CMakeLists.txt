@@ -8,6 +8,7 @@ qt_add_executable(rental_studio_qtquick_spike main.cpp
     native_smoke.h native_preflight_tests.cpp native_ui_smoke.cpp
     reject_write_storage.h
     workspace_bindings.h workspace_bindings.cpp
+    runtime_probe.h runtime_probe.cpp
     p5_synthetic_session.h p5_synthetic_session.cpp
     motion_policy.h motion_policy.cpp
     fleet_add_controller.h fleet_add_controller.cpp

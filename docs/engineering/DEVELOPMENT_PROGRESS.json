@@ -4,9 +4,9 @@
   "as_of": "2026-12-11",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 38,
-  "overall_percent": 38,
-  "source_revision": "e2001cb38401d655a97b81a33c38138d68cdcf91",
+  "earned_points": 40,
+  "overall_percent": 40,
+  "source_revision": "81e98eee2b5334e949e876d088f71106a78e5e13",
   "phases": [
     {
       "id": "BOOT",
@@ -199,22 +199,22 @@
           "id": "E0-02",
           "weight": 2,
           "criterion": "Reusable native UI architecture and domain boundaries established",
-          "status": "pending",
-          "evidence": "Checkpoint 76 source: reusable sidebar and header QML components and explicit C++ workspace bindings. Object names and context keys preserved; native CI and remaining boundary review pending."
+          "status": "accepted",
+          "evidence": "Checkpoint 76 81e98eee2b5334e949e876d088f71106a78e5e13 native run 48881389224: exact 150-name inventory and 150/150 per OS, shell, motion, startup fit, screenshots, Windows walkthrough and relocation. Reusable sidebar/header and explicit domain bindings established. E0_VERIFICATION_76.json."
         },
         {
           "id": "E0-03",
           "weight": 3,
           "criterion": "Representative runtime performance baseline measured and documented",
           "status": "pending",
-          "evidence": null
+          "evidence": "Checkpoint 77 source adds opt-in runtime/startup diagnostic and local runner. Native CI pending; actual physical viewport, input-to-visible and presented frame measurement outstanding; E0_RUNTIME_PROBE.md."
         },
         {
           "id": "E0-04",
           "weight": 2,
           "criterion": "Regression parity and maintainability acceptance verified",
           "status": "pending",
-          "evidence": "Checkpoint 75 full native parity verified; checkpoint 76 source changes require native parity and maintainability acceptance."
+          "evidence": "Checkpoint 76 full native parity verified; new checkpoint 77 harness and maintainability acceptance pending."
         }
       ]
     },

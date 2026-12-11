@@ -182,3 +182,7 @@ Checkpoint 75: recovered checkpoint 74 exact 150-name inventory and 150/150 CTes
 ## Checkpoint 76 | Reusable workspace shell boundaries
 
 Checkpoint 76: checkpoint 75 native parity verified (150/150 exact names and passing tests per OS, screenshots, Windows walkthrough and relocation). E0-01 accepted +3 points. Extracted reusable WorkspaceSidebar and WorkspaceHeader from live production QML, with explicit inputs, navigation signals, preserved named controls and focus routes; isolated typed C++ QML context binding in workspace_bindings. No visual redesign or domain policy change. Checkpoint 76 source checks passed; native CI pending.
+
+## Checkpoint 77 | Runtime diagnostic instrumentation
+
+Checkpoint 77: checkpoint 76 native parity verified (150/150 exact names and passing tests per OS; shell/motion, screenshot, Windows walkthrough and relocation). E0-02 accepted +2 points. Implemented opt-in disposable portfolio runtime/startup probes, 30 diagnostic trials per operation, raw JSON and owner-local repeatable runner with hardware metadata; added hosted Windows diagnostic execution separate from the unchanged CTest inventory. Qt swap/state timing is not physical presentation; no E0-03 credit. New native CI pending.

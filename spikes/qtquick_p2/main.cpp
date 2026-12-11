@@ -64,17 +64,26 @@ static bool readFile(const QString &path, QByteArray *bytes) {
 #include "reject_write_storage.h"
 #include "native_smoke.h"
 #include "workspace_bindings.h"
+#include "runtime_probe.h"
+#include <QElapsedTimer>
 
 #include "launch_options.h"
 #include "portfolio_walkthrough.h"
 #include "process_test_harness.h"
 
 int main(int argc, char *argv[]) {
+    QElapsedTimer startupClock; startupClock.start();
     QGuiApplication app(argc, argv);
     QCoreApplication::setApplicationName("RentalStudioP2Spike");
     QCommandLineParser parser;
     registerLaunchOptions(parser);
     parser.process(app);
+    const bool runtimeProbe = parser.isSet("e0-runtime-probe");
+    const bool startupProbe = parser.isSet("e0-startup-probe");
+    if ((runtimeProbe || startupProbe) && parser.optionNames().size()!=1) {
+        qCritical()<<"E0 probe must run alone against disposable fictional portfolio";
+        return 1;
+    }
     const bool portfolioDemoCapture = parser.isSet("portfolio-demo-capture");
     if (portfolioDemoCapture && parser.optionNames().size() != 1) {
         qCritical() << "Portfolio demo capture must run by itself";
@@ -156,7 +165,7 @@ int main(int argc, char *argv[]) {
                            uiReopenTest || cleanupTest || tamperTest || lockProbeTest;
     const bool persistentDemo=parser.isSet("persistent-fictional-demo") || sessionTest;
     const bool portfolioShowcase=parser.optionNames().isEmpty() ||
-        parser.isSet("portfolio-catalog-smoke") || portfolioDemoCapture;
+        parser.isSet("portfolio-catalog-smoke") || portfolioDemoCapture || runtimeProbe || startupProbe;
     if(sessionTest) {
         // The UI and non-UI fixture sequences have separate test roots.
         QStandardPaths::setTestModeEnabled(true);
@@ -409,6 +418,9 @@ int main(int argc, char *argv[]) {
     startupWindow->setPosition(startupArea.x()+
             std::max(0,(startupArea.width()-startupW)/2),
         startupArea.y()+std::max(0,(startupArea.height()-startupH)/2));
+    if (runtimeProbe || startupProbe)
+        return runRuntimeProbe(*startupWindow, startupClock, startupProbe,
+            fleet, rentalModel, bookingActions, rentalActions);
     if (portfolioDemoCapture) {
         QTimer::singleShot(800, &app, [&] {
             const bool ok = capturePortfolioDemo(startupWindow, fleet, rentalModel,
