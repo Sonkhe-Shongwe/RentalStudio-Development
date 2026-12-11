@@ -20,6 +20,7 @@ Rectangle {
    delegate: Button {
     id: nav
     required property string modelData
+    objectName: "nav"+modelData
     text: root.expanded ? modelData : modelData.slice(0,2)
     Accessible.name: modelData + " workspace"
     Accessible.checkable: true

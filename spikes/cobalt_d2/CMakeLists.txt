@@ -11,7 +11,7 @@ if(WIN32)
 endif()
 set_source_files_properties(Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_qml_module(cobalt_d2 URI CobaltD2 VERSION 1.0 QML_FILES
- Main.qml Theme.qml RimButton.qml RimField.qml RimStatus.qml RimMetric.qml RimVehicleCard.qml RimSidebar.qml RimPanel.qml RimNotice.qml RimInspector.qml RimSelect.qml RimDialog.qml RimRegisterHeader.qml RimRegisterRow.qml)
+ Main.qml Theme.qml RimButton.qml RimField.qml RimStatus.qml RimMetric.qml RimVehicleCard.qml RimSidebar.qml RimPanel.qml RimNotice.qml RimInspector.qml RimSelect.qml RimDialog.qml RimRegisterHeader.qml RimRegisterRow.qml RimRentalRegister.qml RimOverview.qml)
 get_filename_component(REPO "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
 # Approved catalogue resources, checked against pinned source on launch.
 file(STRINGS "${REPO}/docs/design/VEHICLE_IMAGE_COVERAGE.tsv" COVERAGE_ROWS)
@@ -31,7 +31,7 @@ if(NOT REFERENCE_COUNT EQUAL 70)
  message(FATAL_ERROR "Expected 70 distinct references")
 endif()
 qt_add_resources(cobalt_d2 "d2_photos" PREFIX "/reference" BASE "${REPO}" FILES ${REFERENCE_FILES}
- "${REPO}/portfolio/vehicles.txt" "${CMAKE_CURRENT_SOURCE_DIR}/catalogue.json")
+ "${REPO}/portfolio/vehicles.txt" "${REPO}/demo/rentals.txt" "${CMAKE_CURRENT_SOURCE_DIR}/catalogue.json")
 set(ICON_FILES)
 foreach(ICON layout-grid car-front clipboard-list plus database)
  list(APPEND ICON_FILES "${REPO}/spikes/qtquick_p2/assets/r2_icons/inverse/${ICON}.svg")

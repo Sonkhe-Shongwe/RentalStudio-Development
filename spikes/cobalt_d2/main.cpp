@@ -12,6 +12,8 @@
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonArray>
+#include <QDate>
+#include <QVariantMap>
 #include <QJSValue>
 #include <QCryptographicHash>
 #include <QSet>
@@ -68,7 +70,29 @@ int main(int argc, char **argv) {
  }
  if(ids.size()!=131||pinned.size()!=131||assets.size()!=70||available!=130)return fail(35);
  qInfo()<<"D2_CATALOGUE_VERIFIED"<<ids.size()<<assets.size()<<available;
+ // Read the original fictional rental fixture, using an explicit display allowlist.
+ QFile rentals(":/reference/demo/rentals.txt");
+ if(!rentals.open(QIODevice::ReadOnly))return fail(72);
+ QVariantList contracts;QSet<QString> rentalIds;
+ const QDate comparisonDate(2026,11,13);
+ for(const auto &line:QString::fromUtf8(rentals.readAll()).split('\n',Qt::SkipEmptyParts)){
+  const auto f=line.trimmed().split('|');
+  if(f.size()!=13||f[0]!="Rental"||rentalIds.contains(f[1])||!ids.contains(f[4]))return fail(73);
+  const auto start=QDate::fromString(f[5],Qt::ISODate),due=QDate::fromString(f[6],Qt::ISODate);
+  bool daysOk=false,rateOk=false,totalOk=false;
+  const auto days=f[8].toInt(&daysOk); const auto rate=f[9].toDouble(&rateOk),total=f[10].toDouble(&totalOk);
+  if(!start.isValid()||!due.isValid()||!daysOk||!rateOk||!totalOk||days<1||rate<=0||qRound64(rate*days*100)!=qRound64(total*100))return fail(74);
+  const QString status=f[12]=="1"?"Archived":f[11]=="1"?"Returned":"Active";
+  QString name;for(const auto &r:rows){const auto v=r.toMap();if(v.value("vid").toString()==f[4]){name=v.value("name").toString();break;}}
+  const auto overdue=status=="Active"&&due<comparisonDate;
+  const auto dueState=status!="Active"?"NotApplicable":overdue?"Overdue":due==comparisonDate?"DueToday":"NotDue";
+  contracts.append(QVariantMap{{"rentalId",f[1]},{"vehicleId",f[4]},{"model",name},{"start",f[5]},{"due",f[6]},{"returned",f[7]},{"days",days},{"rate",rate},{"total",total},{"status",status},{"dueState",QString::fromLatin1(dueState)},{"daysOverdue",overdue?comparisonDate.daysTo(due)*-1:0}});
+  rentalIds.insert(f[1]);
+ }
+ if(contracts.size()!=2||!rentalIds.contains("R001")||!rentalIds.contains("R002"))return fail(75);
+ qInfo()<<"D2_RENTAL_FIXTURE_VERIFIED"<<contracts.size();
  QQmlApplicationEngine engine;
+ engine.rootContext()->setContextProperty("contractRows",contracts);
  engine.rootContext()->setContextProperty("catalogueRows", rows);
  engine.rootContext()->setContextProperty("motionPolicy",&motion);
  engine.loadFromModule("CobaltD2","Main");
@@ -221,6 +245,31 @@ int main(int argc, char **argv) {
  window->setProperty("workspace","Vehicles");
  QTest::qWait(250);
  if(!capture("fleet"))return fail(24);
+ // Actual sidebar keyboard activation and read-only operational specimens.
+ if(!click(item("navOverview"))||!check(window->property("workspace").toString()=="Overview","overview navigation"))return fail(76);
+ if(!capture("overview"))return fail(77);
+ if(!click(item("navRentals")))return fail(78);
+ auto *ledger=item("rentalRegister");
+ if(!check(ledger&&ledger->property("visibleCount").toInt()==2,"rental fixture visible"))return fail(79);
+ if(!click(item("contractR001"))||!check(ledger->property("selectedId").toString()=="R001","active contract selection"))return fail(80);
+ if(!capture("rentals-active"))return fail(81);
+ if(!click(item("returnReview"))||!check(modal->property("visible").toBool()&&modal->property("message").toString().contains("No record changed"),"return review no write"))return fail(82);
+ if(!capture("return-review"))return fail(83);
+ QTest::keyClick(window,Qt::Key_Escape);QTest::qWait(120);
+ if(!check(item("returnReview")->hasActiveFocus(),"return focus"))return fail(84);
+ ledger->setProperty("statusFilter","History");QTest::qWait(120);
+ if(!check(ledger->property("visibleCount").toInt()==1&&ledger->property("selectedId").toString().isEmpty(),"history excludes active and clears hidden selection"))return fail(85);
+ if(!click(item("contractR002"))||!check(ledger->property("selectedId").toString()=="R002"&&!item("returnReview")->isEnabled(),"returned guard"))return fail(86);
+ if(!capture("rentals-history"))return fail(87);
+ auto *rentalSearch=item("rentalSearch");if(!rentalSearch)return fail(88);
+ rentalSearch->setProperty("text","Toyota");QTest::qWait(120);
+ if(!check(ledger->property("visibleCount").toInt()==0&&ledger->property("selectedId").toString().isEmpty(),"ID-only search excludes model text"))return fail(89);
+ rentalSearch->setProperty("text","C001");QTest::qWait(120);
+ if(!check(ledger->property("visibleCount").toInt()==1,"vehicle ID search"))return fail(90);
+ if(!click(item("contractR002"))||!click(item("archiveReview"))||!check(modal->property("message").toString().contains("No record changed"),"archive review no write"))return fail(91);
+ QTest::keyClick(window,Qt::Key_Escape);QTest::qWait(120);
+ if(!check(!item("deleteReview")->isEnabled(),"delete requires archive"))return fail(92);
+ qInfo()<<"D2_STAGE overview and rental register passed";
  qInfo().noquote()<<"D2_NATIVE_PASS"<<tag<<"catalogue, pagination, sidebar reversal, gallery/table selection, search/filter/sort/empty, reference focus, eligibility, duration, quote, failed write and receipt rehearsal";
  return 0;
 }

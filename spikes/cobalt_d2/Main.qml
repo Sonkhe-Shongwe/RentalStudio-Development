@@ -78,7 +78,7 @@ ApplicationWindow {
     ColumnLayout {
      width: scroll.availableWidth; spacing: Theme.s3
      RowLayout {
-      visible: win.workspace==="Overview" || win.workspace==="Vehicles"
+      visible: win.workspace==="Vehicles" && win.width>1060
       Layout.fillWidth: true; spacing: Theme.s2
       RimMetric { Layout.fillWidth: true; Layout.minimumWidth: 0; label: "Total vehicles"; value: String(win.cars.length); detail: "Pinned catalogue" }
       RimMetric { Layout.fillWidth: true; Layout.minimumWidth: 0; label: "Available"; value: String(win.cars.filter(c=>c.state==="Available").length); detail: "Fictional baseline" }
@@ -136,7 +136,7 @@ ApplicationWindow {
          required property var modelData
          visible: !win.tableMode
          objectName: "card"+modelData.vid
-         Layout.fillWidth: true; Layout.minimumWidth: 0; Layout.preferredHeight: win.width<=1060 ? 185 : 210
+         Layout.fillWidth: true; Layout.minimumWidth: 0; Layout.maximumWidth: 360; Layout.preferredHeight: win.width<=1060 ? 185 : 210
          vehicleId: modelData.vid; modelName: modelData.name; rate: win.money(modelData.rate); availability: modelData.state; photo: modelData.photo
          selected: win.selectedId===modelData.vid
          onClicked: win.selectVehicle(modelData.vid)
@@ -164,12 +164,15 @@ ApplicationWindow {
        onReferenceRequested: { detail.returnFocus=inspector.referenceControl; detail.message=win.currentCar.creator+" · "+win.currentCar.licence+"\n"+win.currentCar.source+"\n"+win.currentCar.licenceUrl+"\n"+win.currentCar.modification+"\nModel reference, not an individual fictional unit."; detail.open() }
       }
      }
+     RimOverview { visible: win.workspace==="Overview"; Layout.fillWidth: true; cars: win.cars; contracts: contractRows; onReviewRentals: { win.navigate("Rentals"); rentalRegister.statusFilter="Active"; rentalRegister.query=""; rentalRegister.selectedId="R001" } }
+     RimRentalRegister { id: rentalRegister; objectName: "rentalRegister"; visible: win.workspace==="Rentals"; Layout.fillWidth: true; contracts: contractRows; onReview: (message,control)=>{ detail.returnFocus=control; detail.message=message; detail.open() } }
      RimPanel {
       visible: win.workspace==="Booking"; Layout.fillWidth: true; implicitHeight: bookingContent.implicitHeight+32
       ColumnLayout {
        id: bookingContent; anchors.fill: parent; anchors.margins: Theme.s4; spacing: Theme.s3
        Label { id: stageHeading; objectName: "bookingStageHeading"; activeFocusOnTab: false; text: win.bookingStage===0 ? "Booking details" : "Review the quote"; color: Theme.ink; font.pixelSize: Theme.headingSize; font.weight: Font.DemiBold }
        Label { text: win.currentCar ? win.currentCar.name+" · "+win.money(win.currentCar.rate)+" / day" : "Select an available vehicle in Vehicles."; color: Theme.muted; wrapMode: Text.Wrap; Layout.fillWidth: true }
+       RimField { objectName: "fictionalCustomer"; label: "Fictional customer (specimen)"; text: "Demo Customer"; enabled: win.bookingStage===0; Layout.fillWidth: true }
        RimField { id: days; objectName: "durationField"; label: "Duration (days)"; text: "3"; errorText: /^[0-9]+$/.test(text) && Number(text)>=1 && Number(text)<=365 ? "" : "Enter a whole number from 1 to 365 days."; enabled: win.bookingStage===0; Layout.fillWidth: true }
        RimNotice { Layout.fillWidth: true; message: days.invalid ? "Correct the duration before reviewing." : "Illustrative quote · "+win.money(Number(days.text)*(win.currentCar ? win.currentCar.rate : 0)); error: days.invalid }
        RowLayout {
@@ -179,9 +182,9 @@ ApplicationWindow {
        }
       }
      }
-     RimNotice { visible: win.workspace!=="Vehicles" && win.workspace!=="Booking"; Layout.fillWidth: true; message: "Component laboratory only. Existing operational controllers and persisted records are not connected." }
+     RimNotice { visible: win.workspace==="SQLite Lab"; Layout.fillWidth: true; message: "Component laboratory only. Existing operational controllers and persisted records are not connected." }
      RimPanel {
-      Layout.fillWidth: true; implicitHeight: specimens.implicitHeight+32
+      visible: win.workspace==="SQLite Lab"; Layout.fillWidth: true; implicitHeight: specimens.implicitHeight+32
       ColumnLayout {
        id: specimens; anchors.fill: parent; anchors.margins: Theme.s4; spacing: Theme.s2
        Label { text: "Component states"; font.pixelSize: Theme.headingSize; color: Theme.ink; font.weight: Font.DemiBold }

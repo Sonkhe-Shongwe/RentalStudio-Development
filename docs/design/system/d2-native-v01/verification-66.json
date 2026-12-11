@@ -1,0 +1,669 @@
+{
+  "source": "110f1af3f3b7c39dfac62b60c0cb0ba7482631a2",
+  "run": 48866553462,
+  "platforms": [
+    {
+      "os": "Linux",
+      "job": 150271325964,
+      "artifact": 16565655925,
+      "zipSha256": "4e3f5f048ae381fa0915fbf426e88a6a803877a037ab0116ca51147e8c87f22a",
+      "crc": "pass",
+      "manifestFingerprint": "8e09236df66fa7ae",
+      "testsPassed": 6,
+      "viewports": [
+        [
+          "1500x860-normal",
+          "1500",
+          "860"
+        ],
+        [
+          "1500x860-reduced",
+          "1500",
+          "860"
+        ],
+        [
+          "1280x720-normal",
+          "1280",
+          "720"
+        ],
+        [
+          "1280x720-reduced",
+          "1280",
+          "720"
+        ],
+        [
+          "1024x660-normal",
+          "1024",
+          "660"
+        ],
+        [
+          "1024x660-reduced",
+          "1024",
+          "660"
+        ]
+      ],
+      "captures": [
+        {
+          "file": "booking-1024x660-normal.png",
+          "sha256": "1f9ff48537e704f2581551c848caad9707076782573793bd8ab7d60e95975951"
+        },
+        {
+          "file": "booking-1024x660-reduced.png",
+          "sha256": "a2ab78a31504dc070879c006431e2fee7b19b8f0d67104d279d44e14bddfe089"
+        },
+        {
+          "file": "booking-1280x720-normal.png",
+          "sha256": "a4c913773ee94e24df9bcfcc41d459549376a3e0e64162b10f12443755fac8a2"
+        },
+        {
+          "file": "booking-1280x720-reduced.png",
+          "sha256": "e25c3a8d1b2c17db7e28c0acf31e476fafd049c5d021cbb7c672038e37f423b1"
+        },
+        {
+          "file": "booking-1500x860-normal.png",
+          "sha256": "9b814eb46bab27410a0ce7b2debbb8653af8177b3466c2a77b0d4092bb299b41"
+        },
+        {
+          "file": "booking-1500x860-reduced.png",
+          "sha256": "0a7514a403fb0e03669ec716023aab918add93bee1bbed60bec73b7a5a4c9a26"
+        },
+        {
+          "file": "collapsed-1024x660-normal.png",
+          "sha256": "e956ffc0dbed913b28b1b7dc7983139a931145b9adb844e1769f028b408802e9"
+        },
+        {
+          "file": "collapsed-1024x660-reduced.png",
+          "sha256": "49d5d870d9c7c6a32a301345a7c45e1719930ee503532c646069f23d997283d1"
+        },
+        {
+          "file": "collapsed-1280x720-normal.png",
+          "sha256": "b8ebfa8c520943110d9968105486f1f6ee4fb51e64ab58ac8f5e593a83003da1"
+        },
+        {
+          "file": "collapsed-1280x720-reduced.png",
+          "sha256": "41c4e1dea215a0561c6e570944dd33f8361ce8cef62dea679b2950b11cc15cd6"
+        },
+        {
+          "file": "collapsed-1500x860-normal.png",
+          "sha256": "a63af6e8e92ed4e0be933f875f7930d9ba42967b1e01e018f46d8cdddc28396f"
+        },
+        {
+          "file": "collapsed-1500x860-reduced.png",
+          "sha256": "5f2fa19e651954d228ea3bbd877181638e0dc53fc0103ca2baaada1851372e58"
+        },
+        {
+          "file": "empty-1024x660-normal.png",
+          "sha256": "5d92140f983961b5fbf55c4356f57013531932d2ef8aa51c1a81bd54f25e7a24"
+        },
+        {
+          "file": "empty-1024x660-reduced.png",
+          "sha256": "14dcacb06272a67f0fb8fd7a72ae03c389311558cbe4154d332b91b6450995b5"
+        },
+        {
+          "file": "empty-1280x720-normal.png",
+          "sha256": "8e48887d1efd97e31ad2ea8f2c254fa846d6f8ca9d659c00160b00e691a87e39"
+        },
+        {
+          "file": "empty-1280x720-reduced.png",
+          "sha256": "92b4118243ec7eee9455957f18588541b730595e819b8928e6095005d9cff9b5"
+        },
+        {
+          "file": "empty-1500x860-normal.png",
+          "sha256": "1efbdaf8ccbdbf251c21b6ffff59c4381bf62c16aa719c41c86347ab8c786273"
+        },
+        {
+          "file": "empty-1500x860-reduced.png",
+          "sha256": "e3945b5444d6e053c10b8a61806dffc089b5429396b4e3a0478ed0f1545a2754"
+        },
+        {
+          "file": "failed-write-1024x660-normal.png",
+          "sha256": "e6f07ac4600a072d387f2be4165f5627d694f4fb8dcec3f92e39db6dcf28ddec"
+        },
+        {
+          "file": "failed-write-1024x660-reduced.png",
+          "sha256": "de2cc579be0a49748100960e95c00cf1fe1b3b4b2dda13319f1e1410a55d7afb"
+        },
+        {
+          "file": "failed-write-1280x720-normal.png",
+          "sha256": "7d0575a121a6b4014153df2c77201a6952afc9e46ac284c66c54065a1a18049a"
+        },
+        {
+          "file": "failed-write-1280x720-reduced.png",
+          "sha256": "cb7d48fed5fb06ce8ebbec8e71ef987a9e15d9d28c9edc57031518b077f1afc5"
+        },
+        {
+          "file": "failed-write-1500x860-normal.png",
+          "sha256": "fac0c6fcdb2129542a107f5475161a6abcfb2f7998d8e9002be898f4700a0c3b"
+        },
+        {
+          "file": "failed-write-1500x860-reduced.png",
+          "sha256": "afd5d2d6ac2f0023072ea8cbc650d74c8b8a15426bb55881a05a4f33cc14ed71"
+        },
+        {
+          "file": "fleet-1024x660-normal.png",
+          "sha256": "1623e0875430e6b6e2197efd8dbef355a1d3171b603152d6fbdb1de71b6fda93"
+        },
+        {
+          "file": "fleet-1024x660-reduced.png",
+          "sha256": "eec137867a0a6e1f2d865e4cd02be06f870fe2fc4b1e0bc629ca8fde9f9e05da"
+        },
+        {
+          "file": "fleet-1280x720-normal.png",
+          "sha256": "34fec458407448b1c7b7584a5005d64b5af629ba16a50fa7bbf6a154b87aed63"
+        },
+        {
+          "file": "fleet-1280x720-reduced.png",
+          "sha256": "197de7a70ad2cf1528354cb61625896c83d5ba932fc752671668bdcf0184d7f7"
+        },
+        {
+          "file": "fleet-1500x860-normal.png",
+          "sha256": "72484640839f671584175617e2d45b2406f9395e54721c14ee9a03ba07ff89cb"
+        },
+        {
+          "file": "fleet-1500x860-reduced.png",
+          "sha256": "fc237d3df0811fb590b4859e724495e16e2c953482c409aa4f6b06a9d8bed863"
+        },
+        {
+          "file": "invalid-1024x660-normal.png",
+          "sha256": "723f4381606efa61857bc51db1795d8db4e1c02f51f3a0a60ae438308d5906ea"
+        },
+        {
+          "file": "invalid-1024x660-reduced.png",
+          "sha256": "a9bd2bd52baa9f1c6752ece73cb1bd18aacd7197807a7dc2a5b16bf97c453177"
+        },
+        {
+          "file": "invalid-1280x720-normal.png",
+          "sha256": "7ae8f901d939cc89297802c080c8059d6b063d7af75328c86b2dd6a1eeb01998"
+        },
+        {
+          "file": "invalid-1280x720-reduced.png",
+          "sha256": "304033415d7f765e6dd17ee16878220ed5d2baf42ade40d6a025520834fc92d0"
+        },
+        {
+          "file": "invalid-1500x860-normal.png",
+          "sha256": "6e020f5eb2010200190859d68e257419b443e1b96f162bf31c75ab4868d967c0"
+        },
+        {
+          "file": "invalid-1500x860-reduced.png",
+          "sha256": "e74bcc241c5d3d421b8919dfda0c225795f0ce3ca88a6920fb784bc1cb4732a8"
+        },
+        {
+          "file": "quote-1024x660-normal.png",
+          "sha256": "52905b44bc0394fb4a64940b8a90050491499bbd7a630b9b2dfb0e2da364e6a0"
+        },
+        {
+          "file": "quote-1024x660-reduced.png",
+          "sha256": "99a639c4be245174b01997e4d4abc611b30d15854d4e2b811625f49537463533"
+        },
+        {
+          "file": "quote-1280x720-normal.png",
+          "sha256": "7950075fe0ac022650244aa7c7d2ce8bb75b38405c44020ec092575594fcdf9c"
+        },
+        {
+          "file": "quote-1280x720-reduced.png",
+          "sha256": "ceeab049b5257f782af6f8751e761d469c8efbaec5ee0542405745e686bcca38"
+        },
+        {
+          "file": "quote-1500x860-normal.png",
+          "sha256": "ca8c2fcad592547ce48914f952500883a62b5cca866bfd0f837cd29818a522cc"
+        },
+        {
+          "file": "quote-1500x860-reduced.png",
+          "sha256": "0cf280ba8ba1d8ae6cf83b6128a1922045b72bff961a6fd93ef8d01bbc705909"
+        },
+        {
+          "file": "receipt-1024x660-normal.png",
+          "sha256": "5948b4665cbdcc671ec8a9e9c143596b18c8850c02a72082a86e6b6a210f4b9c"
+        },
+        {
+          "file": "receipt-1024x660-reduced.png",
+          "sha256": "5c37f40b9fd4408d71dc8d7ec51d94cbab6d3815d44eeb7056e65b3ebd3659fa"
+        },
+        {
+          "file": "receipt-1280x720-normal.png",
+          "sha256": "7e2ac44134a7dab3f509aead94455075ed7ddae9e36def46c80648685cd595d5"
+        },
+        {
+          "file": "receipt-1280x720-reduced.png",
+          "sha256": "415511c11d1686926bfe6c7a17d7465f2ebc224e91e2806169ed8f251d8fab16"
+        },
+        {
+          "file": "receipt-1500x860-normal.png",
+          "sha256": "0ba824e4384f845aa103a78f82a90d28cfdb1d056d3fc31fa0001bfabafcc58e"
+        },
+        {
+          "file": "receipt-1500x860-reduced.png",
+          "sha256": "2f255444ad3d741c0d935c04f1e7fdc36cd835bb62c112df7a1555faccdc2933"
+        },
+        {
+          "file": "reference-1024x660-normal.png",
+          "sha256": "243e0a3e4f6fddee3ba7ac7e291dae0da18b3ab46a6a11dcaa3ff248d60f405e"
+        },
+        {
+          "file": "reference-1024x660-reduced.png",
+          "sha256": "b6b09a637d04d3d40a2b094120e6293bf00a9f9377c8cd37d225a74daad0d3b7"
+        },
+        {
+          "file": "reference-1280x720-normal.png",
+          "sha256": "8fa03dd086260ea84a67c9e0b992d115b0b4ca1a398bf87d71f3b8bdcbe308d3"
+        },
+        {
+          "file": "reference-1280x720-reduced.png",
+          "sha256": "5c695963345ac6011e7d64902f236f0b666b6d46fab93410abb1c5f328b6acbd"
+        },
+        {
+          "file": "reference-1500x860-normal.png",
+          "sha256": "bb90336acc0a16ccb7594f0328f7dcaad342e929bd412fb210779564cc69cff8"
+        },
+        {
+          "file": "reference-1500x860-reduced.png",
+          "sha256": "0ee8ab87391f877615347db12d96b951030639608e82ace4984ed7c2adbd0592"
+        },
+        {
+          "file": "search-motorcycle-1024x660-normal.png",
+          "sha256": "59d1a6fe7f3a2ebf6602a1c7cefda46bd7e00f2912796abddf541f86ccec00ad"
+        },
+        {
+          "file": "search-motorcycle-1024x660-reduced.png",
+          "sha256": "7a5558b13011f00006efe86d5ca486370adc87ea025f0aad13531416a59b9030"
+        },
+        {
+          "file": "search-motorcycle-1280x720-normal.png",
+          "sha256": "ce09518080367788400dd9332ed9a56afcd28471ec13601eb5a055705910b99d"
+        },
+        {
+          "file": "search-motorcycle-1280x720-reduced.png",
+          "sha256": "caf2f40c82cd82b098d33394802f2e9003b625dd131a9e4ac4b554005f704117"
+        },
+        {
+          "file": "search-motorcycle-1500x860-normal.png",
+          "sha256": "709fd4d80f5b097a576c7f2b0138a2e512c79363869a6ac84fa54f88b0586860"
+        },
+        {
+          "file": "search-motorcycle-1500x860-reduced.png",
+          "sha256": "e057a630f5faaca14fcad630bde0fbb90baef1df77eb33bb0d7f0e8fe8f3f2c8"
+        },
+        {
+          "file": "startup-1024x660-normal.png",
+          "sha256": "1623e0875430e6b6e2197efd8dbef355a1d3171b603152d6fbdb1de71b6fda93"
+        },
+        {
+          "file": "startup-1024x660-reduced.png",
+          "sha256": "eec137867a0a6e1f2d865e4cd02be06f870fe2fc4b1e0bc629ca8fde9f9e05da"
+        },
+        {
+          "file": "startup-1280x720-normal.png",
+          "sha256": "34fec458407448b1c7b7584a5005d64b5af629ba16a50fa7bbf6a154b87aed63"
+        },
+        {
+          "file": "startup-1280x720-reduced.png",
+          "sha256": "197de7a70ad2cf1528354cb61625896c83d5ba932fc752671668bdcf0184d7f7"
+        },
+        {
+          "file": "startup-1500x860-normal.png",
+          "sha256": "72484640839f671584175617e2d45b2406f9395e54721c14ee9a03ba07ff89cb"
+        },
+        {
+          "file": "startup-1500x860-reduced.png",
+          "sha256": "fc237d3df0811fb590b4859e724495e16e2c953482c409aa4f6b06a9d8bed863"
+        },
+        {
+          "file": "table-1024x660-normal.png",
+          "sha256": "2ca0bcd8a01f369dda31a2d2757b771840a601856cc68090cbae148f7c41fdfc"
+        },
+        {
+          "file": "table-1024x660-reduced.png",
+          "sha256": "568b715dc11cfb210b8e6c7ac5c189474fdae01c616aeadde03df00328da96b7"
+        },
+        {
+          "file": "table-1280x720-normal.png",
+          "sha256": "852507d567d04b7926a4a2f610a6744e3a87ce6123c4aed41fa9e56349379392"
+        },
+        {
+          "file": "table-1280x720-reduced.png",
+          "sha256": "12f139a9051e0ccb83e27d3da17e9a632cdb5bab27b7f4736c9e406bceeee08a"
+        },
+        {
+          "file": "table-1500x860-normal.png",
+          "sha256": "60c16fa69e2b36a3756d55ea31a19e6d63ee02a0be7f49a56794d3bf2f3f3bdf"
+        },
+        {
+          "file": "table-1500x860-reduced.png",
+          "sha256": "87b729d84b3a4f262f0ed83b0eeb3c804ce64eedc32c28e99e712b1cd3b82024"
+        }
+      ]
+    },
+    {
+      "os": "Windows",
+      "job": 150271326644,
+      "artifact": 16566335210,
+      "zipSha256": "1767cbe6d6676860fc4875687a7ad2ea17a134e73a30cb905adb1d20efa853af",
+      "crc": "pass",
+      "manifestFingerprint": "798400b896a7bb01",
+      "testsPassed": 6,
+      "viewports": [
+        [
+          "1500x860-normal",
+          "1028",
+          "749"
+        ],
+        [
+          "1500x860-reduced",
+          "1028",
+          "749"
+        ],
+        [
+          "1280x720-normal",
+          "1028",
+          "720"
+        ],
+        [
+          "1280x720-reduced",
+          "1028",
+          "720"
+        ],
+        [
+          "1024x660-normal",
+          "1024",
+          "660"
+        ],
+        [
+          "1024x660-reduced",
+          "1024",
+          "660"
+        ]
+      ],
+      "captures": [
+        {
+          "file": "booking-1024x660-normal.png",
+          "sha256": "a41050930fd0e5f40b0982ff0cd46d0735e6f199b2af6997027d2f7f0484437b"
+        },
+        {
+          "file": "booking-1024x660-reduced.png",
+          "sha256": "3c1ef0aa9c08e507f7a25bef27b1224ab23eafcdff27a6b76e050294d64f0467"
+        },
+        {
+          "file": "booking-1280x720-normal.png",
+          "sha256": "be45a3e4f84521dfaad6a54c3bb2ad408c61c8a313570a70831ed81d7e8a4652"
+        },
+        {
+          "file": "booking-1280x720-reduced.png",
+          "sha256": "d9a91718b296eea01e264213474377700bf3d1466754a42c392b98f3cd11b5a0"
+        },
+        {
+          "file": "booking-1500x860-normal.png",
+          "sha256": "ac64a6950e340e571384bd69b9d74eb9a91e504584113a1812e4b2b8ba62511b"
+        },
+        {
+          "file": "booking-1500x860-reduced.png",
+          "sha256": "abf0f98ffed5a8f9afc878ac984e3c1e751af4677220b659addb5b02d0499852"
+        },
+        {
+          "file": "collapsed-1024x660-normal.png",
+          "sha256": "65ef7dd44e06918f05ab2ae53466fce9c79167cb0150fc758f76e476d3bd3b80"
+        },
+        {
+          "file": "collapsed-1024x660-reduced.png",
+          "sha256": "432b2d1991e6d17008210d9d231eb5e5339b683aec41f6934ab7adbaf3cce24d"
+        },
+        {
+          "file": "collapsed-1280x720-normal.png",
+          "sha256": "44f24cf67bcbddf013889730188545606e29b2dde4184d83fae02c8a02998d0b"
+        },
+        {
+          "file": "collapsed-1280x720-reduced.png",
+          "sha256": "9b82a56741eefe19d2c3fece09880d35fb9670425db9262b9f3eec45dc57517e"
+        },
+        {
+          "file": "collapsed-1500x860-normal.png",
+          "sha256": "cdd5841f616dcb844636fd96f2d5ab9bb962900e37afbc383fac02b5e15787fa"
+        },
+        {
+          "file": "collapsed-1500x860-reduced.png",
+          "sha256": "0acf237f9798173bf16d44f746bec38e9a30bc9e196ee4a819c6cbc1e793ac24"
+        },
+        {
+          "file": "empty-1024x660-normal.png",
+          "sha256": "6860229208bd559b084444dad8250ae1888c14b32306bdb7b745976f97ead2ed"
+        },
+        {
+          "file": "empty-1024x660-reduced.png",
+          "sha256": "c38d8a644d889d3b303bab5fea3c2d1b20a11c68fd841d08075ed1737a5b05da"
+        },
+        {
+          "file": "empty-1280x720-normal.png",
+          "sha256": "fde51b9f71a6a948fa11a84d13b8d22e292fe32029e13c8e4d021c294db5c1ab"
+        },
+        {
+          "file": "empty-1280x720-reduced.png",
+          "sha256": "7add362934535fe00390d4226bc7bc25a12288d8108d593616aa633b65fd3418"
+        },
+        {
+          "file": "empty-1500x860-normal.png",
+          "sha256": "58688bb6f2434646b1ff2aeea1d38e4a6ed26b06ed1fed21e91c3ba39ef583f1"
+        },
+        {
+          "file": "empty-1500x860-reduced.png",
+          "sha256": "3c320d272f20ecaeb4f23f2b314e60e4b1f82e59201952d8cc605f0ea226c654"
+        },
+        {
+          "file": "failed-write-1024x660-normal.png",
+          "sha256": "efa37e60fe4ebd81a12b375d8d0649fe88a512922aecab3a69d6597f45840210"
+        },
+        {
+          "file": "failed-write-1024x660-reduced.png",
+          "sha256": "ac04465edcfdfb8992d6fa214d4b90b70980c44e45bb0c2d29d63759589a83ed"
+        },
+        {
+          "file": "failed-write-1280x720-normal.png",
+          "sha256": "68f0aa1ed7ae03ad0b1d1992a14a2403cd3649a16747654f0da40b0a95698d69"
+        },
+        {
+          "file": "failed-write-1280x720-reduced.png",
+          "sha256": "2eddc1a957b82e723c600af2e61bcfddb446206bb6e8dce2ffba6f8df22487db"
+        },
+        {
+          "file": "failed-write-1500x860-normal.png",
+          "sha256": "f007ce93d15d43df3026cb742c25daf2177522789db504d8442f04d7778f2f7a"
+        },
+        {
+          "file": "failed-write-1500x860-reduced.png",
+          "sha256": "863a35342a7198dfb72ae6ba280986eb8b96e0896bef01d72a4d5b66058e9928"
+        },
+        {
+          "file": "fleet-1024x660-normal.png",
+          "sha256": "cac92a3f9a5880dea9e72881b87a9b77032d1a2eebd96b6b7f50708db541c6e4"
+        },
+        {
+          "file": "fleet-1024x660-reduced.png",
+          "sha256": "0121f510cb31ba97d7d41993a236f76ec00184f21b26b367daa5d9966315bad6"
+        },
+        {
+          "file": "fleet-1280x720-normal.png",
+          "sha256": "fced170694dd489b2a5967fe901dce01f88b5152b4f51e61b8b58a63f79779f7"
+        },
+        {
+          "file": "fleet-1280x720-reduced.png",
+          "sha256": "c9a5c6e876cdf3b5cbc12376a533725e69c46e270858f7737d6bdaafcd081486"
+        },
+        {
+          "file": "fleet-1500x860-normal.png",
+          "sha256": "9ded3c066671699ae80b240d646c7bf0807f8fb63b28305ad1e32bbe8ee2c110"
+        },
+        {
+          "file": "fleet-1500x860-reduced.png",
+          "sha256": "264205af06a4ae5ab108fec87affc3716bbe358cf1963ce868d4377542daab0a"
+        },
+        {
+          "file": "invalid-1024x660-normal.png",
+          "sha256": "3da4be2d6a2d94650ed8a0a6794a6bdad348b80efb8ac7bdddc42d3dcd493b7a"
+        },
+        {
+          "file": "invalid-1024x660-reduced.png",
+          "sha256": "386d575c3c4bca7129a1c506dcb4912cd868524be4bb54b09d79a8c81fa07c7a"
+        },
+        {
+          "file": "invalid-1280x720-normal.png",
+          "sha256": "b19ce4f3958600e3c6ca14d17b3a9ae1bf7e9e9d3c7263cfa55fb5d309b4e097"
+        },
+        {
+          "file": "invalid-1280x720-reduced.png",
+          "sha256": "0bb98ace07d85054bd87bc7e88dc2d1f15b43a3a3374faa135cae3200011ebd9"
+        },
+        {
+          "file": "invalid-1500x860-normal.png",
+          "sha256": "475e97258ad4cb5d6a5b1e7316a40615a1d30d89c27ca59117e31b4b75181ad4"
+        },
+        {
+          "file": "invalid-1500x860-reduced.png",
+          "sha256": "a324aefd2b97e56220f9e95b30488e0d6c5cdc1467a7372ecb2bb9aed8217feb"
+        },
+        {
+          "file": "quote-1024x660-normal.png",
+          "sha256": "416e376463f056b96565284283a34e177f9f5a66e9f3d740dd6d48c14fd4132f"
+        },
+        {
+          "file": "quote-1024x660-reduced.png",
+          "sha256": "32d2ee38c3f2d4c237f9b70cbfbbaafdf98a924a9beb65418877abdf73835079"
+        },
+        {
+          "file": "quote-1280x720-normal.png",
+          "sha256": "a7a17d39428ff3c969fea8b41e893660583824015f2d424229ccd725c4dff887"
+        },
+        {
+          "file": "quote-1280x720-reduced.png",
+          "sha256": "47ce2d7f4117936e6af710187fb1e8c2ecf9fe0bf0303c4438579cb5c650c2d9"
+        },
+        {
+          "file": "quote-1500x860-normal.png",
+          "sha256": "bdd29faca02c977657e8bac01f06d2bcc575f0127717733565f9b7b0c1f6ad66"
+        },
+        {
+          "file": "quote-1500x860-reduced.png",
+          "sha256": "f2af4923b9251182cd0b9cc729899f5bdc39dc04da0a8f5e49ac537df815f55e"
+        },
+        {
+          "file": "receipt-1024x660-normal.png",
+          "sha256": "e7a3cf8987c0f2b8ecfccdec4754492309fbda964cd96e867f7d4e2f891abf3b"
+        },
+        {
+          "file": "receipt-1024x660-reduced.png",
+          "sha256": "0818629923d20f3b1455715400771eba7958354d05a9bffe1957567a76d36234"
+        },
+        {
+          "file": "receipt-1280x720-normal.png",
+          "sha256": "ca7f5253b02f8214c6db94127e38b4c7412192734732f2294d30e92ef2b4b63e"
+        },
+        {
+          "file": "receipt-1280x720-reduced.png",
+          "sha256": "f21b73f78db6d9ba3bb6fd1788721de7eda0f52c9f21e6308e653f24a57d6d1b"
+        },
+        {
+          "file": "receipt-1500x860-normal.png",
+          "sha256": "f5cb7c235629e26d37e70b2297b666cc10ab2abbb191eee552b77a2467f56f48"
+        },
+        {
+          "file": "receipt-1500x860-reduced.png",
+          "sha256": "81c0667c0cf82e729a9ebaa2ae389d8fc0e2cf003bcf470866e701482e952733"
+        },
+        {
+          "file": "reference-1024x660-normal.png",
+          "sha256": "bd730804f97767b14e82d65a2ca56ddf31444bcfe5e2bf8c82cc045c8b976765"
+        },
+        {
+          "file": "reference-1024x660-reduced.png",
+          "sha256": "6ee54dfad4fa69b2169af98995a491f1aadf6ed081fd6b82a69bf5a8d3fa28fc"
+        },
+        {
+          "file": "reference-1280x720-normal.png",
+          "sha256": "9e4001e42797ba1c8b9e5839e3e38dc4152d2652f8b76e66965660481db905b6"
+        },
+        {
+          "file": "reference-1280x720-reduced.png",
+          "sha256": "5397d19f19cf57d24f1268d1e615e761e3a55a74f893d9427dc9f678a347a733"
+        },
+        {
+          "file": "reference-1500x860-normal.png",
+          "sha256": "0f576c9a7e2b6468d1356c08fe55eea29093c388b5f4b8d22ff08670fe575c91"
+        },
+        {
+          "file": "reference-1500x860-reduced.png",
+          "sha256": "fa8ad62c4414bdf1ab05775062324c313e2d7a86d021cfcc9cf2f6fd4bab531e"
+        },
+        {
+          "file": "search-motorcycle-1024x660-normal.png",
+          "sha256": "122d3cd346b603b57caa2f356d5d8e215e48d45083981446f54b1fe58b66f6c7"
+        },
+        {
+          "file": "search-motorcycle-1024x660-reduced.png",
+          "sha256": "b1ea5821ea8240b73ecc2c79d94520709cd627e6b41b38cfcc92bb1107767144"
+        },
+        {
+          "file": "search-motorcycle-1280x720-normal.png",
+          "sha256": "bdb9c0ccb16ee8b538f30c46681aa34655a87deecbcf262d13c70a1a6b6abd48"
+        },
+        {
+          "file": "search-motorcycle-1280x720-reduced.png",
+          "sha256": "33cdbda487207c374888f85105b80a0296583172ef82255e99f5dcb12958ee6f"
+        },
+        {
+          "file": "search-motorcycle-1500x860-normal.png",
+          "sha256": "827cba3f28d055aa35d2b3128556f505801abb18aecc12a87d8e105b7b98fe2c"
+        },
+        {
+          "file": "search-motorcycle-1500x860-reduced.png",
+          "sha256": "5f17060f526c952a5ab74c368fa886267031111b8f1fc6e976bbfe96326dcce9"
+        },
+        {
+          "file": "startup-1024x660-normal.png",
+          "sha256": "cac92a3f9a5880dea9e72881b87a9b77032d1a2eebd96b6b7f50708db541c6e4"
+        },
+        {
+          "file": "startup-1024x660-reduced.png",
+          "sha256": "0121f510cb31ba97d7d41993a236f76ec00184f21b26b367daa5d9966315bad6"
+        },
+        {
+          "file": "startup-1280x720-normal.png",
+          "sha256": "fced170694dd489b2a5967fe901dce01f88b5152b4f51e61b8b58a63f79779f7"
+        },
+        {
+          "file": "startup-1280x720-reduced.png",
+          "sha256": "c9a5c6e876cdf3b5cbc12376a533725e69c46e270858f7737d6bdaafcd081486"
+        },
+        {
+          "file": "startup-1500x860-normal.png",
+          "sha256": "9ded3c066671699ae80b240d646c7bf0807f8fb63b28305ad1e32bbe8ee2c110"
+        },
+        {
+          "file": "startup-1500x860-reduced.png",
+          "sha256": "264205af06a4ae5ab108fec87affc3716bbe358cf1963ce868d4377542daab0a"
+        },
+        {
+          "file": "table-1024x660-normal.png",
+          "sha256": "6de9b4d4c791ae8f3779c2dd1c5e59e94c51e30be8c9aa82880b16e547957ce3"
+        },
+        {
+          "file": "table-1024x660-reduced.png",
+          "sha256": "6d6ca33eafff344ea7a6a4d922400d80c496bed75c9440b38d7ed37d6768ebb5"
+        },
+        {
+          "file": "table-1280x720-normal.png",
+          "sha256": "9e17e67ddf79461228f9ee494ccaf8a191cbcdd4830dd422225e70d2874a8c91"
+        },
+        {
+          "file": "table-1280x720-reduced.png",
+          "sha256": "6008913fab40ace7c5ccca834ace1e0c5467f986d15eaf72019a2b066b0bc5ba"
+        },
+        {
+          "file": "table-1500x860-normal.png",
+          "sha256": "ce1d76ac9dca2441ca6fc5e1ecd75122b963c847522b412e1d9d43e243d70f6f"
+        },
+        {
+          "file": "table-1500x860-reduced.png",
+          "sha256": "1ef99eb182d412c68f2d9e7ac90e4c2a022674e808570fd01f337b94431904e3"
+        }
+      ]
+    }
+  ],
+  "review": "Linux 21 selected normal-motion captures visually inspected; compact vertical density and single-result card stretching noted; Windows hashes verified, large display clamped. Both archives CRC/digests verified; 144 PNG hashes compared by sorted manifest fingerprint. No full pixel/accessibility proof."
+}

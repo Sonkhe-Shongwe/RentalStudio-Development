@@ -12,11 +12,11 @@ Qt 6.8.3: `cmake -S spikes/cobalt_d2 -B build-d2 -DCMAKE_BUILD_TYPE=Release`; `c
 
 Source 26a5bf59c52032c515fe005484a9c096120b9574: native run [48856842348](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/actions/runs/48856842348) passed all six tests per OS. Baseline run 48856842467 passed 150/150 per OS. [Actual logs, artifact digests and dimensions](verification-64.json). 48 captures per OS; Linux exact target sizes, Windows clamped 1500x860 to 1028x749 and 1280x720 to 1028x720. Normal-motion sheets reviewed; no final native visual certification. First rendered startup/collapse evidence [checkpoint 63](native-render-63.json); previous failures [61](correction-61.json), [62](correction-62.json), browser [60](browser-verification-60.json).
 
-## Current source increment (checkpoint 65)
+## Current source increment (checkpoint 66)
 
-Checkpoint 65: native D2 laboratory expanded with case-insensitive ID/model search, category and availability filters, ascending/descending rate sorting, canonical selection and pagination over filtered rows, explicit no-result inspector and disabled actions, aligned reusable register header/row components, fictional failed-write and not-issued receipt dialogues. Added native checks and captures for motorcycle search, empty state, filtering/sorting, focus restoration and no-write outcomes; actual viewport dimensions logged. Exact prior checkpoint 63 native and baseline passes remain historical baseline; new code not compiled or executed locally, automatic CI pending. No production controller or fixture changes, no points or owner approval.
+Checkpoint 66: checkpoint 65 native CI 48866553462 passed 6/6 per OS, 144 PNG hashes matched actual downloaded ZIP manifests; Linux 21 selected normal-motion captures reviewed, Windows larger requests still clamped. Added read-only native Overview and Rental register backed by exact demo/rentals.txt fixture, pinned 13 Nov 2026, active booked value (not revenue), overdue attention, ID-only filters/history, clear hidden selection, contract inspector, return/archive no-write rehearsals and disabled delete; new test cases and captures. Removed compact fleet KPI row, moved generic component specimens to Lab, added fictional customer field. New native runtime pending; prior baseline regression 48866553508 not yet complete at recovery cutoff. No production source/fixture change, no acceptance delta.
 
-[Component and state contract](component-contract-65.md). Previous 12/12 native pass is the tested baseline; do not infer that the new source has passed.
+[Verification of checkpoint 65](verification-66.json) · [Current component contract](component-contract-66.md). Current native overview/rental source awaits CI; the expanded fleet source passed on both platforms.
 
 ## Remaining D2 closure
 
