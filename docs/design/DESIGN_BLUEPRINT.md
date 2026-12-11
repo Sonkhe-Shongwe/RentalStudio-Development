@@ -18,3 +18,6 @@ Atelier was recommended in discussion, not approved. Explore at least three cohe
 - Validate wide/compact window sizes 1500x860 and 1280x720 plus scaling, keyboard, contrast, long strings, full fleet scrolling and error paths. Compare approved reference against actual Qt captures. User approves visual direction and final quality.
 
 Existing reusable primitives: DesignTokens.qml, PrecisionPrimaryButton.qml, WorkspaceNavButton.qml, MotionPolicy, Lucide assets. Preserve source-level tests and existing reduced-motion policy; avoid a rewrite without evidence.
+
+## Baseline reconciliation input
+[VISUAL_BASELINE_AUDIT.md](VISUAL_BASELINE_AUDIT.md) records the eight reviewed screenshots, current motion values, token coverage and local asset provenance. VD-01 through VD-08 inform D0/D1, not a preselected visual direction or approved product change.

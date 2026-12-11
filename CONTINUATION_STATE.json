@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "R0-architecture-05",
+  "checkpoint": "R0-visual-06",
   "status": "ready_for_R0_reconciliation",
-  "last_verified_parent": "ddff49c1293e50f1ae11985a215062e29dbeec48",
+  "last_verified_parent": "c95700d5dc3a253fd27c84f93a2507b343010cb7",
   "next_task": {
-    "id": "R0-04",
-    "action": "Audit actual wide and compact screenshots, Qt Quick interaction/motion/accessibility components, image/font/icon provenance and coverage; record design weaknesses, preserve existing verified behavior, identify unknown runtime measurements.",
+    "id": "R0-05",
+    "action": "Consolidate verified baseline, full capability and risk inventories, visual audit, acceptance obligations and remaining unknowns; reconcile progress, documentation and approval boundaries; close R0 only on verified evidence.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -27,8 +27,8 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "capability and architecture/technical debt maps accepted; 12 open findings; no fixes credited",
-    "aesthetic": "baseline_screens_reviewed; target_unapproved",
-    "fluidity": "unmeasured",
+    "aesthetic": "8 baseline screenshots audited; 8 open visual findings; target direction unapproved",
+    "fluidity": "motion policy and durations mapped; native performance unmeasured",
     "verification": "destination baseline CI passed; logs verified",
     "release": "not_accepted"
   },
@@ -54,7 +54,8 @@
     "docs/engineering/DEVELOPMENT_PROGRESS.json",
     "docs/engineering/CAPABILITY_REGISTER.md",
     "docs/engineering/TECHNICAL_DEBT_REGISTER.md",
-    "docs/qa/BASELINE_TEST_INVENTORY.md"
+    "docs/qa/BASELINE_TEST_INVENTORY.md",
+    "docs/design/VISUAL_BASELINE_AUDIT.md"
   ],
   "blockers": [],
   "updated": "2026-12-11",
@@ -76,20 +77,20 @@
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
-    "earned_points": 8,
+    "earned_points": 9,
     "total_points": 100,
-    "overall_percent": 8,
+    "overall_percent": 9,
     "current_phase": "R0",
-    "phase_earned": 3,
+    "phase_earned": 4,
     "phase_total": 5,
-    "phase_percent": 60,
+    "phase_percent": 80,
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
     "overall_percentage_points": 1,
     "phase_percentage_points": 20,
     "accepted_checks": [
-      "R0-03"
+      "R0-04"
     ]
   }
 }

@@ -21,3 +21,6 @@ See [CAPABILITY_REGISTER.md](CAPABILITY_REGISTER.md) for the source-verified ope
 
 ## R0-03 architecture and debt map
 See [TECHNICAL_DEBT_REGISTER.md](TECHNICAL_DEBT_REGISTER.md) and [baseline test inventory](../qa/BASELINE_TEST_INVENTORY.md). Twelve open findings; write/reopen cap mismatch and fractional-cent persistence mismatch are source-supported but not newly runtime reproduced. Existing baseline CTest suite unchanged.
+
+## R0-04 visual/asset audit
+See [visual baseline audit](../design/VISUAL_BASELINE_AUDIT.md): eight actual screenshots, current native motion and accessibility primitives, 29 credited photos, 60/131 records mapped, 28/70 model families mapped; eight open design findings. No external license or native performance acceptance.

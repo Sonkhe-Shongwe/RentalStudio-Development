@@ -4,9 +4,9 @@
   "as_of": "2026-12-11",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 8,
-  "overall_percent": 8,
-  "source_revision": "ddff49c1293e50f1ae11985a215062e29dbeec48",
+  "earned_points": 9,
+  "overall_percent": 9,
+  "source_revision": "c95700d5dc3a253fd27c84f93a2507b343010cb7",
   "phases": [
     {
       "id": "BOOT",
@@ -84,8 +84,8 @@
           "id": "R0-04",
           "weight": 1,
           "criterion": "Wide/compact visual, interaction and asset provenance audit completed",
-          "status": "pending",
-          "evidence": null
+          "status": "accepted",
+          "evidence": "docs/design/VISUAL_BASELINE_AUDIT.md at audit revision c95700d5dc3a253fd27c84f93a2507b343010cb7; eight actual wide/compact PNGs visually inspected, source motion/accessibility/tokens reviewed, 29 JPEG credit paths and 26 manifests reconciled, 60/131 mapped photo records (28/70 families), icon/font provenance mapped and eight visual findings recorded. No runtime profiling or external license clearance."
         },
         {
           "id": "R0-05",

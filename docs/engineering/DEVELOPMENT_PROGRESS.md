@@ -1,12 +1,12 @@
 # Development progress | plan v0.1 (provisional)
 
-**Overall accepted development: 8.0% (8/100 weighted points).** R0: 60% (3/5). This measures the proposed upgrade roadmap, not the original application's feature completeness. 53 points are allocated to design research, concepts, design system, redesigned workspaces and final refinement (D0+D1+D2+E1+E4). Weights are a proposed initial allocation, not final scope approval.
+**Overall accepted development: 9.0% (9/100 weighted points).** R0: 80% (4/5). This measures the proposed upgrade roadmap, not the original application's feature completeness. 53 points are allocated to design research, concepts, design system, redesigned workspaces and final refinement (D0+D1+D2+E1+E4). Weights are a proposed initial allocation, not final scope approval.
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
 | BOOT | Continuation infrastructure | 2 | 2 | 100.0% |
 | M0 | Source migration | 3 | 3 | 100.0% |
-| R0 | Comprehensive reconciliation | 5 | 3 | 60.0% |
+| R0 | Comprehensive reconciliation | 5 | 4 | 80.0% |
 | D0 | Identity and design research | 5 | 0 | 0.0% |
 | D1 | High-fidelity concepts | 10 | 0 | 0.0% |
 | D2 | Design system and motion | 10 | 0 | 0.0% |
@@ -16,7 +16,7 @@
 | E3 | Expanded operations (provisional) | 12 | 0 | 0.0% |
 | E4 | Visual refinement and performance | 10 | 0 | 0.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 8 | 8.0% |
+| Total | | 100 | 9 | 9.0% |
 
 ## Rules
 Overall = sum of weights of accepted checks / total weights × 100. Phase = accepted check weights / phase weight × 100. No credit for pending, blocked, partially implemented or unverified checks. Revoked acceptance reduces progress. A check is credited only after its full criterion and evidence are recorded. Test pass rate and source migration parity are separate from overall product development. Changes to weights/scope require owner approval, versioned before/after totals and preserved history. No arbitrary percentage estimates. Update JSON, readable report and continuation state together at each checkpoint; report delta, current phase, blockers, evidence and next action. Design/visual gates require actual approved references and appropriate owner signoff; no inferred acceptance from CI screenshots. Additional scope in E3 is provisional.
@@ -44,7 +44,7 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 | R0-01 | 1 | Destination native baseline CI and logs verified | accepted | Run 48740332013 at d5ea4073a0ed9483f918617b7055642f7c7a57ff, jobs 149830716930 and 149830717345; logs checked 2026-12-11: 150/150 CTests each, 8 PNG checks each, 8 relocated Windows checks and walkthrough capture passed. |
 | R0-02 | 1 | Complete feature, mode and reachable code inventory reconciled | accepted | Source-mode and feature register docs/engineering/CAPABILITY_REGISTER.md, audited at 57ceee26930f0513afe67680e786c0bfa6acb16e; 61 explicit Quick options, 2 targets, default/persistent/SQL Lab/font/capture/compact/test modes, legacy paths, source-to-capability and regression-family map. Native baseline CI previously verified. |
 | R0-03 | 1 | Architecture, persistence, business rules, defects and tests mapped | accepted | Architecture/contract and 12 technical debt findings with future regression obligations in docs/engineering/TECHNICAL_DEBT_REGISTER.md; exact 150-name identical Windows/Linux baseline test inventory docs/qa/BASELINE_TEST_INVENTORY.md; source audited at ddff49c1293e50f1ae11985a215062e29dbeec48, run 48740332013 logs reviewed. Static diagnosis, no new native tests. |
-| R0-04 | 1 | Wide/compact visual, interaction and asset provenance audit completed | pending | Pending |
+| R0-04 | 1 | Wide/compact visual, interaction and asset provenance audit completed | accepted | docs/design/VISUAL_BASELINE_AUDIT.md at audit revision c95700d5dc3a253fd27c84f93a2507b343010cb7; eight actual wide/compact PNGs visually inspected, source motion/accessibility/tokens reviewed, 29 JPEG credit paths and 26 manifests reconciled, 60/131 mapped photo records (28/70 families), icon/font provenance mapped and eight visual findings recorded. No runtime profiling or external license clearance. |
 | R0-05 | 1 | Reconciled baseline, limitations and acceptance inventory published | pending | Pending |
 
 ### D0 | Identity and design research
@@ -132,3 +132,5 @@ Run 48740332013 at d5ea4073a0ed9483f918617b7055642f7c7a57ff, jobs 149830716930 a
 Checkpoint R0-capabilities-04: +1 overall point, +20 R0 percentage points. [Capability register](CAPABILITY_REGISTER.md). Next R0-03.
 
 Checkpoint R0-architecture-05: +1 overall point, +20 R0 percentage points. Next R0-04. Findings are open, not fixed.
+
+Checkpoint R0-visual-06: +1 overall point, +20 R0 percentage points. Next R0-05. Visual findings open; no design implementation credited.

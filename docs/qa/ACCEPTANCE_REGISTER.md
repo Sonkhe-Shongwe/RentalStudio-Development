@@ -7,7 +7,7 @@
 | M0-02 | Original paths/modes/blob SHA parity | PASS: 208/208 upstream files, 11/11 bootstrap files, zero mismatches or unexpected entries |
 | QA-BASE | Historical upstream CI | Verified run 43417462156: Windows MSVC and Linux GCC 150/150 CTests each, 8 screenshots each, 8 relocated Windows checks |
 | QA-DEST | Destination native build and regression | PASS: Run 48740332013 at d5ea4073a0ed9483f918617b7055642f7c7a57ff, jobs 149830716930 and 149830717345; logs checked 2026-12-11: 150/150 CTests each, 8 PNG checks each, 8 relocated Windows checks and walkthrough capture passed. |
-| VIS-BASE | Baseline wide screenshots | Four upstream Windows screenshots reviewed; compact screen visual audit pending |
+| VIS-BASE | Baseline wide and compact screenshots | PASS audit: all eight committed Windows screenshots inspected, not aesthetic signoff |
 | VIS-TARGET | Approved design fidelity | NOT STARTED; no approved reference |
 | MOTION | Native response and frame timing | NOT MEASURED |
 | ACCESS | Final keyboard, scaling, contrast, reduced-motion | NOT RUN for new design |
@@ -24,3 +24,6 @@ PASS: Source-mode and feature register docs/engineering/CAPABILITY_REGISTER.md, 
 
 ## R0-03 architecture, rules and tests
 PASS (mapping only): Architecture/contract and 12 technical debt findings with future regression obligations in docs/engineering/TECHNICAL_DEBT_REGISTER.md; exact 150-name identical Windows/Linux baseline test inventory docs/qa/BASELINE_TEST_INVENTORY.md; source audited at ddff49c1293e50f1ae11985a215062e29dbeec48, run 48740332013 logs reviewed. Static diagnosis, no new native tests.
+
+## R0-04 visual, interaction and asset audit
+PASS (audit only): docs/design/VISUAL_BASELINE_AUDIT.md at audit revision c95700d5dc3a253fd27c84f93a2507b343010cb7; eight actual wide/compact PNGs visually inspected, source motion/accessibility/tokens reviewed, 29 JPEG credit paths and 26 manifests reconciled, 60/131 mapped photo records (28/70 families), icon/font provenance mapped and eight visual findings recorded. No runtime profiling or external license clearance.
