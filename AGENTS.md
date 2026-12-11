@@ -29,3 +29,6 @@ Checkpoint meaningful owner preferences, naming revisions, approved and unapprov
 
 ## Historical and external artifact recovery
 Label historical handoffs with their checkpoint and link current status to CONTINUATION_STATE.json. Retain superseded decisions and evidence rather than silently overwriting history. For editable designs, preserve reproducible source or exported editable artifacts and visual evidence in the repository when available; record exact digests, external file/node references, limitations and approval status. A workspace URL alone does not establish recoverability. Verify recovery against current HEAD, not a hard-coded historical progress value.
+
+## RAPID outcome-first execution (adopted)
+Follow [RAPID directive v1.0](docs/engineering/RAPID_DIRECTIVE.md) in all continuation work. Read only task-relevant context using the live state's active_context; the references inventory is for integrity, not an exhaustive reading requirement. Deliver actual authorised product outcomes, batch related work, use proportionate checks, and continue beyond routine preparation whenever feasible. All existing scope, R0, evidence, fictional-data, owner approval and release boundaries remain binding. The compact [master continuation prompt](docs/engineering/MASTER_CONTINUATION_PROMPT.md) is a reusable launcher, not the full policy.

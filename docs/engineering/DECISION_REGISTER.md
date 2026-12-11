@@ -18,3 +18,4 @@
 | DEC-014 | RENTinMOTION leading candidate; dynamic rental/vehicle wordplay, three motion stripes and adjacent car silhouette | Owner preference and variant request recorded; final name/logo approval and clearance pending |
 | DEC-015 | Preserve exact generated RENTinMOTION concept PNG as a durable design reference | Archive verified; not final logo approval |
 | DEC-016 | Repository-based recovery exercise passed on owner-returned diagnostic, corroborated against live state | Accepted within inspected scope; conversation isolation not independently certified; no progress change |
+| DEC-017 | Adopt compact outcome-first RAPID continuation and repository-owned execution policy | Owner directed; existing authority, scope and acceptance gates unchanged |

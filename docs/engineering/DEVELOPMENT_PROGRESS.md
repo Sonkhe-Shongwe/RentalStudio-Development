@@ -150,3 +150,5 @@ Checkpoint D1-brand-continuity-12: continuation health audit, leading brand and 
 Checkpoint D1-asset-archived-13: exact logo archived by owner, Git blob identity verified; no points awarded. Overall 15%, D1 0%. Fresh-chat recovery remains outstanding.
 
 Checkpoint D1-recovery-verified-14: owner-returned recovery diagnostic reconciled with live state; practical recovery passed, isolation limitation retained. No development points added; 15%, D1 0%. Next D1-01 editable workflow and concepts.
+
+Checkpoint D1-rapid-adopted-15: compact launcher and RAPID execution directive adopted; current-context routing added. No product credit, 15% overall, D1 0%. Next actual editable concept delivery.

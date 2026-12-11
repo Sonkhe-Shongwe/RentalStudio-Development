@@ -30,3 +30,6 @@ D0 research: [comparative study](../design/COMPARATIVE_DESIGN_RESEARCH.md). No c
 D0-02 [master design brief v0.1](../design/MASTER_DESIGN_BRIEF.md) ready for owner approval. No progress credit until approval.
 
 D0-02 approved at e6978a8f157e2b7e9bbb31a8b52875f3f482f967; D1-04 direction selection remains owner gate.
+
+## Execution approach
+Adopted [RAPID v1.0](RAPID_DIRECTIVE.md): batch authorised outcome delivery and proportionate verification, without skipping acceptance gates. Live state controls next task; older D0 statements above are historical. No change to weights or product scope.

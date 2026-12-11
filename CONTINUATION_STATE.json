@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-recovery-verified-14",
+  "checkpoint": "D1-rapid-adopted-15",
   "status": "ready_for_D1_concept_exploration",
-  "last_verified_parent": "a07cf5a6c2169abdb75966f2cb77e4dcfd552764",
+  "last_verified_parent": "bd83b32b901e598dd08ad4acf4c4c089c3d622d6",
   "next_task": {
     "id": "D1-01",
-    "action": "Establish a verified zero-additional-cost editable design workflow (Figma or documented alternative), then develop three distinct overview concepts using provisional RENTinMOTION identity and archived reference PNG; preserve recoverable editable artifacts and evidence. Final identity and visual direction remain owner gates.",
+    "action": "Deliver D1-01: establish a verified free editable design workflow and actually create, review and archive three substantially distinct high-fidelity overview concepts with common fictional content and provisional RENTinMOTION identity. Continue related authorised D1 tasks where feasible; final name and D1-04 direction selection remain owner gates.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -64,7 +64,9 @@
     "docs/design/BRAND_EXPLORATION.md",
     "docs/engineering/CONTINUATION_HEALTH_AUDIT.md",
     "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png",
-    "docs/engineering/RECOVERY_TEST_EVIDENCE.md"
+    "docs/engineering/RECOVERY_TEST_EVIDENCE.md",
+    "docs/engineering/RAPID_DIRECTIVE.md",
+    "docs/engineering/MASTER_CONTINUATION_PROMPT.md"
   ],
   "blockers": [],
   "updated": "2026-12-11",
@@ -148,5 +150,32 @@
   "governance_advisories": [
     "Audited main unprotected and audited HEAD unsigned; no configuration changes authorized or made.",
     "Weighted plan v0.1 remains provisional."
-  ]
+  ],
+  "execution_directive": {
+    "name": "RAPID",
+    "version": "1.0",
+    "status": "adopted",
+    "path": "docs/engineering/RAPID_DIRECTIVE.md",
+    "launcher": "docs/engineering/MASTER_CONTINUATION_PROMPT.md",
+    "authority": "Owner requested PilotODIN-style concise outcome-first continuation; existing project-specific gates retained."
+  },
+  "active_context": {
+    "entry": [
+      "AGENTS.md",
+      "docs/engineering/RAPID_DIRECTIVE.md",
+      "CONTINUATION_STATE.json"
+    ],
+    "current_task": [
+      "docs/design/MASTER_DESIGN_BRIEF.md",
+      "docs/design/BRAND_EXPLORATION.md",
+      "docs/design/VISUAL_BASELINE_AUDIT.md",
+      "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png"
+    ],
+    "acceptance": [
+      "docs/engineering/DEVELOPMENT_PROGRESS.json",
+      "docs/qa/ACCEPTANCE_REGISTER.md",
+      "docs/engineering/DECISION_REGISTER.md"
+    ],
+    "retrieval_rule": "Read current task requirements and relevant evidence only; references remain the full integrity inventory. Refresh this routing when active task changes."
+  }
 }
