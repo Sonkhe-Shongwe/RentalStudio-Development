@@ -1,0 +1,26 @@
+[
+  {
+    "make": "Toyota",
+    "model": "Quantum",
+    "file": "SouthAfricanMinibus.jpg",
+    "slug": "toyota_quantum_sesfikile"
+  },
+  {
+    "make": "Toyota",
+    "model": "Quantum",
+    "file": "Taxi in Transit, Urban Mobility Ritual.jpg",
+    "slug": "toyota_quantum_transit"
+  },
+  {
+    "make": "Toyota",
+    "model": "GR Yaris",
+    "file": "The frontview of Toyota GR YARIS RZ (4BA-GXPA16-AGFGZ).jpg",
+    "slug": "toyota_gr_yaris_front"
+  },
+  {
+    "make": "Toyota",
+    "model": "GR Yaris",
+    "file": "Red GR Yaris.jpg",
+    "slug": "toyota_gr_yaris_red"
+  }
+]

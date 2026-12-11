@@ -1,0 +1,47 @@
+name: Portfolio vehicle reference acquisition batch 08
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/vehicle-reference-batch08.yml'
+      - 'catalogue_acquisition/batch08/candidates.json'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 Pillow==11.3.0
+      - name: Stage four pinned alternatives without changing catalogue
+        env:
+          ACQUISITION_OUT: ${{ runner.temp }}/vehicle-references-batch08
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          base = Path('catalogue_acquisition/batch06/acquire.py')
+          work = Path(os.environ['RUNNER_TEMP']) / 'batch08-engine'
+          work.mkdir()
+          candidates = json.loads(Path('catalogue_acquisition/batch08/candidates.json').read_text())
+          assert len(candidates) == len({c['slug'] for c in candidates}) == 4
+          assert {(c['make'], c['model']) for c in candidates} == {('Toyota','Quantum'),('Toyota','GR Yaris')}
+          coverage = Path('docs/design/VEHICLE_IMAGE_COVERAGE.tsv').read_text().splitlines()
+          assert [r.split('\t')[4] for r in coverage if r.endswith('missing_model_reference')] == ['C120']
+          (work/'candidates.json').write_text(json.dumps(candidates,indent=2))
+          (work/'acquire.py').write_text(base.read_text().replace('catalogue_acquisition/batch06/images/','catalogue_acquisition/batch08/images/'))
+          PY
+          python "$RUNNER_TEMP/batch08-engine/acquire.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch08-vehicle-references
+          path: ${{ runner.temp }}/vehicle-references-batch08
+          retention-days: 2
+          if-no-files-found: warn

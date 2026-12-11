@@ -26,4 +26,8 @@ Historical documents are evidence, not current instructions. No need to re-read 
 
 ## Latest checkpoint 52
 - [v1.5 actual CI evidence](docs/design/concepts/d1-cobalt-photo-v15/evidence/verification-52.json): 51 model-reference checks and nine new captures; corrected v1.4 quality audit passed.
-- [Batch 07](catalogue_acquisition/batch07/README.md) and [v1.6 photo catalogue](docs/design/concepts/d1-cobalt-photo-v16/README.md): 24 reviewed references mapped, 130/131 records and 69/70 families; Toyota Quantum C120 remains missing. Browser CI pending. D1 gates and weighted progress unchanged.
+- [Batch 07](catalogue_acquisition/batch07/README.md) and [v1.6 photo catalogue](docs/design/concepts/d1-cobalt-photo-v16/README.md): 24 reviewed references mapped, 130/131 records and 69/70 families; Toyota Quantum C120 remains missing. Browser CI passed; see checkpoint 53. D1 gates and weighted progress unchanged.
+
+## Latest checkpoint 53
+Checkpoint 53: v1.6 browser CI run 48838359078/job 150171173682 succeeded; actual log records 72 reference interactions, all 131 IDs at three widths, nine capture hashes and HTML hash b730799bad8d7f3b67cbee7be9ebce6ec03aa667a62aab03d02a95de7b8f14ee. Artifact 16552164013 metadata only, not independently extracted/visually reviewed. Four Batch 08 candidates pinned for Toyota Quantum C120 and GR Yaris C102; direct local DNS blocked, existing read-only staging engine reused. Source mappings remain 130/131 records and 69/70 families until actual image review/integration; 28 historical references still require revalidation. No native change or accepted-point delta.
+[Actual v1.6 CI evidence](docs/design/concepts/d1-cobalt-photo-v16/evidence/verification-53.json) · [Batch 08](catalogue_acquisition/batch08/README.md)

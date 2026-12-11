@@ -1,0 +1,438 @@
+{
+  "source": "6160bc5f8a8f85b60d01f4fc5bf0f140c2c2a4f8",
+  "run": 48838359078,
+  "job": 150171173682,
+  "artifact": {
+    "id": 16552164013,
+    "sha256": "a28955073269e1421af74636b7b4ef2ecdc3d28bc34fdc9d39f0aa482816bb23",
+    "bytes": 107471773,
+    "verification": "metadata only; actual capture pixels not independently inspected"
+  },
+  "photo": {
+    "source": "6160bc5f8a8f85b60d01f4fc5bf0f140c2c2a4f8",
+    "scenarios": [
+      {
+        "name": "gallery",
+        "width": 1500,
+        "sha256": "96ac6033cbad68ba3f3b4c0dbd718817b79de2ffdb6c76e96571526d19813d80"
+      },
+      {
+        "name": "C027-reference",
+        "width": 1500,
+        "sha256": "c6e6da11231376ff94cf66f12f76b8e93dd0bb1e83e26186668138af86048cea"
+      },
+      {
+        "name": "C031-reference",
+        "width": 1500,
+        "sha256": "2da69ab245e054ed2891d0b24200668dcb81b20dd68c8111c1a3f35ad64f6374"
+      },
+      {
+        "name": "gallery",
+        "width": 1280,
+        "sha256": "cf1bcfda2f4e42ed3ac02e8820e7413df4b72ec4dbabee94ff43b008c6d2e3c0"
+      },
+      {
+        "name": "C027-reference",
+        "width": 1280,
+        "sha256": "65839f24583696dba80063e86982bda3cee8d9a7a89167f0b26d7d7becd62756"
+      },
+      {
+        "name": "C031-reference",
+        "width": 1280,
+        "sha256": "ed0831d9539327c86faeaf5a03de25f5230e6f1f46934406dc4754e6ff79168d"
+      },
+      {
+        "name": "gallery",
+        "width": 1024,
+        "sha256": "b1736f00e11429e8265b1a64ffd8f542db66dbfe75a8c5c139159143e1277b81"
+      },
+      {
+        "name": "C027-reference",
+        "width": 1024,
+        "sha256": "83a73d98fad8c2753af4bece355d82a6e68b448365fbae7c066a8cf781153f20"
+      },
+      {
+        "name": "C031-reference",
+        "width": 1024,
+        "sha256": "2f35b1cd90041564357b7d40fe01a0ddb1faef84412a9e7aacc54419d247bebe"
+      }
+    ],
+    "checks": [
+      {
+        "width": 1500,
+        "id": "C094",
+        "model": "Audi RS6 Avant"
+      },
+      {
+        "width": 1500,
+        "id": "C093",
+        "model": "BMW M4"
+      },
+      {
+        "width": 1500,
+        "id": "C109",
+        "model": "BMW X5"
+      },
+      {
+        "width": 1500,
+        "id": "C114",
+        "model": "BYD Atto 3"
+      },
+      {
+        "width": 1500,
+        "id": "C104",
+        "model": "Honda Civic Type R"
+      },
+      {
+        "width": 1500,
+        "id": "C027",
+        "model": "Hyundai Grand i10"
+      },
+      {
+        "width": 1500,
+        "id": "C121",
+        "model": "Hyundai Tucson"
+      },
+      {
+        "width": 1500,
+        "id": "C105",
+        "model": "Land Rover Range Rover Sport"
+      },
+      {
+        "width": 1500,
+        "id": "C108",
+        "model": "Lexus RX"
+      },
+      {
+        "width": 1500,
+        "id": "C099",
+        "model": "Mercedes-AMG A 45"
+      },
+      {
+        "width": 1500,
+        "id": "C092",
+        "model": "Mercedes-Benz G-Class"
+      },
+      {
+        "width": 1500,
+        "id": "C110",
+        "model": "Mercedes-Benz GLC"
+      },
+      {
+        "width": 1500,
+        "id": "C115",
+        "model": "MINI Cooper"
+      },
+      {
+        "width": 1500,
+        "id": "C119",
+        "model": "Mitsubishi Triton"
+      },
+      {
+        "width": 1500,
+        "id": "C098",
+        "model": "Nissan GT-R"
+      },
+      {
+        "width": 1500,
+        "id": "C118",
+        "model": "Nissan Qashqai"
+      },
+      {
+        "width": 1500,
+        "id": "C117",
+        "model": "Opel Corsa"
+      },
+      {
+        "width": 1500,
+        "id": "C095",
+        "model": "Porsche 911"
+      },
+      {
+        "width": 1500,
+        "id": "C116",
+        "model": "Renault Kwid"
+      },
+      {
+        "width": 1500,
+        "id": "C113",
+        "model": "Tesla Model 3"
+      },
+      {
+        "width": 1500,
+        "id": "C097",
+        "model": "Toyota GR Supra"
+      },
+      {
+        "width": 1500,
+        "id": "C102",
+        "model": "Toyota GR Yaris"
+      },
+      {
+        "width": 1500,
+        "id": "C103",
+        "model": "Volkswagen Golf R"
+      },
+      {
+        "width": 1500,
+        "id": "C031",
+        "model": "Volkswagen T-Cross"
+      },
+      {
+        "width": 1280,
+        "id": "C094",
+        "model": "Audi RS6 Avant"
+      },
+      {
+        "width": 1280,
+        "id": "C093",
+        "model": "BMW M4"
+      },
+      {
+        "width": 1280,
+        "id": "C109",
+        "model": "BMW X5"
+      },
+      {
+        "width": 1280,
+        "id": "C114",
+        "model": "BYD Atto 3"
+      },
+      {
+        "width": 1280,
+        "id": "C104",
+        "model": "Honda Civic Type R"
+      },
+      {
+        "width": 1280,
+        "id": "C027",
+        "model": "Hyundai Grand i10"
+      },
+      {
+        "width": 1280,
+        "id": "C121",
+        "model": "Hyundai Tucson"
+      },
+      {
+        "width": 1280,
+        "id": "C105",
+        "model": "Land Rover Range Rover Sport"
+      },
+      {
+        "width": 1280,
+        "id": "C108",
+        "model": "Lexus RX"
+      },
+      {
+        "width": 1280,
+        "id": "C099",
+        "model": "Mercedes-AMG A 45"
+      },
+      {
+        "width": 1280,
+        "id": "C092",
+        "model": "Mercedes-Benz G-Class"
+      },
+      {
+        "width": 1280,
+        "id": "C110",
+        "model": "Mercedes-Benz GLC"
+      },
+      {
+        "width": 1280,
+        "id": "C115",
+        "model": "MINI Cooper"
+      },
+      {
+        "width": 1280,
+        "id": "C119",
+        "model": "Mitsubishi Triton"
+      },
+      {
+        "width": 1280,
+        "id": "C098",
+        "model": "Nissan GT-R"
+      },
+      {
+        "width": 1280,
+        "id": "C118",
+        "model": "Nissan Qashqai"
+      },
+      {
+        "width": 1280,
+        "id": "C117",
+        "model": "Opel Corsa"
+      },
+      {
+        "width": 1280,
+        "id": "C095",
+        "model": "Porsche 911"
+      },
+      {
+        "width": 1280,
+        "id": "C116",
+        "model": "Renault Kwid"
+      },
+      {
+        "width": 1280,
+        "id": "C113",
+        "model": "Tesla Model 3"
+      },
+      {
+        "width": 1280,
+        "id": "C097",
+        "model": "Toyota GR Supra"
+      },
+      {
+        "width": 1280,
+        "id": "C102",
+        "model": "Toyota GR Yaris"
+      },
+      {
+        "width": 1280,
+        "id": "C103",
+        "model": "Volkswagen Golf R"
+      },
+      {
+        "width": 1280,
+        "id": "C031",
+        "model": "Volkswagen T-Cross"
+      },
+      {
+        "width": 1024,
+        "id": "C094",
+        "model": "Audi RS6 Avant"
+      },
+      {
+        "width": 1024,
+        "id": "C093",
+        "model": "BMW M4"
+      },
+      {
+        "width": 1024,
+        "id": "C109",
+        "model": "BMW X5"
+      },
+      {
+        "width": 1024,
+        "id": "C114",
+        "model": "BYD Atto 3"
+      },
+      {
+        "width": 1024,
+        "id": "C104",
+        "model": "Honda Civic Type R"
+      },
+      {
+        "width": 1024,
+        "id": "C027",
+        "model": "Hyundai Grand i10"
+      },
+      {
+        "width": 1024,
+        "id": "C121",
+        "model": "Hyundai Tucson"
+      },
+      {
+        "width": 1024,
+        "id": "C105",
+        "model": "Land Rover Range Rover Sport"
+      },
+      {
+        "width": 1024,
+        "id": "C108",
+        "model": "Lexus RX"
+      },
+      {
+        "width": 1024,
+        "id": "C099",
+        "model": "Mercedes-AMG A 45"
+      },
+      {
+        "width": 1024,
+        "id": "C092",
+        "model": "Mercedes-Benz G-Class"
+      },
+      {
+        "width": 1024,
+        "id": "C110",
+        "model": "Mercedes-Benz GLC"
+      },
+      {
+        "width": 1024,
+        "id": "C115",
+        "model": "MINI Cooper"
+      },
+      {
+        "width": 1024,
+        "id": "C119",
+        "model": "Mitsubishi Triton"
+      },
+      {
+        "width": 1024,
+        "id": "C098",
+        "model": "Nissan GT-R"
+      },
+      {
+        "width": 1024,
+        "id": "C118",
+        "model": "Nissan Qashqai"
+      },
+      {
+        "width": 1024,
+        "id": "C117",
+        "model": "Opel Corsa"
+      },
+      {
+        "width": 1024,
+        "id": "C095",
+        "model": "Porsche 911"
+      },
+      {
+        "width": 1024,
+        "id": "C116",
+        "model": "Renault Kwid"
+      },
+      {
+        "width": 1024,
+        "id": "C113",
+        "model": "Tesla Model 3"
+      },
+      {
+        "width": 1024,
+        "id": "C097",
+        "model": "Toyota GR Supra"
+      },
+      {
+        "width": 1024,
+        "id": "C102",
+        "model": "Toyota GR Yaris"
+      },
+      {
+        "width": 1024,
+        "id": "C103",
+        "model": "Volkswagen Golf R"
+      },
+      {
+        "width": 1024,
+        "id": "C031",
+        "model": "Volkswagen T-Cross"
+      }
+    ],
+    "prototype_sha256": "b730799bad8d7f3b67cbee7be9ebce6ec03aa667a62aab03d02a95de7b8f14ee",
+    "browser": "158.0.8127.88"
+  },
+  "quality": {
+    "browser": "158.0.8127.88",
+    "html_sha256": "511df03a536ab2c32827d8701fe4bbea310dd92e9639ce6290000f176840062b",
+    "text_views": 48,
+    "text_ranges": 1216,
+    "clipped_ranges": 159,
+    "minimum_text": 5.664,
+    "focus_samples": 39,
+    "minimum_focus": 3.923,
+    "boundary_samples": 18,
+    "minimum_boundary": 3.45,
+    "all_art_sha256": "b3d7f08cba74c0424a477e43ea865aaa5d0c709841af4ae6f3089c9a270b7124"
+  }
+}
