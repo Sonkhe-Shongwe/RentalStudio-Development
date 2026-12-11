@@ -1,0 +1,155 @@
+{
+  "baseline": "87403d18ac71851f84a8140ed96f93105d884815",
+  "baseline_html_sha256": "d1f6d072a00309885f2c129472fd35487c7155fe7f272e704932490cf992893b",
+  "css_sha256": "7a1584b00df8be2dda4a63e37b64f1e345e1ef786d6902e79c314212eb81f72c",
+  "html_sha256": "226b532a069ba86918c9b181dce8348086deb15d9b41ea6afc232fdb30cf4b1f",
+  "browser": "144.0.7559.96",
+  "method": "Local Chromium set_content on exact v1.8 HTML plus CSS; HTTP blocked; no native run; equivalent reproducible test_system.py has automatic CI pending.",
+  "cases": [
+    {
+      "width": 1500,
+      "motion": "reduce",
+      "result": "pass",
+      "sidebar_duration": "0s"
+    },
+    {
+      "width": 1500,
+      "motion": "no-preference",
+      "result": "pass",
+      "sidebar_duration": "0.24s"
+    },
+    {
+      "width": 1280,
+      "motion": "reduce",
+      "result": "pass",
+      "sidebar_duration": "0s"
+    },
+    {
+      "width": 1280,
+      "motion": "no-preference",
+      "result": "pass",
+      "sidebar_duration": "0.24s"
+    },
+    {
+      "width": 1024,
+      "motion": "reduce",
+      "result": "pass",
+      "sidebar_duration": "0s"
+    },
+    {
+      "width": 1024,
+      "motion": "no-preference",
+      "result": "pass",
+      "sidebar_duration": "0.24s"
+    }
+  ],
+  "captures": [
+    {
+      "width": 1500,
+      "name": "overview",
+      "sha256": "4d2e0db353663f2aacc4238255eb2f4c8bda1ed4107846f02c2c5b20db4cfa30"
+    },
+    {
+      "width": 1500,
+      "name": "gallery",
+      "sha256": "572c75a447aad19af95bb13b60dc9c9120a328bef8b2e99494d582aa6bea09b5"
+    },
+    {
+      "width": 1500,
+      "name": "table",
+      "sha256": "6ec778f3f5e32d5f242056d544df39ff6f6203b4078b872ed6f8bb5d0f537ba2"
+    },
+    {
+      "width": 1500,
+      "name": "motorcycle",
+      "sha256": "347d665315fb6982622917dd17c0cf8f111f1d2786a645a524cf922e1e13505c"
+    },
+    {
+      "width": 1500,
+      "name": "rentals",
+      "sha256": "013f8633308b0059fdfce2b46f1c861d7c2d6056c92b5df1cbf1c8384d5f3e1d"
+    },
+    {
+      "width": 1500,
+      "name": "booking",
+      "sha256": "8532f61d9a532523903101fb96cd284f204e781e368f20bc4e8c6390ea73caac"
+    },
+    {
+      "width": 1500,
+      "name": "lab",
+      "sha256": "d1d0ec81650e13604b4646d9903db855d7c090da0f787a23ef692a4645165409"
+    },
+    {
+      "width": 1280,
+      "name": "overview",
+      "sha256": "5a17ab4cbf56b57cfc598cde197cee2ece0a22e4820a6fd8cccd7ebae0ace5ab"
+    },
+    {
+      "width": 1280,
+      "name": "gallery",
+      "sha256": "511be7f87de25164967469ff2fe69da4327c1413cb0fb1f229a9f8bf70d3dc07"
+    },
+    {
+      "width": 1280,
+      "name": "table",
+      "sha256": "084bd5e1c34ab1eaa405c62788f708d2589473b93cd64f7f92860b80ad44df5b"
+    },
+    {
+      "width": 1280,
+      "name": "motorcycle",
+      "sha256": "3cff5ea5ef9831bb688d2e3cf0568f64cabf2e04ec23ec0563f04d38e3c21c56"
+    },
+    {
+      "width": 1280,
+      "name": "rentals",
+      "sha256": "6aa19e23bbe1b701b9106fa5230d45c9f9edc3069733c65ea067987331a7747f"
+    },
+    {
+      "width": 1280,
+      "name": "booking",
+      "sha256": "b537c65359480efe1bdcd7bf582ef0ccfbefc17aee949a1a5b466ed83e994e78"
+    },
+    {
+      "width": 1280,
+      "name": "lab",
+      "sha256": "254af68d788e2e23204abcd0b7dc60e7f6e8e46f3c52be3733c64477dea822f6"
+    },
+    {
+      "width": 1024,
+      "name": "overview",
+      "sha256": "ed77835c1006f239f4a0fe2c080a44e535677bb3754ebd68d95899edd1f43443"
+    },
+    {
+      "width": 1024,
+      "name": "gallery",
+      "sha256": "6342b0019f4a52d8b20bda5a5c12ec21a21479dd92b9d5148dfd22c990b60fcc"
+    },
+    {
+      "width": 1024,
+      "name": "table",
+      "sha256": "41950e31bba382123acd95eaf430eede1aa00dbc07c1179e0e11f7c86ab2f89b"
+    },
+    {
+      "width": 1024,
+      "name": "motorcycle",
+      "sha256": "a882672a5b75866ea73749ee177dbd33163f4ab5b38cce5face15d7391776bce"
+    },
+    {
+      "width": 1024,
+      "name": "rentals",
+      "sha256": "cc96e22ce27ad3fcd57f2b584cd0c21fe978c0f0f2b1008a2ed749eb63845994"
+    },
+    {
+      "width": 1024,
+      "name": "booking",
+      "sha256": "3dfcb4f4f5b1f2c787e71504121d30c34fa45332734967dc19c7b0823a00994c"
+    },
+    {
+      "width": 1024,
+      "name": "lab",
+      "sha256": "3ed81498eb348f095c49fcf5d68346f3ac5dfd76cc307cc8bb1cdbc8ab0a38a9"
+    }
+  ],
+  "visual": "All 21 local renders reviewed in three contact sheets; exact pixel files not committed; source and hashes retained.",
+  "limits": "Targeted navigation/gallery/table/M001/reference/dialog and sidebar tests only; full D2 state and native timing not established."
+}

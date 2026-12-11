@@ -1,0 +1,39 @@
+name: D2 Cobalt design system focused verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/design/system/d2-cobalt-v01/**'
+      - '.github/workflows/d2-design-system.yml'
+permissions:
+  contents: read
+jobs:
+  design:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.55.0 Pillow==11.3.0
+      - name: Verify selected-direction D2 components and motion
+        env:
+          VISUAL_OUT: ${{ runner.temp }}/rentinmotion-d2
+        run: python docs/design/system/d2-cobalt-v01/test_system.py
+      - name: Preserve only focused D2 output
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/d2-review"
+          cp "$RUNNER_TEMP/rentinmotion-d2"/d2-*.png "$RUNNER_TEMP/d2-review/" || true
+          cp "$RUNNER_TEMP/rentinmotion-d2"/d2-report.json "$RUNNER_TEMP/d2-review/" || true
+          cp "$RUNNER_TEMP/rentinmotion-d2"/RENTinMOTION_Cobalt_D2_v01.html "$RUNNER_TEMP/d2-review/" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rentinmotion-d2-review
+          path: ${{ runner.temp }}/d2-review
+          retention-days: 1
+          if-no-files-found: warn

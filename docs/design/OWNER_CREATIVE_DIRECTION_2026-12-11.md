@@ -25,3 +25,9 @@ Owner considers v1.0 logo integration off and asks for subtle smooth background 
 
 ## Owner imagery clarification
 Every vehicle should have an image. See [coverage addendum](VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md) for exact wording, interpretation and acceptance target. No final design approval.
+
+## D1 direction approved
+2026-12-11 20:46 SAST; explicit owner direction selection at 87403d18ac71851f84a8140ed96f93105d884815: "I approve Cobalt Quiet Luxury v1.8 as the D1 design direction. Record D1-04 acceptance and proceed to D2 design system and motion refinement. Final brand and final product acceptance remain separate."
+
+## Checkpoint 58 | D1 accepted; D2 first implemented system
+Checkpoint 58: D1-04 explicitly accepted (+3 points), D1 10/10 complete, overall 25/100, D2 0/10. Selected Cobalt v1.8; brand/product gates separate. Delivered D2 v0.1 additive CSS token/component/motion layer and reproducible offline prototype; local Chromium 144.0.7559.96 six viewport/motion cases passed, 21 captures reviewed, catalogue 131/70 and source dialog preserved. Exact local CSS and HTML hashes archived. Focused automatic D2 CI pending; full component/keyboard/state verification, token approval, native feasibility and separate D2-04 acceptance pending. No native changes or extra costs.

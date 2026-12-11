@@ -5,8 +5,8 @@
 | M0 (accepted) | Import source/history | Upstream pinned commit reachable; original paths/modes/blob SHAs match; no unauthorized changes |
 | R0 (accepted) | Full reconciliation | Complete capability, code, risk, test and asset inventory; known/unknown recorded |
 | D0 (accepted) | Identity and design research | Owner-reviewed design brief and evaluation criteria |
-| D1 (in progress) | Three high-fidelity directions | Coherent core screens and interaction paths; explicit owner selection |
-| D2 | Design system and motion prototypes | Approved tokens/components, keyboard/reduced motion and native feasibility |
+| D1 (accepted) | Three high-fidelity directions | Coherent core screens and interaction paths; explicit owner selection |
+| D2 (in progress) | Design system and motion prototypes | Approved tokens/components, keyboard/reduced motion and native feasibility |
 | E0 | Engineering foundation | Gradual modularization, regression parity, measured performance baseline |
 | E1 | Redesigned core workspaces | Overview, fleet, rentals and booking approved against reference; regression suite |
 | E2 | Unified persistence | Reviewed migration, data integrity, exact money, IDs, recovery, no data loss |
@@ -23,11 +23,11 @@ M0, R0 and D0 are accepted. Design selection and feature scope remain owner deci
 | D1-01 | Accepted: three distinct concepts, 2 points |
 | D1-02 | Accepted engineering concept criterion at checkpoint 57 |
 | D1-03 | Accepted engineering concept criterion at checkpoint 57 |
-| D1-04 | Owner-only after prerequisites: explicit direction selection; final brand separate |
+| D1-04 | Accepted: explicit Cobalt v1.8 selection at checkpoint 58; brand separate |
 
-Current [Quiet Luxury v1.1](../design/concepts/d1-cobalt-experience-v11/README.md) is the provisional owner-led candidate. [Owner preferences](../design/OWNER_CREATIVE_DIRECTION_2026-12-11.md). v1.1 browser evidence verified, prior v1.0 preliminary rubric 69/100 below 80; no native redesign acceptance. Complete a bounded closure package, not more speculative palettes. [Approved brief](../design/MASTER_DESIGN_BRIEF.md) controls gates. D2 and all later phases remain pending.
+Historical [Quiet Luxury v1.1](../design/concepts/d1-cobalt-experience-v11/README.md) was the provisional owner-led candidate. [Owner preferences](../design/OWNER_CREATIVE_DIRECTION_2026-12-11.md). v1.1 browser evidence verified, prior v1.0 preliminary rubric 69/100 below 80; no native redesign acceptance. Complete a bounded closure package, not more speculative palettes. [Approved brief](../design/MASTER_DESIGN_BRIEF.md) controls gates. D2 is active; later phases remain pending.
 
-[Weighted register](DEVELOPMENT_PROGRESS.md) / [JSON](DEVELOPMENT_PROGRESS.json): 22/100, D1 7/10, provisional weights unchanged. [Technical debt](TECHNICAL_DEBT_REGISTER.md): 12 findings open. [RAPID](RAPID_DIRECTIVE.md) governs delivery. [Audit](PROJECT_INTEGRITY_AUDIT_2026-12-11.md) and [historical evidence](CHECKPOINT_HISTORY.md) retain exact prior milestone notes; live state is authoritative.
+[Weighted register](DEVELOPMENT_PROGRESS.md) / [JSON](DEVELOPMENT_PROGRESS.json): 25/100, D1 10/10, D2 0/10, provisional weights unchanged. [Technical debt](TECHNICAL_DEBT_REGISTER.md): 12 findings open. [RAPID](RAPID_DIRECTIVE.md) governs delivery. [Audit](PROJECT_INTEGRITY_AUDIT_2026-12-11.md) and [historical evidence](CHECKPOINT_HISTORY.md) retain exact prior milestone notes; live state is authoritative.
 
 
 ## Checkpoint 42 | D1 state closure source
@@ -83,3 +83,6 @@ Checkpoint 56: Batch09 run 48847126293/job 150202469451 returned 28/28 legacy cr
 
 ## Checkpoint 57 | D1 engineering closure
 Checkpoint 57: v1.8 run 48847464951/job 150203685917 passed. Artifact 16557407541 ZIP SHA256/CRC, 27/27 current capture hashes and exact HTML verified; all 27 captures inspected via three contact sheets. Local Chromium 144.0.7559.96 exact HTML: 18 workspace captures at three sizes reviewed, 70/70 attribution-dialog interactions passed. Actual native job logs Windows 150203685927 and Linux 150203686571 150/150 CTests each. Concept rubric 80/100, D1-02/03 engineering acceptance +5 points; overall 22/100, D1 7/10. D1-04 explicit owner choice pending; no final brand or native redesign. Mixed photo framing, compact density and hardware/accessibility proof remain later work.
+
+## Checkpoint 58 | D1 accepted; D2 first implemented system
+Checkpoint 58: D1-04 explicitly accepted (+3 points), D1 10/10 complete, overall 25/100, D2 0/10. Selected Cobalt v1.8; brand/product gates separate. Delivered D2 v0.1 additive CSS token/component/motion layer and reproducible offline prototype; local Chromium 144.0.7559.96 six viewport/motion cases passed, 21 captures reviewed, catalogue 131/70 and source dialog preserved. Exact local CSS and HTML hashes archived. Focused automatic D2 CI pending; full component/keyboard/state verification, token approval, native feasibility and separate D2-04 acceptance pending. No native changes or extra costs.

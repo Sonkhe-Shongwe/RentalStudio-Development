@@ -89,3 +89,9 @@ Owner clarified that this is not a commercial app and security should not domina
 
 ## Checkpoint 51 | Batch 06 photos integrated into source
 Run 48835593368/job 150161350182 success: 17 of 19 photographs downloaded; artifact 16551971530 independently CRC/SHA256 verified, 17 file hashes and Git blob IDs match, actual contact sheet visually reviewed. 42 newly mapped records; 102/131 records and 45/70 families, 29 records/25 families missing. All remaining motorcycle families acquired. Grand i10 and T-Cross need alternatives. v1.5 prototype source embeds files and credits with focused browser tests pending CI. Historical mappings and native code unchanged; no acceptance-point delta.
+
+## Owner direction decision
+2026-12-11 20:46 SAST; explicit owner direction selection at 87403d18ac71851f84a8140ed96f93105d884815: "I approve Cobalt Quiet Luxury v1.8 as the D1 design direction. Record D1-04 acceptance and proceed to D2 design system and motion refinement. Final brand and final product acceptance remain separate."
+
+## Checkpoint 58 | D1 accepted; D2 first implemented system
+Checkpoint 58: D1-04 explicitly accepted (+3 points), D1 10/10 complete, overall 25/100, D2 0/10. Selected Cobalt v1.8; brand/product gates separate. Delivered D2 v0.1 additive CSS token/component/motion layer and reproducible offline prototype; local Chromium 144.0.7559.96 six viewport/motion cases passed, 21 captures reviewed, catalogue 131/70 and source dialog preserved. Exact local CSS and HTML hashes archived. Focused automatic D2 CI pending; full component/keyboard/state verification, token approval, native feasibility and separate D2-04 acceptance pending. No native changes or extra costs.
