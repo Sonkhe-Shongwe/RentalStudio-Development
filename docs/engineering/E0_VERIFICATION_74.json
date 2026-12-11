@@ -1,0 +1,18 @@
+{
+  "source": "8bddd24feef3fac0e06d69e07709afcf90a18fa7",
+  "run": 48876223483,
+  "linux": {
+    "job": 150305542312,
+    "tests": 150,
+    "seconds": 203.03
+  },
+  "windows": {
+    "job": 150305542759,
+    "tests": 150,
+    "seconds": 236.97
+  },
+  "verification": "Both exact 150-name inventory checks and all tests passed; P6 integrated wide/compact passed; screenshot verification passed on both jobs; Windows 54-frame walkthrough and relocated app steps succeeded.",
+  "environment": "Qt 6.8.3; Linux GCC and Windows MSVC; hosted runners",
+  "command": "ctest --test-dir build/ci -C Release --output-on-failure",
+  "limitation": "No physical hardware performance or checkpoint 75 native execution claimed."
+}

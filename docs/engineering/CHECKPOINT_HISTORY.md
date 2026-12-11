@@ -174,3 +174,7 @@ Checkpoint 73: extracted launch option registration (61 declared options plus bu
 ## Checkpoint 74 | Process test orchestration extraction
 
 Checkpoint 74: recovered full native CI for checkpoints 72 and 73, 150/150 exact configured names and passing tests per OS per checkpoint (600 executions); both Windows walkthroughs and relocated checks passed. Extracted the complete P6 restart/integrated-process parent orchestration and child fixture validation into process_test_harness.cpp, preserving original branch bodies, markers, isolation, diagnostics and exit codes; optional result distinguishes completed or failed tests from continuing startup. New native regression pending. No E0 credit before criterion closure.
+
+## Checkpoint 75 | Native smoke dispatch separation
+
+Checkpoint 75: recovered checkpoint 74 exact 150-name inventory and 150/150 CTests per OS (run 48876223483), plus screenshot, Windows walkthrough and relocated checks. Extracted pre-QML P5/model self-tests and remaining native QML smoke dispatch into independently compiled modules; preserved original test bodies, order, Qt event-loop callback lifetimes, feature guard and fixture ownership. Ordinary default, persistent and SQL Lab launches retain main's event loop. Source extraction checked; checkpoint 75 native CI pending. No new accepted points.

@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 35,
   "overall_percent": 35,
-  "source_revision": "94248d97ccbad302ae2af0c009016c680cb5849d",
+  "source_revision": "8bddd24feef3fac0e06d69e07709afcf90a18fa7",
   "phases": [
     {
       "id": "BOOT",
@@ -193,7 +193,7 @@
           "weight": 3,
           "criterion": "Application and test orchestration modularized without regression",
           "status": "pending",
-          "evidence": "Checkpoints 72/73 modules verified by both native CI runs; checkpoint 74 independently compiled process harness source extraction, pending runtime. Remaining native smoke dispatch separation open. See E0_FOUNDATION.md and E0_VERIFICATION_73.json."
+          "evidence": "Checkpoint 74 native process harness verified; checkpoint 75 extracted pre-QML and native UI smoke dispatch. New native CI and criterion reconciliation pending. See E0_FOUNDATION.md and E0_VERIFICATION_74.json."
         },
         {
           "id": "E0-02",
@@ -214,7 +214,7 @@
           "weight": 2,
           "criterion": "Regression parity and maintainability acceptance verified",
           "status": "pending",
-          "evidence": "Checkpoint 72/73 exact 150-name configured inventory, 150/150 per OS per checkpoint, Windows relocated and walkthrough checks passed. Latest checkpoint 74 source changes awaiting native parity; maintainability acceptance pending."
+          "evidence": "Checkpoint 74 exact 150-name inventory and 150/150 per OS, screenshots, Windows 54-frame walkthrough and relocated checks passed. Checkpoint 75 native parity and maintainability acceptance pending."
         }
       ]
     },

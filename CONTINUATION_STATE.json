@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E0-process-harness-extraction-74",
-  "status": "E0_process_harness_source_CI_pending",
-  "last_verified_parent": "94248d97ccbad302ae2af0c009016c680cb5849d",
+  "checkpoint": "E0-native-smoke-extraction-75",
+  "status": "E0_native_smoke_source_CI_pending",
+  "last_verified_parent": "8bddd24feef3fac0e06d69e07709afcf90a18fa7",
   "next_task": {
     "id": "E0-01",
-    "action": "Recover checkpoint 74 CI, verify exact inventory, P6 wide/compact parent/child lifecycle tests, 150/150 per OS and relocated/visual checks; correct failures. Separate remaining native smoke dispatch from runtime and establish E0 reusable UI boundaries.",
+    "action": "Recover checkpoint 75 CI and verify exact inventory, all 150/150 per OS, screenshots, walkthrough and relocated Windows parity. Correct compiler/runtime failures if any; reconcile E0-01 modularization criterion and continue E0-02 reusable UI/domain boundaries.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -27,10 +27,10 @@
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
-    "engineering": "Checkpoint 74: recovered full native CI for checkpoints 72 and 73, 150/150 exact configured names and passing tests per OS per checkpoint (600 executions); both Windows walkthroughs and relocated checks passed. Extracted the complete P6 restart/integrated-process parent orchestration and child fixture validation into process_test_harness.cpp, preserving original branch bodies, markers, isolation, diagnostics and exit codes; optional result distinguishes completed or failed tests from continuing startup. New native regression pending. No E0 credit before criterion closure.",
+    "engineering": "Checkpoint 75: recovered checkpoint 74 exact 150-name inventory and 150/150 CTests per OS (run 48876223483), plus screenshot, Windows walkthrough and relocated checks. Extracted pre-QML P5/model self-tests and remaining native QML smoke dispatch into independently compiled modules; preserved original test bodies, order, Qt event-loop callback lifetimes, feature guard and fixture ownership. Ordinary default, persistent and SQL Lab launches retain main's event loop. Source extraction checked; checkpoint 75 native CI pending. No new accepted points.",
     "aesthetic": "D2 design and motion system explicitly approved; production E1 and final visual acceptance remain pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 74: recovered full native CI for checkpoints 72 and 73, 150/150 exact configured names and passing tests per OS per checkpoint (600 executions); both Windows walkthroughs and relocated checks passed. Extracted the complete P6 restart/integrated-process parent orchestration and child fixture validation into process_test_harness.cpp, preserving original branch bodies, markers, isolation, diagnostics and exit codes; optional result distinguishes completed or failed tests from continuing startup. New native regression pending. No E0 credit before criterion closure.",
+    "verification": "Checkpoint 75: recovered checkpoint 74 exact 150-name inventory and 150/150 CTests per OS (run 48876223483), plus screenshot, Windows walkthrough and relocated checks. Extracted pre-QML P5/model self-tests and remaining native QML smoke dispatch into independently compiled modules; preserved original test bodies, order, Qt event-loop callback lifetimes, feature guard and fixture ownership. Ordinary default, persistent and SQL Lab launches retain main's event loop. Source extraction checked; checkpoint 75 native CI pending. No new accepted points.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -38,7 +38,7 @@
     "additional_cost": "R0 target",
     "showcase_mutation": false,
     "ci_dispatch": "requires approval",
-    "design_direction": "Cobalt Quiet Luxury v1.8 explicitly selected (D1-04); D2-04, final brand and product separate",
+    "design_direction": "Cobalt Quiet Luxury v1.8 selected; D2 design/motion accepted with larger Windows proof transferred to E0/E4; final brand and product separate",
     "ci_automatic": "standard free hosted runners enabled; monitor quotas/storage"
   },
   "references": [
@@ -278,10 +278,14 @@
     "spikes/qtquick_p2/portfolio_walkthrough.cpp",
     "spikes/qtquick_p2/process_test_harness.h",
     "spikes/qtquick_p2/process_test_harness.cpp",
-    "docs/engineering/E0_VERIFICATION_73.json"
+    "docs/engineering/E0_VERIFICATION_73.json",
+    "spikes/qtquick_p2/native_smoke.h",
+    "spikes/qtquick_p2/reject_write_storage.h",
+    "spikes/qtquick_p2/native_preflight_tests.cpp",
+    "spikes/qtquick_p2/native_ui_smoke.cpp",
+    "docs/engineering/E0_VERIFICATION_74.json"
   ],
   "blockers": [
-    "Native booking/Lab state specimens pending new automatic CI; complete D2 criteria and owner approval outstanding.",
     "Windows hosted larger requests clamped (1028x749/1028x720); full target-size Windows visual evidence outstanding.",
     "Physical native OS scaling, assistive technology and hardware performance unmeasured; no release acceptance."
   ],
@@ -296,18 +300,18 @@
     "showcase_unchanged": true
   },
   "destination_ci": {
-    "run_id": 48866553508,
-    "source": "110f1af3f3b7c39dfac62b60c0cb0ba7482631a2",
+    "run_id": 48876223483,
+    "source": "8bddd24feef3fac0e06d69e07709afcf90a18fa7",
     "status_at_checkpoint": "completed_success",
     "logs_verified": true,
-    "evidence": "150/150 per OS; Windows 232.90s, Linux 207.78s"
+    "evidence": "150/150 exact names and passing tests per OS; Windows 236.97s, Linux 203.03s; screenshot, Windows walkthrough and relocated checks succeeded"
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
-    "earned_points": 25,
+    "earned_points": 35,
     "total_points": 100,
-    "overall_percent": 25,
-    "current_phase": "D2",
+    "overall_percent": 35,
+    "current_phase": "E0",
     "phase_earned": 0,
     "phase_total": 10,
     "phase_percent": 0,
@@ -318,7 +322,7 @@
     "phase_percentage_points": 0,
     "accepted_checks": []
   },
-  "approval_gate": "D1-04 accepted and consumed; D2-04 owner system/motion approval pending; final brand/product, scope, data policy, spend, manual CI and release separate.",
+  "approval_gate": "D1-04 and D2 owner approvals accepted and consumed; larger Windows viewport verification transferred to E0/E4, not waived; final brand/product, scope, data policy, spend, manual CI and release separate.",
   "design_brief_approval": {
     "version": "0.1",
     "approved_revision": "e6978a8f157e2b7e9bbb31a8b52875f3f482f967",
@@ -807,7 +811,12 @@
       "spikes/qtquick_p2/portfolio_walkthrough.cpp",
       "spikes/qtquick_p2/process_test_harness.h",
       "spikes/qtquick_p2/process_test_harness.cpp",
-      "docs/engineering/E0_VERIFICATION_73.json"
+      "docs/engineering/E0_VERIFICATION_73.json",
+      "spikes/qtquick_p2/native_smoke.h",
+      "spikes/qtquick_p2/reject_write_storage.h",
+      "spikes/qtquick_p2/native_preflight_tests.cpp",
+      "spikes/qtquick_p2/native_ui_smoke.cpp",
+      "docs/engineering/E0_VERIFICATION_74.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
