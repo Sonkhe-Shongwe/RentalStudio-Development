@@ -35,3 +35,5 @@ Owner selected blue (Cobalt #174DAB) for the next monochrome luxury candidate. P
 D1 v0.7: owner-preferred cobalt, expanded black sidebar, white workspace and dark contextual inspector, preserve original logo; engineering interpretation only, not final approval.
 
 Cobalt v0.7 actual render reviewed; retain original teal artwork pending separate creative decision, no final approval. User creative feedback remains next.
+
+D1 v0.8: owner considers v0.7 slightly business-like and seeks exceptional aesthetics and motion; focus on one interactive flagship prototype, retain approved scope and separate final selection. No native change.

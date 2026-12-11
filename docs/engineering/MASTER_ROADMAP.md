@@ -60,3 +60,5 @@ D1 v0.6: corrected compact card visibility and photo framing, added return/Lab s
 D1 v0.7: owner-led cobalt candidate (15 frame specs) and six targeted historical gallery regressions; final creative review and acceptance pending.
 
 D1 Cobalt v0.7: 21/21 browser checks passed, including six old gallery failures. Creative feedback and full rubric remain open.
+
+D1 v0.8: focused interactive design prototype for overview, fleet and fictional quote; no change to D1 gates or scope.

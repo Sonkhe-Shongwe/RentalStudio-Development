@@ -31,3 +31,5 @@ Current creative discussion: [owner preferences and monochrome proposal](docs/de
 Current [focused Cobalt v0.7 candidate](docs/design/concepts/d1-cobalt-v07/README.md): 15 candidate designs and six gallery regression cases; automatic render and creative review pending.
 
 Current [Cobalt v0.7 actual visual evidence](docs/design/concepts/d1-cobalt-v07/README.md#actual-browser-render-and-review-checkpoint-32): all 21 checks passed, creative feedback and D1 gates remain open.
+
+Current [Cobalt v0.8 interactive flagship](docs/design/concepts/d1-cobalt-experience-v08/README.md): browser prototype source published; interaction verification and creative review pending.

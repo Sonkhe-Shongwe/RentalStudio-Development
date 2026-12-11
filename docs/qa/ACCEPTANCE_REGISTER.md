@@ -82,3 +82,5 @@ D1 v0.5 36/36 browser pass (run 48798757447), inner compact clipping found by vi
 D1 v0.6 failure report archived; six gallery visibility failures. v0.7 focused cobalt and regression render pending; no new acceptance.
 
 D1 v0.7 actual browser run 48802326025/job 150043360507: 21/21 checks pass; all PNG hashes verified. No formal D1 or native acceptance; logo/photo/sparse-layout concerns recorded.
+
+D1 v0.8 offline interactive prototype source; 3 viewport interaction verification pending. No D2 or native acceptance.
