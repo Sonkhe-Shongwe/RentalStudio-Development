@@ -1,0 +1,69 @@
+#include "launch_options.h"
+#include <QCommandLineParser>
+
+void registerLaunchOptions(QCommandLineParser &parser) {
+    parser.addHelpOption();
+    parser.addOption({"self-test", "Test model, filtering, selection, and fixture integrity without a GUI."});
+    parser.addOption({"ui-smoke", "Load the native QML scene and capture actual Gallery/Table views."});
+    parser.addOption({"startup-fit-smoke", "Verify default real Qt window fits the available desktop without changing OS scaling."});
+    parser.addOption({"compact", "Use the compact 1280x720 viewport for the UI smoke."});
+    parser.addOption({"input-smoke", "Drive actual QML buttons with keyboard events and test live resize."});
+    parser.addOption({"arrows-smoke", "Exercise native QML Gallery/Table arrow navigation, focus, and filter parity."});
+    parser.addOption({"focus-edges-smoke", "Test filtered selection, sorted focus, empty states, boundaries and responsive columns."});
+    parser.addOption({"dpi-smoke", "Assert a real Qt window screenshot with synthetic device pixel ratio."});
+    parser.addOption({"rentals-smoke", "Test the real read-only QML Rentals view and C++ commit-triggered refresh."});
+    parser.addOption({"rentals-page-scroll-smoke", "Native Rentals page scroll and PageUp/PageDown reachability smoke."});
+    parser.addOption({"rentals-filter-smoke", "Test real QML Active/History filtering and keyboard selected IDs."});
+    parser.addOption({"rentals-return-smoke", "Test real QML confirmed return through C++ domain and model refresh."});
+    parser.addOption({"rentals-booking-smoke", "Drive real QML booking review and domain confirm in temporary fixtures."});
+    parser.addOption({"rentals-archive-smoke", "Drive real QML archival confirmation on a returned fictional rental."});
+    parser.addOption({"persistent-fictional-demo", "Opt-in fixed app-owned fictional session surviving restart; never real customer storage."});
+    parser.addOption({"p5-session-seed-test", "CI-only first process persists a controlled fictional booking."});
+    parser.addOption({"p5-session-reopen-test", "CI-only separate process verifies the saved rental and refuses duplicates."});
+    parser.addOption({"p5-session-clean-test", "CI-only remove the identified fixed test sandbox."});
+    parser.addOption({"p5-ui-session-seed-test", "CI-only real QML booking inside a persistent fictional first launch."});
+    parser.addOption({"p5-ui-session-reopen-test", "CI-only second real QML launch displays the previously saved booking."});
+    parser.addOption({"p5-ui-session-clean-test", "CI-only clean the identified QML session test sandbox."});
+    parser.addOption({"p5-ui-write-failure-test", "CI-only real QML confirmation with an injected failed durable write."});
+    parser.addOption({"p5-session-tamper-test", "CI-only verify unexpected files and contact records are rejected."});
+    parser.addOption({"p5-session-lock-probe-test", "CI-only child process verifies a held fictional session lock."});
+    parser.addOption({"p5-booking-cancel-smoke", "Verify Cancel, Escape and declined booking abandonment scrub drafts without saving."});
+    parser.addOption({"p5-stale-quote-smoke", "Test stale price and occupied vehicle rejection in real QML, with explicit quote refresh."});
+    parser.addOption({"p5-fleet-to-booking-smoke", "Use actual Fleet inspector keyboard action to open and save an authoritative rental."});
+    parser.addOption({"p5-overview-smoke", "Exercise real C++ operational overview, committed booking/return and safe navigation."});
+    parser.addOption({"p6-recent-activity-smoke", "Test C++-backed bounded recent contracts, scrolling and read-only routing in real QML."});
+    parser.addOption({"p6-contract-detail-smoke", "Test no-PII selected rental contract details and safe close on native Qt Quick."});
+    parser.addOption({"ux-ctrl-002-smoke", "Verify owner-approved Qt directional keys, semantic danger and read-only contract Enter."});
+    parser.addOption({"ux-ctrl-003-smoke", "Verify bidirectional cross-region Qt Quick keyboard navigation with no fixture writes."});
+    parser.addOption({"ux-shell-004-smoke", "Native collapsible icon sidebar and Fleet All/Name/Search navigation proof."});
+    parser.addOption({"pa-shell-001-smoke", "Precision Automotive Light real booking shortcut, icon rail and focus restoration."});
+    parser.addOption({"r2-font-inter", "Opt in to the locally embedded official Inter font trial."});
+    parser.addOption({"r2-font-trial-smoke", "CI-only real Qt Inter font and dual-size screenshot check."});
+    parser.addOption({"pa-overview-002-smoke", "Native Precision Automotive Overview real C++ totals, availability ring and recent panel."});
+    parser.addOption({"pa-fleet-003-smoke", "Native Precision Automotive Fleet gallery/table/inspector presentation and data-safety proof."});
+    parser.addOption({"pa-rentals-004-smoke", "Inspect the actual Precision Automotive Rentals contract panels, register and status."});
+    parser.addOption({"portfolio-catalog-smoke", "CI-only real 131-vehicle offline portfolio demo check."});
+    parser.addOption({"portfolio-demo-capture", "Capture a fictional quote, booking and return for the portfolio video."});
+    parser.addOption({"p6-fleet-add-smoke", "Native fictional fleet creation test."});
+    parser.addOption({"fleet-photo-smoke", "Native fictional offline photo source, safe import and gallery/inspector test."});
+    parser.addOption({"p6-fleet-remove-smoke", "Native confirmed fictional vehicle removal test."});
+    parser.addOption({"p6-archived-delete-smoke", "Test exact-confirmation permanent deletion of archived fictional rentals."});
+    parser.addOption({"p6-restart-flow", "CI-only separate-process P6 fictional lifecycle orchestrator."});
+    parser.addOption({"p6-restart-child-seed", "CI-only first native P6 process, synthetic test working directory."});
+    parser.addOption({"p6-restart-child-update", "CI-only second native P6 process, synthetic test working directory."});
+    parser.addOption({"p6-restart-child-final", "CI-only third native P6 process, synthetic test working directory."});
+    parser.addOption({"p6-integrated-flow", "CI-only genuine three-process native synthetic rental journey."});
+    parser.addOption({"p6-integrated-child-seed", "CI-only native synthetic create-and-book stage."});
+    parser.addOption({"p6-integrated-child-finish", "CI-only native synthetic return/archive/delete/remove stage."});
+    parser.addOption({"p6-integrated-child-verify", "CI-only native synthetic final independent restart stage."});
+    parser.addOption({"p4-shell-smoke", "Verify shared Qt Quick focus and keyboard/modal shell at wide/compact sizes."});
+    parser.addOption({"p4-components-smoke", "Drive reusable rental fields, status and safe shared confirmation dialogs."});
+    parser.addOption({"p4-tab-smoke", "Test Qt-native Fleet tab order and bounded modal Tab/Shift+Tab across workspaces."});
+    parser.addOption({"p4-a11y-smoke", "Check live Qt accessibility names, roles and mutually exclusive states on fictional controls."});
+    parser.addOption({"p4-motion-smoke", "Test native Qt Quick reduced-motion policy with fictional data only."});
+    parser.addOption({"p4-reduce-motion", "Test-only reduced-motion preference; requires --p4-motion-smoke."});
+#ifdef RENTAL_STUDIO_P7_SQL_LAB
+    parser.addOption({"p7-fictional-sql-lab", "Explicit isolated generated-fictional SQLite Lab inside real Qt Quick app. No commercial data."});
+    parser.addOption({"p7-fictional-sql-app-smoke", "CI-only native test of the real app's isolated fictional SQLite Lab."});
+#endif
+}

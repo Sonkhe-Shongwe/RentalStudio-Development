@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 35,
   "overall_percent": 35,
-  "source_revision": "5ab0f8a31da07d1e5a0fe1ec94775a61b40c29f1",
+  "source_revision": "adf6c0736739e8d9eca96ebe241077067f6a439c",
   "phases": [
     {
       "id": "BOOT",
@@ -193,7 +193,7 @@
           "weight": 3,
           "criterion": "Application and test orchestration modularized without regression",
           "status": "pending",
-          "evidence": "Checkpoint 72 first increment: unchanged fleet presentation classes extracted from main.cpp and test registrations moved verbatim into cmake/LegacyTests.cmake and spikes/qtquick_p2/NativeTests.cmake. Exact CTest inventory guard added; runtime parity pending. See E0_FOUNDATION.md."
+          "evidence": "Checkpoint 72 fleet presentation and test registration extraction; checkpoint 73 launch registry and portfolio walkthrough modules with original code preserved. Exact inventory guard and automatic native regression required; new runtime pending. See E0_FOUNDATION.md."
         },
         {
           "id": "E0-02",

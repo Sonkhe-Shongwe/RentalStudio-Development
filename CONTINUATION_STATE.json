@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E0-foundation-first-extraction-72",
-  "status": "D2_accepted_E0_source_CI_pending",
-  "last_verified_parent": "5ab0f8a31da07d1e5a0fe1ec94775a61b40c29f1",
+  "checkpoint": "E0-launch-and-walkthrough-extraction-73",
+  "status": "E0_launch_and_walkthrough_source_CI_pending",
+  "last_verified_parent": "adf6c0736739e8d9eca96ebe241077067f6a439c",
   "next_task": {
     "id": "E0-01",
-    "action": "Recover first E0 native CI; verify exact 150-name inventory, builds, runtime and screenshot/relocation parity. Correct failures, then continue small runtime/test harness and UI boundary extraction under E0.",
+    "action": "Recover checkpoint 72/73 CI; verify exact 150-name inventory and full native regression, screenshot and relocated Windows parity, including 54 walkthrough frames. Correct failures; then extract coherent test orchestration and establish E0 UI/domain boundaries and runtime measurement.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -27,10 +27,10 @@
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
-    "engineering": "E0 first extraction and exact CTest inventory guard implemented; CI pending, no E0 points.",
+    "engineering": "Checkpoint 73: extracted launch option registration (61 declared options plus built-in help) and the original 54-frame fictional portfolio walkthrough into independently compiled modules. Existing option order, feature guards, parser dispatch, capture stages, commands, and caller-owned fixture isolation preserved; no business-rule or QML changes. Checkpoint 72 CI Qt 6.8.3 / Linux GCC: in_progress; Qt 6.8.3 / Windows MSVC: in_progress at cutoff. New native regression pending.",
     "aesthetic": "D2 design and motion system explicitly approved; production E1 and final visual acceptance remain pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 72: explicit D2 owner approval recorded against checkpoint 71 and verified native source 0790236; +5 points, D2 10/10, overall 35/100. E0 first source increment extracts the unchanged FleetModel/FleetProxy/FleetController boundary and moves existing root/Quick test registration into included CMake modules; adds exact 150-name configured CTest inventory enforcement in native CI. Source preflight passed; compilation and runtime regression pending. No behavioral, fixture, imagery, final brand or release change.",
+    "verification": "Checkpoint 73: extracted launch option registration (61 declared options plus built-in help) and the original 54-frame fictional portfolio walkthrough into independently compiled modules. Existing option order, feature guards, parser dispatch, capture stages, commands, and caller-owned fixture isolation preserved; no business-rule or QML changes. Checkpoint 72 CI Qt 6.8.3 / Linux GCC: in_progress; Qt 6.8.3 / Windows MSVC: in_progress at cutoff. New native regression pending.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -271,7 +271,11 @@
     "spikes/qtquick_p2/fleet_presentation.h",
     "spikes/qtquick_p2/NativeTests.cmake",
     "cmake/LegacyTests.cmake",
-    "tests/verify_ctest_inventory.py"
+    "tests/verify_ctest_inventory.py",
+    "spikes/qtquick_p2/launch_options.h",
+    "spikes/qtquick_p2/launch_options.cpp",
+    "spikes/qtquick_p2/portfolio_walkthrough.h",
+    "spikes/qtquick_p2/portfolio_walkthrough.cpp"
   ],
   "blockers": [
     "Native booking/Lab state specimens pending new automatic CI; complete D2 criteria and owner approval outstanding.",
@@ -793,7 +797,11 @@
       "cmake/LegacyTests.cmake",
       "tests/verify_ctest_inventory.py",
       ".github/workflows/native.yml",
-      "docs/design/MASTER_DESIGN_BRIEF.md"
+      "docs/design/MASTER_DESIGN_BRIEF.md",
+      "spikes/qtquick_p2/launch_options.h",
+      "spikes/qtquick_p2/launch_options.cpp",
+      "spikes/qtquick_p2/portfolio_walkthrough.h",
+      "spikes/qtquick_p2/portfolio_walkthrough.cpp"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

@@ -166,3 +166,7 @@ Checkpoint 71: latest native run 48870992787 passed 6/6 per OS; 288 PNGs, both Z
 ## Checkpoint 72 | D2 approval and first E0 source extraction
 
 Checkpoint 72: explicit D2 owner approval recorded against checkpoint 71 and verified native source 0790236; +5 points, D2 10/10, overall 35/100. E0 first source increment extracts the unchanged FleetModel/FleetProxy/FleetController boundary and moves existing root/Quick test registration into included CMake modules; adds exact 150-name configured CTest inventory enforcement in native CI. Source preflight passed; compilation and runtime regression pending. No behavioral, fixture, imagery, final brand or release change. [DEC-026](DECISION_REGISTER.md) · [E0 contract](E0_FOUNDATION.md).
+
+## Checkpoint 73 | Launch options and portfolio walkthrough extraction
+
+Checkpoint 73: extracted launch option registration (61 declared options plus built-in help) and the original 54-frame fictional portfolio walkthrough into independently compiled modules. Existing option order, feature guards, parser dispatch, capture stages, commands, and caller-owned fixture isolation preserved; no business-rule or QML changes. Checkpoint 72 CI Qt 6.8.3 / Linux GCC: in_progress; Qt 6.8.3 / Windows MSVC: in_progress at cutoff. New native regression pending.
