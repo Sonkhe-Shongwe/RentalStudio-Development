@@ -1,0 +1,10 @@
+/* D2 v0.2: compact inspector, visible validation and distinct focus/selection. */
+:root{--error-surface:#fff3f4;--selection-surface:#edf3ff;--focus-width:3px;--text-small:12px;--text-disclosure:10px}
+.field-error{color:var(--danger);font-size:var(--text-small);font-weight:600;line-height:1.4;overflow-wrap:anywhere}.field-error[hidden]{display:none}
+.field input[aria-invalid=true]{border-color:var(--danger);background:var(--error-surface)}
+.step[aria-current=step]{font-weight:700;color:var(--blue);border-bottom:3px solid var(--blue)}
+.table [data-car][aria-pressed=true],.table [data-contract][aria-pressed=true]{background:var(--selection-surface);border-radius:var(--radius-control);text-decoration:underline;text-underline-offset:3px}
+.table [data-car]:focus-visible,.table [data-contract]:focus-visible{outline:var(--focus-width) solid var(--blue);outline-offset:1px}
+.booking-layout section>h2:focus-visible{outline:var(--focus-width) solid var(--blue);outline-offset:3px;border-radius:3px}
+#inspector{min-width:0;position:sticky;top:0}#inspector>.inspector{position:static;max-height:calc(100vh - 60px);overflow:auto;scrollbar-width:thin;scrollbar-color:#788492 #15171c}
+@media(max-width:1060px){#inspector>.inspector{max-height:calc(100vh - 192px)}#inspector .photo-stage img{height:100px}#inspector .inspector-copy{gap:6px}#inspector .inspector-copy hr{margin:2px 0}#inspector .rate{font-size:25px}#inspector .primary,#inspector .ref-button{padding:8px 10px}#inspector .inspector-copy .sub{font-size:11px}}

@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 25,
   "overall_percent": 25,
-  "source_revision": "87403d18ac71851f84a8140ed96f93105d884815",
+  "source_revision": "05975e4d975c378cb6b7fddfb250fa0a748f90d5",
   "phases": [
     {
       "id": "BOOT",
@@ -159,21 +159,21 @@
           "weight": 3,
           "criterion": "Approved theme, typography, spacing, icon and semantic token system",
           "status": "pending",
-          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending."
+          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending. Checkpoint 59: docs/design/system/d2-cobalt-v02/README.md and evidence/local-59.json; targeted browser component refinement, not full acceptance."
         },
         {
           "id": "D2-02",
           "weight": 3,
           "criterion": "Reusable components and states specified with accessibility",
           "status": "pending",
-          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending."
+          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending. Checkpoint 59: docs/design/system/d2-cobalt-v02/README.md and evidence/local-59.json; targeted browser component refinement, not full acceptance."
         },
         {
           "id": "D2-03",
           "weight": 2,
           "criterion": "Interactive prototype of navigation, panels, booking and motion",
           "status": "pending",
-          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending."
+          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending. Checkpoint 59: docs/design/system/d2-cobalt-v02/README.md and evidence/local-59.json; targeted browser component refinement, not full acceptance."
         },
         {
           "id": "D2-04",

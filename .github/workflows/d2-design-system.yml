@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'docs/design/system/d2-cobalt-v01/**'
+      - 'docs/design/system/d2-cobalt-v02/**'
       - '.github/workflows/d2-design-system.yml'
 permissions:
   contents: read
@@ -23,12 +24,18 @@ jobs:
         env:
           VISUAL_OUT: ${{ runner.temp }}/rentinmotion-d2
         run: python docs/design/system/d2-cobalt-v01/test_system.py
+      - name: Verify D2 v0.2 keyboard and component states
+        env:
+          VISUAL_OUT: ${{ runner.temp }}/rentinmotion-d2
+        run: python docs/design/system/d2-cobalt-v02/test_refine.py
       - name: Preserve only focused D2 output
         if: always()
         run: |
           mkdir -p "$RUNNER_TEMP/d2-review"
           cp "$RUNNER_TEMP/rentinmotion-d2"/d2-*.png "$RUNNER_TEMP/d2-review/" || true
           cp "$RUNNER_TEMP/rentinmotion-d2"/d2-report.json "$RUNNER_TEMP/d2-review/" || true
+          cp "$RUNNER_TEMP/rentinmotion-d2"/d2-v02-report.json "$RUNNER_TEMP/d2-review/" || true
+          cp "$RUNNER_TEMP/rentinmotion-d2"/RENTinMOTION_Cobalt_D2_v02.html "$RUNNER_TEMP/d2-review/" || true
           cp "$RUNNER_TEMP/rentinmotion-d2"/RENTinMOTION_Cobalt_D2_v01.html "$RUNNER_TEMP/d2-review/" || true
       - uses: actions/upload-artifact@v4
         if: always()

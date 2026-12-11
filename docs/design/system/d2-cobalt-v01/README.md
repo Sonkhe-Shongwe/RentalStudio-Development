@@ -38,3 +38,5 @@ Roles are separable by surface and foreground for eventual light/dark theme work
 
 ## Delivery and remaining refinements
 Build from historical v1.8; no domain JS rewritten. [system.css](system.css) is the actual component treatment, [build.py](build.py) reproducible builder, [test_system.py](test_system.py) exercises the resulting prototype. 21 local captures reviewed at 1500/1280/1024; six normal/reduced-motion cases passed. Exact CSS and HTML hashes recorded in evidence. Compact register and inspector require scrolling for lower controls; physical OS scaling, focus/contrast across new styles, interruption and complete state component specimens, and native feasibility prototype still need focused refinement. No further image acquisition unless specific defect found. D2-01/02/03/04 remain pending; no premature points. Next: finish reusable component variants, complete keyboard/booking/motion checks and native mapping, then present D2 system for separate owner acceptance.
+
+Checkpoint 59: automatic v0.1 CI passed 6/6 and exact HTML SHA256 matched local; successor [v0.2](../d2-cobalt-v02/README.md).

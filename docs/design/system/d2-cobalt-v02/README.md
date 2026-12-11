@@ -1,0 +1,5 @@
+# Cobalt D2 v0.2 | Operational component refinement
+
+Additive refinement of [v0.1](../d2-cobalt-v01/README.md), selected D1 direction unchanged. Implemented sticky bounded fleet inspector; explicit table selection independent of keyboard focus; accessible inline duration errors, step semantics, and post-navigation quote heading focus. No domain rules changed. Existing booking and return actions remain fictional rehearsals.
+
+Local evidence: [report](evidence/local-59.json). Three viewport cases, 21 actual reviewed screenshots, initial focus defect corrected. Existing v0.1 normal/reduced-motion CI passed and HTML matched. Rebuild using build.py; test with test_refine.py. The CSS/JS hashes are asserted by builder. Remote run pending. Compact inspector still requires scroll for some lower content; no claim of full accessibility or native performance. Next deliver component-state specimens with measured contrast, normal-motion interruption checks and native Qt feasibility proof; do not award D2 checks prematurely. Preserve 131/70 references, all baseline behavior and separate D2-04 owner approval.

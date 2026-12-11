@@ -1,0 +1,281 @@
+{
+  "parent": "05975e4d975c378cb6b7fddfb250fa0a748f90d5",
+  "prior_ci": {
+    "run": 48851843380,
+    "job": 150219066216,
+    "report": {
+      "checks": [
+        {
+          "width": 1500,
+          "motion": "reduce",
+          "result": "pass",
+          "sidebar_duration": "0s"
+        },
+        {
+          "width": 1500,
+          "motion": "no-preference",
+          "result": "pass",
+          "sidebar_duration": "0.24s"
+        },
+        {
+          "width": 1280,
+          "motion": "reduce",
+          "result": "pass",
+          "sidebar_duration": "0s"
+        },
+        {
+          "width": 1280,
+          "motion": "no-preference",
+          "result": "pass",
+          "sidebar_duration": "0.24s"
+        },
+        {
+          "width": 1024,
+          "motion": "reduce",
+          "result": "pass",
+          "sidebar_duration": "0s"
+        },
+        {
+          "width": 1024,
+          "motion": "no-preference",
+          "result": "pass",
+          "sidebar_duration": "0.24s"
+        }
+      ],
+      "captures": [
+        [
+          "d2-overview-1500.png",
+          "19341ec0e62f561cf4edbc0cd42d3a8a5afaa61261e30f69a73392c6582ea4d3"
+        ],
+        [
+          "d2-gallery-1500.png",
+          "4f935785b298728ad4b776bc34b0c777fc9199deb9088c413e37c8ac8fc4b6b5"
+        ],
+        [
+          "d2-table-1500.png",
+          "8645306c1d5f33e1ad886f62c07187bd8ce457d20f10cc1a1847275751d26235"
+        ],
+        [
+          "d2-motorcycle-1500.png",
+          "9ad9d2af29805bcdb073844b175aef2c0c38a47ab6b72785b17a1910841d1f45"
+        ],
+        [
+          "d2-rentals-1500.png",
+          "f1a8e824f1e4aa228a94b8eeb3b4067d5988d810006c6043b084e7ac70b852e2"
+        ],
+        [
+          "d2-booking-1500.png",
+          "ea61880796b02fed554f3d923f2887f63b6bdc03418761c0bfb55745f51db144"
+        ],
+        [
+          "d2-lab-1500.png",
+          "062a867d2ba8eee73e068cdda16a685632853b64ba2c2807a4f7634eb2ea0d65"
+        ],
+        [
+          "d2-overview-1280.png",
+          "0be3ce4341be58c2e8252bbd74fdce87f8d5e9824ccc4140b165bcbc4236b7e8"
+        ],
+        [
+          "d2-gallery-1280.png",
+          "d98c7813eaefa211904e9b9ed096588adb031568b8b02c00a7822175496daa56"
+        ],
+        [
+          "d2-table-1280.png",
+          "5177a72f44026cd684279e2920e5ebc0d550761e0697384484e28b7dc7d6da22"
+        ],
+        [
+          "d2-motorcycle-1280.png",
+          "01bb25c398609250371003874aa526f549e7c16e3dc12bbe064b932cdab62bfe"
+        ],
+        [
+          "d2-rentals-1280.png",
+          "8c6ad7a2c9a7e786c7daa59f9df0413bed656f423ad2ad02e2ef31731057af95"
+        ],
+        [
+          "d2-booking-1280.png",
+          "a386af748dd3d13c5ff660d2d9514efc84a6de6ab05adad4144d3381a0e255e6"
+        ],
+        [
+          "d2-lab-1280.png",
+          "fe7ba6b89b42046a0d662c43df96cea1f0132207ce41dd092bbf0087b51c4584"
+        ],
+        [
+          "d2-overview-1024.png",
+          "bf8af95d5f6fc52903de750c143740e9bd7cd82b0aace6ce7b30951a586f159f"
+        ],
+        [
+          "d2-gallery-1024.png",
+          "b8b091288f653e4996f3fee036bc66b3f21afbca5af8abf88fae3713acdad5c9"
+        ],
+        [
+          "d2-table-1024.png",
+          "d48d1675c17de0b08ca3697388510d54db6fbe83c7fa3bec2d419d8a49f87373"
+        ],
+        [
+          "d2-motorcycle-1024.png",
+          "16d3fdc2026e9e9c3e51c83e5348c096c771ef0f104a6b5a3071fa360915b0fc"
+        ],
+        [
+          "d2-rentals-1024.png",
+          "f8c76122ce8f01b7d1ff47dc770466aa77097bf96b101bd70c43560cea41a618"
+        ],
+        [
+          "d2-booking-1024.png",
+          "243f0ab20848b4d1edab4e99e0d396831f21bb7fb07a118b16941478790d623a"
+        ],
+        [
+          "d2-lab-1024.png",
+          "83fe57fe909a4509c848a0b22754ce8f1867041a642cd01d5635fddba9cdd5f6"
+        ]
+      ],
+      "html_sha256": "226b532a069ba86918c9b181dce8348086deb15d9b41ea6afc232fdb30cf4b1f",
+      "browser": "158.0.8127.88"
+    }
+  },
+  "local": {
+    "browser": "144.0.7559.96",
+    "html_sha256": "0affb3976528cf5a423195cd940ef3ed7b9a4c2be4e7faba6c83536c44415a19",
+    "css_sha256": "41e0149500ab3aa11460540a26b87a7b0754f496d8836d3d99fe5fd5a2ca4395",
+    "js_sha256": "d487ed609e1ca480750214e28fc393e168115a89c6dd4f29e95a4616981febea",
+    "test_sha256": "6c28825417e9947dd0927f71a953704fd883f0ba0b1aaaa86220b03123d48998",
+    "cases": [
+      {
+        "width": 1500,
+        "reduced_motion": true,
+        "result": "pass",
+        "checks": [
+          "gallery keyboard and selection",
+          "disabled booking",
+          "table focus",
+          "reference focus return",
+          "duration validation",
+          "quote focus and edit preservation",
+          "failed write and receipt",
+          "return review",
+          "fixture invariant"
+        ]
+      },
+      {
+        "width": 1280,
+        "reduced_motion": true,
+        "result": "pass",
+        "checks": [
+          "gallery keyboard and selection",
+          "disabled booking",
+          "table focus",
+          "reference focus return",
+          "duration validation",
+          "quote focus and edit preservation",
+          "failed write and receipt",
+          "return review",
+          "fixture invariant"
+        ]
+      },
+      {
+        "width": 1024,
+        "reduced_motion": true,
+        "result": "pass",
+        "checks": [
+          "gallery keyboard and selection",
+          "disabled booking",
+          "table focus",
+          "reference focus return",
+          "duration validation",
+          "quote focus and edit preservation",
+          "failed write and receipt",
+          "return review",
+          "fixture invariant"
+        ]
+      }
+    ],
+    "captures": [
+      {
+        "file": "d2-v02-selected-gallery-1500.png",
+        "sha256": "1a92ad188ab597fc83f5056ac90ef52b889d38d33e737719cc69da1621cd4826"
+      },
+      {
+        "file": "d2-v02-table-focus-1500.png",
+        "sha256": "0dddb8526b6489ad7b75e5900495833e90778e573d82e5cae06d51e9b0294031"
+      },
+      {
+        "file": "d2-v02-motorcycle-1500.png",
+        "sha256": "0931745c7d7491d37968a2775515d617b28de1c2237c3a82effc115c3ffd559d"
+      },
+      {
+        "file": "d2-v02-invalid-duration-1500.png",
+        "sha256": "e7434e707b7b86941cb801e530fc0b9d029798dead56a42b92dc4fb67811e53f"
+      },
+      {
+        "file": "d2-v02-quote-focus-1500.png",
+        "sha256": "ee41c23d3d6c8648f5fd269f6b0fe73aa5fa653f493ece546f63abf899e188a0"
+      },
+      {
+        "file": "d2-v02-failed-write-1500.png",
+        "sha256": "397f426f7b0b0894697eb58dd2a74021a8bd4ef3d1f4a3c60807120e38bbdee0"
+      },
+      {
+        "file": "d2-v02-return-review-1500.png",
+        "sha256": "808c5ffcc9fcf23e5df5315da5db020173683e560e5c0854f7dfbac9fb8e7a4a"
+      },
+      {
+        "file": "d2-v02-selected-gallery-1280.png",
+        "sha256": "d0fb77a6637a73e191e507ba73b08831c0edce8fec88cc966c81ee7072c4de13"
+      },
+      {
+        "file": "d2-v02-table-focus-1280.png",
+        "sha256": "f093a9f9661301f7c0d33f550227b0368569c4d4366cfa6f0e1af6cbb926b0bc"
+      },
+      {
+        "file": "d2-v02-motorcycle-1280.png",
+        "sha256": "5278311189b12eae2ba333888e0c2edc603448ded78f62ce69d6100b7ccdcf26"
+      },
+      {
+        "file": "d2-v02-invalid-duration-1280.png",
+        "sha256": "b5e50335cfc37365315242966082a8f074d827ef0defb1b19a45ee3a479a78ca"
+      },
+      {
+        "file": "d2-v02-quote-focus-1280.png",
+        "sha256": "a4d1e165e7202dae810aa5cf3e197a063a2ae3e7bb599da8d861d99cee8648cc"
+      },
+      {
+        "file": "d2-v02-failed-write-1280.png",
+        "sha256": "ec39cb54d73c0060cb7ee065ffe7220720bf36a57fa479ced36741d377e0e3e8"
+      },
+      {
+        "file": "d2-v02-return-review-1280.png",
+        "sha256": "367c331691e0ba6e0252d8ba4aecfa4d10394fb437ce3a81686eaa182b4ae054"
+      },
+      {
+        "file": "d2-v02-selected-gallery-1024.png",
+        "sha256": "1ffd7d9b6ca5e25c070791e997e014fe14441814098c8dd21ce50bebecfdad97"
+      },
+      {
+        "file": "d2-v02-table-focus-1024.png",
+        "sha256": "fd9d6b21adba975190d84b0c23a36235c82e993202f91396c0599e28142e3a37"
+      },
+      {
+        "file": "d2-v02-motorcycle-1024.png",
+        "sha256": "e4fcfbe40b3c91698c94a95e01d8bbd3f569a2902a4d5ade56480b2c884bba90"
+      },
+      {
+        "file": "d2-v02-invalid-duration-1024.png",
+        "sha256": "25744ea9b362ee40b7923722d7838284dcd240d7fe5d8cc4ab80cfc7d1246016"
+      },
+      {
+        "file": "d2-v02-quote-focus-1024.png",
+        "sha256": "40767e4dda9916dc6210aac421f89cf76474972400ab291d4ca29d3547b0b75b"
+      },
+      {
+        "file": "d2-v02-failed-write-1024.png",
+        "sha256": "68d3b56626d91391b56fc84a31f3c1d6353d7258d618c3ebc4030f5864409a41"
+      },
+      {
+        "file": "d2-v02-return-review-1024.png",
+        "sha256": "7a6b21b7887aff11587ea7f94cf5fca34c92178bf0898f1a009c0578bc71e1b9"
+      }
+    ],
+    "visual_review": "Three contact sheets, 21 actual captures inspected; inspector lower content still scrolls at compact widths; no essential action removed.",
+    "initial_failure": "Microtask capture-phase focus restoration failed; replaced with synchronous post-openPage wrapper, all three corrected cases passed."
+  },
+  "limits": "Focused browser checks only. New remote build pending; no full contrast, complete component library or native feasibility certification."
+}
