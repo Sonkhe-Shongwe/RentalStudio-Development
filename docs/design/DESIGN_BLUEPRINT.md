@@ -24,3 +24,6 @@ Existing reusable primitives: DesignTokens.qml, PrecisionPrimaryButton.qml, Work
 
 ## D0-01 research input
 [Comparative design research](COMPARATIVE_DESIGN_RESEARCH.md) accepted for research scope. Draft rubric and targets await D0-02 owner approval. No final theme or typography selected.
+
+## D0-02 approval candidate
+[MASTER_DESIGN_BRIEF.md v0.1](MASTER_DESIGN_BRIEF.md) contains the proposed creative requirements, comparison deliverables, rubric and measurable targets. It supersedes earlier draft suggestions only if approved. No final design selected.

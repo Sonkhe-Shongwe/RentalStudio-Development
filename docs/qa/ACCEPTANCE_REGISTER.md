@@ -35,3 +35,6 @@ D0-01 research pending; D0-02 owner approval pending. No new design, feature, na
 ## D0-01 comparative design research
 PASS (research only): docs/design/COMPARATIVE_DESIGN_RESEARCH.md: 13 first-party reference links, five product benchmarks plus Windows/Qt/W3C guidance, baseline-linked transfer and anti-patterns, native feasibility and provisional evaluation rubric. Desk research, no new implementation or owner approval.
 D0-02 owner approval pending. No concept, native motion or performance acceptance.
+
+## D0-02 master design brief
+DRAFT READY; NOT ACCEPTED. [Master design brief v0.1](../design/MASTER_DESIGN_BRIEF.md) published for explicit owner approval. No new test or aesthetic acceptance; D1 not authorized yet.

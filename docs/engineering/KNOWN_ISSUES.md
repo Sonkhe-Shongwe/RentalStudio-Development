@@ -13,3 +13,5 @@ Release: independent clean offline Windows acceptance and published release abse
 D0-01 research accepted. Next: D0-02 draft and explicit owner approval of brief and evaluation criteria. Final design, expanded product scope and provisional progress weights remain unapproved.
 
 Current consolidation and obligation routing: [RECONCILIATION_ACCEPTANCE.md](RECONCILIATION_ACCEPTANCE.md).
+
+D0-02 draft ready: MASTER_DESIGN_BRIEF.md v0.1. Explicit owner approval required before D1. No technical blocker; all 20 findings remain open.

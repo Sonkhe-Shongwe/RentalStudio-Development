@@ -26,3 +26,5 @@ Visual audit and open design obligations: [visual baseline](../design/VISUAL_BAS
 [Consolidated reconciliation and handoff](RECONCILIATION_ACCEPTANCE.md). D0-02 requires owner approval; all future scope and visual gates unchanged.
 
 D0 research: [comparative study](../design/COMPARATIVE_DESIGN_RESEARCH.md). No creative direction approved.
+
+D0-02 [master design brief v0.1](../design/MASTER_DESIGN_BRIEF.md) ready for owner approval. No progress credit until approval.

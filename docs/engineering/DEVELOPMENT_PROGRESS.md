@@ -138,3 +138,5 @@ Checkpoint R0-visual-06: +1 overall point, +20 R0 percentage points. Next R0-05.
 Checkpoint R0-accepted-07: +1 overall point; R0 +20 percentage points to 100%, D0 begins at 0%. All 20 findings remain open. See [consolidated acceptance](RECONCILIATION_ACCEPTANCE.md). Next D0-01 research, then D0-02 owner gate.
 
 Checkpoint D0-research-08: +2 overall points, D0 +40 percentage points. D0-02 owner brief approval remains pending. [Comparative research](../design/COMPARATIVE_DESIGN_RESEARCH.md).
+
+Checkpoint D0-brief-draft-09: master brief v0.1 [ready for owner review](../design/MASTER_DESIGN_BRIEF.md). No points awarded: D0-02 pending, overall 12%, D0 40%. D1 owner gate not cleared.

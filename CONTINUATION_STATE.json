@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D0-research-08",
-  "status": "awaiting_D0_02_brief_review",
-  "last_verified_parent": "8b4e8978b15624b215dfebfaff0a569e8ebe7128",
+  "checkpoint": "D0-brief-draft-09",
+  "status": "awaiting_D0_02_owner_approval",
+  "last_verified_parent": "03a1eddf3e37601d3ade634cc06c91ab4c043356",
   "next_task": {
     "id": "D0-02",
-    "action": "Present master design brief, identity goals and measurable evaluation criteria for explicit owner review and approval. Draft may be prepared autonomously; acceptance requires owner signoff.",
+    "action": "Obtain explicit owner approval of docs/design/MASTER_DESIGN_BRIEF.md v0.1 or revise it as requested; only then award 3 points and enter D1.",
     "owner_action_required": true
   },
   "subsequent_task": {
@@ -28,7 +28,7 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "comparative design research accepted; brief and direction unapproved; eight visual findings open",
+    "aesthetic": "D0-01 research accepted; master design brief v0.1 drafted awaiting owner approval; final direction unselected",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
     "verification": "destination baseline CI passed; logs verified",
     "release": "not_accepted"
@@ -59,9 +59,12 @@
     "docs/design/VISUAL_BASELINE_AUDIT.md",
     "docs/engineering/RECONCILIATION_ACCEPTANCE.md",
     "docs/engineering/KNOWN_ISSUES.md",
-    "docs/design/COMPARATIVE_DESIGN_RESEARCH.md"
+    "docs/design/COMPARATIVE_DESIGN_RESEARCH.md",
+    "docs/design/MASTER_DESIGN_BRIEF.md"
   ],
-  "blockers": [],
+  "blockers": [
+    "D1 requires explicit owner approval of D0-02 master design brief; no technical blocker."
+  ],
   "updated": "2026-12-11",
   "migration_evidence": {
     "merge": "d5ea4073a0ed9483f918617b7055642f7c7a57ff",
@@ -91,11 +94,9 @@
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 2,
-    "phase_percentage_points": 40,
-    "accepted_checks": [
-      "D0-01"
-    ]
+    "overall_percentage_points": 0,
+    "phase_percentage_points": 0,
+    "accepted_checks": []
   },
-  "approval_gate": "D0-02 explicit owner approval required before D1; drafting is unblocked."
+  "approval_gate": "D0-02 owner approval of MASTER_DESIGN_BRIEF.md v0.1 pending; D1 blocked until approved."
 }
