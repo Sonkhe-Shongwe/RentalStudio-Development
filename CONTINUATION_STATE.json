@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "project": "Rental Studio",
+  "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
+  "branch": "main",
+  "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
+  "upstream_baseline": {
+    "commit": "5a40c597096024e15041d9354e65f659da012eea",
+    "tree": "fe64e3c481d41e5db0393c635289e90362fe82db",
+    "date": "2026-11-13",
+    "ci_run": 43417462156
+  },
+  "checkpoint": "bootstrap-01",
+  "status": "blocked_on_history_preserving_source_import",
+  "last_verified_parent": "8e3746229c724fcb989071afc41fe3df2b9f42ab",
+  "next_task": {
+    "id": "M0",
+    "action": "Owner-local Git import using docs/engineering/SOURCE_MIGRATION.md; verify upstream ancestry and tree parity before further source changes",
+    "owner_action_required": true
+  },
+  "subsequent_task": {
+    "id": "R0",
+    "action": "Full source reconciliation and evidence inventory; then owner-approved design exploration"
+  },
+  "progress": {
+    "bootstrap": "documentation_initialized",
+    "source_import": "not_started",
+    "functional": "upstream_evidence_only",
+    "engineering": "not_assessed_in_destination",
+    "aesthetic": "baseline_screens_reviewed; target_unapproved",
+    "fluidity": "unmeasured",
+    "verification": "upstream_CI_verified; destination_not_run",
+    "release": "not_accepted"
+  },
+  "constraints": {
+    "public_data": "fictional_only",
+    "additional_cost": "R0 target",
+    "showcase_mutation": false,
+    "ci_dispatch": "requires approval",
+    "design_direction": "not yet selected"
+  },
+  "references": [
+    "START_HERE.md",
+    "AGENTS.md",
+    "docs/engineering/SOURCE_MIGRATION.md",
+    "docs/engineering/BASELINE_RECONCILIATION.md",
+    "docs/engineering/MASTER_ROADMAP.md",
+    "docs/product/MASTER_SPECIFICATION.md",
+    "docs/design/DESIGN_BLUEPRINT.md",
+    "docs/qa/ACCEPTANCE_REGISTER.md",
+    "docs/engineering/DECISION_REGISTER.md"
+  ],
+  "blockers": [
+    "Direct cross-repository Git ref creation rejected HTTP 422: Object does not exist.",
+    "Runtime Git network access unavailable (DNS resolution failure)."
+  ],
+  "updated": "2026-12-11"
+}

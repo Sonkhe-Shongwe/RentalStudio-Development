@@ -1,0 +1,22 @@
+# Engineering operating contract
+
+## Authority
+Read START_HERE.md, CONTINUATION_STATE.json and the referenced current documents at verified main HEAD. Live source and test evidence establish implementation; approved requirements establish intended behavior. Distinguish proposed, implemented, tested, accepted and blocked. Resolve discrepancies, never fabricate progress.
+
+## Scope and approval
+- Owner: Sonkhe-Shongwe. Development repository is public; VehicleRentalSystem is a separate curated showcase, untouched unless explicitly authorized.
+- Target R0 additional cost; no paid service, purchase, credentials, secret handling or externally visible release without approval. No real customer data, private files, or confidential credentials in any public commit. Use synthetic fixtures only.
+- Retain C++17 / Qt Quick / QML / CMake initially. SQLite integration is a proposed direction; preserve legacy baseline and tests. Do not weaken existing constraints or remove features without approved equivalent.
+- Autonomous engineering may read, inspect, propose, implement approved packages, test locally and checkpoint development. Product changes, final brand/direction, data policy, irreversible operations, spending and showcase publication require owner approval. Do not dispatch CI or use paid minutes without explicit permission; normal CI triggers must be considered before pushes.
+- Aesthetic quality, fluidity, professional feel, accessibility, performance and correctness are mandatory, independent acceptance dimensions.
+
+## Execution
+1. Verify branch HEAD, read state and relevant specifications, inspect unfinished work.
+2. Choose the highest-priority authorized unblocked package. Define measurable tests before changes.
+3. Use coherent small commits, preserve existing work, do not force-push. Validate source/test/visual evidence separately. Stop on failed invariants or owner-only gate.
+4. Record exact commit, test command, environment, outcome and limitations. Historical upstream CI is not new development CI.
+5. Update state, roadmap, decisions and QA evidence at every coherent checkpoint. Avoid self-referential commit hashes in the state; use the parent or named baseline plus verify actual HEAD on resume.
+6. No claims of passing real Windows tests, frame performance, migration, release or design fidelity without corresponding evidence.
+
+## Recovery
+If interrupted, inspect actual HEAD and changed paths, compare state with source and tests, resume only authorized work. Do not replay writes blindly. Do not overwrite owner changes. Source migration gate M0 must pass before editing application source. Public docs must be safe to publish.

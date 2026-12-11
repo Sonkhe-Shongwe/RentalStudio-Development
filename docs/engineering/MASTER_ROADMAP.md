@@ -1,0 +1,17 @@
+# Roadmap | proposed order
+
+| Gate | Objective | Acceptance |
+|---|---|---|
+| M0 | Import source/history | Upstream pinned commit reachable; original paths/modes/blob SHAs match; no unauthorized changes |
+| R0 | Full reconciliation | Complete capability, code, risk, test and asset inventory; known/unknown recorded |
+| D0 | Identity and design research | Owner-reviewed design brief and evaluation criteria |
+| D1 | Three high-fidelity directions | Coherent core screens and interaction paths; explicit owner selection |
+| D2 | Design system and motion prototypes | Approved tokens/components, keyboard/reduced motion and native feasibility |
+| E0 | Engineering foundation | Gradual modularization, regression parity, measured performance baseline |
+| E1 | Redesigned core workspaces | Overview, fleet, rentals and booking approved against reference; regression suite |
+| E2 | Unified persistence | Reviewed migration, data integrity, exact money, IDs, recovery, no data loss |
+| E3 | Expanded product operations | Approved reservations/customer/fleet/maintenance/reporting slices with tests |
+| E4 | Polish and performance | Real hardware profiling, accessibility, visual regression and owner signoff |
+| REL | Release | Clean offline Windows acceptance, legal asset checks, reproducible package; explicit showcase authorization |
+
+Order is preliminary. M0/R0 are authorized first; design selection and feature scope remain owner decisions. Keep separate evidence for functional, engineering, aesthetics, fluidity, verification and release; do not invent percentages.
