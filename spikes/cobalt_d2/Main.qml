@@ -61,6 +61,7 @@ ApplicationWindow {
  Component.onCompleted: reconcileSelection()
  function navigate(target) { workspace=target; if(target==="Booking") discardQuote() }
  onWorkspaceChanged: if(scroll.contentItem) scroll.contentItem.contentY=0
+ onActiveFocusItemChanged: Qt.callLater(scroll.revealFocus)
  function money(rate) { return "R" + Number(rate).toLocaleString(Qt.locale("en_ZA"),"f",2) }
  RowLayout {
   anchors.fill: parent; spacing: 0
@@ -83,7 +84,25 @@ ApplicationWindow {
     Layout.fillWidth: true; Layout.fillHeight: true; clip: true
     ScrollBar.vertical.policy: ScrollBar.AsNeeded
     contentWidth: availableWidth
+    function revealFocus() {
+     const target=win.activeFocusItem
+     const flick=scroll.contentItem
+     if(!target || !flick || !target.visible || !target.enabled)return
+     let ancestor=target
+     while(ancestor && ancestor!==workspaceContent)ancestor=ancestor.parent
+     if(ancestor!==workspaceContent)return
+     const top=target.mapToItem(flick.contentItem,0,0).y
+     const bottom=target.mapToItem(flick.contentItem,0,target.height).y
+     const margin=Theme.s2
+     let next=flick.contentY
+     if(top<next+margin)next=top-margin
+     else if(bottom>next+flick.height-margin)next=bottom-flick.height+margin
+     const minY=flick.originY
+     const maxY=minY+Math.max(0,flick.contentHeight-flick.height)
+     flick.contentY=Math.max(minY,Math.min(maxY,next))
+    }
     ColumnLayout {
+     id: workspaceContent
      width: scroll.availableWidth; spacing: Theme.s3
      RowLayout {
       visible: win.workspace==="Vehicles" && win.width>1060

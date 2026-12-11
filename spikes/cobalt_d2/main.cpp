@@ -167,6 +167,15 @@ int main(int argc, char **argv) {
   if(!click(item("previousPage"))||!check(window->property("cataloguePage").toInt()==i,"previous page"))return fail(39);
  }
  qInfo()<<"D2_STAGE pagination passed";
+ auto *viewport=item("workspaceScroll");
+ const auto lastId=rows.at(11).toMap().value("vid").toString();
+ auto *lastCard=item(qPrintable("card"+lastId));
+ if(!check(viewport&&lastCard,"focus reveal targets"))return fail(118);
+ lastCard->forceActiveFocus();QTest::qWait(120);
+ const auto top=lastCard->mapToItem(viewport,QPointF(0,0)).y();
+ const auto bottom=lastCard->mapToItem(viewport,QPointF(0,lastCard->height())).y();
+ if(!check(lastCard->hasActiveFocus()&&top>=-2&&bottom<=viewport->height()+2,"focused lower card revealed in viewport"))return fail(119);
+ if(!capture("keyboard-reveal"))return fail(120);
  auto *rented=item("cardC002");
  if(!click(rented)||!check(window->property("selectedIndex").toInt()==1,"keyboard selection"))return fail(14);
  auto *review=item("reviewButton");

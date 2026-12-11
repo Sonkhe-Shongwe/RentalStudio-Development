@@ -34,3 +34,7 @@ Checkpoint 68: added read-only existing-contract receipt from pinned rental regi
 ## Checkpoint 69
 
 Checkpoint 69: visually reviewed 16 compact captures across Linux and Windows from checkpoint 67. Corrected Lab header context and hid global New rental, condensed lifecycle navigation, unified ZAR formatting, reset workspace scroll on navigation and replaced generic dialog header/close styling with Cobalt controls. Added isolation and keyboard-close tests. New native CI pending; no production or acceptance changes. [Verification](verification-67.json) · [Correction contract](component-contract-69.md).
+
+## Checkpoint 70
+
+Checkpoint 70: recovered checkpoint 68 native 6/6 per OS and 276 screenshots; both ZIP digests matched. Reviewed seven compact frames per OS; confirmed existing-contract receipt and stale-quote warning. Sampled actual rendered foreground/background pixels for warning, returned and overdue treatments (6/6 pairs >=4.5:1). Added workspace focus reveal for keyboard navigation and a native geometry/capture regression for the lower gallery card. New source CI pending; no production or acceptance changes. [Verification](verification-68.json) · [Correction contract](component-contract-70.md).

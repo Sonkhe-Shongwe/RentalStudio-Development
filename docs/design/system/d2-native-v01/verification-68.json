@@ -1,0 +1,109 @@
+{
+  "source": "bbb66ac92003b7225c274a151b817dde14879cd4",
+  "run": 48869564437,
+  "linux": {
+    "job": 150282058292,
+    "tests": "6/6",
+    "seconds": 72.81,
+    "artifact": 16567650573,
+    "zip_sha256": "e4cc6eef04364b87b0c640bd2ada4ecca098fff7694e9bd6fe80057f53bf048b",
+    "captures": 138,
+    "actual_dimensions": [
+      [
+        1500,
+        860
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        1024,
+        660
+      ]
+    ]
+  },
+  "windows": {
+    "job": 150282058047,
+    "tests": "6/6",
+    "seconds": 75.54,
+    "artifact": 16567452862,
+    "zip_sha256": "95a4f213bbae6a3678b219506873305fd53729d634ea281eb991a0ebc75aef9e",
+    "captures": 138,
+    "actual_dimensions": [
+      [
+        1028,
+        749
+      ],
+      [
+        1028,
+        720
+      ],
+      [
+        1024,
+        660
+      ]
+    ]
+  },
+  "independent_zip_hash_match": true,
+  "visual_review": {
+    "count": 14,
+    "scope": "Seven 1024x660 normal-motion captures per OS: confirm-review, existing-contract-receipt, lab-active, lab-ready, receipt, rentals-active, stale-quote",
+    "findings": [
+      "Receipt shows R001/C002, 2 days, R1 400,00 booked total and no payment/new record disclaimer",
+      "Stale warning distinct from error; confirm disabled",
+      "Compact Lab and inspector lower content requires scroll; generic dialog pre-correction; checkpoint 69 changes not included"
+    ]
+  },
+  "rendered_sample": {
+    "method": "Actual 1024x660 normal PNG: isolate named solid background color bounding box; crop 5px top/bottom and 6px sides, verify exact foreground and background pixel counts, compute WCAG relative luminance from observed RGB. Selected samples, not full accessibility audit.",
+    "pairs": [
+      {
+        "stage": "stale-quote",
+        "role": "warning",
+        "fg": "#79520B",
+        "bg": "#FFF2D5",
+        "ratio": 6.25,
+        "linux": {
+          "foreground": 37,
+          "background": 14073
+        },
+        "windows": {
+          "foreground": 123,
+          "background": 15707
+        }
+      },
+      {
+        "stage": "rentals-active",
+        "role": "returned",
+        "fg": "#176348",
+        "bg": "#E4F2EB",
+        "ratio": 6.24,
+        "linux": {
+          "foreground": 113,
+          "background": 913
+        },
+        "windows": {
+          "foreground": 36,
+          "background": 1020
+        }
+      },
+      {
+        "stage": "rentals-active",
+        "role": "overdue",
+        "fg": "#992B39",
+        "bg": "#FFF3F4",
+        "ratio": 7.02,
+        "linux": {
+          "foreground": 96,
+          "background": 949
+        },
+        "windows": {
+          "foreground": 32,
+          "background": 1055
+        }
+      }
+    ]
+  },
+  "limitations": "Larger Windows viewport clamped; full rendered contrast, physical frame timing, assistive technology and owner acceptance not established."
+}
