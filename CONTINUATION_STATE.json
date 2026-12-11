@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-brand-continuity-12",
+  "checkpoint": "D1-asset-archived-13",
   "status": "ready_for_D1_concept_exploration",
-  "last_verified_parent": "79f3228aa70661ff44aa02f6fdf18b8875ff5a7e",
+  "last_verified_parent": "63accf3c9acbedee35b6b7ea07710f15cd3604e3",
   "next_task": {
     "id": "D1-01",
-    "action": "Continue three distinct overview concepts using the provisional RENTinMOTION identity, with car silhouette and three forward-leaning motion stripes. Preserve generated brand reference; verify editable Figma authoring or use a documented free alternative. Final identity and visual direction remain owner gates.",
+    "action": "Develop three distinct overview concepts using provisional RENTinMOTION identity and archived reference PNG; verify editable Figma authoring or documented free alternative. Final identity and visual direction remain owner gates. Independent fresh-chat recovery test is a separate outstanding continuity obligation.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,7 +28,7 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "Approved design brief; leading RENTinMOTION identity and generated logo reference documented; exact PNG archival pending; no accepted D1 concepts",
+    "aesthetic": "Approved design brief; leading RENTinMOTION identity and exact generated PNG archived and verified; no accepted D1 concepts",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
     "verification": "destination baseline CI passed; logs verified",
     "release": "not_accepted"
@@ -62,7 +62,8 @@
     "docs/design/COMPARATIVE_DESIGN_RESEARCH.md",
     "docs/design/MASTER_DESIGN_BRIEF.md",
     "docs/design/BRAND_EXPLORATION.md",
-    "docs/engineering/CONTINUATION_HEALTH_AUDIT.md"
+    "docs/engineering/CONTINUATION_HEALTH_AUDIT.md",
+    "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png"
   ],
   "blockers": [],
   "updated": "2026-12-11",
@@ -126,12 +127,14 @@
       "width": 1448,
       "height": 1086,
       "format": "PNG",
-      "status": "Exact generated source verified in current chat runtime; binary not yet committed. Owner-local upload and hash verification required for repository-only recovery.",
-      "generation_id": "9d160301-a035-41b7-80d4-1c00e7ecba22"
+      "status": "Archived in GitHub and exact source identity verified by matching Git blob digest",
+      "generation_id": "9d160301-a035-41b7-80d4-1c00e7ecba22",
+      "archive_commit": "63accf3c9acbedee35b6b7ea07710f15cd3604e3",
+      "git_blob_sha": "a49e2b4871852dceccfb3f76a4798d04e4ca790b",
+      "verification": "Owner upload commit 63accf3c9acbedee35b6b7ea07710f15cd3604e3; remote tree blob a49e2b4871852dceccfb3f76a4798d04e4ca790b, 1556775 bytes. Independently computed local original SHA-256 matches recorded digest and Git blob SHA-1 (header + bytes) matches remote tree. PNG 1448x1086. UTF-8 blob fetch rejected binary; identity verified by Git blob digest comparison, not remote byte download."
     }
   },
   "open_continuity_items": [
-    "Archive the exact generated PNG at the intended repository path and verify SHA-256; current chat runtime copy is not a repository backup.",
     "Run independent repository-only recovery in a fresh chat; do not count current same-chat audit as independent recovery."
   ]
 }

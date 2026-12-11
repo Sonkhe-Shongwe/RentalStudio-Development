@@ -16,3 +16,4 @@
 | DEC-012 | Master design brief v0.1, 80/100 concept floor and 90/100 final review target, native measurement and design coverage proposals | Owner approved v0.1 on 2026-12-11; no final direction or expanded scope approved |
 | DEC-013 | Distinctive marketable public product name required; Rental Studio internal codename only | Owner directed; final name and clearance pending |
 | DEC-014 | RENTinMOTION leading candidate; dynamic rental/vehicle wordplay, three motion stripes and adjacent car silhouette | Owner preference and variant request recorded; final name/logo approval and clearance pending |
+| DEC-015 | Preserve exact generated RENTinMOTION concept PNG as a durable design reference | Archive verified; not final logo approval |

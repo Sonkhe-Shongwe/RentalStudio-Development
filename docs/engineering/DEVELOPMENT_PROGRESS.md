@@ -146,3 +146,5 @@ Checkpoint D0-accepted-10: +3 overall points, D0 complete; D1-01 authorized. No 
 Checkpoint D1-brand-input-11: naming requirement and preliminary shortlist recorded, Figma workspace referenced. Overall remains 15%; D1 remains 0%. No concepts accepted.
 
 Checkpoint D1-brand-continuity-12: continuation health audit, leading brand and logo reference fingerprint recorded; exact PNG archival and independent fresh-chat recovery pending. Overall 15%, D1 0%; no new acceptance points.
+
+Checkpoint D1-asset-archived-13: exact logo archived by owner, Git blob identity verified; no points awarded. Overall 15%, D1 0%. Fresh-chat recovery remains outstanding.
