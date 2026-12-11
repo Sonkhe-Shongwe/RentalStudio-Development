@@ -47,3 +47,5 @@ Cobalt v0.9 verified editorial composition; grayscale display only, source asset
 D1 v1.0: use conservative, reproducible per-model crop derivatives; retain original bytes, disclose model reference and unresolved rights; original view is prototype-only. No brand or direction approval.
 
 Cobalt v1.0: preserve exact original images, use crop derivatives, accessible original viewer in prototype only. Preliminary rubric 69/100 below selection floor, no direction or rights approval; targeted closure package next.
+
+Owner requests integrated logo, smooth white-space background and quiet sidebar. v1.1 provisional wordmark/emblem, atmospheric gradient/contours and graphite shell; original brand asset retained, no final approval.

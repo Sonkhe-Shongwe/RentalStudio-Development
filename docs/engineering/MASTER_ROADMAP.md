@@ -72,3 +72,5 @@ D1 v0.9 verified: three browser interaction sequences passed, including keyboard
 D1 v1.0: targeted source-photo framing and reference viewer, no native changes or new acceptance.
 
 D1 v1.0 browser verified; preliminary qualitative candidate review 69/100 below 80. Rights/state/accessibility/native feasibility package and formal owner gate remain open.
+
+D1 v1.1: owner-requested shell/branding/background refinement; unchanged acceptance scope.

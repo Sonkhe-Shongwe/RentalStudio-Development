@@ -94,3 +94,5 @@ D1 v0.9 run 48808858363 succeeded; 15 screenshots and HTML hashes locally verifi
 D1 v1.0: source-photo crop provenance and modal/focus regression checks pending actual run; no rights or native acceptance.
 
 D1 v1.0 run 48810243614 passed, 18 captures and all six original/derivative hashes locally verified. Preliminary rubric 69/100; no D1-02/03/04 or D2/native acceptance.
+
+D1 v1.1 source: prior regression plus brand fit, inert decorative layer and collapsed shell verification pending.

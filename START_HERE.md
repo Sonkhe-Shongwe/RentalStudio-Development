@@ -43,3 +43,5 @@ Current [Cobalt v0.9 verified editorial experience](docs/design/concepts/d1-coba
 Current [Cobalt v1.0 framed experience](docs/design/concepts/d1-cobalt-experience-v10/README.md): six source crops and accessible original reference viewer; automatic validation pending.
 
 Current [Cobalt v1.0 verified framing](docs/design/concepts/d1-cobalt-experience-v10/README.md#verified-browser-experience-checkpoint-38) and [preliminary design rubric](docs/design/concepts/d1-cobalt-experience-v10/DESIGN_REVIEW.md): 18 captures verified, 69/100 below threshold; bounded closure package pending.
+
+Current [Cobalt quiet luxury v1.1](docs/design/concepts/d1-cobalt-experience-v11/README.md): owner-requested integrated branding, atmospheric workspace and graphite sidebar; verification pending.

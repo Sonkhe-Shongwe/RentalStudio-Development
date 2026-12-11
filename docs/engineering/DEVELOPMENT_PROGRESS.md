@@ -192,3 +192,5 @@ D1 v0.9 actual browser evidence: 3 viewport sequences, 15 captures verified. 17/
 D1 v1.0 source checkpoint: 17/100 overall, D1 2/10, delta 0.
 
 D1 v1.0 verified framing and original-reference dialog: 17/100 overall, D1 2/10, delta 0. Preliminary design score 69/100 is independent of accepted points.
+
+D1 v1.1 source checkpoint: 17/100 overall, D1 2/10, delta 0; no rubric update before actual review.

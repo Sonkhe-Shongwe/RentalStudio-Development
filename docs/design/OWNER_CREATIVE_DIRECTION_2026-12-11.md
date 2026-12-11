@@ -19,3 +19,6 @@ Next: obtain feedback on accent and luxury monochrome composition, refine one fo
 
 ## Owner accent preference
 Owner selected “blue” in response to the three-option colour study (Cobalt #174DAB, Racing Green, Oxblood). Use cobalt as the preferred candidate accent; black and white remain dominant, expanded sidebar and luxury automotive intent retained. This is not final D1 direction, final token-system or brand approval. Next: show the focused candidate with original imagery; do not create more palette alternatives unless requested.
+
+## Further owner feedback
+Owner considers v1.0 logo integration off and asks for subtle smooth background behind white space plus a smooth, silent sidebar. Authorized v1.1 targeted refinement, not final branding or direction selection. Preserve black/white/cobalt and the original artwork.
