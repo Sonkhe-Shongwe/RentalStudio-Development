@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-figma-authoring-verified-17",
-  "status": "D1_concepts_created_refinement_pending",
-  "last_verified_parent": "1948facb9695e8e028bab03d908b336d891c555a",
+  "checkpoint": "D1-figma-overviews-v02-18",
+  "status": "D1_figma_overviews_reviewed_refinement_pending",
+  "last_verified_parent": "80c40c973de2b872d32efedbc7936ecac867e751",
   "next_task": {
     "id": "D1-02",
-    "action": "Use verified Figma authoring to develop substantially more polished versions of the three provisional D1 directions; preserve SVG v0.1 as historical comparison. Complete D1-02 and D1-03 coverage, exact asset archival, visual review, rubric and native feasibility before D1-04 owner selection. No paid resources or final brand selection.",
+    "action": "Continue premium Figma concept expansion: authentic approved vehicle reference asset transfer (R0), brand fidelity, gallery/table and selected/unselected inspector, rental and quote screens across all directions; complete compact/state/Lab coverage and rubric under D1-03 before D1-04. Keep v0.1 and v0.2 archived; do not select a direction or final brand without owner.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "Three distinct editable static concept directions, 21 core-size SVG frames archived; asset refinement, state coverage, scored rubric and owner selection pending.",
+    "aesthetic": "Three editable Figma v0.2 overviews, 390 original created nodes plus two correction nodes; exact 1500x860 screenshots archived. Historical v0.1 21 SVGs retained; full premium imagery, brand and screen/state coverage still open.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "Historical destination CI passed; new static SVG generation, raster dimensions, text geometry and remote blob parity verified. No new native run.",
+    "verification": "Figma 3 overview screenshots returned as base64 PNG and archived by Git blob; visual corrections applied and visually reinspected. No new native tests.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -70,7 +70,9 @@
     "docs/design/concepts/d1-v01/README.md",
     "docs/design/concepts/d1-v01/ASSET_HASHES.tsv",
     "docs/design/concepts/d1-v01/generate.mjs",
-    "docs/design/FIGMA_AUTHORING_PROOF.md"
+    "docs/design/FIGMA_AUTHORING_PROOF.md",
+    "docs/design/concepts/d1-figma-v02/README.md",
+    "docs/design/concepts/d1-figma-v02/reconstruct.js"
   ],
   "blockers": [],
   "updated": "2026-12-11",
@@ -115,14 +117,32 @@
   },
   "design_workspace": {
     "url": "https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78",
-    "status": "Editable authoring and readback verified on 2026-12-11; screenshot and PNG export endpoint returned successfully; exported bytes not independently retrieved or archived.",
+    "status": "Editable authoring and screenshot-byte archival verified. Three 1500x860 overview frames v0.2 visually reviewed and corrected; no Figma plan change or AI credit use.",
     "proof_node": "4:2",
     "proof_children": [
       "4:3",
       "4:4",
       "4:5"
     ],
-    "evidence": "docs/design/FIGMA_AUTHORING_PROOF.md"
+    "evidence": "docs/design/FIGMA_AUTHORING_PROOF.md",
+    "concept_nodes": [
+      {
+        "direction": "obsidian",
+        "node_id": "6:2",
+        "git_blob": "f48db2c4d7b51ec6aff1e0631952b2e82de296fa"
+      },
+      {
+        "direction": "precision",
+        "node_id": "6:139",
+        "git_blob": "d6bcd57df4d58371644ea70f9769fae0b8dcac0b"
+      },
+      {
+        "direction": "atelier",
+        "node_id": "6:254",
+        "git_blob": "fb26b3335dafa9c10e1ed6e8baf397a05d72307c"
+      }
+    ],
+    "concept_archive": "docs/design/concepts/d1-figma-v02/README.md"
   },
   "brand": {
     "working_codename": "Rental Studio",
@@ -184,7 +204,9 @@
       "docs/design/BRAND_EXPLORATION.md",
       "docs/design/VISUAL_BASELINE_AUDIT.md",
       "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png",
-      "docs/design/FIGMA_AUTHORING_PROOF.md"
+      "docs/design/FIGMA_AUTHORING_PROOF.md",
+      "docs/design/concepts/d1-figma-v02/README.md",
+      "docs/design/concepts/d1-figma-v02/reconstruct.js"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

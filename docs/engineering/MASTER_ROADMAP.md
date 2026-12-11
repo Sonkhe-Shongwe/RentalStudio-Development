@@ -36,3 +36,5 @@ Adopted [RAPID v1.0](RAPID_DIRECTIVE.md): batch authorised outcome delivery and 
 
 ## D1 checkpoint
 [Concept set v0.1](../design/concepts/d1-v01/README.md): 21 core-size SVGs and reproducible generator; D1-01 engineering acceptance only (2/10 phase points). Complete coverage, visual polish, state variants and scored review before owner selection. No native redesign or release credit.
+
+D1 v0.2: [Figma overview refinement and actual PNG archive](../design/concepts/d1-figma-v02/README.md). Complete D1-02/03 before owner selection; no new earned points.

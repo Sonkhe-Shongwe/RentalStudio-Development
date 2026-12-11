@@ -156,3 +156,5 @@ Checkpoint D1-rapid-adopted-15: compact launcher and RAPID execution directive a
 Checkpoint D1-editable-concepts-16: +2 accepted points; 17% overall, D1 20%. Three distinct static editable concepts, 21 core-size frames, exact source/visual blob parity. D1-02/03 incomplete; no final rubric, owner selection, brand, prototype or native acceptance. See [concept pack](../design/concepts/d1-v01/README.md).
 
 Checkpoint D1-figma-authoring-verified-17: editable Figma write and independent readback verified; screenshot and PNG export descriptors returned. No additional points. [Evidence](../design/FIGMA_AUTHORING_PROOF.md).
+
+Checkpoint D1-figma-overviews-v02-18: three editable Figma overview designs v0.2 created, corrected and actual 1500x860 PNG bytes archived with source. No new accepted points; 17% overall, D1 20%. Premium imagery and complete D1-02/03 coverage remain open. [Evidence](../design/concepts/d1-figma-v02/README.md).
