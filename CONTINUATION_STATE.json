@@ -10,27 +10,27 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D2-native-first-renders-refined-63",
-  "status": "D2_native_linux_render_verified_interaction_harness_refined_CI_pending",
-  "last_verified_parent": "35a5567daeaff5729be7da45e5a5561948dbc9da",
+  "checkpoint": "D2-native-pass-document-audit-64",
+  "status": "D2_native_12_of_12_baseline_300_of_300_verified_documentation_consolidated",
+  "last_verified_parent": "26a5bf59c52032c515fe005484a9c096120b9574",
   "next_task": {
     "id": "D2-01",
-    "action": "Recover checkpoint 63 native CI with explicit stage and exit logs; correct remaining interaction defects, inspect new actual screenshots, finish component/contrast/motion evidence before D2-04 owner gate.",
+    "action": "Use successful native Cobalt lab as baseline. Complete D2 token/type/icon/state/accessibility specification and missing native component specimens; refine imagery/compact visual fidelity, verify actual target Windows viewports and scoped interaction/contrast evidence, reconcile D2-01/02/03. Present D2-04 separately for owner approval.",
     "owner_action_required": false
   },
   "subsequent_task": {
     "id": "D2-04",
-    "action": "Present complete system, motion and native feasibility evidence for explicit owner approval; final brand/product gates independent.",
+    "action": "Present complete D2 system and native feasibility evidence for explicit owner approval; final brand and product acceptance separate.",
     "owner_action_required": true
   },
   "progress": {
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
-    "functional": "imported baseline regression passed; expanded scope pending",
-    "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "Current owner-led Quiet Luxury v1.1 browser candidate: integrated provisional emblem/wordmark, expanded graphite rail, porcelain ambient background and cobalt #174DAB; original assets preserved. Actual wide overview and minimum gallery reviewed. Tiny compact tagline, contour visibility and ordinary source photo quality noted. Prior three directions, 54 Figma studies and all concept iterations preserved via historical index. v1.0 preliminary rubric 69/100 below 80; no final design or brand approval. v1.2 derives v1.1 with integrated state rehearsals, contract register and original labeled category illustration option. No visual evidence or final score yet. v1.3 24 new captures reviewed; full catalogue and original-only variant confirmed. Preliminary approved-rubric score 72/100, threshold 80. Repetitive generic art and heterogeneous source photo finish remain. No approval. Ten distinct generic body-style studies covering 70 families, common no-blur matte, wide original and minimum reference gallery reviewed; last complete rubric 72/100. Original-only v1.4 qualitative score 80/100; numerical concept threshold met, automatic repeat/hard-gate reconciliation pending; photo-containing variant not cleared. Owner clarified every vehicle should have an image; model-matched coverage target 131/131 and 70/70 families; 42 missing families, prior generic fallback rating historical. v1.6 source mapped 130/131 records and 69/70 families; final visual and owner approval pending. v1.7 source maps 131/131 and 70/70; approval pending. v1.8 corrects M001 and adds 70 source credits; pending final visual/owner gate. v1.8 verified engineering concept 80/100; D1-02/03 accepted, D1-04 owner gate pending; no final approval. Checkpoint 58: D1-04 explicitly accepted (+3 points), D1 10/10 complete, overall 25/100, D2 0/10. Selected Cobalt v1.8; brand/product gates separate. Delivered D2 v0.1 additive CSS token/component/motion layer and reproducible offline prototype; local Chromium 144.0.7559.96 six viewport/motion cases passed, 21 captures reviewed, catalogue 131/70 and source dialog preserved. Exact local CSS and HTML hashes archived. Focused automatic D2 CI pending; full component/keyboard/state verification, token approval, native feasibility and separate D2-04 acceptance pending. No native changes or extra costs. D2 v0.2 compact and keyboard states locally verified. Native QML component lab source authored; visual verification pending. Native lab now uses full source-reconciled catalogue and reused icon assets; actual render pending. Native component focus/selection refinement and source palette ratio checks added; render pending. First actual native screenshots reviewed; selector, compact inspector and sidebar refinements implemented.",
-    "fluidity": "Existing native MotionPolicy reused; candidate 240ms sidebar transition and rapid reversal test authored, runtime pending.",
-    "verification": "v1.1 browser run 48812263261/job 150078504620 passed three viewport sequences; local ZIP CRC/SHA256, HTML and 21 PNG hashes reverified, photo manifest byte-identical to v1.0. Input baseline parity 208/208, all 99 state references and 87 relative file links resolve. Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit. Detailed historical evidence in CHECKPOINT_HISTORY.md; native timing, full accessibility and release not accepted. Later Windows job 150078502973 completed success; actual log 150/150 CTests, 242.51 seconds. v1.2 closure source added; new browser results pending. Initial v1.2 run 48816523510/job 150093589158 succeeded, Chrome 158.0.8127.88, 36 new captures plus original v1.1 21 captures; actual log report archived. Source-parity audit found History incorrectly included active and search used model text. Corrected ID-only and non-active History, add rate/spec limits, scoped illustration preview, hypothetical archived R002 exact delete rehearsal. 14 eligibility and 11 filter/search direct JS checks passed; corrected browser run pending. Corrected v1.2 run 48817017028/job 150095314421 passed 39+21 captures; ZIP CRC and all 60 PNG/2 HTML hashes independently verified. Eight frames sampled. v1.3 source adds catalogue and original-only alternative; browser proof pending. Checkpoint 45: v1.3 run 48826838800/job 150130249342 succeeded, all 84 PNG/4 HTML hashes and ZIP CRC independently matched. Local contrast sample 744 solid and 168 overview rendered text occurrences passed; dark reference focus defect 2.30:1 corrected locally 9.03:1; corrected CI pending. Checkpoint 46: corrected v1.3 run 48829091778 87 captures independently verified; v1.4 exact art/CSS locally rendered 24 captures; 2304 solid text checks pass across 48 views, 660 excluded; CI pending. Checkpoint 47: v1.4 CI 111 captures and six HTML hashes independently verified; 24 captures and ten art classes inspected. 1216 rendered text ranges/48 views pass; 159 excluded. Ten focus failures fixed, local repeat 39 focus and 18 field boundary samples pass; exact audit/CSS committed; automatic repeat pending. Checkpoint 50: prior corrected quality workflow 48833080068 and native 48833080261 concluded success (job logs not yet inspected). Local DNS and direct web download blocked; 19 pinned Commons candidates, read-only automatic staging workflow added. Checkpoint 51: 17 new JPEGs actual ZIP/manifest/bytes verified and visually reviewed, 42 newly mapped records; v1.5 source and test pending CI. Checkpoint 52: v1.5 browser run 48836412558/job 150164279870 success; 9 new captures, 51 reference interactions across 3 widths, all 131 IDs exercised; v1.4 corrected quality audit 1216 text ranges, 159 excluded, 39 focus and 18 boundary samples passed (min 5.664/3.923/3.45). Actual log reports archived; artifact metadata only, not independent ZIP/readback. Batch07 run 48836944343/job 150166171033 acquired 25/25 JPEGs; all log-chunk SHA256 and JPEG markers independently checked and all photographs visually inspected. 24 mapped (28 new records); Toyota Quantum withheld due prominent competing minibus; GR Yaris open bonnet quality caveat. v1.6 source integrates 130/131 records and 69/70 families; new browser run pending. No native change or acceptance-point delta. Checkpoint 53: v1.6 browser CI run 48838359078/job 150171173682 succeeded; actual log records 72 reference interactions, all 131 IDs at three widths, nine capture hashes and HTML hash b730799bad8d7f3b67cbee7be9ebce6ec03aa667a62aab03d02a95de7b8f14ee. Artifact 16552164013 metadata only, not independently extracted/visually reviewed. Four Batch 08 candidates pinned for Toyota Quantum C120 and GR Yaris C102; direct local DNS blocked, existing read-only staging engine reused. Source mappings remain 130/131 records and 69/70 families until actual image review/integration; 28 historical references still require revalidation. No native change or accepted-point delta. Checkpoint 54: Batch 08 run 48839495116/job 150175265251 succeeded; four JPEGs visually inspected and independently SHA256 checked. Quantum C120 and closed-bonnet GR Yaris C102 committed and integrated in v1.7 source, 131/131 records and 70/70 model families. New browser proof, actual gallery review and historical 28 reference checks pending. No native or acceptance-point delta. Checkpoint 55: v1.7 browser run 48840291981/job 150178097208 passed 131 catalogue IDs at each of three widths, 6 new reference interactions and 15 captures; downloaded artifact 16552178943 ZIP CRC/SHA256 and all 15 v1.7 PNGs and HTML independently verified; sampled actual gallery/inspector and all 28 historical reference images. Honda M001 CB500F incorrect older CB500 reference discovered; 131/131 source mappings remain but exact identity not accepted. Windows job 150178096180 and Linux 150178096823 actual logs each 150/150 CTests pass. Batch09 stages exact CB500F alternatives and revalidates 28 historical sources using read-only Commons metadata. No native changes or earned-point delta. Checkpoint 56: Batch09 run 48847126293/job 150202469451 returned 28/28 legacy creator and CC0 licence matches; downloaded artifact 16556606528 ZIP digest/CRC verified, 28/28 legacy embedded image hashes and both staged JPEG hashes matched. Correct 2021 Honda CB500F visually selected; misleading classic CB500 Four alternative rejected. v1.8 integrates corrected M001 and all 70 in-dialog reference credits. Model-family source review complete, new browser proof and actual final visual review pending. No native or acceptance-point delta. Checkpoint 57: v1.8 run 48847464951/job 150203685917 passed. Artifact 16557407541 ZIP SHA256/CRC, 27/27 current capture hashes and exact HTML verified; all 27 captures inspected via three contact sheets. Local Chromium 144.0.7559.96 exact HTML: 18 workspace captures at three sizes reviewed, 70/70 attribution-dialog interactions passed. Actual native job logs Windows 150203685927 and Linux 150203686571 150/150 CTests each. Concept rubric 80/100, D1-02/03 engineering acceptance +5 points; overall 22/100, D1 7/10. D1-04 explicit owner choice pending; no final brand or native redesign. Mixed photo framing, compact density and hardware/accessibility proof remain later work. Checkpoint 58: D1-04 explicitly accepted (+3 points), D1 10/10 complete, overall 25/100, D2 0/10. Selected Cobalt v1.8; brand/product gates separate. Delivered D2 v0.1 additive CSS token/component/motion layer and reproducible offline prototype; local Chromium 144.0.7559.96 six viewport/motion cases passed, 21 captures reviewed, catalogue 131/70 and source dialog preserved. Exact local CSS and HTML hashes archived. Focused automatic D2 CI pending; full component/keyboard/state verification, token approval, native feasibility and separate D2-04 acceptance pending. No native changes or extra costs. Checkpoint 59: D2 v0.1 CI 48851843380/job 150219066216 passed all six cases; actual HTML SHA256 matches local exact file. D2 v0.2 delivered sticky/scrollable compact inspector, distinct table selection/focus, inline duration error and aria-invalid/aria-describedby, booking stage semantics and focus transfer. Initial focus assertion failed; corrected post-openPage wrapper. Local Chromium 144.0.7559.96 three viewport reduced-motion cases passed nine check groups each, 21 actual screenshots visually reviewed, 131 records and 70 credits preserved. Remote v0.2 CI pending. No native change, additional cost or accepted-point delta. Overall 25/100, D2 0/10. Checkpoint 60: D2 v0.2 automatic run 48853219912/job 150223992883 passed three widths and nine groups each; exact HTML hash matched local. Delivered isolated native C++17/Qt 6.8 Cobalt laboratory with shared Theme, eleven reusable QML components, existing MotionPolicy reuse, three representative photo specimens, booking rehearsal and six planned CTests per OS. Local Qt SDK unavailable; native build/test/render pending automatic scoped CI. Main native targets, full catalogue assets, approved direction and showcase preserved. Overall 25/100, D2 0/10; no unverified credit or cost. Checkpoint 61: initial native run 48854473188 Linux job 150228378394 failed QML parser on invalid semicolons between child objects in Main.qml (six reported locations); fixed same pattern in Main and RimVehicleCard. Replaced hardcoded three specimens (M001 rate incorrectly R350 vs pinned R280) with reconciled 131 records/70 model references, full creator/licence/source metadata; C++ checks exact fixture and image SHA-256 on launch. Added bounded 12-item paginated responsive gallery, reused local Lucide icons, animated preferred sidebar width, reference focus restoration and selectable source text. Added pagination, reference dialog and fixture checks to native harness. Corrected automatic native CI pending; no native runtime pass, visual review or earned-point delta. Main application and showcase unchanged. Checkpoint 62: corrected checkpoint 61 Linux job 150231928032/run 48855466987 built C++/QML successfully; all six executions logged D2_CATALOGUE_VERIFIED 131 70 130 (exact seed fields and all 70 embedded asset SHA-256 checks), then failed before scene load at Main.qml:125:49, invalid assignment to Flow read-only implicitHeight. Removed both invalid Flow assignments. Refined independent table selection/accessibility and focus-ring contrast, added 19 passing source palette ratio calculations (not a rendered audit), table/gallery selection parity and quote heading-focus checks, early startup/interaction captures with SHA-256 logging. New native CI pending; no claimed native scene pass or screenshot review. Initial checkpoint 61 Windows build still in progress when checked. Existing operational targets and showcase unchanged. Overall 25/100, D2 0/10. Checkpoint 63: checkpoint 62 Linux run 48856119316/job 150234235278 built and opened native QML successfully; all six startup/catalogue and sidebar-collapse stages reached, 12 actual PNGs captured at 1500/1280/1024 in normal/reduced modes. Downloaded artifact 16560049206 (3824157 bytes, SHA-256 4147d663f9b7efbe72d081ddaf7184cf99aa780606ed8d4eb6b2c8da348336aa), ZIP CRC and 12 PNG hashes independently verified, all renders visually reviewed. All six full tests failed silently after collapse, exact exit code not available; suspected delegate lookup via QObject ownership, not confirmed. Added visual-tree lookup and explicit per-exit/stage stderr diagnostics, corrected tiny gallery/table selector, collapsed sidebar label clipping, compact inspector layout and page-selection coherence. New CI pending; no full native suite pass or accepted-point delta. Overall 25/100, D2 0/10. Existing product and showcase unchanged.",
+    "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
+    "engineering": "R0 reconciliation accepted; 12 technical findings remain recorded, no unverified fixes credited. Native D2 laboratory compiled and passed targeted interactions.",
+    "aesthetic": "Cobalt v1.8 owner-selected; D1 concept rubric 80/100. Native candidate renders and targeted component states verified; D2 refinement/owner approval and final 90/100 acceptance pending.",
+    "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
+    "verification": "Checkpoint 64 reconciles verified checkpoint 63 source: D2 native CI 48856842348 passed 6/6 Windows and 6/6 Linux; baseline 48856842467 passed 150/150 on each OS. Downloaded two native artifacts, verified ZIP CRC/digests and matching 48-image hash manifests per OS; reviewed normal-motion contact sheets. Linux all target dimensions; Windows 1500/1280 requests clamped to 1028x749/1028x720. 131 records/70 references/130 available verified at launch. Native laboratory works, but not a production integration or final aesthetic acceptance. Overall 25/100; D2 0/10. Documentation-only reconciliation, no new application build or owner approval.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -38,7 +38,7 @@
     "additional_cost": "R0 target",
     "showcase_mutation": false,
     "ci_dispatch": "requires approval",
-    "design_direction": "not yet selected",
+    "design_direction": "Cobalt Quiet Luxury v1.8 explicitly selected (D1-04); D2-04, final brand and product separate",
     "ci_automatic": "standard free hosted runners enabled; monitor quotas/storage"
   },
   "references": [
@@ -245,11 +245,16 @@
     "docs/design/system/d2-native-v01/correction-61.json",
     "spikes/cobalt_d2/catalogue.json",
     "docs/design/system/d2-native-v01/correction-62.json",
-    "docs/design/system/d2-native-v01/native-render-63.json"
+    "docs/design/system/d2-native-v01/native-render-63.json",
+    "docs/design/system/d2-native-v01/verification-64.json",
+    "README.md",
+    "docs/ASSET_CREDITS.md",
+    "docs/engineering/DOCUMENT_AUDIT_64.md"
   ],
   "blockers": [
-    "Linux native startup and collapse verified at 3 sizes and 2 modes, full interaction tests still fail; precise cause unconfirmed; refined harness and visual changes pending CI.",
-    "Native OS scaling, assistive technology and hardware performance unmeasured; no release acceptance."
+    "No full D2 criterion acceptance yet; missing component/state coverage, rendered checks and owner D2-04 approval.",
+    "Windows hosted larger requests clamped (1028x749/1028x720); full target-size Windows visual evidence outstanding.",
+    "Physical native OS scaling, assistive technology and hardware performance unmeasured; no release acceptance."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -262,11 +267,11 @@
     "showcase_unchanged": true
   },
   "destination_ci": {
-    "run_id": 48740332013,
-    "source": "d5ea4073a0ed9483f918617b7055642f7c7a57ff",
+    "run_id": 48856842467,
+    "source": "26a5bf59c52032c515fe005484a9c096120b9574",
     "status_at_checkpoint": "completed_success",
     "logs_verified": true,
-    "evidence": "Run 48740332013 at d5ea4073a0ed9483f918617b7055642f7c7a57ff, jobs 149830716930 and 149830717345; logs checked 2026-12-11: 150/150 CTests each, 8 PNG checks each, 8 relocated Windows checks and walkthrough capture passed."
+    "evidence": "150/150 CTests per OS; see docs/design/system/d2-native-v01/verification-64.json"
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
@@ -284,7 +289,7 @@
     "phase_percentage_points": 0,
     "accepted_checks": []
   },
-  "approval_gate": "D1-04 consumed and accepted. D2 design-system acceptance D2-04, final brand and product acceptance remain separate.",
+  "approval_gate": "D1-04 accepted and consumed; D2-04 owner system/motion approval pending; final brand/product, scope, data policy, spend, manual CI and release separate.",
   "design_brief_approval": {
     "version": "0.1",
     "approved_revision": "e6978a8f157e2b7e9bbb31a8b52875f3f482f967",
@@ -666,7 +671,7 @@
     "preferred_accent": {
       "name": "Cobalt",
       "hex": "#174DAB",
-      "status": "owner preference for next iteration, not final design or brand approval",
+      "status": "selected as part of approved Cobalt v1.8 direction; final brand/system approval separate",
       "date": "2026-12-11"
     },
     "focused_candidate": "docs/design/concepts/d1-cobalt-v07/README.md",
@@ -723,7 +728,9 @@
       "verification": "Owner upload commit 63accf3c9acbedee35b6b7ea07710f15cd3604e3; remote tree blob a49e2b4871852dceccfb3f76a4798d04e4ca790b, 1556775 bytes. Independently computed local original SHA-256 matches recorded digest and Git blob SHA-1 (header + bytes) matches remote tree. PNG 1448x1086. UTF-8 blob fetch rejected binary; identity verified by Git blob digest comparison, not remote byte download."
     }
   },
-  "open_continuity_items": [],
+  "open_continuity_items": [
+    "CI artifact bytes are temporary; reproducible source and exact hashes archived, do not claim permanent PNG storage."
+  ],
   "recovery_test": {
     "status": "passed_with_documented_limitations",
     "audited_head": "a07cf5a6c2169abdb75966f2cb77e4dcfd552764",
@@ -753,59 +760,25 @@
     ],
     "current_task": [
       "docs/design/MASTER_DESIGN_BRIEF.md",
-      "docs/design/OWNER_CREATIVE_DIRECTION_2026-12-11.md",
-      "docs/design/concepts/d1-cobalt-photo-v18/README.md",
-      "docs/design/concepts/d1-cobalt-photo-v18/build.py",
+      "docs/design/VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md",
       "docs/design/concepts/d1-cobalt-photo-v18/DESIGN_REVIEW.md",
-      "docs/design/concepts/d1-cobalt-photo-v18/evidence/verification-57.json",
-      "docs/design/system/d2-cobalt-v01/README.md",
-      "docs/design/system/d2-cobalt-v01/system.css",
-      "docs/design/system/d2-cobalt-v01/build.py",
-      "docs/design/system/d2-cobalt-v01/test_system.py",
-      "docs/design/system/d2-cobalt-v01/evidence/local-58.json",
-      ".github/workflows/d2-design-system.yml",
-      "docs/engineering/DEVELOPMENT_PROGRESS.json",
-      "docs/engineering/DEVELOPMENT_PROGRESS.md",
-      "docs/engineering/DECISION_REGISTER.md",
-      "docs/qa/ACCEPTANCE_REGISTER.md",
-      "docs/design/system/d2-cobalt-v02/refine.css",
-      "docs/design/system/d2-cobalt-v02/refine.js",
-      "docs/design/system/d2-cobalt-v02/build.py",
-      "docs/design/system/d2-cobalt-v02/test_refine.py",
-      "docs/design/system/d2-cobalt-v02/evidence/local-59.json",
       "docs/design/system/d2-cobalt-v02/README.md",
-      "START_HERE.md",
-      "docs/engineering/CHECKPOINT_HISTORY.md",
-      "docs/engineering/MASTER_ROADMAP.md",
+      "docs/design/system/d2-native-v01/README.md",
+      "docs/design/system/d2-native-v01/verification-64.json",
       "spikes/cobalt_d2/CMakeLists.txt",
-      "spikes/cobalt_d2/Theme.qml",
-      "spikes/cobalt_d2/RimButton.qml",
-      "spikes/cobalt_d2/RimField.qml",
-      "spikes/cobalt_d2/RimStatus.qml",
-      "spikes/cobalt_d2/RimMetric.qml",
-      "spikes/cobalt_d2/RimPanel.qml",
-      "spikes/cobalt_d2/RimNotice.qml",
-      "spikes/cobalt_d2/RimSelect.qml",
-      "spikes/cobalt_d2/RimVehicleCard.qml",
-      "spikes/cobalt_d2/RimSidebar.qml",
-      "spikes/cobalt_d2/RimInspector.qml",
-      "spikes/cobalt_d2/RimDialog.qml",
       "spikes/cobalt_d2/Main.qml",
+      "spikes/cobalt_d2/Theme.qml",
       "spikes/cobalt_d2/main.cpp",
       ".github/workflows/d2-native.yml",
-      "docs/design/system/d2-native-v01/browser-verification-60.json",
-      "docs/design/system/d2-native-v01/README.md",
-      "docs/design/system/d2-native-v01/correction-61.json",
-      "spikes/cobalt_d2/catalogue.json",
-      "docs/design/system/d2-native-v01/correction-62.json",
-      "docs/design/system/d2-native-v01/native-render-63.json"
+      "docs/engineering/DEVELOPMENT_PROGRESS.json",
+      "docs/qa/ACCEPTANCE_REGISTER.md"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
       "docs/qa/ACCEPTANCE_REGISTER.md",
       "docs/engineering/DECISION_REGISTER.md"
     ],
-    "retrieval_rule": "Read current task paths only as necessary. Full references are integrity inventory, not instructions to reopen all files. Historical checkpoints and evidence: docs/engineering/CHECKPOINT_HISTORY.md. Live audit: docs/engineering/PROJECT_INTEGRITY_AUDIT_2026-12-11.md."
+    "retrieval_rule": "Read only needed current paths; full references are integrity inventory. Historical details at docs/engineering/CHECKPOINT_HISTORY.md and immutable pre-audit snapshot."
   },
   "design_concepts": {
     "version": "0.1",
@@ -818,25 +791,28 @@
       "1500x860",
       "1280x720"
     ],
-    "status": "static provisional first iteration; no direction selected",
+    "status": "Historical original three-direction comparison; D1-04 later accepted Cobalt v1.8",
     "verification": "21 rasterized, zero text viewport/overlap violations in stated check, 22 blob hashes match local; remaining fidelity/state/rubric requirements not accepted"
   },
   "owner_workflow_preference": "Avoid routine owner downloads/uploads or moving files between systems. Automate asset handling where possible; reserve owner involvement for consequential approvals and unavoidable blockers.",
   "continuity_audit": {
-    "path": "docs/engineering/PROJECT_INTEGRITY_AUDIT_2026-12-11.md",
+    "path": "docs/engineering/DOCUMENT_AUDIT_64.md",
     "history_index": "docs/engineering/CHECKPOINT_HISTORY.md",
-    "audited_input": "d38e9bcad55447209d6c336af68a98f901141303",
-    "input_tree": "3770242273f0a704cb60ed68f07205dfc115a21f",
-    "baseline_files_verified": 208,
-    "baseline_mismatches": 0,
-    "input_references_verified": 99,
-    "input_active_context_paths": 68,
-    "current_active_context_paths": 11,
-    "relative_file_links_verified": 87,
+    "audited_input": "26a5bf59c52032c515fe005484a9c096120b9574",
+    "input_blobs": 563,
+    "input_markdown": 70,
+    "input_references_verified": 204,
+    "input_active_context_paths": 47,
+    "current_active_context_paths": 13,
+    "input_relative_links_verified": 444,
+    "input_broken_relative_links": 0,
+    "upstream_files_checked": 208,
+    "upstream_unchanged": 207,
+    "upstream_document_changed": "docs/ASSET_CREDITS.md",
     "showcase_head": "5a40c597096024e15041d9354e65f659da012eea",
-    "browser_artifact_reverified": true,
-    "native_latest_observation": "Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit.",
-    "approval_scope": "documentation and continuity cleanup only; no weight, native source, workflow or showcase change"
+    "approval_scope": "documentation-only; no source, workflow, assets, weight or showcase changes",
+    "native_evidence": "docs/design/system/d2-native-v01/verification-64.json",
+    "previous_audit_snapshot": "https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/CONTINUATION_STATE.json"
   },
   "closure_candidate": {
     "path": "docs/design/concepts/d1-cobalt-closure-v12/README.md",
@@ -849,7 +825,8 @@
       "source": "bbb31abadcf5879db41ac7902ab5ae2d37cc4e93",
       "captures": 36,
       "report": "docs/design/concepts/d1-cobalt-closure-v12/evidence/initial-report.json"
-    }
+    },
+    "historical": true
   },
   "catalogue_candidate": {
     "path": "docs/design/concepts/d1-cobalt-catalogue-v13/README.md",
@@ -859,7 +836,8 @@
     "artifact": 16546200507,
     "report": "docs/design/concepts/d1-cobalt-catalogue-v13/evidence/verification-45.json",
     "rubric": "docs/design/concepts/d1-cobalt-catalogue-v13/DESIGN_REVIEW.md",
-    "score": 72
+    "score": 72,
+    "historical": true
   },
   "studio_candidate": {
     "path": "docs/design/concepts/d1-cobalt-studio-v14/README.md",
@@ -871,7 +849,8 @@
     "artifact": 16547720250,
     "review": "docs/design/concepts/d1-cobalt-studio-v14/DESIGN_REVIEW.md",
     "latest_evidence": "docs/design/concepts/d1-cobalt-studio-v14/evidence/verification-47.json",
-    "review_scope": "historical original-art score under earlier fallback allowance; not compliant with clarified image requirement"
+    "review_scope": "historical original-art score under earlier fallback allowance; not compliant with clarified image requirement",
+    "historical": true
   },
   "image_coverage": {
     "requirement": "docs/design/VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md",
@@ -882,7 +861,7 @@
     "mapped_families": 70,
     "missing_records": 0,
     "missing_families": 0,
-    "rights": "70 current model-family sources reviewed; full runtime attribution and coverage verified; final release rights gate separate",
+    "rights": "70 current model-family sources reviewed, browser attribution interactions and native exact resource hashes verified; final release review separate",
     "target": "131/131 model-matched records, 70/70 families; generic fallback not sufficient",
     "batch06": {
       "path": "catalogue_acquisition/batch06/README.md",
@@ -916,7 +895,7 @@
       "accepted_images": 2,
       "new_records": 1,
       "replacement_records": 1,
-      "status": "reviewed source integrated; CI pending"
+      "status": "reviewed source integrated; final v1.8 runtime and complete native catalogue verification passed"
     },
     "v17_evidence": "docs/design/concepts/d1-cobalt-photo-v17/evidence/verification-55.json",
     "batch09": {
@@ -949,8 +928,8 @@
   },
   "d2_system": {
     "path": "docs/design/system/d2-native-v01/README.md",
-    "status": "Linux startup and collapse renders independently verified, full interaction failures under investigation; new CI pending",
-    "evidence": "docs/design/system/d2-native-v01/native-render-63.json",
+    "status": "native lab 12/12 passed; baseline 300/300; complete design/motion acceptance pending",
+    "evidence": "docs/design/system/d2-native-v01/verification-64.json",
     "selected_baseline": "87403d18ac71851f84a8140ed96f93105d884815"
   }
 }

@@ -1,0 +1,560 @@
+{
+  "source": "26a5bf59c52032c515fe005484a9c096120b9574",
+  "run": 48856842348,
+  "environment": "Qt 6.8.3, Qt Quick software backend, GitHub hosted Windows 2022 and Ubuntu 24.04",
+  "command": "ctest --test-dir build-d2 -C Release --output-on-failure -V (Linux under xvfb-run)",
+  "platforms": [
+    {
+      "os": "Linux",
+      "job": 150236793465,
+      "artifact": 16561875457,
+      "bytes": 9394430,
+      "sha256": "cc3a1bd5110eba7f3ffe0deb9afee033d60561bc6987c40eb29d0d087dc1a710",
+      "manifest_sha256": "d32812b2e42fc9667c74f5bcc05bf165c8efdb97142d05c5b0b2e134dade14f1",
+      "fingerprint": "565379f9bb6d8387",
+      "seconds": 36.88,
+      "actual": {
+        "1500x860": "1500x860",
+        "1280x720": "1280x720",
+        "1024x660": "1024x660"
+      },
+      "captures": [
+        {
+          "file": "booking-1024x660-normal.png",
+          "sha256": "1f9ff48537e704f2581551c848caad9707076782573793bd8ab7d60e95975951",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "booking-1024x660-reduced.png",
+          "sha256": "a2ab78a31504dc070879c006431e2fee7b19b8f0d67104d279d44e14bddfe089",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "booking-1280x720-normal.png",
+          "sha256": "a4c913773ee94e24df9bcfcc41d459549376a3e0e64162b10f12443755fac8a2",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "booking-1280x720-reduced.png",
+          "sha256": "e25c3a8d1b2c17db7e28c0acf31e476fafd049c5d021cbb7c672038e37f423b1",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "booking-1500x860-normal.png",
+          "sha256": "9b814eb46bab27410a0ce7b2debbb8653af8177b3466c2a77b0d4092bb299b41",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "booking-1500x860-reduced.png",
+          "sha256": "0a7514a403fb0e03669ec716023aab918add93bee1bbed60bec73b7a5a4c9a26",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "collapsed-1024x660-normal.png",
+          "sha256": "70320fb3c758964bc84493786349a987d50471e94de96098e62e072b972e31af",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "collapsed-1024x660-reduced.png",
+          "sha256": "59dd2f72826bb82b9d25593214732bfab7ad913e11e0ae95a4060bd289cc0656",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "collapsed-1280x720-normal.png",
+          "sha256": "6469f909a04ab61d342eab2d11fa7a5cfbe9b4404d2e0e45c6a335bc5736f195",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "collapsed-1280x720-reduced.png",
+          "sha256": "e0fbabf572d44802e17bc2df7d5790d27bc2b0fe1b950472a4c2b6cc7e3c3498",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "collapsed-1500x860-normal.png",
+          "sha256": "73a0e121ab043b33daff88a7b6d0adf414d23d13269744e494e3d691c140b84d",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "collapsed-1500x860-reduced.png",
+          "sha256": "5f5d189276606c2b5249db3f48c16914ad3e313ff3c87e1a70f780d6d329f43b",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "fleet-1024x660-normal.png",
+          "sha256": "f37ae0eff7d78d2ad755a79f7063c5504028a4717a6b6266eb5e5e8ffe4512eb",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "fleet-1024x660-reduced.png",
+          "sha256": "ccc02408af6093c5252bfa0248a624ac1be00bc05bfcffc6bee7efd43aa89af2",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "fleet-1280x720-normal.png",
+          "sha256": "a781be8f338a4c1f512e483cc383be02f68268d152cfacd2d95ad4f589822188",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "fleet-1280x720-reduced.png",
+          "sha256": "229d38bdf901e1e7e6d7d3b625d7b01169ca8c7d84ba98aab3cf062f1779c8ed",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "fleet-1500x860-normal.png",
+          "sha256": "870db965359d1f3d2da76b9099c228e3f8fbaa493b345c6a2201f79907de8a3c",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "fleet-1500x860-reduced.png",
+          "sha256": "ea07104cb8dfceea55c7656b90828d4bbdefa9c76cdb46ef3850b5e50f3c5d21",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "invalid-1024x660-normal.png",
+          "sha256": "f92e967bf858e158192f0b0f14bab444d2ee8ef0f58873c80181812f5ef63365",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "invalid-1024x660-reduced.png",
+          "sha256": "a9bd2bd52baa9f1c6752ece73cb1bd18aacd7197807a7dc2a5b16bf97c453177",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "invalid-1280x720-normal.png",
+          "sha256": "7ae8f901d939cc89297802c080c8059d6b063d7af75328c86b2dd6a1eeb01998",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "invalid-1280x720-reduced.png",
+          "sha256": "304033415d7f765e6dd17ee16878220ed5d2baf42ade40d6a025520834fc92d0",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "invalid-1500x860-normal.png",
+          "sha256": "0dee808ca2d925dc192780c290626e0a893a9a74394434b6f1cbdb96d3f941fc",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "invalid-1500x860-reduced.png",
+          "sha256": "e74bcc241c5d3d421b8919dfda0c225795f0ce3ca88a6920fb784bc1cb4732a8",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "quote-1024x660-normal.png",
+          "sha256": "aa4d2a04fa60d867776fe26fc23db63bedb507a7bdc0e5fc75a013e225d38602",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "quote-1024x660-reduced.png",
+          "sha256": "dbfd42bb8bccb3cd15ae4553f72da8cd4058329186c572dde98d7f57c60456f9",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "quote-1280x720-normal.png",
+          "sha256": "84621a2478cadc1829d0d49a41310453f7fa1157c77a7231def43984ce55fa01",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "quote-1280x720-reduced.png",
+          "sha256": "2b8331c48e22291f5f830a6d7715087f3e3656dfc9f3c14d540c042e2ed18d24",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "quote-1500x860-normal.png",
+          "sha256": "fb434dcb636ee3bcc66a9e62dfe0e6574ad8b133e33e31823d9766e217852909",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "quote-1500x860-reduced.png",
+          "sha256": "ce0cd66e2f0a1c5ec5eab34d9bf55299683d9616a8bae4271c68155f7afb6d04",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "reference-1024x660-normal.png",
+          "sha256": "228dca11a98d0738aed28e46e312756fa7c332408c3be16df59395fb3d1654ac",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "reference-1024x660-reduced.png",
+          "sha256": "04c9a84705853c348877f24bf5e048606fb30564e55472685158003aa423bf36",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "reference-1280x720-normal.png",
+          "sha256": "c23347fda5cd369cf1dd54291f20c303cb7b5f1869408b54e1fa0956d1a5d473",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "reference-1280x720-reduced.png",
+          "sha256": "a6d8a6562cfb07c9900732c25b9ba2e257ad4397c842698cac2515f68b17b8eb",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "reference-1500x860-normal.png",
+          "sha256": "9e281a22c46f06ecc82fdbe0cc643c185ed8decd0c4b4c2290ace85bf42d280c",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "reference-1500x860-reduced.png",
+          "sha256": "1f4d43a5eed5e84dddd9f78201af343edbf0ea301d9f09ce16c6e53c5ca98839",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "startup-1024x660-normal.png",
+          "sha256": "f37ae0eff7d78d2ad755a79f7063c5504028a4717a6b6266eb5e5e8ffe4512eb",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "startup-1024x660-reduced.png",
+          "sha256": "ccc02408af6093c5252bfa0248a624ac1be00bc05bfcffc6bee7efd43aa89af2",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "startup-1280x720-normal.png",
+          "sha256": "a781be8f338a4c1f512e483cc383be02f68268d152cfacd2d95ad4f589822188",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "startup-1280x720-reduced.png",
+          "sha256": "229d38bdf901e1e7e6d7d3b625d7b01169ca8c7d84ba98aab3cf062f1779c8ed",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "startup-1500x860-normal.png",
+          "sha256": "870db965359d1f3d2da76b9099c228e3f8fbaa493b345c6a2201f79907de8a3c",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "startup-1500x860-reduced.png",
+          "sha256": "ea07104cb8dfceea55c7656b90828d4bbdefa9c76cdb46ef3850b5e50f3c5d21",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "table-1024x660-normal.png",
+          "sha256": "0b97614c8f77b4e76d96610a655edd0b4964ea0e6079c5b1fcf15697f4892b7c",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "table-1024x660-reduced.png",
+          "sha256": "ead06239283d6e300b6bd20f90049a589c03420eb49aeb098cb564a5585bda7f",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "table-1280x720-normal.png",
+          "sha256": "8b0837ad8cb8c52ed2e1bef43f5d106133011a83da052abd39d6a123ea470fc8",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "table-1280x720-reduced.png",
+          "sha256": "ceaf57cbefc1f977b0e8fdcb781e5bf2c3f3bc06777bfccb6348c8bd5cb1d0be",
+          "actual_dimensions": "1280x720"
+        },
+        {
+          "file": "table-1500x860-normal.png",
+          "sha256": "4e4559dac6dcf278ca2ad9aa4256d898f627fb2a60dfdc90eb4bf1d9ae5c2be0",
+          "actual_dimensions": "1500x860"
+        },
+        {
+          "file": "table-1500x860-reduced.png",
+          "sha256": "47195e7d61db1014f252ce9af3584855b831673b68f5cf262a9e5f20f442c1a1",
+          "actual_dimensions": "1500x860"
+        }
+      ],
+      "tests_passed": 6,
+      "catalogue": "131 70 130, each of six executions",
+      "zip_crc": "pass",
+      "hash_manifest_check": "48 SHA-256 values in sorted filename/hash manifest independently calculated from downloaded PNG bytes and compared to actual CI log manifest via matching FNV-1a 64-bit fingerprint; ZIP SHA-256 matches GitHub digest; normal-motion 24-image contact sheet visually sampled"
+    },
+    {
+      "os": "Windows",
+      "job": 150236792917,
+      "artifact": 16560279856,
+      "bytes": 4830317,
+      "sha256": "881f5d93b17882fe1637cf1c54979211b56c12f7bd2e8df5d8e724ac411e6cb6",
+      "manifest_sha256": "7ab84bfc588e9123b648fb5c33f2cddc1620560f6881242f81291b9322198bd4",
+      "fingerprint": "f9ab44ab0e955aa4",
+      "seconds": 38.93,
+      "actual": {
+        "1500x860": "1028x749",
+        "1280x720": "1028x720",
+        "1024x660": "1024x660"
+      },
+      "captures": [
+        {
+          "file": "booking-1024x660-normal.png",
+          "sha256": "a41050930fd0e5f40b0982ff0cd46d0735e6f199b2af6997027d2f7f0484437b",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "booking-1024x660-reduced.png",
+          "sha256": "3c1ef0aa9c08e507f7a25bef27b1224ab23eafcdff27a6b76e050294d64f0467",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "booking-1280x720-normal.png",
+          "sha256": "be45a3e4f84521dfaad6a54c3bb2ad408c61c8a313570a70831ed81d7e8a4652",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "booking-1280x720-reduced.png",
+          "sha256": "d9a91718b296eea01e264213474377700bf3d1466754a42c392b98f3cd11b5a0",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "booking-1500x860-normal.png",
+          "sha256": "ac64a6950e340e571384bd69b9d74eb9a91e504584113a1812e4b2b8ba62511b",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "booking-1500x860-reduced.png",
+          "sha256": "abf0f98ffed5a8f9afc878ac984e3c1e751af4677220b659addb5b02d0499852",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "collapsed-1024x660-normal.png",
+          "sha256": "092803bf3cff7a3499e1f3331e1b328d9337e1d7c0d22f2493c6cd913537085e",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "collapsed-1024x660-reduced.png",
+          "sha256": "1d7715eb9201c13d0470566d2629b524cdc11bca8d7aa9e14e8539d3fcf19a33",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "collapsed-1280x720-normal.png",
+          "sha256": "c1c92f20763be5c20766c970366e7570a05211ef84a676964ea8ccc4278acbb6",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "collapsed-1280x720-reduced.png",
+          "sha256": "7fc6bccf491284ecd985258186e5dcf9270ff2ef3de8c0a007cbcb07709153f0",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "collapsed-1500x860-normal.png",
+          "sha256": "72a17c39c4a5713a9513fa694844e65dd905a3171661f225e152f077c4d92a3f",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "collapsed-1500x860-reduced.png",
+          "sha256": "bf284b203d3058605c6133ac5709ba5258364935daecb49af22fcb10f4de3790",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "fleet-1024x660-normal.png",
+          "sha256": "6cb253acf78bdd95719b37d9fee7deb5941349dcd891573af47a8c560067a701",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "fleet-1024x660-reduced.png",
+          "sha256": "fb54bdb7526fa581047483b38b4d59d258346bed952f4f3ad71c0380860eddf5",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "fleet-1280x720-normal.png",
+          "sha256": "47728d9d690a72e5f859ee02ee03a56c1cab45bcd1c5c7bb737b918ffb91951f",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "fleet-1280x720-reduced.png",
+          "sha256": "fa94463031910ea7b210201723845a3d58cf675b283c6c039b4051e8f547d7f7",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "fleet-1500x860-normal.png",
+          "sha256": "0bd99cc2ddb829f54e04a3314fb832f26f2f5cda5ce41469ac14f741c96b7a4a",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "fleet-1500x860-reduced.png",
+          "sha256": "770c305c53e36d6b15fd4bf931eed30f8162e13ed79b7b6c695548dd9b8a24ae",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "invalid-1024x660-normal.png",
+          "sha256": "3da4be2d6a2d94650ed8a0a6794a6bdad348b80efb8ac7bdddc42d3dcd493b7a",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "invalid-1024x660-reduced.png",
+          "sha256": "386d575c3c4bca7129a1c506dcb4912cd868524be4bb54b09d79a8c81fa07c7a",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "invalid-1280x720-normal.png",
+          "sha256": "b19ce4f3958600e3c6ca14d17b3a9ae1bf7e9e9d3c7263cfa55fb5d309b4e097",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "invalid-1280x720-reduced.png",
+          "sha256": "0bb98ace07d85054bd87bc7e88dc2d1f15b43a3a3374faa135cae3200011ebd9",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "invalid-1500x860-normal.png",
+          "sha256": "ca0ec0a4938ce40efce496c70b32d352a70582f41f09d54520192f0071d7e15f",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "invalid-1500x860-reduced.png",
+          "sha256": "a324aefd2b97e56220f9e95b30488e0d6c5cdc1467a7372ecb2bb9aed8217feb",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "quote-1024x660-normal.png",
+          "sha256": "a5aaa63e665fa920f8059fc597b5984f313eb4a9f5561d31cc3ce77f0eac9ea8",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "quote-1024x660-reduced.png",
+          "sha256": "ad22b9144f6ce279e181ace36e8173aa9a9f763f2b0fa16568a1cf9fff0c77ce",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "quote-1280x720-normal.png",
+          "sha256": "c7d192f86d9c4290b3c9df8c04733081b0f52897313937176154027eb819ef9c",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "quote-1280x720-reduced.png",
+          "sha256": "1125ac86a852c824035f047090650aa58752ee6629308f219debceab3132ff86",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "quote-1500x860-normal.png",
+          "sha256": "85274f918140fe7ffbbd23456a2bafae0c6a5ddfe065fa2dbed5b8058b35f9e2",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "quote-1500x860-reduced.png",
+          "sha256": "c8ceba084661ca7622efad8c7906d9ba29e35d2782139078ba4b92b590778d8a",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "reference-1024x660-normal.png",
+          "sha256": "452b6ca4831fb65b789a216b18b35b5c2d8e86f3c5e3a4200ccd12df9673b973",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "reference-1024x660-reduced.png",
+          "sha256": "c91d6a6fc736b2d401679217da06d543ac8457c48c0c78b97ebd0a4633ab079f",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "reference-1280x720-normal.png",
+          "sha256": "ad86d5aa37b41d5d0347da06f552f9790a545b2ae62e492476587c6c274a206f",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "reference-1280x720-reduced.png",
+          "sha256": "3d799830bdd8d216829fd01f22b4b89045f01b087a2d5a5389abeb307aaddf6c",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "reference-1500x860-normal.png",
+          "sha256": "c441606b42ab7e3e87746a91fe2f234a395a8467137a0dfd3bd72945cdaf4e44",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "reference-1500x860-reduced.png",
+          "sha256": "ed7605cdb85e58bad98794ebcbc8cbe1b7881574bea4d48a91872f05bdbc4ed3",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "startup-1024x660-normal.png",
+          "sha256": "6cb253acf78bdd95719b37d9fee7deb5941349dcd891573af47a8c560067a701",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "startup-1024x660-reduced.png",
+          "sha256": "fb54bdb7526fa581047483b38b4d59d258346bed952f4f3ad71c0380860eddf5",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "startup-1280x720-normal.png",
+          "sha256": "47728d9d690a72e5f859ee02ee03a56c1cab45bcd1c5c7bb737b918ffb91951f",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "startup-1280x720-reduced.png",
+          "sha256": "fa94463031910ea7b210201723845a3d58cf675b283c6c039b4051e8f547d7f7",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "startup-1500x860-normal.png",
+          "sha256": "0bd99cc2ddb829f54e04a3314fb832f26f2f5cda5ce41469ac14f741c96b7a4a",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "startup-1500x860-reduced.png",
+          "sha256": "770c305c53e36d6b15fd4bf931eed30f8162e13ed79b7b6c695548dd9b8a24ae",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "table-1024x660-normal.png",
+          "sha256": "306e61dd4d489a95f718c118b67da9ad2a356b7b48eaf67137519646518651dd",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "table-1024x660-reduced.png",
+          "sha256": "f6f056fcf6325a5fa332d9a560dfb391fa52841f968a21379a8cee770dc881fb",
+          "actual_dimensions": "1024x660"
+        },
+        {
+          "file": "table-1280x720-normal.png",
+          "sha256": "5b079fb5bca230cd65847f2098f3069e614e454873bd6698049552daa58ba1d1",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "table-1280x720-reduced.png",
+          "sha256": "f8d30ecf58650b33fc5ceeac7adc9cd77c8488b71d4fbd8ef1d8da33209c4fb4",
+          "actual_dimensions": "1028x720"
+        },
+        {
+          "file": "table-1500x860-normal.png",
+          "sha256": "b1b01b7f1dc0ed956b0cff91d6493f923e29349df52787f6da287b3068501792",
+          "actual_dimensions": "1028x749"
+        },
+        {
+          "file": "table-1500x860-reduced.png",
+          "sha256": "3e8619fddf3916ef1c9154c4361e4700e0f71256fd66df0bad3f0fc2d4c45816",
+          "actual_dimensions": "1028x749"
+        }
+      ],
+      "tests_passed": 6,
+      "catalogue": "131 70 130, each of six executions",
+      "zip_crc": "pass",
+      "hash_manifest_check": "48 SHA-256 values in sorted filename/hash manifest independently calculated from downloaded PNG bytes and compared to actual CI log manifest via matching FNV-1a 64-bit fingerprint; ZIP SHA-256 matches GitHub digest; normal-motion 24-image contact sheet visually sampled"
+    }
+  ],
+  "baseline": {
+    "run": 48856842467,
+    "jobs": [
+      {
+        "os": "Linux",
+        "job": 150236793247,
+        "passed": 150,
+        "seconds": 203.25
+      },
+      {
+        "os": "Windows",
+        "job": 150236794176,
+        "passed": 150,
+        "seconds": 231.45
+      }
+    ]
+  },
+  "prior_windows_recovery": {
+    "source": "35a5567daeaff5729be7da45e5a5561948dbc9da",
+    "run": 48856119316,
+    "job": 150234234853,
+    "artifact": 16561291160,
+    "bytes": 2201005,
+    "sha256": "026d661741816e0ee85a5dca8eb580a4193def3e09e3a9fc72151d5b7913c573",
+    "status": "12 actual screenshots recovered and reviewed at previous checkpoint; Windows logs lacked screenshot hashes; 0/6 full tests historical"
+  },
+  "visual_review": "Normal-motion sheets: corrected selector, right-aligned action, compact inspector and collapsed rail visible; gallery remains sparse in some sizes, photos have mixed scale/backgrounds, register is row-button specimen not full table, booking form is minimal laboratory; polish and full state/component coverage remain. Reduced-motion capture hashes verified, not independently visually assessed in this audit.",
+  "retention": "Artifacts available for two days from run; exact PNG bytes not archived in Git. Source, reproduction command and all per-file hash values retained; owner can obtain ZIPs while available.",
+  "limits": "Windows display clamped on two larger requests. No real device DPI, assistive technology, measured 60 Hz, native redesign integration, full design system or release acceptance. Previous delegate-lookup hypothesis no longer a current test blocker; exact original cause not proven independently.",
+  "weighted_delta": 0
+}

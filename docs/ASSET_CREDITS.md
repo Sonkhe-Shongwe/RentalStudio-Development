@@ -1,5 +1,11 @@
 # Asset credits
 
+## Current Cobalt model-reference catalogue
+
+All 131 fictional records map to 70 reviewed model families. The [coverage inventory](design/VEHICLE_IMAGE_COVERAGE.tsv) maps IDs to exact local files; the [native catalogue](../spikes/cobalt_d2/catalogue.json) records creator, source page, licence, licence URL, modification and exact SHA-256 for every model reference. Source records: [Batch 06](../catalogue_acquisition/batch06/source_manifest.json), [Batch 07](../catalogue_acquisition/batch07/source_manifest.json), [Batch 08](../catalogue_acquisition/batch08/source_manifest.json), [Batch 09](../catalogue_acquisition/batch09/source_manifest.json), [legacy reconciliation](../catalogue_acquisition/batch09/legacy_reconciliation.json). Corrected M001 uses the 2021 Honda CB500F; the historic CB500 image below is retained only for baseline/historical use, not the current family reference. Model photos are representative, not exact fictional units or trim/year certification. Final release rights review remains separate.
+
+## Original operational baseline and historical acquisitions
+
 Rental Studio includes 29 vehicle reference photos listed as CC0 on Wikimedia Commons. They show the vehicle models used in the demo. The images were resized and re-encoded, with letterboxing where needed. Other model families use labelled silhouettes.
 
 | Local file | Creator | Original source | Declared terms |

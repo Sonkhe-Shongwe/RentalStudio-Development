@@ -1,6 +1,6 @@
 # RENTinMOTION | Historical evidence index
 
-Current handoff: [START_HERE](../../START_HERE.md), [live state](../../CONTINUATION_STATE.json). Do not treat the historical instructions here as current. All prior revisions remain reachable from main; no history rewrite or deletion of creative assets.
+Historical index only. Current handoff: [START_HERE](../../START_HERE.md), [live state](../../CONTINUATION_STATE.json). Do not treat the historical instructions here as current. All prior revisions remain reachable from main; no history rewrite or deletion of creative assets.
 
 ## Pre-cleanup immutable snapshot
 
@@ -109,3 +109,28 @@ Checkpoint 62: corrected checkpoint 61 Linux job 150231928032/run 48855466987 bu
 
 ## Checkpoint 63 | First native renders and targeted refinements
 Checkpoint 63: checkpoint 62 Linux run 48856119316/job 150234235278 built and opened native QML successfully; all six startup/catalogue and sidebar-collapse stages reached, 12 actual PNGs captured at 1500/1280/1024 in normal/reduced modes. Downloaded artifact 16560049206 (3824157 bytes, SHA-256 4147d663f9b7efbe72d081ddaf7184cf99aa780606ed8d4eb6b2c8da348336aa), ZIP CRC and 12 PNG hashes independently verified, all renders visually reviewed. All six full tests failed silently after collapse, exact exit code not available; suspected delegate lookup via QObject ownership, not confirmed. Added visual-tree lookup and explicit per-exit/stage stderr diagnostics, corrected tiny gallery/table selector, collapsed sidebar label clipping, compact inspector layout and page-selection coherence. New CI pending; no full native suite pass or accepted-point delta. Overall 25/100, D2 0/10. Existing product and showcase unchanged.
+
+
+## Checkpoint 64 | Full document audit and native verification reconciliation
+
+Checkpoint 64 reconciles verified checkpoint 63 source: D2 native CI 48856842348 passed 6/6 Windows and 6/6 Linux; baseline 48856842467 passed 150/150 on each OS. Downloaded two native artifacts, verified ZIP CRC/digests and matching 48-image hash manifests per OS; reviewed normal-motion contact sheets. Linux all target dimensions; Windows 1500/1280 requests clamped to 1028x749/1028x720. 131 records/70 references/130 available verified at launch. Native laboratory works, but not a production integration or final aesthetic acceptance. Overall 25/100; D2 0/10. Documentation-only reconciliation, no new application build or owner approval.
+
+### Immutable pre-cleanup snapshot (checkpoint 63)
+
+All prior exact text remains reachable at 26a5bf59c52032c515fe005484a9c096120b9574. Historical narratives removed from live summaries remain available at these exact paths:
+
+- [CONTINUATION_STATE.json](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/CONTINUATION_STATE.json)
+- [docs/engineering/DEVELOPMENT_PROGRESS.json](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/docs/engineering/DEVELOPMENT_PROGRESS.json)
+- [START_HERE.md](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/START_HERE.md)
+- [docs/engineering/MASTER_ROADMAP.md](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/docs/engineering/MASTER_ROADMAP.md)
+- [docs/engineering/DEVELOPMENT_PROGRESS.md](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/docs/engineering/DEVELOPMENT_PROGRESS.md)
+- [docs/qa/ACCEPTANCE_REGISTER.md](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/docs/qa/ACCEPTANCE_REGISTER.md)
+- [docs/engineering/DECISION_REGISTER.md](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/docs/engineering/DECISION_REGISTER.md)
+- [docs/engineering/CHECKPOINT_HISTORY.md](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/docs/engineering/CHECKPOINT_HISTORY.md)
+- [docs/engineering/MASTER_CONTINUATION_PROMPT.md](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/docs/engineering/MASTER_CONTINUATION_PROMPT.md)
+- [README.md](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/README.md)
+- [docs/ASSET_CREDITS.md](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/docs/ASSET_CREDITS.md)
+- [docs/design/system/d2-native-v01/README.md](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/docs/design/system/d2-native-v01/README.md)
+- [AGENTS.md](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/AGENTS.md)
+
+[Audit](DOCUMENT_AUDIT_64.md) · [Latest native evidence](../design/system/d2-native-v01/verification-64.json). The next task is D2 closure, not repetition of solved build failures.

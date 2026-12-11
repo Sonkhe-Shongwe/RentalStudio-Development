@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 25,
   "overall_percent": 25,
-  "source_revision": "35a5567daeaff5729be7da45e5a5561948dbc9da",
+  "source_revision": "26a5bf59c52032c515fe005484a9c096120b9574",
   "phases": [
     {
       "id": "BOOT",
@@ -159,28 +159,28 @@
           "weight": 3,
           "criterion": "Approved theme, typography, spacing, icon and semantic token system",
           "status": "pending",
-          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending. Checkpoint 59: docs/design/system/d2-cobalt-v02/README.md and evidence/local-59.json; targeted browser component refinement, not full acceptance. Checkpoint 60: docs/design/system/d2-native-v01/README.md; native lab source delivered, runtime and full acceptance pending. Checkpoint 61: corrected native source and full catalogue reconciliation, docs/design/system/d2-native-v01/correction-61.json; runtime pending. Checkpoint 62: Linux compilation and resource integrity verified; docs/design/system/d2-native-v01/correction-62.json; corrected scene runtime pending. Checkpoint 63: actual six native starts and collapsed views on Linux; 12 captures verified. Full runtime pending; docs/design/system/d2-native-v01/native-render-63.json."
+          "evidence": "Theme.qml candidate and browser tokens exist; 19 source contrast pairs passed at checkpoint 62. Complete semantic theme-ready roles, typography/icon contract, rendered checks and applicable approval. See docs/design/system/d2-native-v01/verification-64.json and docs/design/system/d2-native-v01/README.md."
         },
         {
           "id": "D2-02",
           "weight": 3,
           "criterion": "Reusable components and states specified with accessibility",
           "status": "pending",
-          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending. Checkpoint 59: docs/design/system/d2-cobalt-v02/README.md and evidence/local-59.json; targeted browser component refinement, not full acceptance. Checkpoint 60: docs/design/system/d2-native-v01/README.md; native lab source delivered, runtime and full acceptance pending. Checkpoint 61: corrected native source and full catalogue reconciliation, docs/design/system/d2-native-v01/correction-61.json; runtime pending. Checkpoint 62: Linux compilation and resource integrity verified; docs/design/system/d2-native-v01/correction-62.json; corrected scene runtime pending. Checkpoint 63: actual six native starts and collapsed views on Linux; 12 captures verified. Full runtime pending; docs/design/system/d2-native-v01/native-render-63.json."
+          "evidence": "Eleven reusable QML components; gallery/table selection, accessible validation, reference focus verified on both OS. Complete remaining component-state specimens and accessibility evidence; lab is not full operational workspace. See docs/design/system/d2-native-v01/verification-64.json and docs/design/system/d2-native-v01/README.md."
         },
         {
           "id": "D2-03",
           "weight": 2,
           "criterion": "Interactive prototype of navigation, panels, booking and motion",
           "status": "pending",
-          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending. Checkpoint 59: docs/design/system/d2-cobalt-v02/README.md and evidence/local-59.json; targeted browser component refinement, not full acceptance. Checkpoint 60: docs/design/system/d2-native-v01/README.md; native lab source delivered, runtime and full acceptance pending. Checkpoint 61: corrected native source and full catalogue reconciliation, docs/design/system/d2-native-v01/correction-61.json; runtime pending. Checkpoint 62: Linux compilation and resource integrity verified; docs/design/system/d2-native-v01/correction-62.json; corrected scene runtime pending. Checkpoint 63: actual six native starts and collapsed views on Linux; 12 captures verified. Full runtime pending; docs/design/system/d2-native-v01/native-render-63.json."
+          "evidence": "D2 v0.2 browser passed; native lab passes six cases per OS including sidebar reversal/reduced motion, pagination, booking review and focus. Reconcile full navigation, panel, booking, feedback/state criteria against brief before acceptance. See docs/design/system/d2-native-v01/verification-64.json and docs/design/system/d2-native-v01/README.md."
         },
         {
           "id": "D2-04",
           "weight": 2,
           "criterion": "Native feasibility and owner approval of design/motion system",
           "status": "pending",
-          "evidence": " Checkpoint 60: docs/design/system/d2-native-v01/README.md; native lab source delivered, runtime and full acceptance pending. Checkpoint 61: corrected native source and full catalogue reconciliation, docs/design/system/d2-native-v01/correction-61.json; runtime pending. Checkpoint 62: Linux compilation and resource integrity verified; docs/design/system/d2-native-v01/correction-62.json; corrected scene runtime pending. Checkpoint 63: actual six native starts and collapsed views on Linux; 12 captures verified. Full runtime pending; docs/design/system/d2-native-v01/native-render-63.json."
+          "evidence": "Native feasibility demonstrated by successful Qt 6.8.3 build and tests; larger Windows sizes clamped, full quality/coverage and explicit owner approval pending. See docs/design/system/d2-native-v01/verification-64.json and docs/design/system/d2-native-v01/README.md."
         }
       ]
     },
