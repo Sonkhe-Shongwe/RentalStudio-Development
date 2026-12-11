@@ -7,3 +7,6 @@
 .hero-image .studio-art img{object-fit:contain}
 .disclosure{font-size:10px;line-height:1.35;color:#edf2fa;background:#191c24}
 .car .disclosure{min-height:28px;display:flex;align-items:center}
+/* Keep keyboard rings inside actual gaps, including the compact navigation rail. */
+.toolbar input:focus-visible,.toolbar select:focus-visible,.toolbar button:focus-visible{outline-offset:2px}
+@media(max-width:1060px){.sidebar nav{padding-inline:3px}}
