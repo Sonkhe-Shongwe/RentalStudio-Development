@@ -12,6 +12,12 @@ Qt 6.8.3: `cmake -S spikes/cobalt_d2 -B build-d2 -DCMAKE_BUILD_TYPE=Release`; `c
 
 Source 26a5bf59c52032c515fe005484a9c096120b9574: native run [48856842348](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/actions/runs/48856842348) passed all six tests per OS. Baseline run 48856842467 passed 150/150 per OS. [Actual logs, artifact digests and dimensions](verification-64.json). 48 captures per OS; Linux exact target sizes, Windows clamped 1500x860 to 1028x749 and 1280x720 to 1028x720. Normal-motion sheets reviewed; no final native visual certification. First rendered startup/collapse evidence [checkpoint 63](native-render-63.json); previous failures [61](correction-61.json), [62](correction-62.json), browser [60](browser-verification-60.json).
 
+## Current source increment (checkpoint 65)
+
+Checkpoint 65: native D2 laboratory expanded with case-insensitive ID/model search, category and availability filters, ascending/descending rate sorting, canonical selection and pagination over filtered rows, explicit no-result inspector and disabled actions, aligned reusable register header/row components, fictional failed-write and not-issued receipt dialogues. Added native checks and captures for motorcycle search, empty state, filtering/sorting, focus restoration and no-write outcomes; actual viewport dimensions logged. Exact prior checkpoint 63 native and baseline passes remain historical baseline; new code not compiled or executed locally, automatic CI pending. No production controller or fixture changes, no points or owner approval.
+
+[Component and state contract](component-contract-65.md). Previous 12/12 native pass is the tested baseline; do not infer that the new source has passed.
+
 ## Remaining D2 closure
 
 - D2-01: consolidate and review token, type, icon, spacing and theme-ready system; source contrast evidence in correction-62.json; focused rendered checks pending.

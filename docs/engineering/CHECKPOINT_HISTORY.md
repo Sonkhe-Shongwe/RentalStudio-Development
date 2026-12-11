@@ -134,3 +134,7 @@ All prior exact text remains reachable at 26a5bf59c52032c515fe005484a9c096120b95
 - [AGENTS.md](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/AGENTS.md)
 
 [Audit](DOCUMENT_AUDIT_64.md) · [Latest native evidence](../design/system/d2-native-v01/verification-64.json). The next task is D2 closure, not repetition of solved build failures.
+
+## Checkpoint 65 | Native fleet component and state refinement
+
+Checkpoint 65: native D2 laboratory expanded with case-insensitive ID/model search, category and availability filters, ascending/descending rate sorting, canonical selection and pagination over filtered rows, explicit no-result inspector and disabled actions, aligned reusable register header/row components, fictional failed-write and not-issued receipt dialogues. Added native checks and captures for motorcycle search, empty state, filtering/sorting, focus restoration and no-write outcomes; actual viewport dimensions logged. Exact prior checkpoint 63 native and baseline passes remain historical baseline; new code not compiled or executed locally, automatic CI pending. No production controller or fixture changes, no points or owner approval.

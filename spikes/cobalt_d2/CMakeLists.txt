@@ -11,7 +11,7 @@ if(WIN32)
 endif()
 set_source_files_properties(Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 qt_add_qml_module(cobalt_d2 URI CobaltD2 VERSION 1.0 QML_FILES
- Main.qml Theme.qml RimButton.qml RimField.qml RimStatus.qml RimMetric.qml RimVehicleCard.qml RimSidebar.qml RimPanel.qml RimNotice.qml RimInspector.qml RimSelect.qml RimDialog.qml)
+ Main.qml Theme.qml RimButton.qml RimField.qml RimStatus.qml RimMetric.qml RimVehicleCard.qml RimSidebar.qml RimPanel.qml RimNotice.qml RimInspector.qml RimSelect.qml RimDialog.qml RimRegisterHeader.qml RimRegisterRow.qml)
 get_filename_component(REPO "${CMAKE_CURRENT_SOURCE_DIR}/../.." ABSOLUTE)
 # Approved catalogue resources, checked against pinned source on launch.
 file(STRINGS "${REPO}/docs/design/VEHICLE_IMAGE_COVERAGE.tsv" COVERAGE_ROWS)

@@ -5,6 +5,7 @@ ColumnLayout {
  id: root
  property string label: ""
  property string errorText: ""
+ property alias placeholder: field.placeholderText
  property alias text: field.text
  property alias input: field
  property bool invalid: errorText.length > 0

@@ -12,6 +12,7 @@
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonArray>
+#include <QJSValue>
 #include <QCryptographicHash>
 #include <QSet>
 #include <QHash>
@@ -114,6 +115,7 @@ int main(int argc, char **argv) {
  window->requestActivate();
  if(!check(QTest::qWaitForWindowExposed(window,5000),"window exposed"))return fail(43);
  QTest::qWait(500);
+ qInfo().noquote()<<"D2_VIEWPORT"<<tag<<window->width()<<window->height();
  if(!capture("startup"))return fail(44);
  if(!check(window->property("reducedMotion").toBool()==motion.reducedMotion(),"motion mode")) return fail(5);
  if(!check(window->property("panelDuration").toInt()==(motion.reducedMotion()?0:240),"motion duration"))return fail(6);
@@ -157,6 +159,33 @@ int main(int argc, char **argv) {
  if(!check(selectedCard&&selectedCard->property("selected").toBool(),"gallery table selection parity"))return fail(48);
  if(!click(item("cardC001"))||!check(review->isEnabled(),"available selection restored"))return fail(49);
  qInfo()<<"D2_STAGE gallery/table parity passed";
+ auto *search=item("fleetSearch");
+ if(!search)return fail(54);
+ // Set the actual input text through the RimField alias; exercise reactive selection.
+ search->setProperty("text","M001");QTest::qWait(150);
+ if(!check(window->property("filteredCount").toInt()==1&&window->property("selectedId").toString()=="M001","search and canonical selection"))return fail(55);
+ if(!capture("search-motorcycle"))return fail(56);
+ search->setProperty("text","NO_MATCH_999");QTest::qWait(150);
+ if(!check(window->property("filteredCount").toInt()==0&&window->property("selectedId").toString().isEmpty()&&!review->isEnabled(),"empty selection and disabled action"))return fail(57);
+ if(!capture("empty"))return fail(58);
+ if(!click(item("resetFilters"))||!check(window->property("filteredCount").toInt()==131,"reset search"))return fail(59);
+ window->setProperty("availabilityFilter","Rented");QTest::qWait(150);
+ if(!check(window->property("filteredCount").toInt()==1&&window->property("selectedId").toString()=="C002"&&!review->isEnabled(),"rented filter"))return fail(60);
+ window->setProperty("availabilityFilter","All");QTest::qWait(150);
+ window->setProperty("categoryFilter","Motorcycle");QTest::qWait(150);
+ int expectedMotorcycles=0;for(const auto &r:rows)if(r.toMap().value("category").toString()=="Motorcycle")++expectedMotorcycles;
+ if(!check(window->property("filteredCount").toInt()==expectedMotorcycles,"motorcycle filter"))return fail(71);
+ window->setProperty("categoryFilter","All");QTest::qWait(100);
+ window->setProperty("sortMode","Rate descending");QTest::qWait(150);
+ const auto sortedValue=window->property("filteredCars");
+ const auto sorted=sortedValue.canConvert<QJSValue>() ? sortedValue.value<QJSValue>().toVariant().toList() : sortedValue.toList();
+ if(!check(sorted.size()==131,"sorted length"))return fail(61);
+ for(int i=1;i<sorted.size();i++)if(!check(sorted[i-1].toMap().value("rate").toDouble()>=sorted[i].toMap().value("rate").toDouble(),"descending rate"))return fail(62);
+ if(!click(item("resetFilters")))return fail(63);
+ search->setProperty("text","C001");QTest::qWait(150);
+ search->setProperty("text","");QTest::qWait(150);
+ if(!check(window->property("selectedId").toString()=="C001"&&window->property("cataloguePage").toInt()==0&&review->isEnabled(),"restore selected vehicle"))return fail(64);
+ qInfo()<<"D2_STAGE search filters empty and sort passed";
  auto *refButton=item("referenceButton");
  if(!click(refButton))return fail(40);
  auto *modal=window->findChild<QObject*>("detailDialog");
@@ -177,12 +206,21 @@ int main(int argc, char **argv) {
  if(!click(quote)||!check(window->property("bookingStage").toInt()==1,"quote stage"))return fail(20);
  if(!check(item("bookingStageHeading")&&item("bookingStageHeading")->hasActiveFocus(),"quote stage focus"))return fail(52);
  if(!capture("quote"))return fail(53);
+ auto *failedAction=item("failedAction");
+ if(!click(failedAction)||!check(modal->property("visible").toBool(),"failed rehearsal opens"))return fail(65);
+ if(!capture("failed-write"))return fail(66);
+ QTest::keyClick(window,Qt::Key_Escape);QTest::qWait(100);
+ if(!check(failedAction->hasActiveFocus()&&!modal->property("visible").toBool(),"failed rehearsal focus return"))return fail(67);
+ if(!click(item("receiptAction"))||!check(modal->property("message").toString().contains("Not issued"),"receipt not issued"))return fail(68);
+ if(!capture("receipt"))return fail(69);
+ QTest::keyClick(window,Qt::Key_Escape);QTest::qWait(100);
+ if(!check(window->property("bookingStage").toInt()==1&&window->property("catalogueCount").toInt()==131,"no record change after rehearsal"))return fail(70);
  if(!click(quote)||!check(window->property("bookingStage").toInt()==0&&duration->property("text").toString()=="3","edit retention"))return fail(21);
  QTest::qWait(150);
  if(!capture("booking"))return fail(23);
  window->setProperty("workspace","Vehicles");
  QTest::qWait(250);
  if(!capture("fleet"))return fail(24);
- qInfo().noquote()<<"D2_NATIVE_PASS"<<tag<<"catalogue, pagination, sidebar reversal, gallery/table selection, reference focus, eligibility, duration, quote focus and edit";
+ qInfo().noquote()<<"D2_NATIVE_PASS"<<tag<<"catalogue, pagination, sidebar reversal, gallery/table selection, search/filter/sort/empty, reference focus, eligibility, duration, quote, failed write and receipt rehearsal";
  return 0;
 }

@@ -16,10 +16,43 @@ ApplicationWindow {
  readonly property var cars: catalogueRows
  property int cataloguePage: 0
  property int pageSize: 12
- readonly property int pageCount: Math.ceil(cars.length/pageSize)
- readonly property var pageCars: cars.slice(cataloguePage*pageSize,(cataloguePage+1)*pageSize)
+ property alias searchQuery: queryInput.text
+ property string availabilityFilter: "All"
+ property string categoryFilter: "All"
+ property string sortMode: "Catalogue"
+ readonly property var filteredCars: filteredCatalogue()
+ readonly property int filteredCount: filteredCars.length
+ readonly property int pageCount: Math.max(1,Math.ceil(filteredCount/pageSize))
+ readonly property var pageCars: filteredCars.slice(cataloguePage*pageSize,(cataloguePage+1)*pageSize)
  readonly property int catalogueCount: cars.length
- readonly property var currentCar: cars[selectedIndex]
+ readonly property var currentCar: selectedIndex>=0 && selectedIndex<cars.length ? cars[selectedIndex] : null
+ readonly property string selectedId: currentCar ? currentCar.vid : ""
+ function filteredCatalogue(){
+  const q=searchQuery.trim().toLowerCase()
+  const result=cars.filter(c=>(!q||c.vid.toLowerCase().includes(q)||c.name.toLowerCase().includes(q))&&(availabilityFilter==="All"||c.state===availabilityFilter)&&(categoryFilter==="All"||c.category===categoryFilter))
+  if(sortMode==="Rate ascending")result.sort((a,b)=>a.rate-b.rate||a.vid.localeCompare(b.vid))
+  if(sortMode==="Rate descending")result.sort((a,b)=>b.rate-a.rate||a.vid.localeCompare(b.vid))
+  return result
+ }
+ function indexForId(id){
+  for(let n=0;n<cars.length;n++)if(cars[n].vid===id)return n
+  return -1
+ }
+ function selectVehicle(id){selectedIndex=indexForId(id)}
+ function selectPage(p){
+  cataloguePage=Math.max(0,Math.min(p,pageCount-1))
+  const first=filteredCars[cataloguePage*pageSize]
+  selectedIndex=first ? indexForId(first.vid) : -1
+ }
+ function reconcileSelection(){
+  if(!filteredCars || !cars)return
+  let n=-1
+  for(let j=0;j<filteredCars.length;j++)if(filteredCars[j].vid===selectedId){n=j;break}
+  if(n>=0)cataloguePage=Math.floor(n/pageSize)
+  else selectPage(0)
+ }
+ onFilteredCarsChanged: reconcileSelection()
+ Component.onCompleted: reconcileSelection()
  function navigate(target) { workspace=target; if(target==="Booking") bookingStage=0 }
  function money(rate) { return "R" + Number(rate).toLocaleString(Qt.locale("en_ZA"),"f",2) }
  RowLayout {
@@ -36,7 +69,7 @@ ApplicationWindow {
      Label { text: "Selected design direction · Fictional catalogue"; color: Theme.muted; font.pixelSize: Theme.smallSize }
     }
     Item { Layout.fillWidth: true }
-    RimButton { text: "New rental"; Layout.preferredWidth: 144; Layout.alignment: Qt.AlignTop; onClicked: win.navigate("Booking") }
+    RimButton { text: "New rental"; Layout.preferredWidth: 144; Layout.alignment: Qt.AlignTop; enabled: win.currentCar!==null && win.currentCar.state==="Available"; onClicked: win.navigate("Booking") }
    }
    ScrollView {
     id: scroll
@@ -51,20 +84,46 @@ ApplicationWindow {
       RimMetric { Layout.fillWidth: true; Layout.minimumWidth: 0; label: "Available"; value: String(win.cars.filter(c=>c.state==="Available").length); detail: "Fictional baseline" }
       RimMetric { Layout.fillWidth: true; Layout.minimumWidth: 0; label: "Active rentals"; value: String(win.cars.filter(c=>c.state==="Rented").length); detail: "Pinned rented units" }
      }
+     RimPanel {
+      visible: win.workspace==="Vehicles"; Layout.fillWidth: true
+      implicitHeight: filters.implicitHeight+24
+      ColumnLayout {
+       id: filters; anchors.fill: parent; anchors.margins: Theme.s3; spacing: Theme.s2
+       RimField { id: queryInput; objectName: "fleetSearch"; label: "Find vehicle"; placeholder: "ID or make / model"; Layout.fillWidth: true; text: "" }
+       RowLayout {
+        Layout.fillWidth: true; spacing: Theme.s2
+        RimSelect { objectName: "availabilityFilter"; purpose: "Availability"; Layout.fillWidth: true; Layout.minimumWidth: 0; model: ["All","Available","Rented"]; currentIndex: model.indexOf(win.availabilityFilter); onActivated: index=>win.availabilityFilter=textAt(index) }
+        RimSelect { objectName: "categoryFilter"; purpose: "Vehicle category"; Layout.fillWidth: true; Layout.minimumWidth: 0; model: ["All","Car","Motorcycle"]; currentIndex: model.indexOf(win.categoryFilter); onActivated: index=>win.categoryFilter=textAt(index) }
+        RimSelect { objectName: "sortFilter"; purpose: "Sort vehicles"; Layout.fillWidth: true; Layout.minimumWidth: 0; model: ["Catalogue","Rate ascending","Rate descending"]; currentIndex: model.indexOf(win.sortMode); onActivated: index=>win.sortMode=textAt(index) }
+        RimButton { text: "Reset"; objectName: "resetFilters"; variant: "secondary"; onClicked: { win.searchQuery=""; win.availabilityFilter="All"; win.categoryFilter="All"; win.sortMode="Catalogue" } }
+       }
+      }
+     }
      RowLayout {
       visible: win.workspace==="Vehicles"
       Layout.fillWidth: true
       RimSelect { objectName: "presentationSelect"; Layout.preferredWidth: 140; purpose: "Presentation"; model: ["Gallery","Table"]; currentIndex: win.tableMode ? 1 : 0; onActivated: index => win.tableMode=index===1 }
+      Label { text: win.filteredCount+" of "+win.catalogueCount; color: Theme.muted; font.pixelSize: Theme.smallSize }
       Item { Layout.fillWidth: true }
-      RimButton { objectName: "previousPage"; text: "Previous"; variant: "secondary"; enabled: win.cataloguePage>0; onClicked: { win.cataloguePage--; win.selectedIndex=win.cataloguePage*win.pageSize } }
+      RimButton { objectName: "previousPage"; text: "Previous"; variant: "secondary"; enabled: win.cataloguePage>0; onClicked: win.selectPage(win.cataloguePage-1) }
       Label { text: (win.cataloguePage+1)+" / "+win.pageCount; color: Theme.muted; font.pixelSize: Theme.smallSize }
-      RimButton { objectName: "nextPage"; text: "Next"; variant: "secondary"; enabled: win.cataloguePage+1<win.pageCount; onClicked: { win.cataloguePage++; win.selectedIndex=win.cataloguePage*win.pageSize } }
+      RimButton { objectName: "nextPage"; text: "Next"; variant: "secondary"; enabled: win.cataloguePage+1<win.pageCount; onClicked: win.selectPage(win.cataloguePage+1) }
      }
      RowLayout {
       visible: win.workspace==="Vehicles"
       Layout.fillWidth: true; spacing: Theme.s3
       ColumnLayout {
-       Layout.fillWidth: true; Layout.alignment: Qt.AlignTop; spacing: Theme.s2
+       Layout.fillWidth: true; Layout.minimumWidth: 0; Layout.alignment: Qt.AlignTop; spacing: Theme.s2
+       RimPanel {
+        objectName: "emptyFleet"; visible: win.filteredCount===0
+        Layout.fillWidth: true; implicitHeight: 144
+        ColumnLayout {
+         anchors.fill: parent; anchors.margins: Theme.s4; spacing: Theme.s2
+         Label { text: "No matching vehicles"; font.pixelSize: Theme.headingSize; font.weight: Font.DemiBold; color: Theme.ink; Layout.fillWidth: true; wrapMode: Text.Wrap }
+         Label { text: "Change the search or filters to find a vehicle."; color: Theme.muted; font.pixelSize: Theme.smallSize; Layout.fillWidth: true; wrapMode: Text.Wrap }
+         Item { Layout.fillHeight: true }
+        }
+       }
        GridLayout {
         visible: !win.tableMode
         Layout.fillWidth: true
@@ -79,28 +138,28 @@ ApplicationWindow {
          objectName: "card"+modelData.vid
          Layout.fillWidth: true; Layout.minimumWidth: 0; Layout.preferredHeight: win.width<=1060 ? 185 : 210
          vehicleId: modelData.vid; modelName: modelData.name; rate: win.money(modelData.rate); availability: modelData.state; photo: modelData.photo
-         selected: win.selectedIndex===win.cataloguePage*win.pageSize+index
-         onClicked: win.selectedIndex=win.cataloguePage*win.pageSize+index
+         selected: win.selectedId===modelData.vid
+         onClicked: win.selectVehicle(modelData.vid)
         }
         }
        }
+       RimRegisterHeader { visible: win.tableMode && win.filteredCount>0; Layout.fillWidth: true; Layout.minimumWidth: 0 }
        Repeater {
         model: win.pageCars
-        delegate: RimButton {
-         required property int index; required property var modelData
-         visible: win.tableMode; Layout.fillWidth: true; variant: "secondary"
+        delegate: RimRegisterRow {
+         required property var modelData
+         visible: win.tableMode; Layout.fillWidth: true; Layout.minimumWidth: 0
          objectName: "row"+modelData.vid
-         selectionEnabled: true
-         selectedState: win.selectedIndex===win.cataloguePage*win.pageSize+index
-         text: (win.selectedIndex===win.cataloguePage*win.pageSize+index ? "Selected · " : "")+modelData.vid+"  "+modelData.name+"  "+win.money(modelData.rate)+"  "+modelData.state
-         onClicked: win.selectedIndex=win.cataloguePage*win.pageSize+index
+         selectedState: win.selectedId===modelData.vid
+         vehicleId: modelData.vid; modelName: modelData.name; rate: win.money(modelData.rate); availability: modelData.state
+         onClicked: win.selectVehicle(modelData.vid)
         }
        }
       }
       RimInspector {
        id: inspector
        compact: win.width<=1060; Layout.preferredWidth: win.width<=1060 ? 248 : 308; Layout.preferredHeight: implicitHeight; Layout.alignment: Qt.AlignTop
-       modelName: win.currentCar.name; vehicleId: win.currentCar.vid; rate: win.money(win.currentCar.rate); availability: win.currentCar.state; photo: win.currentCar.photo
+       modelName: win.currentCar ? win.currentCar.name : ""; vehicleId: win.selectedId; rate: win.currentCar ? win.money(win.currentCar.rate) : ""; availability: win.currentCar ? win.currentCar.state : ""; photo: win.currentCar ? win.currentCar.photo : ""
        onReviewRequested: win.navigate("Booking")
        onReferenceRequested: { detail.returnFocus=inspector.referenceControl; detail.message=win.currentCar.creator+" · "+win.currentCar.licence+"\n"+win.currentCar.source+"\n"+win.currentCar.licenceUrl+"\n"+win.currentCar.modification+"\nModel reference, not an individual fictional unit."; detail.open() }
       }
@@ -110,12 +169,13 @@ ApplicationWindow {
       ColumnLayout {
        id: bookingContent; anchors.fill: parent; anchors.margins: Theme.s4; spacing: Theme.s3
        Label { id: stageHeading; objectName: "bookingStageHeading"; activeFocusOnTab: false; text: win.bookingStage===0 ? "Booking details" : "Review the quote"; color: Theme.ink; font.pixelSize: Theme.headingSize; font.weight: Font.DemiBold }
-       Label { text: win.currentCar.name+" · "+win.money(win.currentCar.rate)+" / day"; color: Theme.muted; wrapMode: Text.Wrap; Layout.fillWidth: true }
+       Label { text: win.currentCar ? win.currentCar.name+" · "+win.money(win.currentCar.rate)+" / day" : "Select an available vehicle in Vehicles."; color: Theme.muted; wrapMode: Text.Wrap; Layout.fillWidth: true }
        RimField { id: days; objectName: "durationField"; label: "Duration (days)"; text: "3"; errorText: /^[0-9]+$/.test(text) && Number(text)>=1 && Number(text)<=365 ? "" : "Enter a whole number from 1 to 365 days."; enabled: win.bookingStage===0; Layout.fillWidth: true }
-       RimNotice { Layout.fillWidth: true; message: days.invalid ? "Correct the duration before reviewing." : "Illustrative quote · "+win.money(Number(days.text)*win.currentCar.rate); error: days.invalid }
+       RimNotice { Layout.fillWidth: true; message: days.invalid ? "Correct the duration before reviewing." : "Illustrative quote · "+win.money(Number(days.text)*(win.currentCar ? win.currentCar.rate : 0)); error: days.invalid }
        RowLayout {
-        RimButton { objectName: "quoteButton"; text: win.bookingStage===0 ? "Review quote" : "Edit details"; enabled: !days.invalid && win.currentCar.state==="Available"; onClicked: { win.bookingStage=1-win.bookingStage; stageHeading.forceActiveFocus(Qt.OtherFocusReason) } }
-        RimButton { visible: win.bookingStage===1; text: "Preview receipt"; variant: "secondary"; onClicked: { detail.message="Not issued. Demonstration only. No record changed."; detail.open() } }
+        RimButton { objectName: "quoteButton"; text: win.bookingStage===0 ? "Review quote" : "Edit details"; enabled: !days.invalid && win.currentCar!==null && win.currentCar.state==="Available"; onClicked: { win.bookingStage=1-win.bookingStage; stageHeading.forceActiveFocus(Qt.OtherFocusReason) } }
+        RimButton { id: receiptAction; objectName: "receiptAction"; visible: win.bookingStage===1; text: "Preview receipt"; variant: "secondary"; onClicked: { detail.returnFocus=receiptAction; detail.message="Not issued. Demonstration only. No record changed."; detail.open() } }
+        RimButton { id: failedAction; objectName: "failedAction"; visible: win.bookingStage===1; text: "Rehearse failed write"; variant: "secondary"; onClicked: { detail.returnFocus=failedAction; detail.message="Rehearsed write failure. No record changed."; detail.open() } }
        }
       }
      }

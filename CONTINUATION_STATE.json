@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D2-native-pass-document-audit-64",
-  "status": "D2_native_12_of_12_baseline_300_of_300_verified_documentation_consolidated",
-  "last_verified_parent": "26a5bf59c52032c515fe005484a9c096120b9574",
+  "checkpoint": "D2-native-fleet-register-and-state-components-65",
+  "status": "D2_native_fleet_refinement_source_CI_pending",
+  "last_verified_parent": "97b9fa05c1813e6853edb1bbf95029dc88e7e1dc",
   "next_task": {
     "id": "D2-01",
-    "action": "Use successful native Cobalt lab as baseline. Complete D2 token/type/icon/state/accessibility specification and missing native component specimens; refine imagery/compact visual fidelity, verify actual target Windows viewports and scoped interaction/contrast evidence, reconcile D2-01/02/03. Present D2-04 separately for owner approval.",
+    "action": "Recover checkpoint 65 automatic native test logs and actual screenshots; correct concrete runtime or layout defects, then finish remaining native/component state evidence, contrast and D2-01/02/03 reconciliation before D2-04.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
     "engineering": "R0 reconciliation accepted; 12 technical findings remain recorded, no unverified fixes credited. Native D2 laboratory compiled and passed targeted interactions.",
-    "aesthetic": "Cobalt v1.8 owner-selected; D1 concept rubric 80/100. Native candidate renders and targeted component states verified; D2 refinement/owner approval and final 90/100 acceptance pending.",
+    "aesthetic": "Cobalt v1.8 selected. D2 native fleet aligned register, search/filter and empty inspector source added; actual new renders pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 64 reconciles verified checkpoint 63 source: D2 native CI 48856842348 passed 6/6 Windows and 6/6 Linux; baseline 48856842467 passed 150/150 on each OS. Downloaded two native artifacts, verified ZIP CRC/digests and matching 48-image hash manifests per OS; reviewed normal-motion contact sheets. Linux all target dimensions; Windows 1500/1280 requests clamped to 1028x749/1028x720. 131 records/70 references/130 available verified at launch. Native laboratory works, but not a production integration or final aesthetic acceptance. Overall 25/100; D2 0/10. Documentation-only reconciliation, no new application build or owner approval.",
+    "verification": "Checkpoint 64 baseline: native 12/12 and regression 300/300, verified 96 PNG manifests. Checkpoint 65: native D2 laboratory expanded with case-insensitive ID/model search, category and availability filters, ascending/descending rate sorting, canonical selection and pagination over filtered rows, explicit no-result inspector and disabled actions, aligned reusable register header/row components, fictional failed-write and not-issued receipt dialogues. Added native checks and captures for motorcycle search, empty state, filtering/sorting, focus restoration and no-write outcomes; actual viewport dimensions logged. Exact prior checkpoint 63 native and baseline passes remain historical baseline; new code not compiled or executed locally, automatic CI pending. No production controller or fixture changes, no points or owner approval.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -249,10 +249,13 @@
     "docs/design/system/d2-native-v01/verification-64.json",
     "README.md",
     "docs/ASSET_CREDITS.md",
-    "docs/engineering/DOCUMENT_AUDIT_64.md"
+    "docs/engineering/DOCUMENT_AUDIT_64.md",
+    "docs/design/system/d2-native-v01/component-contract-65.md",
+    "spikes/cobalt_d2/RimRegisterHeader.qml",
+    "spikes/cobalt_d2/RimRegisterRow.qml"
   ],
   "blockers": [
-    "No full D2 criterion acceptance yet; missing component/state coverage, rendered checks and owner D2-04 approval.",
+    "New fleet register/search/filter/empty and booking rehearsal code pending automatic native verification; remaining complete D2 coverage/approval outstanding.",
     "Windows hosted larger requests clamped (1028x749/1028x720); full target-size Windows visual evidence outstanding.",
     "Physical native OS scaling, assistive technology and hardware performance unmeasured; no release acceptance."
   ],
@@ -771,7 +774,10 @@
       "spikes/cobalt_d2/main.cpp",
       ".github/workflows/d2-native.yml",
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
-      "docs/qa/ACCEPTANCE_REGISTER.md"
+      "docs/qa/ACCEPTANCE_REGISTER.md",
+      "docs/design/system/d2-native-v01/component-contract-65.md",
+      "spikes/cobalt_d2/RimRegisterHeader.qml",
+      "spikes/cobalt_d2/RimRegisterRow.qml"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -928,8 +934,9 @@
   },
   "d2_system": {
     "path": "docs/design/system/d2-native-v01/README.md",
-    "status": "native lab 12/12 passed; baseline 300/300; complete design/motion acceptance pending",
+    "status": "checkpoint 65 component source added, new CI pending; checkpoint 64 verified baseline",
     "evidence": "docs/design/system/d2-native-v01/verification-64.json",
+    "current_contract": "docs/design/system/d2-native-v01/component-contract-65.md",
     "selected_baseline": "87403d18ac71851f84a8140ed96f93105d884815"
   }
 }

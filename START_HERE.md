@@ -7,7 +7,8 @@
 - Read [state](CONTINUATION_STATE.json), [authority](AGENTS.md) and [RAPID](docs/engineering/RAPID_DIRECTIVE.md) at verified live HEAD. Use active_context for the current task; historical records are not instructions.
 - Accepted development **25/100**; D1 **10/10** complete, D2 **0/10** formally accepted. Cobalt Quiet Luxury v1.8 explicitly selected; final brand and final product remain separate.
 - [Native D2 laboratory](spikes/cobalt_d2/) and [current system guide](docs/design/system/d2-native-v01/README.md): 12/12 native tests and 300/300 baseline test executions passed across Windows/Linux; 131 fictional records and 70 model reference hashes verified. Windows larger requested windows are clamped by hosted display; full visual/native acceptance pending.
-- Next: complete the D2 component/state coverage and design-system specification against the approved brief, improve visual fidelity, verify relevant contrast/keyboard/motion and actual Windows viewport dimensions, reconcile D2-01/02/03, then present D2-04 for explicit approval. No general native redesign or SQLite/expanded scope before its gates.
+- Current increment: [component contract](docs/design/system/d2-native-v01/component-contract-65.md), native fleet search/filter/register/empty and booking rehearsal source added; automatic CI pending. Previous native pass is the baseline.
+- Next: verify new native CI and complete the D2 component/state coverage and design-system specification against the approved brief, improve visual fidelity, verify relevant contrast/keyboard/motion and actual Windows viewport dimensions, reconcile D2-01/02/03, then present D2-04 for explicit approval. No general native redesign or SQLite/expanded scope before its gates.
 
 ## Essential navigation
 
