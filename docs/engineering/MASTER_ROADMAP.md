@@ -21,13 +21,13 @@ M0, R0 and D0 are accepted. Design selection and feature scope remain owner deci
 | Step | Current status |
 |---|---|
 | D1-01 | Accepted: three distinct concepts, 2 points |
-| D1-02 | Pending: full mandatory workspace/asset/state fidelity and comparison |
-| D1-03 | Pending: compact/minimum, state/accessibility/native-feasibility evidence and rubric |
+| D1-02 | Accepted engineering concept criterion at checkpoint 57 |
+| D1-03 | Accepted engineering concept criterion at checkpoint 57 |
 | D1-04 | Owner-only after prerequisites: explicit direction selection; final brand separate |
 
 Current [Quiet Luxury v1.1](../design/concepts/d1-cobalt-experience-v11/README.md) is the provisional owner-led candidate. [Owner preferences](../design/OWNER_CREATIVE_DIRECTION_2026-12-11.md). v1.1 browser evidence verified, prior v1.0 preliminary rubric 69/100 below 80; no native redesign acceptance. Complete a bounded closure package, not more speculative palettes. [Approved brief](../design/MASTER_DESIGN_BRIEF.md) controls gates. D2 and all later phases remain pending.
 
-[Weighted register](DEVELOPMENT_PROGRESS.md) / [JSON](DEVELOPMENT_PROGRESS.json): 17/100, D1 2/10, provisional weights unchanged. [Technical debt](TECHNICAL_DEBT_REGISTER.md): 12 findings open. [RAPID](RAPID_DIRECTIVE.md) governs delivery. [Audit](PROJECT_INTEGRITY_AUDIT_2026-12-11.md) and [historical evidence](CHECKPOINT_HISTORY.md) retain exact prior milestone notes; live state is authoritative.
+[Weighted register](DEVELOPMENT_PROGRESS.md) / [JSON](DEVELOPMENT_PROGRESS.json): 22/100, D1 7/10, provisional weights unchanged. [Technical debt](TECHNICAL_DEBT_REGISTER.md): 12 findings open. [RAPID](RAPID_DIRECTIVE.md) governs delivery. [Audit](PROJECT_INTEGRITY_AUDIT_2026-12-11.md) and [historical evidence](CHECKPOINT_HISTORY.md) retain exact prior milestone notes; live state is authoritative.
 
 
 ## Checkpoint 42 | D1 state closure source
@@ -80,3 +80,6 @@ Checkpoint 55: v1.7 browser run 48840291981/job 150178097208 passed 131 catalogu
 
 ## Checkpoint 56 | Reference correction and complete credits
 Checkpoint 56: Batch09 run 48847126293/job 150202469451 returned 28/28 legacy creator and CC0 licence matches; downloaded artifact 16556606528 ZIP digest/CRC verified, 28/28 legacy embedded image hashes and both staged JPEG hashes matched. Correct 2021 Honda CB500F visually selected; misleading classic CB500 Four alternative rejected. v1.8 integrates corrected M001 and all 70 in-dialog reference credits. Model-family source review complete, new browser proof and actual final visual review pending. No native or acceptance-point delta.
+
+## Checkpoint 57 | D1 engineering closure
+Checkpoint 57: v1.8 run 48847464951/job 150203685917 passed. Artifact 16557407541 ZIP SHA256/CRC, 27/27 current capture hashes and exact HTML verified; all 27 captures inspected via three contact sheets. Local Chromium 144.0.7559.96 exact HTML: 18 workspace captures at three sizes reviewed, 70/70 attribution-dialog interactions passed. Actual native job logs Windows 150203685927 and Linux 150203686571 150/150 CTests each. Concept rubric 80/100, D1-02/03 engineering acceptance +5 points; overall 22/100, D1 7/10. D1-04 explicit owner choice pending; no final brand or native redesign. Mixed photo framing, compact density and hardware/accessibility proof remain later work.

@@ -1,6 +1,6 @@
 # Development progress | plan v0.1 (provisional)
 
-**Overall accepted development: 17.0% (17/100 weighted points).** R0: 100% (5/5); D0: 100% (5/5); current D1: 20% (2/10). This measures the proposed upgrade roadmap, not the original application's feature completeness. 53 points are allocated to design research, concepts, design system, redesigned workspaces and final refinement (D0+D1+D2+E1+E4). Weights are a proposed initial allocation, not final scope approval.
+**Overall accepted development: 22.0% (22/100 weighted points).** R0: 100% (5/5); D0: 100% (5/5); current D1: 70% (7/10). This measures the proposed upgrade roadmap, not the original application's feature completeness. 53 points are allocated to design research, concepts, design system, redesigned workspaces and final refinement (D0+D1+D2+E1+E4). Weights are a proposed initial allocation, not final scope approval.
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -8,7 +8,7 @@
 | M0 | Source migration | 3 | 3 | 100.0% |
 | R0 | Comprehensive reconciliation | 5 | 5 | 100.0% |
 | D0 | Identity and design research | 5 | 5 | 100.0% |
-| D1 | High-fidelity concepts | 10 | 2 | 20.0% |
+| D1 | High-fidelity concepts | 10 | 7 | 70.0% |
 | D2 | Design system and motion | 10 | 0 | 0.0% |
 | E0 | Engineering foundation | 10 | 0 | 0.0% |
 | E1 | Core workspace redesign | 18 | 0 | 0.0% |
@@ -16,7 +16,7 @@
 | E3 | Expanded operations (provisional) | 12 | 0 | 0.0% |
 | E4 | Visual refinement and performance | 10 | 0 | 0.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 17 | 17.0% |
+| Total | | 100 | 22 | 22.0% |
 
 ## Rules
 Overall = sum of weights of accepted checks / total weights × 100. Phase = accepted check weights / phase weight × 100. No credit for pending, blocked, partially implemented or unverified checks. Revoked acceptance reduces progress. A check is credited only after its full criterion and evidence are recorded. Test pass rate and source migration parity are separate from overall product development. Changes to weights/scope require owner approval, versioned before/after totals and preserved history. No arbitrary percentage estimates. Update JSON, readable report and continuation state together at each checkpoint; report delta, current phase, blockers, evidence and next action. Design/visual gates require actual approved references and appropriate owner signoff; no inferred acceptance from CI screenshots. Additional scope in E3 is provisional.
@@ -60,8 +60,8 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
 | D1-01 | 2 | Three substantially distinct coherent visual concepts | accepted | D1 concept v0.1, docs/design/concepts/d1-v01/README.md and ASSET_HASHES.tsv; verified parent 01b6eaea65afbd6a77b5f346ea3578f6c90a009f. Three distinct overview compositions (compact dark rail, light table-first horizontal navigation, dark expanded shell/readiness-first); 21 static SVGs generated, rasterized, reviewed and geometry/text checked, 22 Git blob IDs match local source and renders. Engineering concept existence/coherence only; full rubric, asset fidelity, additional states and owner selection pending. |
-| D1-02 | 3 | Overview, fleet and rental/booking screens across concepts | pending | Prior 54 Figma studies and 21 core slots represented; v0.4–v0.7 verified browser evidence and v0.6 six gallery failures corrected in v0.7. v0.8–v1.1 interactive prototype evidence indexed in docs/engineering/CHECKPOINT_HISTORY.md. Latest v1.1 run 48812263261/job 150078504620: three viewport sequences and 21 captures verified; original photos preserved. v1.0 preliminary rubric 69/100; current candidate not selected. Full prior evidence strings preserved at d38e9bcad55447209d6c336af68a98f901141303. Mandatory workspace/state coverage and photo/brand fidelity/rights still pending. |
-| D1-03 | 2 | Compact layouts and key state variants reviewed | pending | Prior 54 Figma studies and 21 core slots represented; v0.4–v0.7 verified browser evidence and v0.6 six gallery failures corrected in v0.7. v0.8–v1.1 interactive prototype evidence indexed in docs/engineering/CHECKPOINT_HISTORY.md. Latest v1.1 run 48812263261/job 150078504620: three viewport sequences and 21 captures verified; original photos preserved. v1.0 preliminary rubric 69/100; current candidate not selected. Full prior evidence strings preserved at d38e9bcad55447209d6c336af68a98f901141303. Compact brand fit and keyboard/resize/modal/reduced-motion checks passed at browser scope; full accessibility, native feasibility and repeat rubric pending. |
+| D1-02 | 3 | Overview, fleet and rental/booking screens across concepts | accepted | Checkpoint 57: 21 core slots, 54 historical Figma studies, v1.8 actual visual evidence, full 131/70 reference verification and 80/100 concept review. |
+| D1-03 | 2 | Compact layouts and key state variants reviewed | accepted | Checkpoint 57: exact three-width workspace and state review, 27 current CI captures and 18 local captures, prior state and quality regression; concept acceptance only. |
 | D1-04 | 3 | Owner approves direction and records rationale | pending | Pending |
 
 ### D2 | Design system and motion
@@ -168,3 +168,6 @@ Run 48835593368/job 150161350182 success: 17 of 19 photographs downloaded; artif
 ## Checkpoint 52 | Batch 07 integrated and v1.5 CI verified
 Checkpoint 52: v1.5 browser run 48836412558/job 150164279870 success; 9 new captures, 51 reference interactions across 3 widths, all 131 IDs exercised; v1.4 corrected quality audit 1216 text ranges, 159 excluded, 39 focus and 18 boundary samples passed (min 5.664/3.923/3.45). Actual log reports archived; artifact metadata only, not independent ZIP/readback. Batch07 run 48836944343/job 150166171033 acquired 25/25 JPEGs; all log-chunk SHA256 and JPEG markers independently checked and all photographs visually inspected. 24 mapped (28 new records); Toyota Quantum withheld due prominent competing minibus; GR Yaris open bonnet quality caveat. v1.6 source integrates 130/131 records and 69/70 families; new browser run pending. No native change or acceptance-point delta.
 [CI log evidence](../design/concepts/d1-cobalt-photo-v15/evidence/verification-52.json). [Batch 07](../../catalogue_acquisition/batch07/README.md). [v1.6](../design/concepts/d1-cobalt-photo-v16/README.md).
+
+## Checkpoint 57
+Checkpoint 57: v1.8 run 48847464951/job 150203685917 passed. Artifact 16557407541 ZIP SHA256/CRC, 27/27 current capture hashes and exact HTML verified; all 27 captures inspected via three contact sheets. Local Chromium 144.0.7559.96 exact HTML: 18 workspace captures at three sizes reviewed, 70/70 attribution-dialog interactions passed. Actual native job logs Windows 150203685927 and Linux 150203686571 150/150 CTests each. Concept rubric 80/100, D1-02/03 engineering acceptance +5 points; overall 22/100, D1 7/10. D1-04 explicit owner choice pending; no final brand or native redesign. Mixed photo framing, compact density and hardware/accessibility proof remain later work.

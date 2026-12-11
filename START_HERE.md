@@ -7,7 +7,7 @@
 - Portfolio-first: non-commercial fictional demonstration; proportionate security and verification only. Focus on actual imagery and working application; see updated AGENTS/RAPID.
 
 - Live state: [CONTINUATION_STATE.json](CONTINUATION_STATE.json). Verify actual main HEAD and read [AGENTS.md](AGENTS.md) and [RAPID v1.0](docs/engineering/RAPID_DIRECTIVE.md). Use the state active_context to retrieve only relevant evidence.
-- Accepted development **17/100**, D1 **2/10** under provisional plan v0.1. No earned-point delta. [Progress](docs/engineering/DEVELOPMENT_PROGRESS.md), [QA](docs/qa/ACCEPTANCE_REGISTER.md).
+- Accepted development **22/100**, D1 **7/10** under provisional plan v0.1. D1-04 owner selection required. [Progress](docs/engineering/DEVELOPMENT_PROGRESS.md), [QA](docs/qa/ACCEPTANCE_REGISTER.md).
 - Current candidate: [Quiet Luxury v1.1](docs/design/concepts/d1-cobalt-experience-v11/README.md), [browser report](docs/design/concepts/d1-cobalt-experience-v11/evidence/report.json). 3 viewport sequences and 21 captures verified. Browser-only design; original native baseline unchanged. Original brand retained, new emblem provisional. Photo rights and final approvals open.
 - [v1.2 state closure candidate](docs/design/concepts/d1-cobalt-closure-v12/README.md): corrected browser run passed 39 captures; all 60 total PNG hashes verified. v1.1 remains verified historical baseline.
 - [v1.3 full catalogue candidate](docs/design/concepts/d1-cobalt-catalogue-v13/README.md): 84 browser captures verified, 24 new captures reviewed; [72/100 rubric review](docs/design/concepts/d1-cobalt-catalogue-v13/DESIGN_REVIEW.md), targeted focus fix verified, 87 captures.
@@ -40,3 +40,6 @@ Checkpoint 55: v1.7 browser run 48840291981/job 150178097208 passed 131 catalogu
 
 ## Checkpoint 56 | Reference correction and complete credits
 Checkpoint 56: Batch09 run 48847126293/job 150202469451 returned 28/28 legacy creator and CC0 licence matches; downloaded artifact 16556606528 ZIP digest/CRC verified, 28/28 legacy embedded image hashes and both staged JPEG hashes matched. Correct 2021 Honda CB500F visually selected; misleading classic CB500 Four alternative rejected. v1.8 integrates corrected M001 and all 70 in-dialog reference credits. Model-family source review complete, new browser proof and actual final visual review pending. No native or acceptance-point delta.
+
+## Checkpoint 57 | D1 engineering closure
+Checkpoint 57: v1.8 run 48847464951/job 150203685917 passed. Artifact 16557407541 ZIP SHA256/CRC, 27/27 current capture hashes and exact HTML verified; all 27 captures inspected via three contact sheets. Local Chromium 144.0.7559.96 exact HTML: 18 workspace captures at three sizes reviewed, 70/70 attribution-dialog interactions passed. Actual native job logs Windows 150203685927 and Linux 150203686571 150/150 CTests each. Concept rubric 80/100, D1-02/03 engineering acceptance +5 points; overall 22/100, D1 7/10. D1-04 explicit owner choice pending; no final brand or native redesign. Mixed photo framing, compact density and hardware/accessibility proof remain later work.

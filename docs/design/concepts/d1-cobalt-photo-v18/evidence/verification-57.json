@@ -1,0 +1,368 @@
+{
+  "source": "444bf81bd7f0a1f9ed2310c687d894ce362cd36e",
+  "ci": {
+    "run": 48847464951,
+    "job": 150203685917,
+    "artifact": {
+      "id": 16557407541,
+      "bytes": 165019220,
+      "sha256": "17523c4c93730726722a647164eb9e118da858e02724b251b2daf5f8c4fabd9d",
+      "crc": "pass",
+      "v18_png_hashes": "27/27",
+      "v18_html_hash": "pass"
+    },
+    "photo": {
+      "source": "444bf81bd7f0a1f9ed2310c687d894ce362cd36e",
+      "scenarios": [
+        {
+          "name": "gallery",
+          "width": 1500,
+          "sha256": "eb3932302ff964325052df7f943c838a88cc6eaa07dfc2def145775e6b749214"
+        },
+        {
+          "name": "M001-gallery-inspector",
+          "width": 1500,
+          "sha256": "6c79d8b03459c9e23e4a07e5a16ac9cdcc2358cb8e5f9a1a2be89884f2f44829"
+        },
+        {
+          "name": "M001-reference",
+          "width": 1500,
+          "sha256": "bd97cdb6cd79833ced1c86f35405f0f5fd10e59908cf34dc27e98851d99313fa"
+        },
+        {
+          "name": "C001-gallery-inspector",
+          "width": 1500,
+          "sha256": "c3f2245548fa1294cbe49f47bc6f166601717cff71cedf6e7c0e86c66e42ed7c"
+        },
+        {
+          "name": "C001-reference",
+          "width": 1500,
+          "sha256": "f71d027ce28bf21ae34b838515548514c14ba085ba288d3a74ccd2d4ec77547c"
+        },
+        {
+          "name": "C010-gallery-inspector",
+          "width": 1500,
+          "sha256": "45e1939a81c8501a5d1b56812406fa0c20f35277374cf741542da9be2b15d610"
+        },
+        {
+          "name": "C010-reference",
+          "width": 1500,
+          "sha256": "92f566fc8b0c20233601a4cdb550bf71cff3e2dbf0a2f3f7ee8afbf9b5c6e338"
+        },
+        {
+          "name": "C012-gallery-inspector",
+          "width": 1500,
+          "sha256": "93dfcc7a18fe72c000dd7c6b11c7dcc7aa39f212e5691e3d7ed33d817d05b816"
+        },
+        {
+          "name": "C012-reference",
+          "width": 1500,
+          "sha256": "a8994931beaee76cae1655549713c22715727348361e8507e9a3ba00a833d5e4"
+        },
+        {
+          "name": "gallery",
+          "width": 1280,
+          "sha256": "4c9d4ad6328f236752e321729ebaec42df52974c99f10fba1d9a158027c3342f"
+        },
+        {
+          "name": "M001-gallery-inspector",
+          "width": 1280,
+          "sha256": "3c105b37cb567cdcf746d012a2d96fd7d83108cc1f88365320300aa34658e24a"
+        },
+        {
+          "name": "M001-reference",
+          "width": 1280,
+          "sha256": "45255310f86a24b63e884aedb609a9f90a5d05cb699a254ef1f3d22cb12d9e28"
+        },
+        {
+          "name": "C001-gallery-inspector",
+          "width": 1280,
+          "sha256": "31cf732f8dd39993d768e69cb7638f6c93b6e3bb4db34138b72f1d23d032ea33"
+        },
+        {
+          "name": "C001-reference",
+          "width": 1280,
+          "sha256": "3a1e7b4218c4d046854aa3f7a1b1c49487067d3423fd1ead001958cbf7648667"
+        },
+        {
+          "name": "C010-gallery-inspector",
+          "width": 1280,
+          "sha256": "ef27d6aba91cf790786711a4f85f1709f123cf093b2b42c9fd1350773b5b2ffb"
+        },
+        {
+          "name": "C010-reference",
+          "width": 1280,
+          "sha256": "2c351bf174d5f7291c997e34b629bcba61469919612ebb462a10edf4ed5793a4"
+        },
+        {
+          "name": "C012-gallery-inspector",
+          "width": 1280,
+          "sha256": "0fc832b4d1b5f6214f7bbae470c92d035703b5d99c0bb390b6fb2928210cd75a"
+        },
+        {
+          "name": "C012-reference",
+          "width": 1280,
+          "sha256": "1015e80b7f496a6282ca2d5be051c8a9e28815ff1c2bef197b9ed0973cce3da0"
+        },
+        {
+          "name": "gallery",
+          "width": 1024,
+          "sha256": "583cdde319f3d780fe368ad278297f3d7681c8701c0c441abfa5987ba68004a4"
+        },
+        {
+          "name": "M001-gallery-inspector",
+          "width": 1024,
+          "sha256": "368e7e6b27fcfbf9cdc16ccd31a452b1c474e1d5ef69161088685ea0c42cc19c"
+        },
+        {
+          "name": "M001-reference",
+          "width": 1024,
+          "sha256": "d9e2666130da9b4d0f8c83443b937684428ce0473ea749cb512b5f89e26c0e23"
+        },
+        {
+          "name": "C001-gallery-inspector",
+          "width": 1024,
+          "sha256": "d41d4f45f4c87fee6ab128ba5be225d6a05d8ff4150244c26ed4c5709f4477af"
+        },
+        {
+          "name": "C001-reference",
+          "width": 1024,
+          "sha256": "b5d4a17b24827034743cce08f707eb1d500e5f235a975c1b17f51848f881a255"
+        },
+        {
+          "name": "C010-gallery-inspector",
+          "width": 1024,
+          "sha256": "1e95f56060641c9223f90357505f3240bae4c5be7e2a82e932ace064fdcd253b"
+        },
+        {
+          "name": "C010-reference",
+          "width": 1024,
+          "sha256": "f265686c7ca38cc379a6201adea82107dc1137a0174d2a799e5011554a455e17"
+        },
+        {
+          "name": "C012-gallery-inspector",
+          "width": 1024,
+          "sha256": "08a89b7b958e23a65c07bd5bf8e2abfa106c8303c25542920689667514e2f1a7"
+        },
+        {
+          "name": "C012-reference",
+          "width": 1024,
+          "sha256": "e19b987a9cd45a4c198926325f013c9bb05d81151e54e67e6b96e7aa5ddd21e1"
+        }
+      ],
+      "checks": [
+        {
+          "width": 1500,
+          "id": "M001",
+          "model": "Honda CB500F"
+        },
+        {
+          "width": 1500,
+          "id": "C001",
+          "model": "Toyota Corolla"
+        },
+        {
+          "width": 1500,
+          "id": "C010",
+          "model": "BMW 320i"
+        },
+        {
+          "width": 1500,
+          "id": "C012",
+          "model": "Volkswagen Polo"
+        },
+        {
+          "width": 1280,
+          "id": "M001",
+          "model": "Honda CB500F"
+        },
+        {
+          "width": 1280,
+          "id": "C001",
+          "model": "Toyota Corolla"
+        },
+        {
+          "width": 1280,
+          "id": "C010",
+          "model": "BMW 320i"
+        },
+        {
+          "width": 1280,
+          "id": "C012",
+          "model": "Volkswagen Polo"
+        },
+        {
+          "width": 1024,
+          "id": "M001",
+          "model": "Honda CB500F"
+        },
+        {
+          "width": 1024,
+          "id": "C001",
+          "model": "Toyota Corolla"
+        },
+        {
+          "width": 1024,
+          "id": "C010",
+          "model": "BMW 320i"
+        },
+        {
+          "width": 1024,
+          "id": "C012",
+          "model": "Volkswagen Polo"
+        }
+      ],
+      "prototype_sha256": "d1f6d072a00309885f2c129472fd35487c7155fe7f272e704932490cf992893b",
+      "browser": "158.0.8127.88"
+    },
+    "quality": {
+      "browser": "158.0.8127.88",
+      "html_sha256": "511df03a536ab2c32827d8701fe4bbea310dd92e9639ce6290000f176840062b",
+      "text_views": 48,
+      "text_ranges": 1216,
+      "clipped_ranges": 159,
+      "minimum_text": 5.664,
+      "focus_samples": 39,
+      "minimum_focus": 3.923,
+      "boundary_samples": 18,
+      "minimum_boundary": 3.45,
+      "all_art_sha256": "b3d7f08cba74c0424a477e43ea865aaa5d0c709841af4ae6f3089c9a270b7124"
+    }
+  },
+  "local": {
+    "browser": "144.0.7559.96",
+    "method": "Playwright set_content exact verified HTML after file navigation blocked by administrator; block HTTP requests; render six workspaces at three widths; open each distinct source dialog at 1500 and verify two source/license links, fictional reference disclosure and Escape closure.",
+    "html_sha256": "d1f6d072a00309885f2c129472fd35487c7155fe7f272e704932490cf992893b",
+    "viewports": [
+      1500,
+      1280,
+      1024
+    ],
+    "captures": 18,
+    "credit_checks": [
+      "C017",
+      "C015",
+      "C025",
+      "C013",
+      "C019",
+      "C016",
+      "C026",
+      "C023",
+      "C028",
+      "C022",
+      "C029",
+      "C020",
+      "M006",
+      "M007",
+      "M004",
+      "M005",
+      "M008",
+      "C094",
+      "C093",
+      "C109",
+      "C114",
+      "C104",
+      "C027",
+      "C121",
+      "C105",
+      "C108",
+      "C099",
+      "C092",
+      "C110",
+      "C115",
+      "C119",
+      "C098",
+      "C118",
+      "C117",
+      "C095",
+      "C116",
+      "C113",
+      "C097",
+      "C103",
+      "C031",
+      "C120",
+      "C102",
+      "C111",
+      "C101",
+      "C010",
+      "C100",
+      "C018",
+      "C030",
+      "C096",
+      "C002",
+      "C009",
+      "C003",
+      "C011",
+      "C014",
+      "C005",
+      "C106",
+      "C021",
+      "C024",
+      "C004",
+      "C001",
+      "C008",
+      "C007",
+      "C006",
+      "C107",
+      "C091",
+      "C012",
+      "C112",
+      "M003",
+      "M002",
+      "M001"
+    ],
+    "visual": "All 18 local workspace screenshots and 27 current CI screenshots reviewed via contact sheets; current source is a concept, not native.",
+    "capture_hashes": [
+      [
+        "1500",
+        "7fccc0cf9db2f2b3b5c5fce9a7ecd608d350d2a99d481b43a88445509e478bd5",
+        "d0d0ac10f8eada5c9fd8cbd7578f0c327d71821cf14051ec2ab445b0cc0812de",
+        "68a0a8be19ce5fdc8270ec7a5827ad107879d33e04003fd3ec8fd88a97c5e66c",
+        "79ff1460d5f725d0df5c5a1bb02a434b78ff5e4c23a14fd0f0553986400f6c5c",
+        "9e35a01e3e191cdff128cfe7223d7ecb1205027e71ccbe5ce8e2dc4a0994d472",
+        "88bb4cb2267969c7b23dbb1cf7b66f3b9795bac1d237712a8f64a921dfed102a"
+      ],
+      [
+        "1280",
+        "f2360541d73574f6c6d81e7f09c6cc0f1b0b8db2ddc95224c41093a4779bca01",
+        "2a5a6b5526515d6e764c7b6be23ae8bce9d1a94a2658a6b201d1fbdf05102425",
+        "e821745d3af68892be185204131deed873815eaa4284a28f77dc5f7352f157f2",
+        "34e38ab09ddd5b8d0ebb2bd699afe18d32d9cb102134908be7141dd152d66cb8",
+        "ab1bda862eb4e688c483d0fc401bcc231a663308e6d7ac454a91f14c48bcb968",
+        "412eab5fef43093516ee12ba666770c6b13e5907de2b21143217e83665d068c9"
+      ],
+      [
+        "1024",
+        "b2830892acb3f6aba2dfb21d8000d98f5e8ac77aebf2f0c3201d6d87c9b4981a",
+        "b3a1b4dcc7d9da5d225270386b8c8b742282064f5816b8da462294134979f018",
+        "e71a4e623baac116a7716e916a12507dcd64cec5692d627ae457a5e21650b19e",
+        "b59571d4fb4c6abb3b5c63fe0bf0aa8f15afec37109727e8ec55ed2732fed2d0",
+        "fa62165298126df9c2f67cf9931d50ea492b3142108fd0909357c13cdbd71580",
+        "e215246d81cc09afef30fd21a8bf00d13cb93435dcf581ee2a5ec08ed6c405b2"
+      ]
+    ],
+    "hash_columns": [
+      "width",
+      "overview",
+      "vehicles",
+      "table",
+      "rentals",
+      "booking",
+      "lab"
+    ]
+  },
+  "native": {
+    "run": 48847464956,
+    "windows": {
+      "job": 150203685927,
+      "passed": 150,
+      "seconds": 243.94
+    },
+    "linux": {
+      "job": 150203686571,
+      "passed": 150,
+      "seconds": 203.97
+    }
+  },
+  "limits": "Quality audit measurements are v1.4 retained component checks; v1.8 local interactions are additional targeted checks, not complete new contrast audit or native certification. Local screen pixels not committed; reproducible source and hashes retained."
+}
