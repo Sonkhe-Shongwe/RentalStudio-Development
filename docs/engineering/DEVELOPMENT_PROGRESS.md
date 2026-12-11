@@ -1,13 +1,13 @@
 # Development progress | plan v0.1 (provisional)
 
-**Overall accepted development: 10.0% (10/100 weighted points).** R0: 100% (5/5); current D0: 0% (0/5). This measures the proposed upgrade roadmap, not the original application's feature completeness. 53 points are allocated to design research, concepts, design system, redesigned workspaces and final refinement (D0+D1+D2+E1+E4). Weights are a proposed initial allocation, not final scope approval.
+**Overall accepted development: 12.0% (12/100 weighted points).** R0: 100% (5/5); current D0: 40% (2/5). This measures the proposed upgrade roadmap, not the original application's feature completeness. 53 points are allocated to design research, concepts, design system, redesigned workspaces and final refinement (D0+D1+D2+E1+E4). Weights are a proposed initial allocation, not final scope approval.
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
 | BOOT | Continuation infrastructure | 2 | 2 | 100.0% |
 | M0 | Source migration | 3 | 3 | 100.0% |
 | R0 | Comprehensive reconciliation | 5 | 5 | 100.0% |
-| D0 | Identity and design research | 5 | 0 | 0.0% |
+| D0 | Identity and design research | 5 | 2 | 40.0% |
 | D1 | High-fidelity concepts | 10 | 0 | 0.0% |
 | D2 | Design system and motion | 10 | 0 | 0.0% |
 | E0 | Engineering foundation | 10 | 0 | 0.0% |
@@ -16,7 +16,7 @@
 | E3 | Expanded operations (provisional) | 12 | 0 | 0.0% |
 | E4 | Visual refinement and performance | 10 | 0 | 0.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 10 | 10.0% |
+| Total | | 100 | 12 | 12.0% |
 
 ## Rules
 Overall = sum of weights of accepted checks / total weights × 100. Phase = accepted check weights / phase weight × 100. No credit for pending, blocked, partially implemented or unverified checks. Revoked acceptance reduces progress. A check is credited only after its full criterion and evidence are recorded. Test pass rate and source migration parity are separate from overall product development. Changes to weights/scope require owner approval, versioned before/after totals and preserved history. No arbitrary percentage estimates. Update JSON, readable report and continuation state together at each checkpoint; report delta, current phase, blockers, evidence and next action. Design/visual gates require actual approved references and appropriate owner signoff; no inferred acceptance from CI screenshots. Additional scope in E3 is provisional.
@@ -51,7 +51,7 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
-| D0-01 | 2 | Research representative premium desktop/automotive design and interaction patterns | pending | Pending |
+| D0-01 | 2 | Research representative premium desktop/automotive design and interaction patterns | accepted | docs/design/COMPARATIVE_DESIGN_RESEARCH.md: 13 first-party reference links, five product benchmarks plus Windows/Qt/W3C guidance, baseline-linked transfer and anti-patterns, native feasibility and provisional evaluation rubric. Desk research, no new implementation or owner approval. |
 | D0-02 | 3 | Owner approves design brief, identity goals and measurable visual evaluation criteria | pending | Pending |
 
 ### D1 | High-fidelity concepts
@@ -136,3 +136,5 @@ Checkpoint R0-architecture-05: +1 overall point, +20 R0 percentage points. Next 
 Checkpoint R0-visual-06: +1 overall point, +20 R0 percentage points. Next R0-05. Visual findings open; no design implementation credited.
 
 Checkpoint R0-accepted-07: +1 overall point; R0 +20 percentage points to 100%, D0 begins at 0%. All 20 findings remain open. See [consolidated acceptance](RECONCILIATION_ACCEPTANCE.md). Next D0-01 research, then D0-02 owner gate.
+
+Checkpoint D0-research-08: +2 overall points, D0 +40 percentage points. D0-02 owner brief approval remains pending. [Comparative research](../design/COMPARATIVE_DESIGN_RESEARCH.md).

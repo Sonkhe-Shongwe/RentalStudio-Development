@@ -10,6 +10,6 @@ Open visual obligations: VD-01–VD-08 in [visual baseline](../design/VISUAL_BAS
 
 Release: independent clean offline Windows acceptance and published release absent. No showcase publication authorized.
 
-Next: D0-01 design research, unblocked. D0-02 requires explicit owner approval of brief and evaluation criteria. Final design, expanded product scope and provisional progress weights remain unapproved.
+D0-01 research accepted. Next: D0-02 draft and explicit owner approval of brief and evaluation criteria. Final design, expanded product scope and provisional progress weights remain unapproved.
 
 Current consolidation and obligation routing: [RECONCILIATION_ACCEPTANCE.md](RECONCILIATION_ACCEPTANCE.md).

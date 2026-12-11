@@ -17,10 +17,12 @@
 Order is preliminary. M0/R0 are authorized first; design selection and feature scope remain owner decisions. Keep separate evidence for functional, engineering, aesthetics, fluidity, verification and release; do not invent percentages.
 
 ## Transparent progress
-See [weighted progress register](DEVELOPMENT_PROGRESS.md) and [machine-readable checks](DEVELOPMENT_PROGRESS.json) for provisional 100-point plan v0.1 and acceptance criteria. No silent weight changes. R0-01 through R0-05 accepted; D0-01 research next. See [capability register](CAPABILITY_REGISTER.md).
+See [weighted progress register](DEVELOPMENT_PROGRESS.md) and [machine-readable checks](DEVELOPMENT_PROGRESS.json) for provisional 100-point plan v0.1 and acceptance criteria. No silent weight changes. R0-01 through R0-05 and D0-01 accepted; D0-02 owner brief review next. See [capability register](CAPABILITY_REGISTER.md).
 
 Technical obligations tracked in [technical debt register](TECHNICAL_DEBT_REGISTER.md); fixes are not yet accepted.
 
 Visual audit and open design obligations: [visual baseline](../design/VISUAL_BASELINE_AUDIT.md).
 
 [Consolidated reconciliation and handoff](RECONCILIATION_ACCEPTANCE.md). D0-02 requires owner approval; all future scope and visual gates unchanged.
+
+D0 research: [comparative study](../design/COMPARATIVE_DESIGN_RESEARCH.md). No creative direction approved.

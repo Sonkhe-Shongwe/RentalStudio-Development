@@ -10,25 +10,25 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "R0-accepted-07",
-  "status": "ready_for_D0_design_research",
-  "last_verified_parent": "41010719e567f9dbd04b5f0f085ae2bbd0acc3d4",
+  "checkpoint": "D0-research-08",
+  "status": "awaiting_D0_02_brief_review",
+  "last_verified_parent": "8b4e8978b15624b215dfebfaff0a569e8ebe7128",
   "next_task": {
-    "id": "D0-01",
-    "action": "Research representative premium desktop and automotive design and interaction patterns; publish sourced comparative research and draft evaluation input. No final brand or design selection.",
-    "owner_action_required": false
+    "id": "D0-02",
+    "action": "Present master design brief, identity goals and measurable evaluation criteria for explicit owner review and approval. Draft may be prepared autonomously; acceptance requires owner signoff.",
+    "owner_action_required": true
   },
   "subsequent_task": {
-    "id": "D0-02",
-    "action": "Obtain explicit owner approval of design brief, identity goals and measurable visual evaluation criteria.",
-    "owner_action_required": true
+    "id": "D1-01",
+    "action": "Create three distinct high-fidelity directions only after D0-02 accepted",
+    "owner_action_required": false
   },
   "progress": {
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "baseline visual audit accepted; 8 visual findings open; design direction unapproved",
+    "aesthetic": "comparative design research accepted; brief and direction unapproved; eight visual findings open",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
     "verification": "destination baseline CI passed; logs verified",
     "release": "not_accepted"
@@ -58,7 +58,8 @@
     "docs/qa/BASELINE_TEST_INVENTORY.md",
     "docs/design/VISUAL_BASELINE_AUDIT.md",
     "docs/engineering/RECONCILIATION_ACCEPTANCE.md",
-    "docs/engineering/KNOWN_ISSUES.md"
+    "docs/engineering/KNOWN_ISSUES.md",
+    "docs/design/COMPARATIVE_DESIGN_RESEARCH.md"
   ],
   "blockers": [],
   "updated": "2026-12-11",
@@ -80,23 +81,21 @@
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
-    "earned_points": 10,
+    "earned_points": 12,
     "total_points": 100,
-    "overall_percent": 10,
+    "overall_percent": 12,
     "current_phase": "D0",
-    "phase_earned": 0,
+    "phase_earned": 2,
     "phase_total": 5,
-    "phase_percent": 0,
+    "phase_percent": 40,
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 1,
-    "completed_phase": "R0",
-    "completed_phase_previous_percent": 80,
-    "completed_phase_percent": 100,
-    "phase_percentage_points": 20,
+    "overall_percentage_points": 2,
+    "phase_percentage_points": 40,
     "accepted_checks": [
-      "R0-05"
+      "D0-01"
     ]
-  }
+  },
+  "approval_gate": "D0-02 explicit owner approval required before D1; drafting is unblocked."
 }

@@ -21,3 +21,6 @@ Existing reusable primitives: DesignTokens.qml, PrecisionPrimaryButton.qml, Work
 
 ## Baseline reconciliation input
 [VISUAL_BASELINE_AUDIT.md](VISUAL_BASELINE_AUDIT.md) records the eight reviewed screenshots, current motion values, token coverage and local asset provenance. VD-01 through VD-08 inform D0/D1, not a preselected visual direction or approved product change.
+
+## D0-01 research input
+[Comparative design research](COMPARATIVE_DESIGN_RESEARCH.md) accepted for research scope. Draft rubric and targets await D0-02 owner approval. No final theme or typography selected.

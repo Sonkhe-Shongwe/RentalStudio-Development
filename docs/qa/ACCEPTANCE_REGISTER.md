@@ -31,3 +31,7 @@ PASS (audit only): docs/design/VISUAL_BASELINE_AUDIT.md at audit revision c95700
 ## R0-05 consolidated acceptance
 PASS (audit scope): Consolidated baseline and gate handoff in docs/engineering/RECONCILIATION_ACCEPTANCE.md; at 41010719e567f9dbd04b5f0f085ae2bbd0acc3d4 remote trees complete, 208/208 original paths/types/modes/blob hashes identical, showcase unchanged, destination CI 48740332013 successful, 61 launch flags, 150 exact baseline tests, 12 TD and 8 VD records reconciled; future acceptance and owner gates explicit. No new native execution.
 D0-01 research pending; D0-02 owner approval pending. No new design, feature, native performance or release acceptance.
+
+## D0-01 comparative design research
+PASS (research only): docs/design/COMPARATIVE_DESIGN_RESEARCH.md: 13 first-party reference links, five product benchmarks plus Windows/Qt/W3C guidance, baseline-linked transfer and anti-patterns, native feasibility and provisional evaluation rubric. Desk research, no new implementation or owner approval.
+D0-02 owner approval pending. No concept, native motion or performance acceptance.

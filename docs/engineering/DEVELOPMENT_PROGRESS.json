@@ -4,9 +4,9 @@
   "as_of": "2026-12-11",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 10,
-  "overall_percent": 10,
-  "source_revision": "41010719e567f9dbd04b5f0f085ae2bbd0acc3d4",
+  "earned_points": 12,
+  "overall_percent": 12,
+  "source_revision": "8b4e8978b15624b215dfebfaff0a569e8ebe7128",
   "phases": [
     {
       "id": "BOOT",
@@ -104,8 +104,8 @@
           "id": "D0-01",
           "weight": 2,
           "criterion": "Research representative premium desktop/automotive design and interaction patterns",
-          "status": "pending",
-          "evidence": null
+          "status": "accepted",
+          "evidence": "docs/design/COMPARATIVE_DESIGN_RESEARCH.md: 13 first-party reference links, five product benchmarks plus Windows/Qt/W3C guidance, baseline-linked transfer and anti-patterns, native feasibility and provisional evaluation rubric. Desk research, no new implementation or owner approval."
         },
         {
           "id": "D0-02",
