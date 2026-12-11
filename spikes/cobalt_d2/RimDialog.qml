@@ -12,5 +12,5 @@ Dialog {
  anchors.centerIn: parent
  onClosed: if (returnFocus) returnFocus.forceActiveFocus(Qt.OtherFocusReason)
  background: Rectangle { color: Theme.surface; radius: Theme.panelRadius; border.color: Theme.fieldEdge }
- contentItem: Label { text: root.message; color: Theme.ink; font.pixelSize: Theme.bodySize; wrapMode: Text.Wrap; padding: Theme.s3 }
+ contentItem: TextEdit { text: root.message; color: Theme.ink; font.pixelSize: Theme.bodySize; wrapMode: TextEdit.Wrap; readOnly: true; selectByMouse: true; textFormat: TextEdit.PlainText; padding: Theme.s3 }
 }

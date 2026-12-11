@@ -10,6 +10,7 @@ Button {
  property url photo
  property bool selected: false
  implicitHeight: 210
+ implicitWidth: 180
  activeFocusOnTab: true
  hoverEnabled: true
  Accessible.name: vehicleId + " " + modelName + " " + availability
@@ -32,6 +33,7 @@ Button {
   }
   Label { text: "MODEL REFERENCE"; color: Theme.muted; font.pixelSize: Theme.captionSize }
   Label { text: root.modelName; font.pixelSize: 15; font.weight: Font.DemiBold; color: Theme.ink; Layout.fillWidth: true; elide: Text.ElideRight }
-  RowLayout { Layout.fillWidth: true; Label { text: root.vehicleId + "  •  " + root.rate; color: Theme.muted; font.pixelSize: Theme.smallSize; Layout.fillWidth: true; elide: Text.ElideRight }; RimStatus { status: root.availability } }
+  Label { text: root.vehicleId + "  •  " + root.rate; color: Theme.muted; font.pixelSize: Theme.smallSize; Layout.fillWidth: true; elide: Text.ElideRight }
+  RimStatus { status: root.availability }
  }
 }

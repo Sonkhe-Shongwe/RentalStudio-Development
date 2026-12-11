@@ -7,8 +7,8 @@ Rectangle {
  property bool compact: false
  property string current: "Vehicles"
  signal navigate(string page)
- width: expanded ? (compact ? 180 : 236) : 76
- Behavior on width { enabled: !Theme.reducedMotion; NumberAnimation { duration: Theme.panelMs; easing.type: Easing.OutCubic } }
+ property real animatedWidth: expanded ? (compact ? 180 : 236) : 76
+ Behavior on animatedWidth { enabled: !Theme.reducedMotion; NumberAnimation { duration: Theme.panelMs; easing.type: Easing.OutCubic } }
  color: Theme.shell
  ColumnLayout {
   anchors.fill: parent; anchors.margins: Theme.s3; spacing: Theme.s2
@@ -32,7 +32,11 @@ Rectangle {
      border.width: nav.activeFocus ? Theme.focusWidth : 0; border.color: Theme.darkFocus
      Rectangle { visible: root.current === nav.modelData; width: 3; height: 24; anchors.verticalCenter: parent.verticalCenter; color: Theme.darkFocus }
     }
-    contentItem: Label { text: nav.text; color: Theme.onDark; font.pixelSize: Theme.bodySize; verticalAlignment: Text.AlignVCenter; horizontalAlignment: root.expanded ? Text.AlignLeft : Text.AlignHCenter; elide: Text.ElideRight }
+    contentItem: RowLayout {
+     spacing: Theme.s2
+     Image { Layout.preferredWidth: 20; Layout.preferredHeight: 20; source: "qrc:/cobalt-icons/inverse/"+({"Overview":"layout-grid","Vehicles":"car-front","Rentals":"clipboard-list","Booking":"plus","SQLite Lab":"database"}[nav.modelData])+".svg"; fillMode: Image.PreserveAspectFit; Accessible.ignored: true }
+     Label { visible: root.expanded; Layout.fillWidth: true; text: nav.modelData; color: Theme.onDark; font.pixelSize: Theme.bodySize; verticalAlignment: Text.AlignVCenter; elide: Text.ElideRight }
+    }
    }
   }
   Item { Layout.fillHeight: true }

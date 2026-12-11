@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 25,
   "overall_percent": 25,
-  "source_revision": "462c2890458b58ca1b29cb329a5865b6b32911b1",
+  "source_revision": "ef116a4f56e32e2ca6fcfbdbd8b740903d92856e",
   "phases": [
     {
       "id": "BOOT",
@@ -159,28 +159,28 @@
           "weight": 3,
           "criterion": "Approved theme, typography, spacing, icon and semantic token system",
           "status": "pending",
-          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending. Checkpoint 59: docs/design/system/d2-cobalt-v02/README.md and evidence/local-59.json; targeted browser component refinement, not full acceptance. Checkpoint 60: docs/design/system/d2-native-v01/README.md; native lab source delivered, runtime and full acceptance pending."
+          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending. Checkpoint 59: docs/design/system/d2-cobalt-v02/README.md and evidence/local-59.json; targeted browser component refinement, not full acceptance. Checkpoint 60: docs/design/system/d2-native-v01/README.md; native lab source delivered, runtime and full acceptance pending. Checkpoint 61: corrected native source and full catalogue reconciliation, docs/design/system/d2-native-v01/correction-61.json; runtime pending."
         },
         {
           "id": "D2-02",
           "weight": 3,
           "criterion": "Reusable components and states specified with accessibility",
           "status": "pending",
-          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending. Checkpoint 59: docs/design/system/d2-cobalt-v02/README.md and evidence/local-59.json; targeted browser component refinement, not full acceptance. Checkpoint 60: docs/design/system/d2-native-v01/README.md; native lab source delivered, runtime and full acceptance pending."
+          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending. Checkpoint 59: docs/design/system/d2-cobalt-v02/README.md and evidence/local-59.json; targeted browser component refinement, not full acceptance. Checkpoint 60: docs/design/system/d2-native-v01/README.md; native lab source delivered, runtime and full acceptance pending. Checkpoint 61: corrected native source and full catalogue reconciliation, docs/design/system/d2-native-v01/correction-61.json; runtime pending."
         },
         {
           "id": "D2-03",
           "weight": 2,
           "criterion": "Interactive prototype of navigation, panels, booking and motion",
           "status": "pending",
-          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending. Checkpoint 59: docs/design/system/d2-cobalt-v02/README.md and evidence/local-59.json; targeted browser component refinement, not full acceptance. Checkpoint 60: docs/design/system/d2-native-v01/README.md; native lab source delivered, runtime and full acceptance pending."
+          "evidence": "Checkpoint 58: initial D2 system implemented and locally tested; docs/design/system/d2-cobalt-v01/README.md and evidence/local-58.json. Partial delivery only; criterion pending. Checkpoint 59: docs/design/system/d2-cobalt-v02/README.md and evidence/local-59.json; targeted browser component refinement, not full acceptance. Checkpoint 60: docs/design/system/d2-native-v01/README.md; native lab source delivered, runtime and full acceptance pending. Checkpoint 61: corrected native source and full catalogue reconciliation, docs/design/system/d2-native-v01/correction-61.json; runtime pending."
         },
         {
           "id": "D2-04",
           "weight": 2,
           "criterion": "Native feasibility and owner approval of design/motion system",
           "status": "pending",
-          "evidence": " Checkpoint 60: docs/design/system/d2-native-v01/README.md; native lab source delivered, runtime and full acceptance pending."
+          "evidence": " Checkpoint 60: docs/design/system/d2-native-v01/README.md; native lab source delivered, runtime and full acceptance pending. Checkpoint 61: corrected native source and full catalogue reconciliation, docs/design/system/d2-native-v01/correction-61.json; runtime pending."
         }
       ]
     },

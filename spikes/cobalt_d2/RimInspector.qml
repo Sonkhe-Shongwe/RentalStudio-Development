@@ -8,6 +8,7 @@ Rectangle {
  property string rate: ""
  property string availability: ""
  property url photo
+ property alias referenceControl: referenceAction
  signal reviewRequested()
  signal referenceRequested()
  radius: Theme.panelRadius; color: Theme.shell
@@ -20,7 +21,7 @@ Rectangle {
   RimStatus { status: root.availability }
   Label { text: root.rate; color: Theme.onDark; font.pixelSize: 27; font.weight: Font.DemiBold }
   RimButton { objectName: "reviewButton"; text: "Review booking"; darkSurface: true; enabled: root.availability === "Available"; Layout.fillWidth: true; onClicked: root.reviewRequested() }
-  RimButton { objectName: "referenceButton"; text: "Reference details"; variant: "secondary"; darkSurface: true; Layout.fillWidth: true; onClicked: root.referenceRequested() }
+  RimButton { id: referenceAction; objectName: "referenceButton"; text: "Reference details"; variant: "secondary"; darkSurface: true; Layout.fillWidth: true; onClicked: root.referenceRequested() }
   Item { Layout.fillHeight: true }
  }
 }

@@ -1,0 +1,38 @@
+{
+  "source": "ef116a4f56e32e2ca6fcfbdbd8b740903d92856e",
+  "run": 48854473188,
+  "linuxJob": 150228378394,
+  "conclusion": "failure",
+  "actualErrors": [
+    "2026-12-11T19:06:47.8728735Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:117:Unexpected token `;'",
+    "2026-12-11T19:06:47.8730610Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:117:Unexpected token `;'",
+    "2026-12-11T19:06:47.8732250Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:117:Unexpected token `;'",
+    "2026-12-11T19:06:47.8733852Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:119:Unexpected token `;'",
+    "2026-12-11T19:06:47.8735437Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:119:Unexpected token `;'",
+    "2026-12-11T19:06:47.8736991Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:119:Unexpected token `;'",
+    "2026-12-11T19:06:47.9199777Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/RimVehicleCard.qml:35:Unexpected token `;'",
+    "2026-12-11T19:06:48.0534935Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:117:Unexpected token `;'",
+    "2026-12-11T19:06:48.0536758Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:117:Unexpected token `;'",
+    "2026-12-11T19:06:48.0538452Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:117:Unexpected token `;'",
+    "2026-12-11T19:06:48.0540379Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:119:Unexpected token `;'",
+    "2026-12-11T19:06:48.0542033Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:119:Unexpected token `;'",
+    "2026-12-11T19:06:48.0543742Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:119:Unexpected token `;'",
+    "2026-12-11T19:06:48.1013169Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/RimVehicleCard.qml:35:Unexpected token `;'",
+    "2026-12-11T19:06:48.8776829Z Error compiling qml file: /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:117:38: error: Unexpected token `;'",
+    "2026-12-11T19:06:48.8778669Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:117:93: error: Unexpected token `;'",
+    "2026-12-11T19:06:48.8780517Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:117:231: error: Unexpected token `;'",
+    "2026-12-11T19:06:48.8782277Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:119:128: error: Unexpected token `;'",
+    "2026-12-11T19:06:48.8784016Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:119:160: error: Unexpected token `;'",
+    "2026-12-11T19:06:48.8785568Z /home/runner/work/RentalStudio-Development/RentalStudio-Development/spikes/cobalt_d2/Main.qml:119:193: error: Unexpected token `;'",
+    "2026-12-11T19:06:48.8834830Z ##[error]Process completed with exit code 2."
+  ],
+  "correction": "Removed invalid child-object separators in Main and RimVehicleCard; changed sidebar to animated preferred width; wired reference focus return; replaced hand-written specimen records with all 131 pinned records and 70 reviewed source hashes.",
+  "catalogue": {
+    "records": 131,
+    "families": 70,
+    "available": 130,
+    "source": "portfolio/vehicles.txt + docs/design/VEHICLE_IMAGE_COVERAGE.tsv + batch09 legacy reconciliation and batch06–09 manifests",
+    "sourceCheck": "All exact IDs, make/model/category, counts and per-path credit fields reconciled against live Git files; CB500F M001 rate 280. Actual Qt resource SHA verification implemented but not executed yet."
+  },
+  "limits": "Corrected native build/test and rendered pixels pending. Initial Windows build was in progress at recovery cutoff."
+}
