@@ -86,3 +86,5 @@ D1 v0.7 actual browser run 48802326025/job 150043360507: 21/21 checks pass; all 
 D1 v0.8 offline interactive prototype source; 3 viewport interaction verification pending. No D2 or native acceptance.
 
 D1 v0.8 initial quote punctuation test failed; corrected run 48805269345 succeeded, 15 screenshot/HTML hashes verified. Browser-only evidence; no native/D2 acceptance.
+
+D1 v0.9 source: full v0.8 interaction regression plus arrow/Home/End selection, sorting and live resize; actual verification pending.

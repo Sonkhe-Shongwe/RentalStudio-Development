@@ -39,3 +39,5 @@ Cobalt v0.7 actual render reviewed; retain original teal artwork pending separat
 D1 v0.8: owner considers v0.7 slightly business-like and seeks exceptional aesthetics and motion; focus on one interactive flagship prototype, retain approved scope and separate final selection. No native change.
 
 Cobalt v0.8 verified prototype: retain original logo/photos; future visual refinement requires creative review. Currency punctuation corrected to pinned fixture. No scope/acceptance change.
+
+D1 v0.9: display-only grayscale original mark, matched blurred photo backdrops, less boxed composition and keyboard gallery navigation. Preserve original assets and separate final brand approval.

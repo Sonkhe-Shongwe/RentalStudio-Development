@@ -64,3 +64,5 @@ D1 Cobalt v0.7: 21/21 browser checks passed, including six old gallery failures.
 D1 v0.8: focused interactive design prototype for overview, fleet and fictional quote; no change to D1 gates or scope.
 
 D1 v0.8 browser prototype: all three interaction sequences succeeded, creative review and acceptance remain open.
+
+D1 v0.9 focused editorial polish and keyboard/resize regression pending; no scope change.

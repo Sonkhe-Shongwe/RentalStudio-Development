@@ -184,3 +184,5 @@ D1 v0.7 browser evidence checkpoint: 15 candidate renders + six gallery regressi
 D1 v0.8 interactive flagship source checkpoint; 17/100 overall, 2/10 D1, delta 0. Browser verification pending.
 
 D1 v0.8 actual browser interaction evidence: three viewport sequences, 15 captures verified; 17/100 overall, 2/10 D1, delta 0. Final approval pending.
+
+D1 v0.9 source checkpoint; 17/100, D1 2/10, delta 0. No new acceptance.
