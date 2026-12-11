@@ -1,6 +1,6 @@
 # Development progress | plan v0.1 (provisional)
 
-**42/100 accepted points (42%).** D2 complete (10/10); E0 7/10 with 3 points outstanding, E1 active 0/18. DEC-027 sequences physical E0-03 verification to E4, not waived. Checkpoint 79 Cobalt shell source pending native verification. Delta 0. This is upgrade-roadmap progress, not original application feature completeness or test pass rate. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
+**42/100 accepted points (42%).** E0 7/10, remaining physical verification deferred to E4; E1 active 0/18. Checkpoint 78 native parity verified, 79 Linux pass, 80 Overview source pending native evidence. Delta 0. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -87,8 +87,8 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
-| E1-01 | 4 | Approved native shell/navigation and adaptive layout implemented and accepted | pending | Checkpoint 79 source integration of Cobalt default native shell, palette, adaptive rail and motion. Native compilation, 150-test parity, actual screenshot review and complete adaptive fidelity pending; E1_COBALT_IMPLEMENTATION.md. |
-| E1-02 | 4 | Overview redesign accepted against approved visual and behavior criteria | pending | Pending |
+| E1-01 | 4 | Approved native shell/navigation and adaptive layout implemented and accepted | pending | Checkpoint 79 Linux full native pass and genuine 1500x860 screenshot reviewed; Windows CTest complete, diagnostic pending. Minimum/compact and final shell acceptance open. |
+| E1-02 | 4 | Overview redesign accepted against approved visual and behavior criteria | pending | Checkpoint 80 native Overview source restyled with Cobalt tokens, photo contain/matte, responsive grids, preserved authoritative bindings and actions; CI and visual review pending. |
 | E1-03 | 4 | Fleet gallery/table/inspector redesign accepted | pending | Pending |
 | E1-04 | 4 | Rentals, booking and return flow redesign accepted | pending | Pending |
 | E1-05 | 2 | Integrated states, keyboard and regression acceptance across redesigned workspaces | pending | Pending |

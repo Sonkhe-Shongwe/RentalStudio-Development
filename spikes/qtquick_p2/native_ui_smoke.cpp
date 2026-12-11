@@ -4791,7 +4791,7 @@ int runNativeUiSmoke(
                availableTopLeft.y()<metricsTopLeft.y()-2 ||
                availableCard->width()<170 ||
                availableTopLeft.x()+availableCard->width()>window->width()-5 ||
-               hero->property("color").value<QColor>()!=QColor("#072A28")) {
+               hero->property("color").value<QColor>()!=QColor("#FFFFFF")) {
                 qCritical()<<"R2 Overview KPI/hero layout or palette regression";
                 app.exit(1028);return;
             }
@@ -4961,6 +4961,28 @@ int runNativeUiSmoke(
                            <<fleetSearch->hasActiveFocus()
                            <<fleet.selectedId()<<browseSelectedId;
                 app.exit(1097);return;
+            }
+            // Verify real minimum-size Overview adaptation when the host permits it.
+            window->setProperty("workspace",0);
+            window->resize(1024,660);
+            QTest::qWait(300);
+            if(window->width()==1024 && window->height()==660) {
+                auto *scroll=get("overviewScroll");
+                auto *heroGrid=get("overviewHeroGrid");
+                auto *insightGrid=get("overviewInsightGrid");
+                if(!scroll || !heroGrid || !insightGrid ||
+                   metrics->property("columns").toInt()!=2 ||
+                   heroGrid->property("columns").toInt()!=1 ||
+                   insightGrid->property("columns").toInt()!=1 ||
+                   donut->mapToScene(QPointF(0,0)).y() <
+                       hero->mapToScene(QPointF(0,0)).y()+hero->height()-2 ||
+                   scroll->property("contentHeight").toDouble()<=scroll->height() ||
+                   !window->grabWindow().save(QStringLiteral("e1-overview-minimum-%1.png").arg(size),"PNG")) {
+                    qCritical()<<"E1 minimum Overview adaptive composition failed";
+                    app.exit(1098);return;
+                }
+            } else {
+                qInfo()<<"E1 minimum viewport unavailable; actual"<<window->size();
             }
             qInfo()<<"R2 Overview selected vehicle and Browse fleet focus routes PASS"
                    <<size<<"authoritative C++ IDs and unchanged fictional files";

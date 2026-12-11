@@ -23,10 +23,10 @@ Rectangle {
     readonly property int availablePercent: Math.round(100 * availableShare)
     Layout.fillWidth: true
     Layout.minimumWidth: 290
-    radius: 15
+    radius: 10
     color: colors.surface
     border.width: 1
-    border.color: colors.border
+    border.color: colors.cobaltBorder
     Accessible.role: Accessible.StaticText
     Accessible.name: "Fleet readiness: " + availablePercent + "%; " +
         available + " available, " + rented + " rented of " + total
@@ -37,7 +37,7 @@ Rectangle {
         spacing: panel.compact ? 3 : 5
         Label {
             text: "FLEET READINESS"
-            color: colors.ink
+            color: colors.cobaltMuted
             font.pixelSize: 11
             font.letterSpacing: 1
             font.weight: Font.DemiBold
@@ -61,12 +61,12 @@ Rectangle {
                         ctx.clearRect(0, 0, width, height)
                         const radius = Math.min(width, height) / 2 - 6
                         ctx.lineWidth = 6
-                        ctx.strokeStyle = "#DCE8E8"
+                        ctx.strokeStyle = "#DCE0E5"
                         ctx.beginPath()
                         ctx.arc(width/2, height/2, radius, 0, 2 * Math.PI)
                         ctx.stroke()
                         if (share > 0) {
-                            ctx.strokeStyle = "#0F766E"
+                            ctx.strokeStyle = "#176348"
                             ctx.beginPath()
                             ctx.arc(width/2, height/2, radius,
                                 -Math.PI / 2, -Math.PI / 2 + share * 2 * Math.PI)
@@ -80,7 +80,7 @@ Rectangle {
                     text: panel.availablePercent + "%"
                     font.pixelSize: panel.compact ? 20 : 24
                     font.weight: Font.DemiBold
-                    color: colors.teal
+                    color: colors.cobaltSuccess
                     Accessible.name: text + " of the fleet available"
                 }
             }
@@ -91,12 +91,12 @@ Rectangle {
                     text: "of the fleet"
                     font.pixelSize: 12
                     font.weight: Font.DemiBold
-                    color: colors.navy
+                    color: colors.cobaltInk
                 }
                 Label {
                     text: "is ready to rent"
                     font.pixelSize: 12
-                    color: colors.ink
+                    color: colors.cobaltMuted
                 }
             }
         }
@@ -109,7 +109,7 @@ Rectangle {
                 width: parent.width * panel.availableShare
                 height: parent.height
                 radius: 4
-                color: colors.teal
+                color: colors.cobaltSuccess
             }
         }
         RowLayout {
@@ -118,26 +118,26 @@ Rectangle {
                 text: panel.available + " available"
                 font.pixelSize: 11
                 font.weight: Font.DemiBold
-                color: colors.teal
+                color: colors.cobaltSuccess
                 Layout.fillWidth: true
             }
             Label {
                 text: panel.rented + " rented"
                 font.pixelSize: 11
                 font.weight: Font.DemiBold
-                color: colors.rented
+                color: colors.cobaltAccent
             }
         }
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 1
-            color: colors.border
+            color: colors.cobaltBorder
         }
         Label {
             text: panel.carCount + " cars · " +
                   panel.motorcycleCount + " motorcycles · " + panel.total + " total"
             font.pixelSize: 11
-            color: colors.navy
+            color: colors.cobaltInk
             Layout.fillWidth: true
             elide: Text.ElideRight
         }
@@ -147,13 +147,13 @@ Rectangle {
                 objectName: "overviewDueTodayText"
                 text: panel.rentalSnapshotAvailable ? "Due today: " + panel.dueToday : "Due data unavailable"
                 font.pixelSize: 10
-                color: colors.ink
+                color: colors.cobaltMuted
             }
             Label {
                 objectName: "overviewHistoryText"
                 text: panel.rentalSnapshotAvailable ? "Returned or archived: " + panel.history : ""
                 font.pixelSize: 10
-                color: colors.ink
+                color: colors.cobaltMuted
                 Layout.fillWidth: true
                 elide: Text.ElideRight
             }
@@ -167,7 +167,7 @@ Rectangle {
                 : "No overdue returns need attention"
             font.pixelSize: 10
             font.weight: Font.DemiBold
-            color: panel.oldestOverdueId !== "" ? colors.warningInk : colors.teal
+            color: panel.oldestOverdueId !== "" ? colors.cobaltWarning : colors.cobaltSuccess
             Layout.fillWidth: true
             elide: Text.ElideRight
             Accessible.name: text

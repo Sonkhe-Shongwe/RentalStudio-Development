@@ -114,6 +114,9 @@ jobs:
           name: rental-studio-${{ matrix.host }}-screenshots
           path: |
             build/ci/spikes/qtquick_p2/catalogue-qt-overview-*.png
+            build/ci/spikes/qtquick_p2/pa-shell-001-*.png
+            build/ci/spikes/qtquick_p2/pa-overview-002-*.png
+            build/ci/spikes/qtquick_p2/e1-overview-minimum-*.png
             build/ci/spikes/qtquick_p2/catalogue-qt-fleet-all-*.png
             build/ci/spikes/qtquick_p2/catalogue-qt-rentals-*.png
             build/ci/spikes/qtquick_p2/p7-real-app-fictional-sql-lab-*.png

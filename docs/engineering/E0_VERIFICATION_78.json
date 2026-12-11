@@ -1,0 +1,137 @@
+{
+  "source": "0e5ed119c4c1244aabaef1a480a2be9d36eabe94",
+  "run": 48887921762,
+  "windows": {
+    "job": 150346575205,
+    "tests": 150,
+    "seconds": 232.38
+  },
+  "linux": {
+    "job": 150346574710,
+    "tests": 150,
+    "seconds": 204.4
+  },
+  "artifact": {
+    "id": 16575756179,
+    "sha256": "bba20abd965d048e4e5a2317eb6a0619b756961294ef43a03dcb506a289be03e",
+    "bytes": 8923
+  },
+  "environment": {
+    "cpu": "Intel Xeon Platinum 8573C",
+    "cores": 2,
+    "logical": 4,
+    "ram_bytes": 17174360064,
+    "renderer": "software",
+    "qt": "6.8.3",
+    "window": [
+      1500,
+      860
+    ],
+    "dpr": 1,
+    "reduced_motion": true
+  },
+  "operations": {
+    "keyboard_workspace": {
+      "trials": 30,
+      "failures": 0,
+      "command_ms": {
+        "p50": 1.4738,
+        "p95": 1.5924
+      },
+      "state_observed_ms": {
+        "p50": 1.4802,
+        "p95": 1.6021
+      }
+    },
+    "keyboard_sidebar": {
+      "trials": 30,
+      "failures": 0,
+      "command_ms": {
+        "p50": 0.5666,
+        "p95": 0.7002
+      },
+      "state_observed_ms": {
+        "p50": 0.5743,
+        "p95": 0.7091
+      }
+    },
+    "controller_filter": {
+      "trials": 30,
+      "failures": 0,
+      "command_ms": {
+        "p50": 0.4923,
+        "p95": 0.9753
+      },
+      "state_observed_ms": {
+        "p50": 3.1783,
+        "p95": 17.3273
+      }
+    },
+    "controller_inspector": {
+      "trials": 30,
+      "failures": 0,
+      "command_ms": {
+        "p50": 31.6212,
+        "p95": 33.6518
+      },
+      "state_observed_ms": {
+        "p50": 42.8198,
+        "p95": 53.9557
+      }
+    },
+    "programmatic_gallery_scroll": {
+      "trials": 30,
+      "failures": 0,
+      "command_ms": {
+        "p50": 0.179,
+        "p95": 0.6079
+      },
+      "state_observed_ms": {
+        "p50": 0.1939,
+        "p95": 0.6516
+      }
+    },
+    "controller_quote_valid": {
+      "trials": 30,
+      "failures": 0,
+      "command_ms": {
+        "p50": 0.3483,
+        "p95": 0.4022
+      },
+      "state_observed_ms": {
+        "p50": 1.099,
+        "p95": 1.1837
+      }
+    },
+    "controller_booking_rejected": {
+      "trials": 30,
+      "failures": 0,
+      "command_ms": {
+        "p50": 0.1235,
+        "p95": 0.171
+      },
+      "state_observed_ms": {
+        "p50": 0.1442,
+        "p95": 0.6111
+      }
+    },
+    "controller_booking_commit": {
+      "trials": 30,
+      "failures": 0,
+      "command_ms": {
+        "p50": 53.2288,
+        "p95": 57.0209
+      },
+      "state_observed_ms": {
+        "p50": 64.2202,
+        "p95": 69.9493
+      }
+    }
+  },
+  "startup_observed_qt_swap_ms": [
+    287.1667,
+    267.3728
+  ],
+  "verification": "Exact test inventory, all native tests, immutable photo pixel checks, screenshots, Windows walkthrough and relocation passed; archive SHA and independent state/command quantiles verified. 240/240 operations.",
+  "limitations": "Hosted CPU differs from checkpoint 77 (AMD EPYC). Not controlled A/B, no cache-only causal claim. Direct Qt signal timing not comparable to queued timing and not physical display timing. E0-03 remains deferred and unearned."
+}

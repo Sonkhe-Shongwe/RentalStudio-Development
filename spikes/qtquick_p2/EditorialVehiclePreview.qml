@@ -25,10 +25,10 @@ Button {
     Accessible.description: "Open the real Fleet view and select this vehicle"
     onClicked: selected(vehicleId)
     background: Rectangle {
-        color: card.activeFocus ? "#E8F5F0" :
-               card.hovered ? "#F1F5F8" : "#FFFFFF"
+        color: card.activeFocus ? "#EDF3FF" :
+               card.hovered ? "#F5F7FA" : "#FFFFFF"
         radius: 9
-        border.color: card.activeFocus ? "#17324D" : "transparent"
+        border.color: card.activeFocus ? "#111318" : "transparent"
         border.width: card.activeFocus ? 3 : 1
     }
     contentItem: RowLayout {
@@ -37,7 +37,7 @@ Button {
             Layout.preferredWidth: card.compact ? 77 : 101
             Layout.preferredHeight: card.compact ? 61 : 75
             radius: 9
-            color: "#EDF3F6"
+            color: "#262D38"
             clip: true
             Image {
                 id: photo
@@ -66,7 +66,7 @@ Button {
                 text: "REFERENCE"
                 font.pixelSize: 8
                 font.bold: true
-                color: "#17324D"
+                color: "#111318"
                 padding: 2
                 background: Rectangle { radius: 3; color: "#F6F8FA" }
             }
@@ -76,7 +76,7 @@ Button {
             spacing: 3
             Label {
                 text: card.vehicleName
-                color: "#17324D"
+                color: "#111318"
                 font.pixelSize: 14
                 font.weight: Font.DemiBold
                 elide: Text.ElideRight
@@ -84,14 +84,14 @@ Button {
             }
             Label {
                 text: card.vehicleId + "  ·  Available"
-                color: "#0F766E"
+                color: "#176348"
                 font.pixelSize: 11
                 Layout.fillWidth: true
                 elide: Text.ElideRight
             }
             Label {
                 text: "R " + Number(card.dailyRate).toFixed(2) + " / day"
-                color: "#17324D"
+                color: "#111318"
                 font.pixelSize: 12
                 font.weight: Font.DemiBold
             }

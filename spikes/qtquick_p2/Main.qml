@@ -1015,6 +1015,7 @@ ApplicationWindow {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     clip: true
+                    readonly property bool narrowOverview: width < 900
                     contentWidth: width
                     contentHeight: overviewContent.implicitHeight
                     boundsBehavior: Flickable.StopAtBounds
@@ -1026,7 +1027,7 @@ ApplicationWindow {
                     GridLayout {
                         objectName: "overviewMetricGrid"
                         Layout.fillWidth: true
-                        columns: 4
+                        columns: overviewScroll.narrowOverview ? 2 : 4
                         rowSpacing: 8
                         columnSpacing: 12
                         OverviewMetricCard {
@@ -1035,7 +1036,7 @@ ApplicationWindow {
                             value: String(fleet.totalCount)
                             note: fleet.carCount + " cars · " + fleet.motorcycleCount + " motorcycles"
                             metricIcon: "car-front"
-                            accent: navy
+                            accent: designTokens.cobaltInk
                             compact: window.height < 800
                             Layout.preferredHeight: window.height < 800 ? 81 : 94
                         }
@@ -1048,35 +1049,37 @@ ApplicationWindow {
                                   "% of fleet ready"
                                 : "No fleet vehicles"
                             metricIcon: "layers"
-                            accent: teal
+                            accent: designTokens.cobaltAccent
                             compact: window.height < 800
                             Layout.preferredHeight: window.height < 800 ? 81 : 94
                         }
                         OverviewMetricCard {
                             objectName: "overviewActiveCard"
                             metricLabel: "Active rentals"
-                            value: String(rentalsModel.activeCount)
+                            value: rentalsModel.snapshotAvailable ? String(rentalsModel.activeCount) : "Unavailable"
                             note: "Confirmed contracts"
                             metricIcon: "key-round"
-                            accent: navy
+                            accent: designTokens.cobaltInk
                             compact: window.height < 800
                             Layout.preferredHeight: window.height < 800 ? 81 : 94
                         }
                         OverviewMetricCard {
                             objectName: "overviewValueCard"
                             metricLabel: "Active booked value"
-                            value: "R " + Number(rentalsModel.activeBookedValue).toFixed(2)
+                            value: rentalsModel.snapshotAvailable ? "R " + Number(rentalsModel.activeBookedValue).toFixed(2) : "Unavailable"
                             note: "Contract value, not payments"
                             metricIcon: "database"
-                            accent: teal
+                            accent: designTokens.cobaltAccent
                             compact: window.height < 800
                             Layout.preferredHeight: window.height < 800 ? 81 : 94
                         }
                     }
-                    RowLayout {
+                    GridLayout {
                         objectName: "overviewHeroGrid"
                         Layout.fillWidth: true
-                        spacing: 12
+                        columns: overviewScroll.narrowOverview ? 1 : 2
+                        columnSpacing: 12
+                        rowSpacing: 12
                     Rectangle {
                         id: editorialOverviewHero
                         objectName: "editorialOverviewHero"
@@ -1095,33 +1098,15 @@ ApplicationWindow {
                         Layout.preferredHeight: window.height < 800 ? 198 : 226
                         // Fixed readiness fraction below leaves ~65% for the
                         // source-backed photo/priority hero at both target sizes.
-                        color: "#072A28"
-                        radius: 16
+                        color: designTokens.surface
+                        border.color: designTokens.cobaltBorder
+                        border.width: 1
+                        radius: 10
                         clip: true
                         Accessible.role: Accessible.Grouping
                         Accessible.name: needsAttention
                             ? "Return exception for contract " + rentalsModel.oldestOverdueRentalId
                             : "Overview: no overdue returns"
-                        Rectangle {
-                            width: 315
-                            height: 315
-                            radius: 158
-                            x: parent.width - 248
-                            y: -78
-                            color: "transparent"
-                            border.color: "#185B4C"
-                            border.width: 1
-                        }
-                        Rectangle {
-                            width: 235
-                            height: 235
-                            radius: 118
-                            x: parent.width - 208
-                            y: -36
-                            color: "transparent"
-                            border.color: "#185B4C"
-                            border.width: 1
-                        }
                         RowLayout {
                             anchors.fill: parent
                             anchors.leftMargin: window.height < 800 ? 20 : 28
@@ -1139,7 +1124,7 @@ ApplicationWindow {
                                         : editorialOverviewHero.needsAttention
                                         ? "RETURN EXCEPTION  ·  OPERATIONAL PRIORITY"
                                         : "FLEET OPERATIONS  ·  LIVE SNAPSHOT"
-                                    color: "#88DECE"
+                                    color: editorialOverviewHero.needsAttention ? designTokens.cobaltDanger : designTokens.cobaltMuted
                                     font.pixelSize: 11
                                     font.letterSpacing: 1
                                     font.weight: Font.DemiBold
@@ -1150,10 +1135,10 @@ ApplicationWindow {
                                         : editorialOverviewHero.needsAttention
                                         ? "One rental needs\nattention."
                                         : "Fleet status\nat a glance."
-                                    font.pixelSize: window.height < 800 ? 25 : 31
+                                    font.pixelSize: window.height < 800 ? 24 : 28
                                     lineHeight: 0.97
                                     font.weight: Font.DemiBold
-                                    color: "#FFFFFF"
+                                    color: designTokens.cobaltInk
                                     Layout.fillWidth: true
                                     wrapMode: Text.WordWrap
                                 }
@@ -1164,7 +1149,7 @@ ApplicationWindow {
                                         ? editorialOverviewHero.overduePreview.rentalId +
                                           "  ·  Vehicle " + editorialOverviewHero.overduePreview.vehicleId
                                         : fleet.availableCount + " vehicles ready for the next rental"
-                                    color: "#DCEDE8"
+                                    color: designTokens.cobaltInk
                                     font.pixelSize: 12
                                     font.weight: Font.DemiBold
                                     Layout.fillWidth: true
@@ -1175,7 +1160,7 @@ ApplicationWindow {
                                         ? "Expected return: " +
                                           editorialOverviewHero.overduePreview.expectedReturnDate
                                         : "Current fleet and confirmed rental records"
-                                    color: "#B2D4C9"
+                                    color: designTokens.cobaltMuted
                                     font.pixelSize: 11
                                     Layout.fillWidth: true
                                     elide: Text.ElideRight
@@ -1195,18 +1180,19 @@ ApplicationWindow {
                             visible: enabled
                             hoverEnabled: true
                             background: Rectangle {
-                                radius: 8
+                                radius: 6
                                 color: !overviewOverdueAction.enabled
-                                    ? "#304C5B"
+                                    ? designTokens.cobaltDisabled
+                                    : overviewOverdueAction.down ? designTokens.cobaltPressed
                                     : overviewOverdueAction.hovered
-                                      ? "#A6F2E5" : "#80E4D3"
-                                border.color: overviewOverdueAction.activeFocus ? "#FFFFFF" : "transparent"
+                                      ? designTokens.cobaltHover : designTokens.cobaltAccent
+                                border.color: overviewOverdueAction.activeFocus ? designTokens.cobaltInk : "transparent"
                                 border.width: overviewOverdueAction.activeFocus ? 3 : 1
                             }
                             contentItem: Text {
                                 text: overviewOverdueAction.text
                                 color: overviewOverdueAction.enabled
-                                    ? "#123F45" : "#C3D5D9"
+                                    ? "#FFFFFF" : designTokens.cobaltMuted
                                 font.bold: true
                                 verticalAlignment: Text.AlignVCenter
                                 horizontalAlignment: Text.AlignHCenter
@@ -1238,15 +1224,15 @@ ApplicationWindow {
                             Layout.minimumHeight: 44
                             hoverEnabled: true
                             background: Rectangle {
-                                radius: 8
+                                radius: 6
                                 color: overviewFleetButton.hovered
-                                       ? designTokens.neutralHover : "#FFFFFF"
-                                border.color: overviewFleetButton.activeFocus ? navy : designTokens.border
+                                       ? designTokens.cobaltSelection : "#FFFFFF"
+                                border.color: overviewFleetButton.activeFocus ? designTokens.cobaltAccent : designTokens.cobaltBorder
                                 border.width: overviewFleetButton.activeFocus ? 3 : 1
                             }
                             contentItem: Text {
                                 text: overviewFleetButton.text
-                                color: navy
+                                color: designTokens.cobaltInk
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
                             }
@@ -1279,9 +1265,9 @@ ApplicationWindow {
                                 Layout.preferredHeight: window.height < 800 ? 152 : 192
                                 Rectangle {
                                     anchors.fill: parent
-                                    radius: 13
-                                    color: "#123B35"
-                                    border.color: "#357867"
+                                    radius: 10
+                                    color: designTokens.cobaltMatte
+                                    border.color: designTokens.cobaltBorder
                                     clip: true
                                     Image {
                                         id: overviewHeroPhoto
@@ -1295,9 +1281,8 @@ ApplicationWindow {
                                               editorialOverviewHero.featuredVehicleId +
                                               "?v=" + fleetPhotos.revision : ""
                                         asynchronous: true
-                                        // Editorial photo-led crop is safe because Fleet
-                                        // still provides the source and full-image view.
-                                        fillMode: Image.PreserveAspectCrop
+                                        // Preserve the full model reference inside the approved matte.
+                                        fillMode: Image.PreserveAspectFit
                                         visible: status === Image.Ready && source !== ""
                                         Accessible.ignored: true
                                     }
@@ -1330,7 +1315,7 @@ ApplicationWindow {
                             objectName: "overviewAvailabilityPanel"
                             // Approved R2 65/35 split, with a safe floor during
                             // smaller manual window resize. No demo values added.
-                            Layout.preferredWidth: Math.max(290,
+                            Layout.preferredWidth: overviewScroll.narrowOverview ? overviewScroll.width : Math.max(290,
                                 (overviewScroll.width - 12) * 0.35)
                             Layout.minimumWidth: 290
                             Layout.maximumWidth: Layout.preferredWidth
@@ -1351,24 +1336,26 @@ ApplicationWindow {
                     Label {
                         objectName: "overviewDemoDisclosure"
                         text: "Booked value reflects contract totals, not collected payments."
-                        color: ink; wrapMode: Text.WordWrap
+                        color: designTokens.cobaltMuted; wrapMode: Text.WordWrap
                     }
-                    RowLayout {
+                    GridLayout {
                         id: overviewInsightGrid
                         objectName: "overviewInsightGrid"
                         Layout.fillWidth: true
-                        spacing: 12
+                        columns: overviewScroll.narrowOverview ? 1 : 2
+                        columnSpacing: 12
+                        rowSpacing: 12
                     Rectangle {
                         objectName: "overviewRecentPanel"
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
-                        Layout.preferredWidth: (overviewScroll.width - 12) * 0.60
+                        Layout.preferredWidth: overviewScroll.narrowOverview ? overviewScroll.width : (overviewScroll.width - 12) * 0.60
                         Layout.maximumWidth: Layout.preferredWidth
                         Layout.preferredHeight: window.height < 800 ? 272 : 294
                         clip: true
-                        radius: 12
+                        radius: 10
                         color: "white"
-                        border.color: designTokens.border
+                        border.color: designTokens.cobaltBorder
                         ColumnLayout {
                             id: recentContent
                             anchors.fill: parent
@@ -1381,7 +1368,7 @@ ApplicationWindow {
                                     text: "Recent contracts"
                                     font.pixelSize: 17
                                     font.weight: Font.DemiBold
-                                    color: navy
+                                    color: designTokens.cobaltInk
                                     Layout.fillWidth: true
                                 }
                         Button {
@@ -1392,9 +1379,9 @@ ApplicationWindow {
                             Layout.preferredWidth: 127
                             hoverEnabled: true
                             background: Rectangle {
-                                radius: 8
-                                color: overviewActiveButton.hovered ? designTokens.mint : "transparent"
-                                border.color: overviewActiveButton.activeFocus ? navy : "transparent"
+                                radius: 6
+                                color: overviewActiveButton.hovered ? designTokens.cobaltSelection : "transparent"
+                                border.color: overviewActiveButton.activeFocus ? designTokens.cobaltAccent : "transparent"
                                 border.width: overviewActiveButton.activeFocus ? 3 : 0
                             }
                             // Use the bundled vector icon.
@@ -1403,7 +1390,7 @@ ApplicationWindow {
                                 Item { Layout.fillWidth: true }
                                 Text {
                                     text: overviewActiveButton.text
-                                    color: teal
+                                    color: designTokens.cobaltAccent
                                     font.pixelSize: 11
                                     font.weight: Font.DemiBold
                                     Layout.alignment: Qt.AlignVCenter
@@ -1442,7 +1429,7 @@ ApplicationWindow {
                             Label {
                                 text: "Ordered by start date · Booked amounts are not payments."
                                 font.pixelSize: 11
-                                color: ink
+                                color: designTokens.cobaltMuted
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
                             }
@@ -1450,7 +1437,7 @@ ApplicationWindow {
                                 objectName: "overviewRecentEmpty"
                                 visible: rentalsModel.recentActivities.length === 0
                                 text: "No rental contracts yet."
-                                color: ink
+                                color: designTokens.cobaltMuted
                                 Accessible.name: text
                             }
                             Repeater {
@@ -1467,10 +1454,10 @@ ApplicationWindow {
                                     Layout.minimumHeight: window.height < 800 ? 54 : 62
                                     hoverEnabled: true
                                     background: Rectangle {
-                                        radius: 8
-                                        color: parent.activeFocus ? mint :
-                                               parent.hovered ? ice : "#FFFFFF"
-                                        border.color: parent.activeFocus ? navy : designTokens.border
+                                        radius: 6
+                                        color: parent.activeFocus ? designTokens.cobaltSelection :
+                                               parent.hovered ? designTokens.cobaltSelection : "#FFFFFF"
+                                        border.color: parent.activeFocus ? designTokens.cobaltAccent : designTokens.cobaltBorder
                                         border.width: parent.activeFocus ? 2 : 1
                                     }
                                     contentItem: RowLayout {
@@ -1479,7 +1466,7 @@ ApplicationWindow {
                                             text: modelData.rentalId
                                             font.pixelSize: 13
                                             font.weight: Font.DemiBold
-                                            color: navy
+                                            color: designTokens.cobaltInk
                                             Layout.preferredWidth: 50
                                         }
                                         ColumnLayout {
@@ -1492,14 +1479,14 @@ ApplicationWindow {
                                                       ("Vehicle " + modelData.vehicleId)
                                                 font.pixelSize: 12
                                                 font.weight: Font.DemiBold
-                                                color: navy
+                                                color: designTokens.cobaltInk
                                                 Layout.fillWidth: true
                                                 elide: Text.ElideRight
                                             }
                                             Label {
                                                 text: "Started " + modelData.startDate
                                                 font.pixelSize: 11
-                                                color: ink
+                                                color: designTokens.cobaltMuted
                                                 Layout.fillWidth: true
                                                 elide: Text.ElideRight
                                             }
@@ -1508,7 +1495,7 @@ ApplicationWindow {
                                             Layout.preferredWidth: 84
                                             Layout.preferredHeight: 25
                                             radius: 13
-                                            color: modelData.status === "Active" ? mint :
+                                            color: modelData.status === "Active" ? designTokens.cobaltSuccessSoft :
                                                    modelData.status === "Returned" ? "#EAF1FF" :
                                                    designTokens.quietSurface
                                             Label {
@@ -1516,7 +1503,7 @@ ApplicationWindow {
                                                 text: modelData.status.toUpperCase()
                                                 font.pixelSize: 10
                                                 font.weight: Font.DemiBold
-                                                color: modelData.status === "Active" ? teal :
+                                                color: modelData.status === "Active" ? designTokens.cobaltSuccess :
                                                        modelData.status === "Returned" ?
                                                        designTokens.rented : ink
                                             }
@@ -1527,7 +1514,7 @@ ApplicationWindow {
                                             // the spoken accessible rental-row name
                                             // and authoritative C++ money stay unchanged.
                                             text: window.rentalMoney(modelData.total)
-                                            color: navy
+                                            color: designTokens.cobaltInk
                                             font.pixelSize: 13
                                             font.weight: Font.DemiBold
                                             Layout.preferredWidth: 108
@@ -1576,12 +1563,12 @@ ApplicationWindow {
                         objectName: "overviewReadyPanel"
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
-                        Layout.preferredWidth: (overviewScroll.width - 12) * 0.40
+                        Layout.preferredWidth: overviewScroll.narrowOverview ? overviewScroll.width : (overviewScroll.width - 12) * 0.40
                         Layout.maximumWidth: Layout.preferredWidth
                         Layout.preferredHeight: window.height < 800 ? 272 : 294
-                        radius: 12
+                        radius: 10
                         color: "white"
-                        border.color: designTokens.border
+                        border.color: designTokens.cobaltBorder
                         clip: true
                         ColumnLayout {
                             anchors.fill: parent
@@ -1597,7 +1584,7 @@ ApplicationWindow {
                                     font.pixelSize: 12
                                     font.weight: Font.DemiBold
                                     font.letterSpacing: 0.5
-                                    color: navy
+                                    color: designTokens.cobaltInk
                                     Layout.fillWidth: true
                                     elide: Text.ElideRight
                                 }
@@ -1613,19 +1600,19 @@ ApplicationWindow {
                                     Accessible.name: "See all fleet vehicles"
                                     Accessible.description: "Open Fleet gallery without changing any vehicle record"
                                     background: Rectangle {
-                                        radius: 8
+                                        radius: 6
                                         color: overviewReadyFleetAction.hovered
-                                            ? designTokens.mint : "transparent"
+                                            ? designTokens.cobaltSelection : "transparent"
                                         border.width: overviewReadyFleetAction.activeFocus ? 2 : 0
                                         border.color: overviewReadyFleetAction.activeFocus
-                                            ? navy : "transparent"
+                                            ? designTokens.cobaltAccent : "transparent"
                                     }
                                     contentItem: RowLayout {
                                         spacing: 3
                                         Item { Layout.fillWidth: true }
                                         Text {
                                             text: overviewReadyFleetAction.text
-                                            color: teal
+                                            color: designTokens.cobaltAccent
                                             font.pixelSize: 11
                                             font.weight: Font.DemiBold
                                             Layout.alignment: Qt.AlignVCenter
@@ -1655,12 +1642,12 @@ ApplicationWindow {
                             Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 1
-                                color: designTokens.border
+                                color: designTokens.cobaltBorder
                             }
                             Label {
                                 text: "No vehicles currently available."
                                 visible: fleet.availableHighlights.length === 0
-                                color: ink
+                                color: designTokens.cobaltMuted
                                 font.pixelSize: 12
                             }
                             Repeater {
@@ -1700,11 +1687,11 @@ ApplicationWindow {
                                 }
                             }
                             Item { Layout.fillHeight: true }
-                            Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: designTokens.border }
+                            Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: designTokens.cobaltBorder }
                             Label {
                                 text: Math.min(2, fleet.availableCount) + " shown · " +
                                       fleet.availableCount + " currently available"
-                                color: ink
+                                color: designTokens.cobaltMuted
                                 font.pixelSize: 11
                                 Layout.fillWidth: true
                                 elide: Text.ElideRight

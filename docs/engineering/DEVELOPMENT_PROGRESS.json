@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 42,
   "overall_percent": 42,
-  "source_revision": "33f1439d67c06c80f228b03c74137bc18718f936",
+  "source_revision": "b1f5860114fd89e95e81984520d669f29f7dfe6e",
   "phases": [
     {
       "id": "BOOT",
@@ -227,14 +227,14 @@
           "weight": 4,
           "criterion": "Approved native shell/navigation and adaptive layout implemented and accepted",
           "status": "pending",
-          "evidence": "Checkpoint 79 source integration of Cobalt default native shell, palette, adaptive rail and motion. Native compilation, 150-test parity, actual screenshot review and complete adaptive fidelity pending; E1_COBALT_IMPLEMENTATION.md."
+          "evidence": "Checkpoint 79 Linux full native pass and genuine 1500x860 screenshot reviewed; Windows CTest complete, diagnostic pending. Minimum/compact and final shell acceptance open."
         },
         {
           "id": "E1-02",
           "weight": 4,
           "criterion": "Overview redesign accepted against approved visual and behavior criteria",
           "status": "pending",
-          "evidence": null
+          "evidence": "Checkpoint 80 native Overview source restyled with Cobalt tokens, photo contain/matte, responsive grids, preserved authoritative bindings and actions; CI and visual review pending."
         },
         {
           "id": "E1-03",
