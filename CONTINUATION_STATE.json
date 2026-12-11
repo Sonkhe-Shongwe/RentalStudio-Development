@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D0-accepted-10",
+  "checkpoint": "D1-brand-input-11",
   "status": "ready_for_D1_concept_exploration",
-  "last_verified_parent": "e6978a8f157e2b7e9bbb31a8b52875f3f482f967",
+  "last_verified_parent": "abcf3fff332d23cf64f84c681f84e9271d5f19fa",
   "next_task": {
     "id": "D1-01",
-    "action": "Create and review three substantially distinct high-fidelity visual directions using common verified fictional baseline; document composition, tradeoffs and evidence; do not select final direction.",
+    "action": "Develop three distinct high-fidelity concepts using common fictional baseline, provisional brand wordmarks and documented tradeoffs. Final brand and visual direction require owner approval.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,7 +28,7 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "master brief v0.1 owner-approved; concept exploration authorized; final direction unselected",
+    "aesthetic": "approved brief; marketable naming requirement recorded; Figma file created, concepts not yet authored; brand unselected",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
     "verification": "destination baseline CI passed; logs verified",
     "release": "not_accepted"
@@ -60,7 +60,8 @@
     "docs/engineering/RECONCILIATION_ACCEPTANCE.md",
     "docs/engineering/KNOWN_ISSUES.md",
     "docs/design/COMPARATIVE_DESIGN_RESEARCH.md",
-    "docs/design/MASTER_DESIGN_BRIEF.md"
+    "docs/design/MASTER_DESIGN_BRIEF.md",
+    "docs/design/BRAND_EXPLORATION.md"
   ],
   "blockers": [],
   "updated": "2026-12-11",
@@ -92,14 +93,9 @@
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 3,
-    "completed_phase": "D0",
-    "completed_phase_previous_percent": 40,
-    "completed_phase_percent": 100,
-    "phase_percentage_points": 60,
-    "accepted_checks": [
-      "D0-02"
-    ]
+    "overall_percentage_points": 0,
+    "phase_percentage_points": 0,
+    "accepted_checks": []
   },
   "approval_gate": "D0-02 accepted. D1-04 final direction selection remains owner-only.",
   "design_brief_approval": {
@@ -107,5 +103,15 @@
     "approved_revision": "e6978a8f157e2b7e9bbb31a8b52875f3f482f967",
     "date": "2026-12-11",
     "evidence": "Explicit owner approval on 2026-12-11 of MASTER_DESIGN_BRIEF.md v0.1 at e6978a8f157e2b7e9bbb31a8b52875f3f482f967: \"I approve the Rental Studio master design brief v0.1, including its proposed quality criteria and performance targets. Record D0-02 acceptance and proceed to D1 design exploration.\" Approval is limited to brief and exploration; no final direction, expanded scope, spending or weighting approval."
+  },
+  "design_workspace": {
+    "url": "https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78",
+    "status": "empty at last verified inspection; authoring not yet verified"
+  },
+  "brand": {
+    "working_codename": "Rental Studio",
+    "final_name": null,
+    "owner_requirement": "distinctive marketable product identity, not Rental Studio or generic",
+    "status": "shortlist pending owner selection and clearance"
   }
 }

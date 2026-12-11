@@ -142,3 +142,5 @@ Checkpoint D0-research-08: +2 overall points, D0 +40 percentage points. D0-02 ow
 Checkpoint D0-brief-draft-09: master brief v0.1 [ready for owner review](../design/MASTER_DESIGN_BRIEF.md). No points awarded: D0-02 pending, overall 12%, D0 40%. D1 owner gate not cleared.
 
 Checkpoint D0-accepted-10: +3 overall points, D0 complete; D1-01 authorized. No concept accepted yet.
+
+Checkpoint D1-brand-input-11: naming requirement and preliminary shortlist recorded, Figma workspace referenced. Overall remains 15%; D1 remains 0%. No concepts accepted.

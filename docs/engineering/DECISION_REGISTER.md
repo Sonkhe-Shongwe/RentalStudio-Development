@@ -14,3 +14,4 @@
 | DEC-010 | Transparent weighted percentage progress with check-level evidence | Owner requested; initial weights v0.1 provisional pending approval |
 | DEC-011 | R0 baseline reconciliation accepted; proceed with D0-01 research only, retain explicit owner design gates | Engineering acceptance; no design or scope approval inferred |
 | DEC-012 | Master design brief v0.1, 80/100 concept floor and 90/100 final review target, native measurement and design coverage proposals | Owner approved v0.1 on 2026-12-11; no final direction or expanded scope approved |
+| DEC-013 | Distinctive marketable public product name required; Rental Studio internal codename only | Owner directed; final name and clearance pending |

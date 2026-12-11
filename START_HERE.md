@@ -11,3 +11,5 @@ R0 reconciliation accepted. Native destination CI run 48740332013 passed; logs r
 Read AGENTS.md, CONTINUATION_STATE.json and referenced documents when available. Verify current main HEAD and source provenance before proceeding. Do not treat proposed designs or historic CI results as newly verified acceptance. The source migration gate is cleared; follow the next task in state and retain upstream provenance.
 
 Product goal: a premium native C++/Qt Quick rental management application, with exceptional aesthetic quality, responsiveness, coherent interaction design and professional functionality. Preserve all verified existing functionality.
+
+Marketable identity requirement: Rental Studio is an internal codename only. See [brand exploration](docs/design/BRAND_EXPLORATION.md). D1 remains 0/10.

@@ -85,3 +85,6 @@ Owner review is required for this v0.1 brief, identity goals, rubric thresholds 
 ## Approval record
 Explicit owner approval on 2026-12-11 of MASTER_DESIGN_BRIEF.md v0.1 at e6978a8f157e2b7e9bbb31a8b52875f3f482f967: "I approve the Rental Studio master design brief v0.1, including its proposed quality criteria and performance targets. Record D0-02 acceptance and proceed to D1 design exploration." Approval is limited to brief and exploration; no final direction, expanded scope, spending or weighting approval.
 D0 accepted; current checkpoint 15/100 before D1 work. Historical draft status language above records the proposal at time of review.
+
+## DB-01 owner clarification (2026-12-11)
+Final public identity must be distinctive and marketable, not Rental Studio or another generic name. See [brand exploration](BRAND_EXPLORATION.md). No changes to approved performance targets or weights.
