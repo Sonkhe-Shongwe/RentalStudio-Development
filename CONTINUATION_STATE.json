@@ -10,17 +10,17 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D0-brief-draft-09",
-  "status": "awaiting_D0_02_owner_approval",
-  "last_verified_parent": "03a1eddf3e37601d3ade634cc06c91ab4c043356",
+  "checkpoint": "D0-accepted-10",
+  "status": "ready_for_D1_concept_exploration",
+  "last_verified_parent": "e6978a8f157e2b7e9bbb31a8b52875f3f482f967",
   "next_task": {
-    "id": "D0-02",
-    "action": "Obtain explicit owner approval of docs/design/MASTER_DESIGN_BRIEF.md v0.1 or revise it as requested; only then award 3 points and enter D1.",
-    "owner_action_required": true
+    "id": "D1-01",
+    "action": "Create and review three substantially distinct high-fidelity visual directions using common verified fictional baseline; document composition, tradeoffs and evidence; do not select final direction.",
+    "owner_action_required": false
   },
   "subsequent_task": {
-    "id": "D1-01",
-    "action": "Create three distinct high-fidelity directions only after D0-02 accepted",
+    "id": "D1-02",
+    "action": "Expand each concept to overview, fleet, rentals and booking per approved brief.",
     "owner_action_required": false
   },
   "progress": {
@@ -28,7 +28,7 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "D0-01 research accepted; master design brief v0.1 drafted awaiting owner approval; final direction unselected",
+    "aesthetic": "master brief v0.1 owner-approved; concept exploration authorized; final direction unselected",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
     "verification": "destination baseline CI passed; logs verified",
     "release": "not_accepted"
@@ -62,9 +62,7 @@
     "docs/design/COMPARATIVE_DESIGN_RESEARCH.md",
     "docs/design/MASTER_DESIGN_BRIEF.md"
   ],
-  "blockers": [
-    "D1 requires explicit owner approval of D0-02 master design brief; no technical blocker."
-  ],
+  "blockers": [],
   "updated": "2026-12-11",
   "migration_evidence": {
     "merge": "d5ea4073a0ed9483f918617b7055642f7c7a57ff",
@@ -84,19 +82,30 @@
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
-    "earned_points": 12,
+    "earned_points": 15,
     "total_points": 100,
-    "overall_percent": 12,
-    "current_phase": "D0",
-    "phase_earned": 2,
-    "phase_total": 5,
-    "phase_percent": 40,
+    "overall_percent": 15,
+    "current_phase": "D1",
+    "phase_earned": 0,
+    "phase_total": 10,
+    "phase_percent": 0,
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 0,
-    "phase_percentage_points": 0,
-    "accepted_checks": []
+    "overall_percentage_points": 3,
+    "completed_phase": "D0",
+    "completed_phase_previous_percent": 40,
+    "completed_phase_percent": 100,
+    "phase_percentage_points": 60,
+    "accepted_checks": [
+      "D0-02"
+    ]
   },
-  "approval_gate": "D0-02 owner approval of MASTER_DESIGN_BRIEF.md v0.1 pending; D1 blocked until approved."
+  "approval_gate": "D0-02 accepted. D1-04 final direction selection remains owner-only.",
+  "design_brief_approval": {
+    "version": "0.1",
+    "approved_revision": "e6978a8f157e2b7e9bbb31a8b52875f3f482f967",
+    "date": "2026-12-11",
+    "evidence": "Explicit owner approval on 2026-12-11 of MASTER_DESIGN_BRIEF.md v0.1 at e6978a8f157e2b7e9bbb31a8b52875f3f482f967: \"I approve the Rental Studio master design brief v0.1, including its proposed quality criteria and performance targets. Record D0-02 acceptance and proceed to D1 design exploration.\" Approval is limited to brief and exploration; no final direction, expanded scope, spending or weighting approval."
+  }
 }

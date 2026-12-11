@@ -27,3 +27,6 @@ Existing reusable primitives: DesignTokens.qml, PrecisionPrimaryButton.qml, Work
 
 ## D0-02 approval candidate
 [MASTER_DESIGN_BRIEF.md v0.1](MASTER_DESIGN_BRIEF.md) contains the proposed creative requirements, comparison deliverables, rubric and measurable targets. It supersedes earlier draft suggestions only if approved. No final design selected.
+
+## Approved brief
+Master design brief v0.1 explicitly approved on 2026-12-11. Its quality criteria and performance targets govern exploration and later evidence gates. No final visual direction selected.

@@ -4,9 +4,9 @@
   "as_of": "2026-12-11",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 12,
-  "overall_percent": 12,
-  "source_revision": "8b4e8978b15624b215dfebfaff0a569e8ebe7128",
+  "earned_points": 15,
+  "overall_percent": 15,
+  "source_revision": "e6978a8f157e2b7e9bbb31a8b52875f3f482f967",
   "phases": [
     {
       "id": "BOOT",
@@ -111,8 +111,8 @@
           "id": "D0-02",
           "weight": 3,
           "criterion": "Owner approves design brief, identity goals and measurable visual evaluation criteria",
-          "status": "pending",
-          "evidence": null
+          "status": "accepted",
+          "evidence": "Explicit owner approval on 2026-12-11 of MASTER_DESIGN_BRIEF.md v0.1 at e6978a8f157e2b7e9bbb31a8b52875f3f482f967: \"I approve the Rental Studio master design brief v0.1, including its proposed quality criteria and performance targets. Record D0-02 acceptance and proceed to D1 design exploration.\" Approval is limited to brief and exploration; no final direction, expanded scope, spending or weighting approval."
         }
       ]
     },

@@ -38,3 +38,6 @@ D0-02 owner approval pending. No concept, native motion or performance acceptanc
 
 ## D0-02 master design brief
 DRAFT READY; NOT ACCEPTED. [Master design brief v0.1](../design/MASTER_DESIGN_BRIEF.md) published for explicit owner approval. No new test or aesthetic acceptance; D1 not authorized yet.
+
+## D0-02 acceptance
+PASS (owner approval): Explicit owner approval on 2026-12-11 of MASTER_DESIGN_BRIEF.md v0.1 at e6978a8f157e2b7e9bbb31a8b52875f3f482f967: "I approve the Rental Studio master design brief v0.1, including its proposed quality criteria and performance targets. Record D0-02 acceptance and proceed to D1 design exploration." Approval is limited to brief and exploration; no final direction, expanded scope, spending or weighting approval.

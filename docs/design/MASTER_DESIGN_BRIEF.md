@@ -1,6 +1,6 @@
 # Rental Studio 3.0 | Master design brief v0.1
 
-Status: DRAFT FOR OWNER APPROVAL. Prepared 2026-12-11 at repository revision 03a1eddf3e37601d3ade634cc06c91ab4c043356. This brief sets proposed quality and creative requirements, not an approved final appearance, product scope expansion or release. Source inputs: [design research](COMPARATIVE_DESIGN_RESEARCH.md), [visual baseline](VISUAL_BASELINE_AUDIT.md), [consolidated reconciliation](../engineering/RECONCILIATION_ACCEPTANCE.md), [product charter](../product/MASTER_SPECIFICATION.md). All existing technical and visual obligations remain open.
+Status: OWNER APPROVED on 2026-12-11 (v0.1 requirements unchanged). Prepared 2026-12-11 at repository revision 03a1eddf3e37601d3ade634cc06c91ab4c043356. This brief sets proposed quality and creative requirements, not an approved final appearance, product scope expansion or release. Source inputs: [design research](COMPARATIVE_DESIGN_RESEARCH.md), [visual baseline](VISUAL_BASELINE_AUDIT.md), [consolidated reconciliation](../engineering/RECONCILIATION_ACCEPTANCE.md), [product charter](../product/MASTER_SPECIFICATION.md). All existing technical and visual obligations remain open.
 
 ## 1. Product ambition
 
@@ -81,3 +81,7 @@ D2 must specify semantic light/dark-ready color roles, type scale, numeric forma
 ## 8. Approval and progress
 
 Owner review is required for this v0.1 brief, identity goals, rubric thresholds and proposed quality targets. D0-02 earns 3 points only after explicit approval of this exact version or a revised version. Current accepted development remains 12/100 and D0 2/5. Approval of this brief authorizes concept exploration, not selection of Obsidian/Precision/Atelier, final branding, new operational feature scope, paid tools or showcase publication. The separate provisional development weighting plan remains provisional unless explicitly approved. D1-04 and D2-04 retain their separate owner gates. If owner requests changes, revise/version the brief and do not award D0-02 credit until accepted.
+
+## Approval record
+Explicit owner approval on 2026-12-11 of MASTER_DESIGN_BRIEF.md v0.1 at e6978a8f157e2b7e9bbb31a8b52875f3f482f967: "I approve the Rental Studio master design brief v0.1, including its proposed quality criteria and performance targets. Record D0-02 acceptance and proceed to D1 design exploration." Approval is limited to brief and exploration; no final direction, expanded scope, spending or weighting approval.
+D0 accepted; current checkpoint 15/100 before D1 work. Historical draft status language above records the proposal at time of review.

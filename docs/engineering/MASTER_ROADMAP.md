@@ -4,8 +4,8 @@
 |---|---|---|
 | M0 (accepted) | Import source/history | Upstream pinned commit reachable; original paths/modes/blob SHAs match; no unauthorized changes |
 | R0 (accepted) | Full reconciliation | Complete capability, code, risk, test and asset inventory; known/unknown recorded |
-| D0 (next) | Identity and design research | Owner-reviewed design brief and evaluation criteria |
-| D1 | Three high-fidelity directions | Coherent core screens and interaction paths; explicit owner selection |
+| D0 (accepted) | Identity and design research | Owner-reviewed design brief and evaluation criteria |
+| D1 (next) | Three high-fidelity directions | Coherent core screens and interaction paths; explicit owner selection |
 | D2 | Design system and motion prototypes | Approved tokens/components, keyboard/reduced motion and native feasibility |
 | E0 | Engineering foundation | Gradual modularization, regression parity, measured performance baseline |
 | E1 | Redesigned core workspaces | Overview, fleet, rentals and booking approved against reference; regression suite |
@@ -17,7 +17,7 @@
 Order is preliminary. M0/R0 are authorized first; design selection and feature scope remain owner decisions. Keep separate evidence for functional, engineering, aesthetics, fluidity, verification and release; do not invent percentages.
 
 ## Transparent progress
-See [weighted progress register](DEVELOPMENT_PROGRESS.md) and [machine-readable checks](DEVELOPMENT_PROGRESS.json) for provisional 100-point plan v0.1 and acceptance criteria. No silent weight changes. R0-01 through R0-05 and D0-01 accepted; D0-02 owner brief review next. See [capability register](CAPABILITY_REGISTER.md).
+See [weighted progress register](DEVELOPMENT_PROGRESS.md) and [machine-readable checks](DEVELOPMENT_PROGRESS.json) for provisional 100-point plan v0.1 and acceptance criteria. No silent weight changes. R0-01 through R0-05 and D0-01 accepted; D0-02 accepted; D1-01 concept exploration next. See [capability register](CAPABILITY_REGISTER.md).
 
 Technical obligations tracked in [technical debt register](TECHNICAL_DEBT_REGISTER.md); fixes are not yet accepted.
 
@@ -28,3 +28,5 @@ Visual audit and open design obligations: [visual baseline](../design/VISUAL_BAS
 D0 research: [comparative study](../design/COMPARATIVE_DESIGN_RESEARCH.md). No creative direction approved.
 
 D0-02 [master design brief v0.1](../design/MASTER_DESIGN_BRIEF.md) ready for owner approval. No progress credit until approval.
+
+D0-02 approved at e6978a8f157e2b7e9bbb31a8b52875f3f482f967; D1-04 direction selection remains owner gate.
