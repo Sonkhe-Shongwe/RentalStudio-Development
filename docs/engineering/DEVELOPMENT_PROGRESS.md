@@ -1,6 +1,6 @@
 # Development progress | plan v0.1 (provisional)
 
-**35/100 accepted points (35%).** D2 complete (10/10); active E0 0/10. Checkpoint 72 earns 5 points from explicit D2 approval. E0 source increment not yet verified. This is upgrade-roadmap progress, not original application's feature completeness or test pass rate. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
+**38/100 accepted points (38%).** D2 complete (10/10); active E0 3/10. Checkpoint 76 earns 3 points for E0-01 on verified checkpoint 75 native parity. New E0-02 source pending CI. This is upgrade-roadmap progress, not original application feature completeness or test pass rate. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -10,13 +10,13 @@
 | D0 | Identity and design research | 5 | 5 | 100.0% |
 | D1 | High-fidelity concepts | 10 | 10 | 100.0% |
 | D2 | Design system and motion | 10 | 10 | 100.0% |
-| E0 | Engineering foundation | 10 | 0 | 0.0% |
+| E0 | Engineering foundation | 10 | 3 | 30.0% |
 | E1 | Core workspace redesign | 18 | 0 | 0.0% |
 | E2 | Unified SQLite persistence | 12 | 0 | 0.0% |
 | E3 | Expanded operations (provisional) | 12 | 0 | 0.0% |
 | E4 | Visual refinement and performance | 10 | 0 | 0.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 35 | 35.0% |
+| Total | | 100 | 38 | 38.0% |
 
 ## Rules
 
@@ -78,10 +78,10 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
-| E0-01 | 3 | Application and test orchestration modularized without regression | pending | Checkpoint 74 native process harness verified; checkpoint 75 extracted pre-QML and native UI smoke dispatch. New native CI and criterion reconciliation pending. See E0_FOUNDATION.md and E0_VERIFICATION_74.json. |
-| E0-02 | 2 | Reusable native UI architecture and domain boundaries established | pending | Pending |
+| E0-01 | 3 | Application and test orchestration modularized without regression | accepted | Verified checkpoint 75 e2001cb38401d655a97b81a33c38138d68cdcf91; run 48879046643, both native jobs exact 150-name inventory and 150/150 tests, screenshots, Windows 54-frame walkthrough and relocation. Main reduced to 462 lines; test orchestration independently compiled. E0_VERIFICATION_75.json. |
+| E0-02 | 2 | Reusable native UI architecture and domain boundaries established | pending | Checkpoint 76 source: reusable sidebar and header QML components and explicit C++ workspace bindings. Object names and context keys preserved; native CI and remaining boundary review pending. |
 | E0-03 | 3 | Representative runtime performance baseline measured and documented | pending | Pending |
-| E0-04 | 2 | Regression parity and maintainability acceptance verified | pending | Checkpoint 74 exact 150-name inventory and 150/150 per OS, screenshots, Windows 54-frame walkthrough and relocated checks passed. Checkpoint 75 native parity and maintainability acceptance pending. |
+| E0-04 | 2 | Regression parity and maintainability acceptance verified | pending | Checkpoint 75 full native parity verified; checkpoint 76 source changes require native parity and maintainability acceptance. |
 
 ### E1 | Core workspace redesign
 

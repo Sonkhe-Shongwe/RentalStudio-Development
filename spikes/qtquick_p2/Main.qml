@@ -546,14 +546,14 @@ ApplicationWindow {
     function focusRentalAction() {
         // After removing the duplicate register create action, the global
         // primary command remains the safe fallback for unselected records.
-        const controls = [sidebarNewRentalButton,returnSelectedButton,
+        const controls = [appSidebar.primaryAction,returnSelectedButton,
                           archiveActionButton,deleteArchivedButton]
         return focusEnabled(controls[lastRentalActionFocus]) ||
-               focusEnabled(sidebarNewRentalButton)
+               focusEnabled(appSidebar.primaryAction)
     }
     function rentalActionKey(event,index) {
         if (event.modifiers !== Qt.NoModifier) return
-        const controls = [sidebarNewRentalButton,returnSelectedButton,
+        const controls = [appSidebar.primaryAction,returnSelectedButton,
                           archiveActionButton,deleteArchivedButton]
         if (activateFocusedButton(event,controls[index])) return
         if (event.key === Qt.Key_Left) {
@@ -566,7 +566,7 @@ ApplicationWindow {
             for(let i=Math.max(1,index+1);i<controls.length;++i)
                 if(focusEnabled(controls[i]))break
         } else if (event.key === Qt.Key_Up) {
-            if(index!==0)focusEnabled(sidebarNewRentalButton)
+            if(index!==0)focusEnabled(appSidebar.primaryAction)
         } else if (event.key === Qt.Key_Down) {
             if(index===0) {
                 let next = false
@@ -597,7 +597,7 @@ ApplicationWindow {
         event.accepted = true
     }
     function focusSidebar() {
-        return focusEnabled(workspaceItems.itemAt(window.workspace))
+        return focusEnabled(appSidebar.navigationItems.itemAt(window.workspace))
     }
     function enterWorkspaceContent(index) {
         if (index !== window.workspace)
@@ -964,293 +964,22 @@ ApplicationWindow {
         anchors.fill: parent
         spacing: 0
 
-        Rectangle {
+        WorkspaceSidebar {
             id: appSidebar
-            objectName: "appSidebar"
-            Layout.fillHeight: true
-            Layout.preferredWidth: designTokens.sidebarExpandedWidth -
-                (designTokens.sidebarExpandedWidth - designTokens.sidebarCollapsedWidth) *
-                window.sidebarCollapseProgress
-            color: designTokens.shell
-            border.width: 1
-            border.color: designTokens.shellBorder
-            clip: true
-            // Approved reference: discreet evergreen footer sweeps only.
-            // Decorations are clipped and sit behind the real controls.
-            Rectangle {
-                id: editorialSidebarWave
-                objectName: "editorialSidebarWave"
-                width: 475; height: 240
-                x: -165
-                y: appSidebar.height - 181
-                rotation: -14
-                radius: 120
-                color: designTokens.shellFooterWave
-                opacity: 0.68
-                Accessible.ignored: true
-            }
-            Rectangle {
-                width: 450; height: 170
-                x: -200
-                y: appSidebar.height - 101
-                rotation: -14
-                radius: 85
-                color: "#082F2A"
-                opacity: 0.52
-                Accessible.ignored: true
-            }
-            ColumnLayout {
-                anchors.fill: parent
-                anchors.margins: window.sidebarCollapsed ? 12 : 14
-                spacing: 12
-                RowLayout {
-                    Layout.fillWidth: true
-                    Layout.bottomMargin: 17
-                    spacing: 5
-                    Rectangle {
-                        visible: window.sidebarCollapseProgress < 0.70
-                        opacity: Math.max(0, 1 - 1.6 * window.sidebarCollapseProgress)
-                        objectName: "editorialBrandMark"
-                        Layout.preferredWidth: visible ? 36 : 0
-                        Layout.preferredHeight: 36
-                        radius: 10
-                        color: "#075A48"
-                        border.width: 1
-                        border.color: "#1C896F"
-                        Label {
-                            anchors.centerIn: parent
-                            text: "R"
-                            font.pixelSize: 20
-                            font.bold: true
-                            color: "#A2F6DB"
-                            font.family: designTokens.shellFontFamily
-                        }
-                    }
-                    ColumnLayout {
-                        visible: window.sidebarCollapseProgress < 0.70
-                        opacity: Math.max(0, 1 - 1.6 * window.sidebarCollapseProgress)
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: 0
-                        spacing: 1
-                        Label {
-                            text: "Rental Studio"
-                            Layout.fillWidth: true
-                            elide: Text.ElideRight
-                            color: designTokens.shellText
-                            font.pixelSize: 14
-                            font.family: designTokens.shellFontFamily
-                            font.bold: true
-                        }
-                        Label {
-                            text: "VEHICLE OPERATIONS"
-                            Layout.fillWidth: true
-                            elide: Text.ElideRight
-                            color: designTokens.shellMuted
-                            font.pixelSize: 8
-                            font.bold: true
-                            font.letterSpacing: 0.4
-                        }
-                    }
-                    Button {
-                        id: sidebarToggle
-                        objectName: "sidebarToggleButton"
-                        text: window.sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"
-                        Layout.preferredWidth: 36
-                        Layout.preferredHeight: 36
-                        // Move alignment only after fading the brand away.
-                        Layout.alignment: window.sidebarCollapseProgress >= 0.70 ?
-                                          Qt.AlignHCenter : Qt.AlignRight
-                        activeFocusOnTab: true
-                        hoverEnabled: true
-                        ToolTip.visible: hovered
-                        ToolTip.text: text
-                        Accessible.name: text
-                        Accessible.description: "Toggle navigation labels. Workspace and record selection remain unchanged."
-                        background: Rectangle {
-                            radius: 10
-                            color: sidebarToggle.hovered ? designTokens.shellHover : "#1B2826"
-                            border.width: sidebarToggle.activeFocus ? 3 : 1
-                            border.color: sidebarToggle.activeFocus ? designTokens.shellFocus : designTokens.shellBorder
-                        }
-                        contentItem: Item {
-                            SidebarGlyph {
-                                anchors.centerIn: parent
-                                width: 22
-                                height: 22
-                                kind: window.sidebarCollapsed ? "expand" : "collapse"
-                                glyphColor: designTokens.shellText
-                            }
-                        }
-                        onClicked: window.sidebarCollapsed = !window.sidebarCollapsed
-                    }
-                }
-                PrecisionPrimaryButton {
-                    id: sidebarNewRentalButton
-                    objectName: "sidebarNewRentalButton"
-                    compact: window.sidebarCollapsed
-                    compactProgress: window.sidebarCollapseProgress
-                    text: "New rental"
-                    onClicked: window.beginNewRental(true)
-                    // UX-DR1: Return lookup Up and the primary action Down
-                    // remain reversible in the keyboard navigation graph.
-                    Keys.onPressed: (event) => {
-                        if (event.modifiers === Qt.NoModifier &&
-                                event.key === Qt.Key_Down &&
-                                window.workspace === 2 &&
-                                window.focusReturnLookup())
-                            event.accepted = true
-                    }
-                }
-                Label {
-                    visible: window.sidebarCollapseProgress < 0.70
-                    opacity: Math.max(0, 1 - 1.6 * window.sidebarCollapseProgress)
-                    text: "WORKSPACES"
-                    font.pixelSize: 10
-                    font.family: designTokens.shellFontFamily
-                    font.bold: true
-                    font.letterSpacing: 1.2
-                    color: designTokens.shellMuted
-                    Layout.leftMargin: 12
-                    Layout.bottomMargin: 2
-                }
-                Repeater {
-                    id: workspaceItems
-                    model: p7SqlLabEnabled ?
-                               ["Overview", "Fleet", "Rentals", "SQLite Lab"] :
-                               ["Overview", "Fleet", "Rentals"]
-                    delegate: WorkspaceNavButton {
-                        sidebarCollapsed: window.sidebarCollapsed
-                        collapseProgress: window.sidebarCollapseProgress
-                        currentWorkspace: window.workspace === index
-                        workspaceItems: workspaceItems
-                        onClicked: window.workspace = index
-                        onEnterContent: window.enterWorkspaceContent(index)
-                    }
-                }
-                Item { Layout.fillHeight: true }
-                // Local presentation only; C++ owns contractual dates and statuses.
-                ColumnLayout {
-                    id: editorialClock
-                    objectName: "editorialSidebarClock"
-                    property date displayNow: new Date()
-                    // Check the wall clock at the minute boundary rather than
-                    // one minute after an arbitrary sidebar-open timestamp.
-                    // Assign only when displayed fields actually change.
-                    function refreshLocalTime() {
-                        const now = new Date()
-                        if (now.getFullYear() !== displayNow.getFullYear() ||
-                                now.getMonth() !== displayNow.getMonth() ||
-                                now.getDate() !== displayNow.getDate() ||
-                                now.getHours() !== displayNow.getHours() ||
-                                now.getMinutes() !== displayNow.getMinutes())
-                            displayNow = now
-                    }
-                    visible: window.sidebarCollapseProgress < 0.70
-                    opacity: Math.max(0, 1 - 1.6 * window.sidebarCollapseProgress)
-                    Layout.fillWidth: true
-                    Layout.leftMargin: 11
-                    Layout.bottomMargin: 5
-                    spacing: 1
-                    onVisibleChanged: {
-                        if (visible)
-                            displayNow = new Date()
-                    }
-                    Timer {
-                        // A 60s interval drifts by up to 59s relative to the
-                        // visible clock minute. A 1Hz check changes no data.
-                        interval: 1000
-                        repeat: true
-                        running: !window.sidebarCollapsed
-                        onTriggered: editorialClock.refreshLocalTime()
-                    }
-                    Label {
-                        text: "LOCAL TIME"
-                        font.family: designTokens.shellFontFamily
-                        font.pixelSize: 9
-                        font.bold: true
-                        font.letterSpacing: 1.5
-                        color: designTokens.shellMuted
-                        Accessible.ignored: true
-                    }
-                    RowLayout {
-                        spacing: 0
-                        Label {
-                            objectName: "editorialSidebarClockHour"
-                            text: Qt.formatTime(editorialClock.displayNow, "HH")
-                            font.family: designTokens.shellFontFamily
-                            font.pixelSize: window.height < 760 ? 32 : 36
-                            font.weight: Font.DemiBold
-                            color: designTokens.shellText
-                            Accessible.ignored: true
-                        }
-                        Label {
-                            text: ":"
-                            font.family: designTokens.shellFontFamily
-                            font.pixelSize: window.height < 760 ? 30 : 34
-                            font.weight: Font.Medium
-                            color: "#79E6BD"
-                            Accessible.ignored: true
-                        }
-                        Label {
-                            objectName: "editorialSidebarClockMinute"
-                            text: Qt.formatTime(editorialClock.displayNow, "mm")
-                            font.family: designTokens.shellFontFamily
-                            font.pixelSize: window.height < 760 ? 32 : 36
-                            font.weight: Font.DemiBold
-                            color: designTokens.shellText
-                            Accessible.ignored: true
-                        }
-                    }
-                    Label {
-                        objectName: "editorialSidebarClockDate"
-                        text: Qt.formatDate(editorialClock.displayNow, "ddd, d MMM yyyy")
-                        color: designTokens.shellMuted
-                        font.family: designTokens.shellFontFamily
-                        font.pixelSize: 11
-                        Accessible.name: "Local time " +
-                            Qt.formatTime(editorialClock.displayNow, "HH:mm") +
-                            ", " + text
-                        Accessible.description: "Device local clock. Rental dates and statuses come from C++."
-                    }
-                }
-                Rectangle {
-                    visible: window.sidebarCollapseProgress < 0.70
-                    opacity: Math.max(0, 1 - 1.6 * window.sidebarCollapseProgress)
-                    Layout.fillWidth: true
-                    implicitHeight: 1
-                    color: designTokens.shellBorder
-                }
-                RowLayout {
-                    visible: window.sidebarCollapseProgress < 0.70
-                    opacity: Math.max(0, 1 - 1.6 * window.sidebarCollapseProgress)
-                    Layout.fillWidth: true
-                    spacing: 8
-                    Rectangle {
-                        Layout.alignment: Qt.AlignTop
-                        Layout.topMargin: 5
-                        implicitWidth: 7
-                        implicitHeight: 7
-                        radius: 4
-                        color: designTokens.teal
-                    }
-                    Label {
-                    objectName: "sessionModeSidebar"
-                    Layout.fillWidth: true
-                    text: p7SqlLabEnabled
-                          ? "SQLite Lab\nIsolated workspace"
-                          : portfolioShowcase
-                          ? fleet.totalCount + " vehicles\nChanges reset when you close"
-                          : persistentFictionalDemo
-                          ? "Local records\nBookings survive restart"
-                          : "Local workspace\nChanges reset when you close"
-                    color: designTokens.shellMuted
-                    font.pixelSize: 11
-                    font.family: designTokens.shellFontFamily
-                    wrapMode: Text.WordWrap
-                    Accessible.name: text
-                    }
-                }
-            }
+            tokens: designTokens
+            shellCollapsed: window.sidebarCollapsed
+            shellProgress: window.sidebarCollapseProgress
+            activeWorkspace: window.workspace
+            viewportHeight: window.height
+            sqlLab: p7SqlLabEnabled
+            showcaseMode: portfolioShowcase
+            persistentMode: persistentFictionalDemo
+            vehicleCount: fleet.totalCount
+            returnLookupFocus: function() { return window.focusReturnLookup() }
+            onToggleRequested: window.sidebarCollapsed = !window.sidebarCollapsed
+            onNewRentalRequested: window.beginNewRental(true)
+            onWorkspaceRequested: (index) => { window.workspace = index }
+            onEnterContentRequested: (index) => { window.enterWorkspaceContent(index) }
         }
 
         ColumnLayout {
@@ -1259,65 +988,15 @@ ApplicationWindow {
             Layout.margins: window.height < 800 ? 18 : 24
             spacing: window.height < 800 ? 12 : 18
 
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 12
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    spacing: 3
-                    Label {
-                        objectName: "workspacePageHeading"
-                        text: window.workspace === 0 ? "Rental <font color='#0F766E'>Operations.</font>" :
-                              window.workspace === 1 ? "Vehicle Management" :
-                              window.workspace === 2 ? "Rentals" : "SQLite Lab"
-                        textFormat: Text.StyledText
-                        Accessible.name: window.workspace === 0 ? "Rental Operations." : text
-                        font.pixelSize: window.height < 800 ?
-                            designTokens.pageHeadingSizeCompact : designTokens.pageHeadingSizeWide
-                        font.weight: Font.DemiBold
-                        font.family: designTokens.shellFontFamily
-                        color: designTokens.pageHeading
-                        elide: Text.ElideRight
-                        Layout.fillWidth: true
-                    }
-                    Label {
-                        objectName: "workspacePageSubtitle"
-                        text: window.workspace === 0
-                            ? "A consolidated view of vehicles, rentals and performance."
-                            : window.workspace === 1
-                            ? "Search, review and manage vehicles and availability"
-                            : window.workspace === 2
-                            ? "Review rental contracts, return dates and history"
-                            : "Isolated database workspace"
-                        color: designTokens.secondaryText
-                        font.family: designTokens.shellFontFamily
-                        font.pixelSize: designTokens.pageSubtitleSize
-                        elide: Text.ElideRight
-                        Layout.fillWidth: true
-                    }
-                }
-                Rectangle {
-                    Layout.alignment: Qt.AlignTop
-                    Layout.preferredHeight: 34
-                    Layout.preferredWidth: sessionModeNotice.implicitWidth + 22
-                    radius: 9
-                    color: designTokens.quietSurface
-                    border.width: 1
-                    border.color: designTokens.border
-                    Label {
-                        id: sessionModeNotice
-                        objectName: "sessionModeNotice"
-                        anchors.centerIn: parent
-                        text: p7SqlLabEnabled ? "SQLITE LAB · ISOLATED"
-                              : portfolioShowcase ? fleet.totalCount + " VEHICLES · RESETS ON EXIT"
-                              : persistentFictionalDemo ? "BOOKINGS SAVED"
-                              : "RESETS ON EXIT"
-                        color: ink
-                        font.pixelSize: 11
-                        font.weight: Font.DemiBold
-                        Accessible.name: text
-                    }
-                }
+            WorkspaceHeader {
+                tokens: designTokens
+                activeWorkspace: window.workspace
+                viewportHeight: window.height
+                sqlLab: p7SqlLabEnabled
+                showcaseMode: portfolioShowcase
+                persistentMode: persistentFictionalDemo
+                vehicleCount: fleet.totalCount
+                inkColor: window.ink
             }
             Rectangle { Layout.fillWidth: true; height: 1; color: designTokens.border }
 
@@ -3399,9 +3078,9 @@ ApplicationWindow {
                             if (window.bookingReceiptNotice === "")
                                 window.bookingCancelledNotice = "Booking cancelled. No rental saved."
                             Qt.callLater(function() {
-                                if (sidebarNewRentalButton.visible &&
-                                        sidebarNewRentalButton.enabled)
-                                    sidebarNewRentalButton.forceActiveFocus(Qt.TabFocusReason)
+                                if (appSidebar.primaryAction.visible &&
+                                        appSidebar.primaryAction.enabled)
+                                    appSidebar.primaryAction.forceActiveFocus(Qt.TabFocusReason)
                             })
                         }
                         contentItem: ColumnLayout {

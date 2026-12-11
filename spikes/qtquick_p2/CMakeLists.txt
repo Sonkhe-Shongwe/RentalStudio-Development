@@ -7,6 +7,7 @@ qt_add_executable(rental_studio_qtquick_spike main.cpp
     process_test_harness.h process_test_harness.cpp
     native_smoke.h native_preflight_tests.cpp native_ui_smoke.cpp
     reject_write_storage.h
+    workspace_bindings.h workspace_bindings.cpp
     p5_synthetic_session.h p5_synthetic_session.cpp
     motion_policy.h motion_policy.cpp
     fleet_add_controller.h fleet_add_controller.cpp
@@ -176,7 +177,7 @@ qt_policy(SET QTP0001 NEW)
 qt_add_qml_module(rental_studio_qtquick_spike
     URI RentalStudioSpike
     VERSION 1.0
-    QML_FILES Main.qml DesignTokens.qml PrecisionPrimaryButton.qml OverviewAvailabilityPanel.qml FleetStatusPill.qml FocusFrame.qml DangerButton.qml VehicleSilhouette.qml WorkspaceNavButton.qml SidebarGlyph.qml R2LucideIcon.qml FleetAddDialog.qml FleetRemoveDialog.qml P6ArchivedDeleteDialog.qml
+    QML_FILES Main.qml WorkspaceSidebar.qml WorkspaceHeader.qml DesignTokens.qml PrecisionPrimaryButton.qml OverviewAvailabilityPanel.qml FleetStatusPill.qml FocusFrame.qml DangerButton.qml VehicleSilhouette.qml WorkspaceNavButton.qml SidebarGlyph.qml R2LucideIcon.qml FleetAddDialog.qml FleetRemoveDialog.qml P6ArchivedDeleteDialog.qml
               AccessibleTextField.qml DomainMessage.qml RentalStatusLabel.qml
               ConfirmActionDialog.qml OverviewMetricCard.qml EditorialVehiclePreview.qml P7FictionalSqlLab.qml P7LabSnapshotCard.qml)
 include("${CMAKE_CURRENT_SOURCE_DIR}/NativeTests.cmake")

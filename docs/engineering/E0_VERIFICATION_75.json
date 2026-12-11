@@ -1,0 +1,18 @@
+{
+  "source": "e2001cb38401d655a97b81a33c38138d68cdcf91",
+  "run": 48879046643,
+  "windows": {
+    "job": 150315404838,
+    "tests": 150,
+    "seconds": 236.09
+  },
+  "linux": {
+    "job": 150315405127,
+    "tests": 150,
+    "seconds": 207.24
+  },
+  "verification": "Exact accepted 150-name inventory and all CTests passed on both systems, screenshot verification passed, Windows 54-frame walkthrough and relocation passed. E0-01 modular orchestration criterion satisfied.",
+  "environment": "Qt 6.8.3, Windows MSVC and Linux GCC hosted runners",
+  "command": "ctest --test-dir build/ci -C Release --output-on-failure",
+  "limitations": "No physical performance or final design acceptance; new shell component code not tested at this revision."
+}

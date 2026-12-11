@@ -1,0 +1,74 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+
+// Read-only shell heading and session disclosure.
+RowLayout {
+    id: workspaceHeader
+    required property QtObject tokens
+    required property int activeWorkspace
+    required property int viewportHeight
+    required property bool sqlLab
+    required property bool showcaseMode
+    required property bool persistentMode
+    required property int vehicleCount
+    required property color inkColor
+    Layout.fillWidth: true
+    spacing: 12
+    ColumnLayout {
+        Layout.fillWidth: true
+        spacing: 3
+        Label {
+            objectName: "workspacePageHeading"
+            text: workspaceHeader.activeWorkspace === 0 ? "Rental <font color='#0F766E'>Operations.</font>" :
+                  workspaceHeader.activeWorkspace === 1 ? "Vehicle Management" :
+                  workspaceHeader.activeWorkspace === 2 ? "Rentals" : "SQLite Lab"
+            textFormat: Text.StyledText
+            Accessible.name: workspaceHeader.activeWorkspace === 0 ? "Rental Operations." : text
+            font.pixelSize: workspaceHeader.viewportHeight < 800 ?
+                workspaceHeader.tokens.pageHeadingSizeCompact : workspaceHeader.tokens.pageHeadingSizeWide
+            font.weight: Font.DemiBold
+            font.family: workspaceHeader.tokens.shellFontFamily
+            color: workspaceHeader.tokens.pageHeading
+            elide: Text.ElideRight
+            Layout.fillWidth: true
+        }
+        Label {
+            objectName: "workspacePageSubtitle"
+            text: workspaceHeader.activeWorkspace === 0
+                ? "A consolidated view of vehicles, rentals and performance."
+                : workspaceHeader.activeWorkspace === 1
+                ? "Search, review and manage vehicles and availability"
+                : workspaceHeader.activeWorkspace === 2
+                ? "Review rental contracts, return dates and history"
+                : "Isolated database workspace"
+            color: workspaceHeader.tokens.secondaryText
+            font.family: workspaceHeader.tokens.shellFontFamily
+            font.pixelSize: workspaceHeader.tokens.pageSubtitleSize
+            elide: Text.ElideRight
+            Layout.fillWidth: true
+        }
+    }
+    Rectangle {
+        Layout.alignment: Qt.AlignTop
+        Layout.preferredHeight: 34
+        Layout.preferredWidth: sessionModeNotice.implicitWidth + 22
+        radius: 9
+        color: workspaceHeader.tokens.quietSurface
+        border.width: 1
+        border.color: workspaceHeader.tokens.border
+        Label {
+            id: sessionModeNotice
+            objectName: "sessionModeNotice"
+            anchors.centerIn: parent
+            text: workspaceHeader.sqlLab ? "SQLITE LAB · ISOLATED"
+                  : workspaceHeader.showcaseMode ? workspaceHeader.vehicleCount + " VEHICLES · RESETS ON EXIT"
+                  : workspaceHeader.persistentMode ? "BOOKINGS SAVED"
+                  : "RESETS ON EXIT"
+            color: workspaceHeader.inkColor
+            font.pixelSize: 11
+            font.weight: Font.DemiBold
+            Accessible.name: text
+        }
+    }
+}

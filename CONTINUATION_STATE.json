@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E0-native-smoke-extraction-75",
-  "status": "E0_native_smoke_source_CI_pending",
-  "last_verified_parent": "8bddd24feef3fac0e06d69e07709afcf90a18fa7",
+  "checkpoint": "E0-workspace-boundaries-76",
+  "status": "E0_workspace_boundaries_source_CI_pending",
+  "last_verified_parent": "e2001cb38401d655a97b81a33c38138d68cdcf91",
   "next_task": {
-    "id": "E0-01",
-    "action": "Recover checkpoint 75 CI and verify exact inventory, all 150/150 per OS, screenshots, walkthrough and relocated Windows parity. Correct compiler/runtime failures if any; reconcile E0-01 modularization criterion and continue E0-02 reusable UI/domain boundaries.",
+    "id": "E0-02",
+    "action": "Recover checkpoint 76 native CI; verify exact 150-name inventory, sidebar focus/keyboard/navigation, motion reversal, header/session disclosure, screenshots and relocated walkthrough. Correct failures, reconcile reusable UI/domain criterion and continue E0 runtime measurement preparation without claiming physical proof.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -27,10 +27,10 @@
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
-    "engineering": "Checkpoint 75: recovered checkpoint 74 exact 150-name inventory and 150/150 CTests per OS (run 48876223483), plus screenshot, Windows walkthrough and relocated checks. Extracted pre-QML P5/model self-tests and remaining native QML smoke dispatch into independently compiled modules; preserved original test bodies, order, Qt event-loop callback lifetimes, feature guard and fixture ownership. Ordinary default, persistent and SQL Lab launches retain main's event loop. Source extraction checked; checkpoint 75 native CI pending. No new accepted points.",
+    "engineering": "Checkpoint 76: checkpoint 75 native parity verified (150/150 exact names and passing tests per OS, screenshots, Windows walkthrough and relocation). E0-01 accepted +3 points. Extracted reusable WorkspaceSidebar and WorkspaceHeader from live production QML, with explicit inputs, navigation signals, preserved named controls and focus routes; isolated typed C++ QML context binding in workspace_bindings. No visual redesign or domain policy change. Checkpoint 76 source checks passed; native CI pending.",
     "aesthetic": "D2 design and motion system explicitly approved; production E1 and final visual acceptance remain pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 75: recovered checkpoint 74 exact 150-name inventory and 150/150 CTests per OS (run 48876223483), plus screenshot, Windows walkthrough and relocated checks. Extracted pre-QML P5/model self-tests and remaining native QML smoke dispatch into independently compiled modules; preserved original test bodies, order, Qt event-loop callback lifetimes, feature guard and fixture ownership. Ordinary default, persistent and SQL Lab launches retain main's event loop. Source extraction checked; checkpoint 75 native CI pending. No new accepted points.",
+    "verification": "Checkpoint 76: checkpoint 75 native parity verified (150/150 exact names and passing tests per OS, screenshots, Windows walkthrough and relocation). E0-01 accepted +3 points. Extracted reusable WorkspaceSidebar and WorkspaceHeader from live production QML, with explicit inputs, navigation signals, preserved named controls and focus routes; isolated typed C++ QML context binding in workspace_bindings. No visual redesign or domain policy change. Checkpoint 76 source checks passed; native CI pending.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -283,7 +283,12 @@
     "spikes/qtquick_p2/reject_write_storage.h",
     "spikes/qtquick_p2/native_preflight_tests.cpp",
     "spikes/qtquick_p2/native_ui_smoke.cpp",
-    "docs/engineering/E0_VERIFICATION_74.json"
+    "docs/engineering/E0_VERIFICATION_74.json",
+    "spikes/qtquick_p2/WorkspaceSidebar.qml",
+    "spikes/qtquick_p2/WorkspaceHeader.qml",
+    "spikes/qtquick_p2/workspace_bindings.h",
+    "spikes/qtquick_p2/workspace_bindings.cpp",
+    "docs/engineering/E0_VERIFICATION_75.json"
   ],
   "blockers": [
     "Windows hosted larger requests clamped (1028x749/1028x720); full target-size Windows visual evidence outstanding.",
@@ -300,27 +305,29 @@
     "showcase_unchanged": true
   },
   "destination_ci": {
-    "run_id": 48876223483,
-    "source": "8bddd24feef3fac0e06d69e07709afcf90a18fa7",
+    "run_id": 48879046643,
+    "source": "e2001cb38401d655a97b81a33c38138d68cdcf91",
     "status_at_checkpoint": "completed_success",
     "logs_verified": true,
-    "evidence": "150/150 exact names and passing tests per OS; Windows 236.97s, Linux 203.03s; screenshot, Windows walkthrough and relocated checks succeeded"
+    "evidence": "150/150 exact names and passing tests per OS; Windows 236.09s, Linux 207.24s; screenshots, Windows walkthrough and relocation passed."
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
-    "earned_points": 35,
+    "earned_points": 38,
     "total_points": 100,
-    "overall_percent": 35,
+    "overall_percent": 38,
     "current_phase": "E0",
-    "phase_earned": 0,
+    "phase_earned": 3,
     "phase_total": 10,
-    "phase_percent": 0,
+    "phase_percent": 30,
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 0,
-    "phase_percentage_points": 0,
-    "accepted_checks": []
+    "overall_percentage_points": 3,
+    "phase_percentage_points": 30,
+    "accepted_checks": [
+      "E0-01"
+    ]
   },
   "approval_gate": "D1-04 and D2 owner approvals accepted and consumed; larger Windows viewport verification transferred to E0/E4, not waived; final brand/product, scope, data policy, spend, manual CI and release separate.",
   "design_brief_approval": {
@@ -816,7 +823,12 @@
       "spikes/qtquick_p2/reject_write_storage.h",
       "spikes/qtquick_p2/native_preflight_tests.cpp",
       "spikes/qtquick_p2/native_ui_smoke.cpp",
-      "docs/engineering/E0_VERIFICATION_74.json"
+      "docs/engineering/E0_VERIFICATION_74.json",
+      "spikes/qtquick_p2/WorkspaceSidebar.qml",
+      "spikes/qtquick_p2/WorkspaceHeader.qml",
+      "spikes/qtquick_p2/workspace_bindings.h",
+      "spikes/qtquick_p2/workspace_bindings.cpp",
+      "docs/engineering/E0_VERIFICATION_75.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

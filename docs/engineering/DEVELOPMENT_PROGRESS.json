@@ -4,9 +4,9 @@
   "as_of": "2026-12-11",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 35,
-  "overall_percent": 35,
-  "source_revision": "8bddd24feef3fac0e06d69e07709afcf90a18fa7",
+  "earned_points": 38,
+  "overall_percent": 38,
+  "source_revision": "e2001cb38401d655a97b81a33c38138d68cdcf91",
   "phases": [
     {
       "id": "BOOT",
@@ -192,15 +192,15 @@
           "id": "E0-01",
           "weight": 3,
           "criterion": "Application and test orchestration modularized without regression",
-          "status": "pending",
-          "evidence": "Checkpoint 74 native process harness verified; checkpoint 75 extracted pre-QML and native UI smoke dispatch. New native CI and criterion reconciliation pending. See E0_FOUNDATION.md and E0_VERIFICATION_74.json."
+          "status": "accepted",
+          "evidence": "Verified checkpoint 75 e2001cb38401d655a97b81a33c38138d68cdcf91; run 48879046643, both native jobs exact 150-name inventory and 150/150 tests, screenshots, Windows 54-frame walkthrough and relocation. Main reduced to 462 lines; test orchestration independently compiled. E0_VERIFICATION_75.json."
         },
         {
           "id": "E0-02",
           "weight": 2,
           "criterion": "Reusable native UI architecture and domain boundaries established",
           "status": "pending",
-          "evidence": null
+          "evidence": "Checkpoint 76 source: reusable sidebar and header QML components and explicit C++ workspace bindings. Object names and context keys preserved; native CI and remaining boundary review pending."
         },
         {
           "id": "E0-03",
@@ -214,7 +214,7 @@
           "weight": 2,
           "criterion": "Regression parity and maintainability acceptance verified",
           "status": "pending",
-          "evidence": "Checkpoint 74 exact 150-name inventory and 150/150 per OS, screenshots, Windows 54-frame walkthrough and relocated checks passed. Checkpoint 75 native parity and maintainability acceptance pending."
+          "evidence": "Checkpoint 75 full native parity verified; checkpoint 76 source changes require native parity and maintainability acceptance."
         }
       ]
     },

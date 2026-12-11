@@ -63,6 +63,7 @@ static bool readFile(const QString &path, QByteArray *bytes) {
 
 #include "reject_write_storage.h"
 #include "native_smoke.h"
+#include "workspace_bindings.h"
 
 #include "launch_options.h"
 #include "portfolio_walkthrough.h"
@@ -375,34 +376,16 @@ int main(int argc, char *argv[]) {
                      });
     QQuickStyle::setStyle("Basic");
     QQmlApplicationEngine engine;
-    engine.addImageProvider(QStringLiteral("fleetphotos"),
-                            new FleetPhotoProvider(fleetPhotos));
-    engine.rootContext()->setContextProperty("fleetPhotos", &fleetPhotos);
-    engine.rootContext()->setContextProperty("motionPolicy", &motion);
-    engine.rootContext()->setContextProperty("r2FontTrialFamily",r2FontTrialFamily);
-    engine.rootContext()->setContextProperty("persistentFictionalDemo",persistentDemo);
-    engine.rootContext()->setContextProperty("portfolioShowcase",portfolioShowcase);
-    engine.rootContext()->setContextProperty("fleet", &fleet);
-    engine.rootContext()->setContextProperty("fleetAdmin", &fleetAdmin);
-    engine.rootContext()->setContextProperty("fleetRemove", &fleetRemove);
-    engine.rootContext()->setContextProperty("rentalsModel", &rentalModel);
-    engine.rootContext()->setContextProperty("rentalActions", &rentalActions);
-    engine.rootContext()->setContextProperty("bookingActions", &bookingActions);
-    engine.rootContext()->setContextProperty("archiveActions", &archiveActions);
-    engine.rootContext()->setContextProperty("archivedDelete", &archivedDelete);
-    engine.rootContext()->setContextProperty("p7SqlLabEnabled",p7SqlLabEnabled);
+    bindWorkspaceContext(engine, fleetPhotos, motion, r2FontTrialFamily,
+        persistentDemo, portfolioShowcase, fleet, fleetAdmin, fleetRemove,
+        rentalModel, rentalActions, bookingActions, archiveActions, archivedDelete,
+        p7SqlLabEnabled,
 #ifdef RENTAL_STUDIO_P7_SQL_LAB
-    engine.rootContext()->setContextProperty("p7SqlController",
-                                              p7SqlController.get());
-    engine.rootContext()->setContextProperty("p7SqlOverview",p7SqlOverview.get());
-    engine.rootContext()->setContextProperty("p7SqlFleet",p7SqlFleet.get());
-    engine.rootContext()->setContextProperty("p7SqlRentals",p7SqlRentals.get());
+        p7SqlController.get(), p7SqlOverview.get(), p7SqlFleet.get(), p7SqlRentals.get()
 #else
-    engine.rootContext()->setContextProperty("p7SqlController",static_cast<QObject*>(nullptr));
-    engine.rootContext()->setContextProperty("p7SqlOverview",static_cast<QObject*>(nullptr));
-    engine.rootContext()->setContextProperty("p7SqlFleet",static_cast<QObject*>(nullptr));
-    engine.rootContext()->setContextProperty("p7SqlRentals",static_cast<QObject*>(nullptr));
+        nullptr, nullptr, nullptr, nullptr
 #endif
+    );
     engine.loadFromModule("RentalStudioSpike", "Main");
     if (engine.rootObjects().isEmpty()) {
         qCritical() << "Qt Quick did not load the P2 window";
