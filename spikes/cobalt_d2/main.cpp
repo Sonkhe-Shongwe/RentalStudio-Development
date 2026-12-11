@@ -70,7 +70,19 @@ int main(int argc, char **argv) {
  auto check=[](bool ok,const char* message){if(!ok)qCritical()<<"D2_CHECK_FAILED"<<message;return ok;};
  auto item=[&](const char* name){return window->findChild<QQuickItem*>(name);};
  auto click=[&](QQuickItem* target){if(!target)return false;target->forceActiveFocus();QTest::keyClick(window,Qt::Key_Space);QTest::qWait(60);return true;};
+ QDir out(parser.value("output"));if(!out.mkpath("."))return 22;
+ const QString tag=parser.value("size")+"-"+parser.value("motion");
+ auto capture=[&](const QString &stage){
+  const auto path=out.filePath(stage+"-"+tag+".png");
+  if(!window->grabWindow().save(path)){qWarning()<<"D2_CAPTURE_FAILED"<<path;return false;}
+  QFile png(path);if(!png.open(QIODevice::ReadOnly))return false;
+  qInfo().noquote()<<"D2_CAPTURE"<<stage+"-"+tag+".png"<<QCryptographicHash::hash(png.readAll(),QCryptographicHash::Sha256).toHex();
+  return true;
+ };
+ window->requestActivate();
+ if(!check(QTest::qWaitForWindowExposed(window,5000),"window exposed"))return 43;
  QTest::qWait(500);
+ if(!capture("startup"))return 44;
  if(!check(window->property("reducedMotion").toBool()==motion.reducedMotion(),"motion mode")) return 5;
  if(!check(window->property("panelDuration").toInt()==(motion.reducedMotion()?0:240),"motion duration"))return 6;
  auto *rail=item("sidebar");
@@ -79,6 +91,7 @@ int main(int argc, char **argv) {
  if(!click(item("collapseButton")))return 8;
  QTest::qWait(300);
  if(!check(qAbs(rail->width()-76)<1,"collapsed width"))return 9;
+ if(!capture("collapsed"))return 45;
  if(!click(item("collapseButton")))return 10;
  QTest::qWait(300);
  if(!check(qAbs(rail->width()-initial)<1,"expanded width"))return 11;
@@ -99,10 +112,19 @@ int main(int argc, char **argv) {
  auto *review=item("reviewButton");
  if(!check(review&&!review->isEnabled(),"rented action disabled"))return 15;
  if(!click(item("cardC001"))||!check(review->isEnabled(),"available action"))return 16;
+ // Reuse the same authoritative selection in the table presentation.
+ window->setProperty("tableMode",true);QTest::qWait(100);
+ auto *rentedRow=item("rowC002");
+ if(!click(rentedRow)||!check(rentedRow->property("selectedState").toBool()&&!review->isEnabled(),"table rented selection"))return 46;
+ if(!capture("table"))return 47;
+ window->setProperty("tableMode",false);QTest::qWait(100);
+ if(!check(item("cardC002")->property("selected").toBool(),"gallery table selection parity"))return 48;
+ if(!click(item("cardC001"))||!check(review->isEnabled(),"available selection restored"))return 49;
  auto *refButton=item("referenceButton");
  if(!click(refButton))return 40;
  auto *modal=window->findChild<QObject*>("detailDialog");
  if(!check(modal&&modal->property("visible").toBool(),"reference dialog open"))return 41;
+ if(!capture("reference"))return 50;
  QTest::keyClick(window,Qt::Key_Escape);QTest::qWait(100);
  if(!check(!modal->property("visible").toBool()&&refButton->hasActiveFocus(),"reference dialog focus return"))return 42;
  if(!click(review)||!check(window->property("workspace").toString()=="Booking","booking navigation"))return 17;
@@ -112,17 +134,18 @@ int main(int argc, char **argv) {
  duration->setProperty("text","0");
  QTest::qWait(50);
  if(!check(duration->property("invalid").toBool()&&!quote->isEnabled(),"invalid duration"))return 19;
+ if(!capture("invalid"))return 51;
  duration->setProperty("text","3");
  QTest::qWait(50);
  if(!click(quote)||!check(window->property("bookingStage").toInt()==1,"quote stage"))return 20;
+ if(!check(item("bookingStageHeading")&&item("bookingStageHeading")->hasActiveFocus(),"quote stage focus"))return 52;
+ if(!capture("quote"))return 53;
  if(!click(quote)||!check(window->property("bookingStage").toInt()==0&&duration->property("text").toString()=="3","edit retention"))return 21;
- QDir out(parser.value("output"));if(!out.mkpath("."))return 22;
- const QString tag=parser.value("size")+"-"+parser.value("motion");
  QTest::qWait(150);
- if(!check(window->grabWindow().save(out.filePath("booking-"+tag+".png")),"booking screenshot"))return 23;
+ if(!capture("booking"))return 23;
  window->setProperty("workspace","Vehicles");
  QTest::qWait(250);
- if(!check(window->grabWindow().save(out.filePath("fleet-"+tag+".png")),"fleet screenshot"))return 24;
- qInfo().noquote()<<"D2_NATIVE_PASS"<<tag<<"sidebar reversal, selection, eligibility, duration, quote and edit";
+ if(!capture("fleet"))return 24;
+ qInfo().noquote()<<"D2_NATIVE_PASS"<<tag<<"catalogue, pagination, sidebar reversal, gallery/table selection, reference focus, eligibility, duration, quote focus and edit";
  return 0;
 }

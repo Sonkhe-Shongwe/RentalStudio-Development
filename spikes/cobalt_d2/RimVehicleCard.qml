@@ -21,7 +21,7 @@ Button {
   color: root.selected ? Theme.selection : Theme.surface
   radius: Theme.panelRadius
   border.width: root.activeFocus ? Theme.focusWidth : root.selected ? 2 : 1
-  border.color: root.activeFocus || root.selected ? Theme.accent : Theme.border
+  border.color: root.activeFocus ? Theme.ink : root.selected ? Theme.accent : Theme.border
  }
  contentItem: ColumnLayout {
   spacing: Theme.s1

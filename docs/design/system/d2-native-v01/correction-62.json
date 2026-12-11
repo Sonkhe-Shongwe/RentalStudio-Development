@@ -1,0 +1,210 @@
+{
+  "source": "3b0c1f1305be6ac453cc8f05e56313d130cdb473",
+  "run": 48855466987,
+  "linuxJob": 150231928032,
+  "build": "success",
+  "ctest": {
+    "passed": 0,
+    "failed": 6,
+    "allExecutions": "D2_CATALOGUE_VERIFIED 131 70 130",
+    "failure": "qrc:/qt/qml/CobaltD2/Main.qml:125:49: Invalid property assignment: \"implicitHeight\" is a read-only property"
+  },
+  "windows": "build in progress at last observed checkpoint 61 status",
+  "fix": "Remove read-only Flow implicitHeight assignments from both specimen rows; use built-in layout sizing. Capture startup before deeper tests, plus collapse/table/reference/invalid/quote/booking/fleet. Improve table selection/focus and keyboard semantics.",
+  "contrast": {
+    "method": "WCAG relative luminance on exact QML Theme literal colors, relevant role pairs; source calculation only, not rendered or OS accessibility proof.",
+    "checks": [
+      {
+        "fg": "ink",
+        "bg": "surface",
+        "foreground": "#111318",
+        "background": "#FFFFFF",
+        "purpose": "body",
+        "minimum": 4.5,
+        "ratio": 18.581,
+        "pass": true
+      },
+      {
+        "fg": "muted",
+        "bg": "surface",
+        "foreground": "#535861",
+        "background": "#FFFFFF",
+        "purpose": "secondary",
+        "minimum": 4.5,
+        "ratio": 7.152,
+        "pass": true
+      },
+      {
+        "fg": "muted",
+        "bg": "canvas",
+        "foreground": "#535861",
+        "background": "#F5F7FA",
+        "purpose": "workspace caption",
+        "minimum": 4.5,
+        "ratio": 6.664,
+        "pass": true
+      },
+      {
+        "fg": "onDark",
+        "bg": "shell",
+        "foreground": "#EDF2FA",
+        "background": "#101114",
+        "purpose": "sidebar",
+        "minimum": 4.5,
+        "ratio": 16.796,
+        "pass": true
+      },
+      {
+        "fg": "onDark",
+        "bg": "shellSelected",
+        "foreground": "#EDF2FA",
+        "background": "#25334A",
+        "purpose": "active nav",
+        "minimum": 4.5,
+        "ratio": 11.315,
+        "pass": true
+      },
+      {
+        "fg": "mutedDark",
+        "bg": "shell",
+        "foreground": "#C3CAD5",
+        "background": "#101114",
+        "purpose": "dark support",
+        "minimum": 4.5,
+        "ratio": 11.444,
+        "pass": true
+      },
+      {
+        "fg": "surface",
+        "bg": "accent",
+        "foreground": "#FFFFFF",
+        "background": "#174DAB",
+        "purpose": "primary",
+        "minimum": 4.5,
+        "ratio": 7.818,
+        "pass": true
+      },
+      {
+        "fg": "surface",
+        "bg": "accentHover",
+        "foreground": "#FFFFFF",
+        "background": "#103B86",
+        "purpose": "primary hover",
+        "minimum": 4.5,
+        "ratio": 10.543,
+        "pass": true
+      },
+      {
+        "fg": "surface",
+        "bg": "accentPressed",
+        "foreground": "#FFFFFF",
+        "background": "#0D3273",
+        "purpose": "primary pressed",
+        "minimum": 4.5,
+        "ratio": 12.203,
+        "pass": true
+      },
+      {
+        "fg": "surface",
+        "bg": "danger",
+        "foreground": "#FFFFFF",
+        "background": "#992B39",
+        "purpose": "destructive",
+        "minimum": 4.5,
+        "ratio": 7.611,
+        "pass": true
+      },
+      {
+        "fg": "surface",
+        "bg": "dangerPressed",
+        "foreground": "#FFFFFF",
+        "background": "#70202B",
+        "purpose": "destructive feedback",
+        "minimum": 4.5,
+        "ratio": 10.878,
+        "pass": true
+      },
+      {
+        "fg": "success",
+        "bg": "successSoft",
+        "foreground": "#176348",
+        "background": "#E4F2EB",
+        "purpose": "available status",
+        "minimum": 4.5,
+        "ratio": 6.244,
+        "pass": true
+      },
+      {
+        "fg": "danger",
+        "bg": "dangerSoft",
+        "foreground": "#992B39",
+        "background": "#FFF3F4",
+        "purpose": "error",
+        "minimum": 4.5,
+        "ratio": 7.024,
+        "pass": true
+      },
+      {
+        "fg": "accent",
+        "bg": "selection",
+        "foreground": "#174DAB",
+        "background": "#EDF3FF",
+        "purpose": "selected/status",
+        "minimum": 4.5,
+        "ratio": 7.023,
+        "pass": true
+      },
+      {
+        "fg": "disabledInk",
+        "bg": "disabled",
+        "foreground": "#535861",
+        "background": "#E0E3E9",
+        "purpose": "disabled text",
+        "minimum": 4.5,
+        "ratio": 5.563,
+        "pass": true
+      },
+      {
+        "fg": "fieldEdge",
+        "bg": "surface",
+        "foreground": "#788492",
+        "background": "#FFFFFF",
+        "purpose": "field boundary",
+        "minimum": 3,
+        "ratio": 3.808,
+        "pass": true
+      },
+      {
+        "fg": "accent",
+        "bg": "surface",
+        "foreground": "#174DAB",
+        "background": "#FFFFFF",
+        "purpose": "field focus",
+        "minimum": 3,
+        "ratio": 7.818,
+        "pass": true
+      },
+      {
+        "fg": "darkFocus",
+        "bg": "shellSelected",
+        "foreground": "#90B9FF",
+        "background": "#25334A",
+        "purpose": "sidebar focus",
+        "minimum": 3,
+        "ratio": 6.402,
+        "pass": true
+      },
+      {
+        "fg": "ink",
+        "bg": "selection",
+        "foreground": "#111318",
+        "background": "#EDF3FF",
+        "purpose": "selected keyboard focus",
+        "minimum": 3,
+        "ratio": 16.692,
+        "pass": true
+      }
+    ]
+  },
+  "limitations": "Corrected native runtime, screenshots, full component and motion acceptance pending."
+}

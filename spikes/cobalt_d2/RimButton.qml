@@ -4,7 +4,9 @@ Button {
  id: control
  property string variant: "primary"
  property bool darkSurface: false
- readonly property color fillColor: !enabled ? Theme.disabled : variant === "danger" ? (down || hovered ? Theme.dangerPressed : Theme.danger) : variant === "secondary" ? (down || hovered ? Theme.selection : Theme.surface) : (down ? Theme.accentPressed : hovered ? Theme.accentHover : Theme.accent)
+ property bool selectionEnabled: false
+ property bool selectedState: false
+ readonly property color fillColor: !enabled ? Theme.disabled : variant === "danger" ? (down || hovered ? Theme.dangerPressed : Theme.danger) : variant === "secondary" ? (selectedState || down || hovered ? Theme.selection : Theme.surface) : (down ? Theme.accentPressed : hovered ? Theme.accentHover : Theme.accent)
  implicitHeight: Theme.controlHeight
  leftPadding: Theme.s4
  rightPadding: Theme.s4
@@ -14,11 +16,14 @@ Button {
  font.pixelSize: Theme.bodySize
  font.weight: Font.DemiBold
  Accessible.name: text
+ Accessible.checkable: selectionEnabled
+ Accessible.checked: selectionEnabled && selectedState
  background: Rectangle {
   radius: Theme.controlRadius
   color: control.fillColor
-  border.width: control.activeFocus ? Theme.focusWidth : 1
-  border.color: control.activeFocus ? (control.darkSurface ? Theme.darkFocus : Theme.accent) : control.variant === "secondary" ? Theme.fieldEdge : control.fillColor
+  border.width: control.activeFocus ? Theme.focusWidth : control.selectedState ? 2 : 1
+  // Ring is inside the control: white on filled actions, dark ink on light selection.
+  border.color: control.activeFocus ? (control.variant === "secondary" ? Theme.ink : Theme.surface) : control.selectedState ? Theme.accent : control.variant === "secondary" ? Theme.fieldEdge : control.fillColor
   Behavior on color { enabled: !Theme.reducedMotion; ColorAnimation { duration: control.down ? Theme.pressMs : Theme.hoverMs; easing.type: Easing.OutCubic } }
  }
  contentItem: Text {

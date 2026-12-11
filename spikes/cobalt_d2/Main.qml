@@ -53,7 +53,7 @@ ApplicationWindow {
      RowLayout {
       visible: win.workspace==="Vehicles"
       Layout.fillWidth: true
-      RimSelect { purpose: "Presentation"; model: ["Gallery","Table"]; currentIndex: win.tableMode ? 1 : 0; onActivated: index => win.tableMode=index===1 }
+      RimSelect { objectName: "presentationSelect"; purpose: "Presentation"; model: ["Gallery","Table"]; currentIndex: win.tableMode ? 1 : 0; onActivated: index => win.tableMode=index===1 }
       Item { Layout.fillWidth: true }
       RimButton { objectName: "previousPage"; text: "Previous"; variant: "secondary"; enabled: win.cataloguePage>0; onClicked: win.cataloguePage-- }
       Label { text: (win.cataloguePage+1)+" / "+win.pageCount; color: Theme.muted; font.pixelSize: Theme.smallSize }
@@ -88,6 +88,9 @@ ApplicationWindow {
         delegate: RimButton {
          required property int index; required property var modelData
          visible: win.tableMode; Layout.fillWidth: true; variant: "secondary"
+         objectName: "row"+modelData.vid
+         selectionEnabled: true
+         selectedState: win.selectedIndex===win.cataloguePage*win.pageSize+index
          text: (win.selectedIndex===win.cataloguePage*win.pageSize+index ? "Selected · " : "")+modelData.vid+"  "+modelData.name+"  "+win.money(modelData.rate)+"  "+modelData.state
          onClicked: win.selectedIndex=win.cataloguePage*win.pageSize+index
         }
@@ -105,7 +108,7 @@ ApplicationWindow {
       visible: win.workspace==="Booking"; Layout.fillWidth: true; implicitHeight: bookingContent.implicitHeight+32
       ColumnLayout {
        id: bookingContent; anchors.fill: parent; anchors.margins: Theme.s4; spacing: Theme.s3
-       Label { id: stageHeading; activeFocusOnTab: false; text: win.bookingStage===0 ? "Booking details" : "Review the quote"; color: Theme.ink; font.pixelSize: Theme.headingSize; font.weight: Font.DemiBold }
+       Label { id: stageHeading; objectName: "bookingStageHeading"; activeFocusOnTab: false; text: win.bookingStage===0 ? "Booking details" : "Review the quote"; color: Theme.ink; font.pixelSize: Theme.headingSize; font.weight: Font.DemiBold }
        Label { text: win.currentCar.name+" · "+win.money(win.currentCar.rate)+" / day"; color: Theme.muted; wrapMode: Text.Wrap; Layout.fillWidth: true }
        RimField { id: days; objectName: "durationField"; label: "Duration (days)"; text: "3"; errorText: /^[0-9]+$/.test(text) && Number(text)>=1 && Number(text)<=365 ? "" : "Enter a whole number from 1 to 365 days."; enabled: win.bookingStage===0; Layout.fillWidth: true }
        RimNotice { Layout.fillWidth: true; message: days.invalid ? "Correct the duration before reviewing." : "Illustrative quote · "+win.money(Number(days.text)*win.currentCar.rate); error: days.invalid }
@@ -122,10 +125,10 @@ ApplicationWindow {
        id: specimens; anchors.fill: parent; anchors.margins: Theme.s4; spacing: Theme.s2
        Label { text: "Component states"; font.pixelSize: Theme.headingSize; color: Theme.ink; font.weight: Font.DemiBold }
        Flow {
-        Layout.fillWidth: true; implicitHeight: childrenRect.height; spacing: Theme.s2
+        Layout.fillWidth: true; spacing: Theme.s2
         RimButton { text: "Primary" } RimButton { text: "Secondary"; variant: "secondary" } RimButton { text: "Remove"; variant: "danger"; onClicked: { detail.message="Specimen only. No deletion is performed."; detail.open() } } RimButton { text: "Disabled"; enabled: false }
        }
-       Flow { Layout.fillWidth: true; implicitHeight: childrenRect.height; spacing: Theme.s2; RimStatus { status: "Available" } RimStatus { status: "Rented" } RimStatus { status: "Overdue" } RimStatus { status: "Returned" } }
+       Flow { Layout.fillWidth: true; spacing: Theme.s2; RimStatus { status: "Available" } RimStatus { status: "Rented" } RimStatus { status: "Overdue" } RimStatus { status: "Returned" } }
        RimNotice { Layout.fillWidth: true; error: true; message: "Example error: write failed. No record changed." }
       }
      }
