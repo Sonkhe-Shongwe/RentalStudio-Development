@@ -1,0 +1,39 @@
+name: D1 flagship visual evidence
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/design/concepts/d1-flagship-v03/**'
+      - '.github/workflows/design-visual.yml'
+      - 'assets/ford_ranger.jpg'
+      - 'docs/design/brand/references/rent_in_motion_precision_in_every_mile.png'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install bounded rendering dependencies
+        run: python -m pip install playwright==1.55.0 Pillow==11.3.0
+      - name: Render original assets in installed browser
+        run: python docs/design/concepts/d1-flagship-v03/render.py
+        env:
+          VISUAL_OUT: ${{ runner.temp }}/rentinmotion-flagship-render
+      - name: Preserve full-resolution evidence (one day)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flagship-visual-evidence
+          path: ${{ runner.temp }}/rentinmotion-flagship-render
+          retention-days: 1
+          if-no-files-found: warn

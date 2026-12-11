@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-flagship-v03-23",
-  "status": "D1_flagship_asset_integration_source_verified_visual_review_pending",
-  "last_verified_parent": "1e2b98842fdda53f09b08f157bd2e8ceac2eebdc",
+  "checkpoint": "D1-flagship-browser-render-24",
+  "status": "D1_flagship_automatic_browser_render_pipeline_published_pending_execution",
+  "last_verified_parent": "f9f64da2c4a5a1af7e3dc0f7ff791743e5d676c6",
   "next_task": {
     "id": "D1-03",
-    "action": "Obtain automated R0 full composite render of v0.3 flagship board, review and correct actual visual quality against rubric, propagate successful refinements to existing required frames; no routine owner asset transfer. Preserve prior Figma and SVG evidence, complete D1-02/03 gates before D1-04.",
+    "action": "Inspect automatic D1 flagship visual workflow at current HEAD; recover full-composite and individual screenshots and glyph bounds, review/correct against rubric, propagate refinements. No manual dispatch or routine owner asset transfer.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -30,7 +30,7 @@
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
     "aesthetic": "Three new asset-integrated repository-native flagship SVG studies, exact original model-reference photo and brand PNG embedded; 54 prior Figma frames preserved. Full visual render/review and design quality acceptance pending.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "Three linked SVGs regenerated exactly, geometry and text-origin checks passed; original embedded asset byte equality verified. Original source images inspected individually. No actual composite renderer, native run, formal rubric or new Figma screenshot.",
+    "verification": "Pinned v0.3 board reconstructed exactly from original remote assets (2,443,158 characters). Automated browser render pipeline added; local Playwright smoke test passed on synthetic SVG only, actual CI render pending.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -94,10 +94,12 @@
     "docs/design/concepts/d1-flagship-v03/flagships.svg",
     "docs/design/concepts/d1-flagship-v03/generate.mjs",
     "docs/design/concepts/d1-flagship-v03/rebuild.mjs",
-    "docs/design/concepts/d1-flagship-v03/verification.json"
+    "docs/design/concepts/d1-flagship-v03/verification.json",
+    "docs/design/concepts/d1-flagship-v03/render.py",
+    ".github/workflows/design-visual.yml"
   ],
   "blockers": [
-    "Direct Figma photo transfer remains unverified; no owner manual transfer requested. Exact original photo/logo integrated in self-contained SVG board through connector. Automated full composite rendering and visual review remain unverified."
+    "Local GitHub DNS unavailable; local browser cannot retrieve exact remote asset bytes. Automatic read-only public-repository render workflow provides an R0 route; actual execution and visual quality not yet verified."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -586,7 +588,9 @@
       "docs/design/concepts/d1-figma-quality-v02/CONTRAST_AFTER.json",
       "docs/design/concepts/d1-flagship-v03/README.md",
       "docs/design/concepts/d1-flagship-v03/verification.json",
-      "docs/design/concepts/d1-flagship-v03/flagships.svg"
+      "docs/design/concepts/d1-flagship-v03/flagships.svg",
+      "docs/design/concepts/d1-flagship-v03/render.py",
+      ".github/workflows/design-visual.yml"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

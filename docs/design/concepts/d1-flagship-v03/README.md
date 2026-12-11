@@ -27,3 +27,7 @@ All three are static exploratory studies. The original logo is a raster referenc
 - Application source, showcase, native workflow, R0 and weighting unchanged. 17/100 overall; D1 2/10. No new accepted points.
 
 Next: obtain actual composite rendering through an available automated R0 route, review/correct three flagship compositions against the approved rubric, then propagate improvements to required existing states. Do not request routine owner file transfers, or choose a final direction until D1-02/03 gates are met.
+
+## Automatic composite-render checkpoint (24)
+
+Pinned parent f9f64da2c4a5a1af7e3dc0f7ff791743e5d676c6: remote original assets and generator reproduced the archived 2,443,158-character board exactly. Local Playwright/Chromium smoke test successfully rendered a synthetic 1500×860 SVG via inline HTML and returned actual glyph bounds. Direct local GitHub DNS and file navigation were unavailable; no actual flagship image rendered locally. New [render.py](render.py) uses inline SVG, blocks network requests, verifies rebuilt board equality, captures three 1500×860 screens and 1500×2636 board, records glyph viewport and overlap findings and hashes, and emits bounded JPEG previews. [Automatic workflow](../../../../.github/workflows/design-visual.yml) uses installed Chrome on the standard public Ubuntu runner; one-day evidence retention, read-only permission, no manual dispatch or paid service. Existing native workflow untouched. Actual workflow result and visual acceptance remain pending; no point awarded. The pipeline is not a Qt runtime test.
