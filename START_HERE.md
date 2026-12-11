@@ -10,7 +10,7 @@
 - [v1.2 state closure candidate](docs/design/concepts/d1-cobalt-closure-v12/README.md): corrected browser run passed 39 captures; all 60 total PNG hashes verified. v1.1 remains verified historical baseline.
 - [v1.3 full catalogue candidate](docs/design/concepts/d1-cobalt-catalogue-v13/README.md): 84 browser captures verified, 24 new captures reviewed; [72/100 rubric review](docs/design/concepts/d1-cobalt-catalogue-v13/DESIGN_REVIEW.md), targeted focus fix verified, 87 captures.
 - [v1.4 studio artwork candidate](docs/design/concepts/d1-cobalt-studio-v14/README.md): ten original body styles, 111 total CI captures verified, [80/100 original-art review](docs/design/concepts/d1-cobalt-studio-v14/DESIGN_REVIEW.md); exact corrected rendered-quality audit passed locally, automatic repeat pending.
-- Next: verify automatic corrected quality audit and reconcile D1-02/03 hard gates; then D1-04 explicit owner selection if all prerequisites pass. Original-art concept engineering score 80/100 (selection floor); photo rights and later native gates separate. No final brand, design, scope or release approval.
+- Next: [owner image coverage clarification](docs/design/VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md) requires model-matched images for all 131 records / 70 families; 42 families missing, rights and identity revalidation pending. Prior original-art 80/100 rating historical; D1-02/03 and D1-04 remain open. Reconcile pending automatic audit.
 - [Owner preferences](docs/design/OWNER_CREATIVE_DIRECTION_2026-12-11.md) and [approved brief](docs/design/MASTER_DESIGN_BRIEF.md) govern current design; R0 target, fictional data, native Qt stack and separate owner gates remain binding.
 
 ## Recovery and evidence

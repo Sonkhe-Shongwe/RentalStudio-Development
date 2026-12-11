@@ -90,3 +90,6 @@ D0 accepted; current checkpoint 15/100 before D1 work. Historical draft status l
 
 ## DB-01 owner clarification (2026-12-11)
 Final public identity must be distinctive and marketable, not Rental Studio or another generic name. See [brand exploration](BRAND_EXPLORATION.md). No changes to approved performance targets or weights.
+
+## Owner imagery clarification (2026-12-11)
+The [vehicle image coverage addendum](VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md) supersedes the generic-fallback sufficiency allowance for the pinned catalogue. Historical v0.1 approval retained; other quality targets and weights unchanged.

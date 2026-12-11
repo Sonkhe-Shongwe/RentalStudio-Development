@@ -22,3 +22,6 @@ Owner selected “blue” in response to the three-option colour study (Cobalt #
 
 ## Further owner feedback
 Owner considers v1.0 logo integration off and asks for subtle smooth background behind white space plus a smooth, silent sidebar. Authorized v1.1 targeted refinement, not final branding or direction selection. Preserve black/white/cobalt and the original artwork.
+
+## Owner imagery clarification
+Every vehicle should have an image. See [coverage addendum](VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md) for exact wording, interpretation and acceptance target. No final design approval.
