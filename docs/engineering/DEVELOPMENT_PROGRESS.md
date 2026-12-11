@@ -154,3 +154,5 @@ Checkpoint D1-recovery-verified-14: owner-returned recovery diagnostic reconcile
 Checkpoint D1-rapid-adopted-15: compact launcher and RAPID execution directive adopted; current-context routing added. No product credit, 15% overall, D1 0%. Next actual editable concept delivery.
 
 Checkpoint D1-editable-concepts-16: +2 accepted points; 17% overall, D1 20%. Three distinct static editable concepts, 21 core-size frames, exact source/visual blob parity. D1-02/03 incomplete; no final rubric, owner selection, brand, prototype or native acceptance. See [concept pack](../design/concepts/d1-v01/README.md).
+
+Checkpoint D1-figma-authoring-verified-17: editable Figma write and independent readback verified; screenshot and PNG export descriptors returned. No additional points. [Evidence](../design/FIGMA_AUTHORING_PROOF.md).

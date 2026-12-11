@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-editable-concepts-16",
+  "checkpoint": "D1-figma-authoring-verified-17",
   "status": "D1_concepts_created_refinement_pending",
-  "last_verified_parent": "01b6eaea65afbd6a77b5f346ea3578f6c90a009f",
+  "last_verified_parent": "1948facb9695e8e028bab03d908b336d891c555a",
   "next_task": {
     "id": "D1-02",
-    "action": "Refine and complete the archived D1 v0.1 concept set: alternate gallery/table and selected/unselected inspectors, asset fidelity with verified local references, isolated SQLite Lab state, safe action annotations, then batch D1-03 key states, 1024x660 feasibility, contrast and keyboard paths. Review rubric before D1-04 owner selection.",
+    "action": "Use verified Figma authoring to develop substantially more polished versions of the three provisional D1 directions; preserve SVG v0.1 as historical comparison. Complete D1-02 and D1-03 coverage, exact asset archival, visual review, rubric and native feasibility before D1-04 owner selection. No paid resources or final brand selection.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -69,7 +69,8 @@
     "docs/engineering/MASTER_CONTINUATION_PROMPT.md",
     "docs/design/concepts/d1-v01/README.md",
     "docs/design/concepts/d1-v01/ASSET_HASHES.tsv",
-    "docs/design/concepts/d1-v01/generate.mjs"
+    "docs/design/concepts/d1-v01/generate.mjs",
+    "docs/design/FIGMA_AUTHORING_PROOF.md"
   ],
   "blockers": [],
   "updated": "2026-12-11",
@@ -101,11 +102,9 @@
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 2,
-    "phase_percentage_points": 20,
-    "accepted_checks": [
-      "D1-01"
-    ]
+    "overall_percentage_points": 0,
+    "phase_percentage_points": 0,
+    "accepted_checks": []
   },
   "approval_gate": "D0-02 accepted; D1-01 engineering concept criterion accepted only. D1-04 final direction and final brand remain owner-only.",
   "design_brief_approval": {
@@ -116,7 +115,14 @@
   },
   "design_workspace": {
     "url": "https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78",
-    "status": "Existing Figma workspace preserved; authoring not verified. R0 alternative editable SVG generator and exact frames archived in repository."
+    "status": "Editable authoring and readback verified on 2026-12-11; screenshot and PNG export endpoint returned successfully; exported bytes not independently retrieved or archived.",
+    "proof_node": "4:2",
+    "proof_children": [
+      "4:3",
+      "4:4",
+      "4:5"
+    ],
+    "evidence": "docs/design/FIGMA_AUTHORING_PROOF.md"
   },
   "brand": {
     "working_codename": "Rental Studio",
@@ -177,7 +183,8 @@
       "docs/design/MASTER_DESIGN_BRIEF.md",
       "docs/design/BRAND_EXPLORATION.md",
       "docs/design/VISUAL_BASELINE_AUDIT.md",
-      "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png"
+      "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png",
+      "docs/design/FIGMA_AUTHORING_PROOF.md"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
