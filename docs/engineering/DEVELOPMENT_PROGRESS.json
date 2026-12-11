@@ -4,9 +4,9 @@
   "as_of": "2026-12-11",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 6,
-  "overall_percent": 6,
-  "source_revision": "706ce7223b43ed9bd48f12d0618799f546e687fb",
+  "earned_points": 7,
+  "overall_percent": 7.000000000000001,
+  "source_revision": "57ceee26930f0513afe67680e786c0bfa6acb16e",
   "phases": [
     {
       "id": "BOOT",
@@ -70,8 +70,8 @@
           "id": "R0-02",
           "weight": 1,
           "criterion": "Complete feature, mode and reachable code inventory reconciled",
-          "status": "pending",
-          "evidence": null
+          "status": "accepted",
+          "evidence": "Source-mode and feature register docs/engineering/CAPABILITY_REGISTER.md, audited at 57ceee26930f0513afe67680e786c0bfa6acb16e; 61 explicit Quick options, 2 targets, default/persistent/SQL Lab/font/capture/compact/test modes, legacy paths, source-to-capability and regression-family map. Native baseline CI previously verified."
         },
         {
           "id": "R0-03",

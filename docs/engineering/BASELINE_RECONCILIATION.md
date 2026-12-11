@@ -15,3 +15,6 @@ Evidence:
 - https://github.com/Sonkhe-Shongwe/VehicleRentalSystem/actions/runs/43417462156 (logs independently inspected: 150/150 CTests per platform, 8 screenshots per platform, 8 relocated Windows functional checks)
 - https://github.com/Sonkhe-Shongwe/VehicleRentalSystem/tree/main/docs/screenshots
 - Source files: rentalsystem.cpp/.h, rental.cpp/.h, vehicle.h, src/application/, src/application/p7_sandbox/sqlite_repository.h, spikes/qtquick_p2/Main.qml, main.cpp, DesignTokens.qml, motion_policy.cpp.
+
+## R0-02 detailed reconciliation
+See [CAPABILITY_REGISTER.md](CAPABILITY_REGISTER.md) for the source-verified operating mode distinctions, full flag inventory, capability matrix, legacy target and unresolved boundaries. The 131-vehicle catalogue is the no-argument default, not the persistent or lab fixture. The legacy Widgets target has source-adjacent file storage; the Quick application explicitly isolates fictional data.

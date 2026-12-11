@@ -18,3 +18,6 @@ Evidence must contain source revision, environment, command, outcome and limitat
 
 ## Migration evidence
 Migration merge d5ea4073a0ed9483f918617b7055642f7c7a57ff: direct parents 521eae01e1b1fe0cebe4f7b92c71bfde26a92bbe (bootstrap) and 5a40c597096024e15041d9354e65f659da012eea (upstream). Complete non-truncated recursive tree comparison: 208/208 upstream entries and 11/11 bootstrap entries match path, mode, type and blob SHA; 219 total, no unexpected paths. Showcase main unchanged. Owner PowerShell push succeeded.
+
+## R0-02 capability inventory
+PASS: Source-mode and feature register docs/engineering/CAPABILITY_REGISTER.md, audited at 57ceee26930f0513afe67680e786c0bfa6acb16e; 61 explicit Quick options, 2 targets, default/persistent/SQL Lab/font/capture/compact/test modes, legacy paths, source-to-capability and regression-family map. Native baseline CI previously verified. No new runtime test or design acceptance. R0-03/04/05 remain open.

@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "R0-progress-03",
+  "checkpoint": "R0-capabilities-04",
   "status": "ready_for_R0_reconciliation",
-  "last_verified_parent": "706ce7223b43ed9bd48f12d0618799f546e687fb",
+  "last_verified_parent": "57ceee26930f0513afe67680e786c0bfa6acb16e",
   "next_task": {
-    "id": "R0",
-    "action": "Continue R0-02 through R0-05: reconcile feature modes, architecture, tests, compact visuals and assets; publish baseline and unresolved issues",
+    "id": "R0-03",
+    "action": "Map architecture, persistence contracts, business rules, concrete defects and baseline test evidence; examine persistent ledger limits, legacy storage safety, floating money, ID reuse and data validation; then R0-04 visual/asset audit.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -26,7 +26,7 @@
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
-    "engineering": "source_imported; R0 pending",
+    "engineering": "source imported; capability/mode inventory accepted; deeper architecture/defect audit pending",
     "aesthetic": "baseline_screens_reviewed; target_unapproved",
     "fluidity": "unmeasured",
     "verification": "destination baseline CI passed; logs verified",
@@ -51,7 +51,8 @@
     "docs/qa/ACCEPTANCE_REGISTER.md",
     "docs/engineering/DECISION_REGISTER.md",
     "docs/engineering/DEVELOPMENT_PROGRESS.md",
-    "docs/engineering/DEVELOPMENT_PROGRESS.json"
+    "docs/engineering/DEVELOPMENT_PROGRESS.json",
+    "docs/engineering/CAPABILITY_REGISTER.md"
   ],
   "blockers": [],
   "updated": "2026-12-11",
@@ -73,13 +74,20 @@
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
-    "earned_points": 6,
+    "earned_points": 7,
     "total_points": 100,
-    "overall_percent": 6,
+    "overall_percent": 7,
     "current_phase": "R0",
-    "phase_earned": 1,
+    "phase_earned": 2,
     "phase_total": 5,
-    "phase_percent": 20,
+    "phase_percent": 40,
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
+  },
+  "progress_delta": {
+    "overall_percentage_points": 1,
+    "phase_percentage_points": 20,
+    "accepted_checks": [
+      "R0-02"
+    ]
   }
 }
