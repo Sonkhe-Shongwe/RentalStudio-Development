@@ -185,7 +185,7 @@ ApplicationWindow {
        }
        RimField { id: days; objectName: "durationField"; label: "Duration (days)"; text: "3"; errorText: /^[0-9]+$/.test(text) && Number(text)>=1 && Number(text)<=365 ? "" : "Enter a whole number from 1 to 365 days."; enabled: win.bookingStage===0; Layout.fillWidth: true }
        Label { objectName: "expectedReturn"; text: win.expectedReturn ? "Expected return: "+win.expectedReturn+" · Pinned start: 2026-11-13" : "Expected return unavailable"; color: Theme.muted; font.pixelSize: Theme.smallSize; Layout.fillWidth: true; wrapMode: Text.Wrap }
-       RimNotice { objectName: "quoteNotice"; Layout.fillWidth: true; message: win.quoteStale ? "Quote changed. Preview again. No rental confirmed." : days.invalid ? "Correct the duration before reviewing." : !win.bookingEligible ? "Select an available vehicle before reviewing." : "Illustrative quote · "+win.money(Number(days.text)*win.currentCar.rate)+" · Not payment"; error: win.quoteStale || days.invalid || !win.bookingEligible }
+       RimNotice { objectName: "quoteNotice"; Layout.fillWidth: true; message: win.quoteStale ? "Quote changed. Preview again. No rental confirmed." : days.invalid ? "Correct the duration before reviewing." : !win.bookingEligible ? "Select an available vehicle before reviewing." : "Illustrative quote · "+win.money(Number(days.text)*win.currentCar.rate)+" · Not payment"; tone: win.quoteStale ? "warning" : "info"; error: !win.quoteStale && (days.invalid || !win.bookingEligible) }
        RowLayout {
         RimButton { objectName: "quoteButton"; text: win.bookingStage===0 ? "Review quote" : "Edit details"; enabled: win.bookingStage===1 || win.bookingEligible; onClicked: { if(win.bookingStage===1)win.discardQuote();else { win.quoteStale=false;win.bookingStage=1 } stageHeading.forceActiveFocus(Qt.OtherFocusReason) } }
         RimButton { id: receiptAction; objectName: "receiptAction"; visible: win.bookingStage===1; enabled: win.quoteConfirmable; text: "Preview receipt"; variant: "secondary"; onClicked: { detail.returnFocus=receiptAction; detail.message="Not issued. Demonstration only. No record changed."; detail.open() } }
@@ -210,7 +210,10 @@ ApplicationWindow {
         RimButton { text: "Primary" } RimButton { text: "Secondary"; variant: "secondary" } RimButton { text: "Remove"; variant: "danger"; onClicked: { detail.message="Specimen only. No deletion is performed."; detail.open() } } RimButton { text: "Disabled"; enabled: false }
        }
        Flow { Layout.fillWidth: true; spacing: Theme.s2; RimStatus { status: "Available" } RimStatus { status: "Rented" } RimStatus { status: "Overdue" } RimStatus { status: "Returned" } }
-       RimNotice { Layout.fillWidth: true; error: true; message: "Example error: write failed. No record changed." }
+       RimNotice { Layout.fillWidth: true; tone: "neutral"; message: "Loading specimen: waiting for a read result; no values shown." }
+        RimNotice { Layout.fillWidth: true; tone: "warning"; message: "Warning specimen: review is stale; confirmation unavailable." }
+        RimNotice { Layout.fillWidth: true; tone: "success"; message: "Success specimen: a completed read can be shown only after a verified result." }
+        RimNotice { Layout.fillWidth: true; error: true; message: "Example error: write failed. No record changed." }
       }
      }
     }

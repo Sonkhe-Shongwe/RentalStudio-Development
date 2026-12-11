@@ -146,3 +146,7 @@ Checkpoint 66: checkpoint 65 native CI 48866553462 passed 6/6 per OS, 144 PNG ha
 ## Checkpoint 67 | Booking and Lab presentation specimens
 
 Checkpoint 67: recovered checkpoint 65 baseline regression run 48866553508; Windows job 150271326736 and Linux job 150271327543 each passed 150/150 (232.90s/207.78s). Checkpoint 66 overview/rental build verification at cutoff: native (ubuntu-24.04) completed success, build success; native (windows-2022) completed success, build success. Added native booking expected return date from pinned 13 Nov 2026, fixed fictional contact fields, explicit confirmation review, stale-quote state that blocks confirmation/receipt, cancel and fresh review. Added six read-only SQLite Lab lifecycle presentation specimens from original Lab contract plus unavailable snapshot with hidden metrics; no SQL, actual transactions or simulated successful writes. Native tests extended, static source preflight passed, new native CI pending. Existing application and original fixtures untouched, R0, accepted progress unchanged.
+
+## Checkpoint 68 | Native receipt and feedback
+
+Checkpoint 68: added read-only existing-contract receipt from pinned rental register, distinct from unissued booking preview; reusable semantic notice tones, stale warning and labelled loading/success specimens. Added native receipt ID, disclosure, capture and focus-return checks. Source token contrast passed 10/10 named pairs; rendered review and native CI pending. No production writes or acceptance changes.

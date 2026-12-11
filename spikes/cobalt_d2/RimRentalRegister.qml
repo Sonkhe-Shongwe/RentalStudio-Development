@@ -57,6 +57,10 @@ ColumnLayout {
     Label { visible: !!root.selected; text: root.selected ? root.selected.days+" days · "+root.money(root.selected.rate)+" / day" : ""; color: Theme.onDark; font.pixelSize: Theme.smallSize; Layout.fillWidth: true; wrapMode: Text.Wrap }
     Label { visible: !!root.selected; text: root.selected ? root.money(root.selected.total) : ""; color: Theme.onDark; font.pixelSize: 24; font.weight: Font.DemiBold }
     Label { visible: !!root.selected&&root.selected.dueState==="Overdue"; text: root.selected ? root.selected.daysOverdue+" days overdue (pinned date)" : ""; color: "#FFC0C8"; font.pixelSize: Theme.smallSize; Layout.fillWidth: true; wrapMode: Text.Wrap }
+    RimButton { id: receiptAction; objectName: "existingReceipt"; text: "View contract receipt"; variant: "secondary"; Layout.fillWidth: true; enabled: !!root.selected; onClicked: {
+     const c=root.selected
+     root.review("Existing fictional contract receipt: "+c.rentalId+"\n"+c.vehicleId+" · "+c.model+"\nStatus: "+c.status+"\nStart: "+c.start+"\nExpected return: "+c.due+"\nDuration: "+c.days+" days\nDaily rate: "+root.money(c.rate)+"\nBooked contract total: "+root.money(c.total)+"\nRead-only specimen. No new rental, payment or record change.",receiptAction)
+    } }
     RimButton { id: returnAction; objectName: "returnReview"; text: "Review return"; darkSurface: true; Layout.fillWidth: true; enabled: !!root.selected&&root.selected.status==="Active"; onClicked: root.review("Return review: "+root.selected.rentalId+" · "+root.selected.vehicleId+"\nFictional rehearsal only. No record changed.",returnAction) }
     RimButton { id: archiveAction; objectName: "archiveReview"; text: "Review archive"; variant: "secondary"; Layout.fillWidth: true; enabled: !!root.selected&&root.selected.status==="Returned"; onClicked: root.review("Archive review: "+root.selected.rentalId+"\nFictional rehearsal only. No record changed.",archiveAction) }
     RimButton { objectName: "deleteReview"; text: "Delete unavailable"; variant: "secondary"; enabled: false; Layout.fillWidth: true }

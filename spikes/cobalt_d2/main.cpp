@@ -261,6 +261,11 @@ int main(int argc, char **argv) {
  if(!check(ledger&&ledger->property("visibleCount").toInt()==2,"rental fixture visible"))return fail(79);
  if(!click(item("contractR001"))||!check(ledger->property("selectedId").toString()=="R001","active contract selection"))return fail(80);
  if(!capture("rentals-active"))return fail(81);
+ if(!click(item("existingReceipt")))return fail(112);
+ if(!check(modal->property("visible").toBool()&&modal->property("message").toString().contains("R001")&&modal->property("message").toString().contains("C002")&&modal->property("message").toString().contains("Booked contract total:")&&modal->property("message").toString().contains("No new rental"),"existing receipt uses pinned contract"))return fail(113);
+ if(!capture("existing-contract-receipt"))return fail(114);
+ QTest::keyClick(window,Qt::Key_Escape);QTest::qWait(120);
+ if(!check(!modal->property("visible").toBool()&&item("existingReceipt")->hasActiveFocus(),"receipt focus return"))return fail(115);
  if(!click(item("returnReview"))||!check(modal->property("visible").toBool()&&modal->property("message").toString().contains("No record changed"),"return review no write"))return fail(82);
  if(!capture("return-review"))return fail(83);
  QTest::keyClick(window,Qt::Key_Escape);QTest::qWait(120);

@@ -26,3 +26,7 @@ Checkpoint 67: recovered checkpoint 65 baseline regression run 48866553508; Wind
 - D2-04: native feasibility demonstrated, full acceptance and explicit owner approval pending. Obtain real Windows target viewport proof and document remaining native/hardware limitations; E0/E4 physical performance and final accessibility tests remain separate.
 
 No native scope, design approval or weighted point inferred from tests. Historical original guide at [checkpoint 63](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/docs/design/system/d2-native-v01/README.md). Current progress 25/100, D2 0/10. [Live state](../../../../CONTINUATION_STATE.json).
+
+## Checkpoint 68
+
+Checkpoint 68: added read-only existing-contract receipt from pinned rental register, distinct from unissued booking preview; reusable semantic notice tones, stale warning and labelled loading/success specimens. Added native receipt ID, disclosure, capture and focus-return checks. Source token contrast passed 10/10 named pairs; rendered review and native CI pending. No production writes or acceptance changes. [Receipt and feedback contract](component-contract-68.md).
