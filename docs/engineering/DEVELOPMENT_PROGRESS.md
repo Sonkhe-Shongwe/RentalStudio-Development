@@ -182,3 +182,5 @@ D1 v0.7 candidate source: 15 candidate specifications, six gallery regressions; 
 D1 v0.7 browser evidence checkpoint: 15 candidate renders + six gallery regressions passed implemented checks. 17/100, D1 2/10, delta 0; creative and formal acceptance gates open.
 
 D1 v0.8 interactive flagship source checkpoint; 17/100 overall, 2/10 D1, delta 0. Browser verification pending.
+
+D1 v0.8 actual browser interaction evidence: three viewport sequences, 15 captures verified; 17/100 overall, 2/10 D1, delta 0. Final approval pending.

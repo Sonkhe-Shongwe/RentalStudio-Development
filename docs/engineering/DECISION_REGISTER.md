@@ -37,3 +37,5 @@ D1 v0.7: owner-preferred cobalt, expanded black sidebar, white workspace and dar
 Cobalt v0.7 actual render reviewed; retain original teal artwork pending separate creative decision, no final approval. User creative feedback remains next.
 
 D1 v0.8: owner considers v0.7 slightly business-like and seeks exceptional aesthetics and motion; focus on one interactive flagship prototype, retain approved scope and separate final selection. No native change.
+
+Cobalt v0.8 verified prototype: retain original logo/photos; future visual refinement requires creative review. Currency punctuation corrected to pinned fixture. No scope/acceptance change.
