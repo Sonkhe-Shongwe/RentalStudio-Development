@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-figma-adaptive-lab-v02-21",
-  "status": "D1_figma_core_slots_present_refinement_pending",
-  "last_verified_parent": "214db18df752ba66be9c58d57448921bac6d18e5",
+  "checkpoint": "D1-figma-quality-v02-22",
+  "status": "D1_minimum_and_contrast_refined_asset_staging_pending",
+  "last_verified_parent": "1f378b7e435cb2f42fedefc79aa3787157382b8a",
   "next_task": {
     "id": "D1-03",
-    "action": "Resolve R0 existing photo and logo transfer (owner-assisted staging if needed), refine visual craftsmanship; deliver minimum-width fleet/rental and representative focus/no-result/unavailable/failed-write/confirmation variants, Lab later stages and error presentation; inspect contrast and keyboard paths, review scored design rubric against D1-02/03 requirements. Do not claim D1-02 acceptance or enter D1-04 owner selection until gates met.",
+    "action": "Prioritize original asset staging and actual visual refinement; owner may drag seven pinned originals into existing Figma workspace using ASSET_STAGING.md, then reconcile image fills and mapped slots. Continue minimum gallery, complete destructive dialogs, keyboard and rendered-pixel/control contrast review, native feasibility and scored design rubric; no final selection until D1-02/03 gates met.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "42 editable Figma v0.2 application frames/boards: 30 previous plus 6 overview compact/minimum, 3 Lab READY and 3 inspector comparison boards. All 21 core slots represented; actual photo/logo, quality and remaining states pending.",
+    "aesthetic": "54 editable application frames/boards; all core slots represented; compact/minimum register designs, lifecycle and feedback studies; 70 Atelier text colors corrected. Original automotive photography and brand reference still not integrated; premium aesthetic criterion remains open.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "12 new Figma screenshots visually inspected at indicated dimensions and archived; 1,011 created node IDs; overview-only 1024x660 feasibility, no native/OS scaling run.",
+    "verification": "12 new frames reviewed, six minimum layouts corrected; 2871 text fill pairs checked, 0 below applicable threshold after correction; 9 focus outlines measured. 14 affected roots captured, 3 representative corrected screenshots reinspected. Not rendered pixel, keyboard, native or OS scaling acceptance.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -83,7 +83,13 @@
     "docs/design/concepts/d1-figma-adaptive-lab-v02/README.md",
     "docs/design/concepts/d1-figma-adaptive-lab-v02/LAB_INTERACTION_CONTRACT.md",
     "docs/design/concepts/d1-figma-adaptive-lab-v02/reconstruct.js",
-    "docs/design/concepts/d1-figma-adaptive-lab-v02/NODE_MANIFEST.json"
+    "docs/design/concepts/d1-figma-adaptive-lab-v02/NODE_MANIFEST.json",
+    "docs/design/concepts/d1-figma-quality-v02/README.md",
+    "docs/design/concepts/d1-figma-quality-v02/ASSET_STAGING.md",
+    "docs/design/concepts/d1-figma-quality-v02/CONTRAST_AFTER.json",
+    "docs/design/concepts/d1-figma-quality-v02/create-original.js",
+    "docs/design/concepts/d1-figma-quality-v02/correct-minimum.js",
+    "docs/design/concepts/d1-figma-quality-v02/correct-contrast.js"
   ],
   "blockers": [
     "R0 photo transfer into Figma not verified: repository JPEGs exist, container raw GitHub DNS failed; exact source/slot manifest preserved. Other D1 work can continue."
@@ -130,7 +136,7 @@
   },
   "design_workspace": {
     "url": "https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78",
-    "status": "42 editable Figma application frames/boards, including all 21 core slots; screenshots archived. Lab READY frames and five-step contract; 39 fleet photo slots pending. No paid AI use.",
+    "status": "54 editable Figma application frames/boards. All 21 core slots present. Text-fill preflight corrected 70 Atelier labels; all 2871 checked pairs meet thresholds, nine focus examples measured. Original photo/logo transfer pending.",
     "proof_node": "4:2",
     "proof_children": [
       "4:3",
@@ -360,6 +366,141 @@
         "node_id": "14:928",
         "git_blob": "293bcdd02df164514838c0ed8c0312191ea75a32"
       }
+    ],
+    "quality_archive": "docs/design/concepts/d1-figma-quality-v02/README.md",
+    "quality_nodes": [
+      {
+        "key": "obsidian-fleet-min-1024",
+        "node_id": "16:2",
+        "git_blob": "d4e32326298247f1eadde4bdcab462bb31ff3f05"
+      },
+      {
+        "key": "precision-fleet-min-1024",
+        "node_id": "16:112",
+        "git_blob": "0a5105df8fc3ab9e2bb7d012c8254c39ba89ace5"
+      },
+      {
+        "key": "atelier-fleet-min-1024",
+        "node_id": "16:194",
+        "git_blob": "424358b664a3d6eb07c477b9a74d01e93311dc78"
+      },
+      {
+        "key": "obsidian-rental-min-1024",
+        "node_id": "16:304",
+        "git_blob": "7e708f919f5b6648c50e2bd237049f63b20a1b0f"
+      },
+      {
+        "key": "precision-rental-min-1024",
+        "node_id": "16:397",
+        "git_blob": "374443c2aa834525fffcadb56c2a7c0225e6901d"
+      },
+      {
+        "key": "atelier-rental-min-1024",
+        "node_id": "16:462",
+        "git_blob": "cc63dfc12706e6ddb5d9fe4ce640339042070d93"
+      },
+      {
+        "key": "obsidian-lab-lifecycle-1500",
+        "node_id": "16:555",
+        "git_blob": "386443e33cf70a53a1ab4b5653014f37e74d44f2"
+      },
+      {
+        "key": "precision-lab-lifecycle-1500",
+        "node_id": "16:651",
+        "git_blob": "33ede7879738d5c8c2036c1f993507f2c2e25591"
+      },
+      {
+        "key": "atelier-lab-lifecycle-1500",
+        "node_id": "16:719",
+        "git_blob": "82f04ca1453b50f9194eb2dc639ee9cbe7023d7b"
+      },
+      {
+        "key": "obsidian-feedback-states-1500",
+        "node_id": "16:816",
+        "git_blob": "24e9c6aea1b31ab65390158a9fa82deb90959d5c"
+      },
+      {
+        "key": "precision-feedback-states-1500",
+        "node_id": "16:906",
+        "git_blob": "cd0113512e6b18ab0a0bae194858ebeaecd94fd1"
+      },
+      {
+        "key": "atelier-feedback-states-1500",
+        "node_id": "16:968",
+        "git_blob": "fbad54692bae884a5ca49f89a62880f86324e1f3"
+      }
+    ],
+    "contrast_corrections": [
+      {
+        "node_id": "9:324",
+        "git_blob": "b6c27f0608a62bbb7de5e1e2a58a5016f91bfa9f",
+        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-9-324.png"
+      },
+      {
+        "node_id": "9:766",
+        "git_blob": "160e6ab81b682a5a1504860b676c09911cf3387e",
+        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-9-766.png"
+      },
+      {
+        "node_id": "9:1151",
+        "git_blob": "7f4bf4da268d0770860d1a932afee526698fcd99",
+        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-9-1151.png"
+      },
+      {
+        "node_id": "9:1535",
+        "git_blob": "09f16963cd2cbd9d18ca1a6ae10551fc2e824e39",
+        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-9-1535.png"
+      },
+      {
+        "node_id": "12:174",
+        "git_blob": "6dbbea18120836fde9a20a706551ad0d26d4a790",
+        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-12-174.png"
+      },
+      {
+        "node_id": "12:447",
+        "git_blob": "fc969b23563aa6d4516114f0ec7a351fb2628b65",
+        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-12-447.png"
+      },
+      {
+        "node_id": "12:928",
+        "git_blob": "f8ff26959a046c46bd9279011fb4a8e8fea7a7bb",
+        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-12-928.png"
+      },
+      {
+        "node_id": "12:1152",
+        "git_blob": "cd1d53c45da87411d94d6681fb483fb6055e5a04",
+        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-12-1152.png"
+      },
+      {
+        "node_id": "14:684",
+        "git_blob": "a69676d263fc9efc6d6cbb47876f5e1b40280f08",
+        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-14-684.png"
+      },
+      {
+        "node_id": "14:928",
+        "git_blob": "511262e4231821bdc6f381ac238bb5bd2e6052cf",
+        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-14-928.png"
+      },
+      {
+        "node_id": "16:194",
+        "git_blob": "424358b664a3d6eb07c477b9a74d01e93311dc78",
+        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-16-194.png"
+      },
+      {
+        "node_id": "16:462",
+        "git_blob": "cc63dfc12706e6ddb5d9fe4ce640339042070d93",
+        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-16-462.png"
+      },
+      {
+        "node_id": "16:719",
+        "git_blob": "82f04ca1453b50f9194eb2dc639ee9cbe7023d7b",
+        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-16-719.png"
+      },
+      {
+        "node_id": "16:968",
+        "git_blob": "fbad54692bae884a5ca49f89a62880f86324e1f3",
+        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-16-968.png"
+      }
     ]
   },
   "brand": {
@@ -432,7 +573,10 @@
       "docs/design/concepts/d1-figma-rentals-v02/reconstruct.js",
       "docs/design/concepts/d1-figma-adaptive-lab-v02/README.md",
       "docs/design/concepts/d1-figma-adaptive-lab-v02/LAB_INTERACTION_CONTRACT.md",
-      "docs/design/concepts/d1-figma-adaptive-lab-v02/reconstruct.js"
+      "docs/design/concepts/d1-figma-adaptive-lab-v02/reconstruct.js",
+      "docs/design/concepts/d1-figma-quality-v02/README.md",
+      "docs/design/concepts/d1-figma-quality-v02/ASSET_STAGING.md",
+      "docs/design/concepts/d1-figma-quality-v02/CONTRAST_AFTER.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

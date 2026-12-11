@@ -60,3 +60,6 @@ Three editable 1500x860 frames produced and visually reviewed; corrected clippin
 
 ## D1 adaptive/Lab v0.2 static review
 12 screenshots visually inspected at actual dimensions, no obvious clipping observed. Overview minimum-window only, initial isolated Lab and inspector state comparison. No runtime, scaling, contrast or formal acceptance. [Evidence](../design/concepts/d1-figma-adaptive-lab-v02/README.md).
+
+## D1 quality preflight
+12 new static designs visually inspected; minimum controls restored; 70 Atelier text contrast deficiencies corrected, rerun 2871 checked/0 below. Nine example focus rings above 3:1. Authored solid-fill analysis only; rendered pixel/control, keyboard, scaling and formal aesthetic acceptance not established. [Evidence](../design/concepts/d1-figma-quality-v02/README.md).

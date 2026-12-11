@@ -1,0 +1,691 @@
+{
+  "counts": {
+    "frames": 54,
+    "text": 2871,
+    "checked": 2871,
+    "skipped": 0,
+    "below": 70
+  },
+  "min": 4.48,
+  "pairs": {
+    "#b3c2c2/#0b0f13": 108,
+    "#b8f78c/#0b0f13": 1,
+    "#e3f8d4/#24372b": 18,
+    "#a2b2b2/#101418": 71,
+    "#122018/#b8f78c": 54,
+    "#f1f5f3/#101418": 48,
+    "#bcd2be/#1e3027": 3,
+    "#f0f7ed/#1e3027": 2,
+    "#b8f78c/#1e3027": 1,
+    "#bdd1bd/#1e3027": 1,
+    "#ffc299/#171e23": 15,
+    "#f1f5f3/#171e23": 258,
+    "#a2b2b2/#171e23": 251,
+    "#b8f78c/#171e23": 14,
+    "#52645c/#ffffff": 90,
+    "#182b25/#ffffff": 265,
+    "#53665d/#ffffff": 262,
+    "#21664a/#ffffff": 32,
+    "#ffffff/#21664a": 54,
+    "#53665d/#f4f5f2": 61,
+    "#182b25/#f4f5f2": 51,
+    "#21664a/#f4f5f2": 9,
+    "#a43f23/#ffffff": 15,
+    "#c1d0c5/#182d28": 120,
+    "#f0f5ee/#182d28": 12,
+    "#e2f5d5/#30493b": 18,
+    "#5c6a60/#f3efe6": 71,
+    "#ffffff/#226e50": 54,
+    "#24322b/#f3efe6": 48,
+    "#bcd2be/#203f34": 3,
+    "#f0f7ed/#203f34": 2,
+    "#5c6a60/#fffdf7": 251,
+    "#24322b/#fffdf7": 258,
+    "#226e50/#fffdf7": 14,
+    "#963d28/#fffdf7": 15,
+    "#e3f8d4/#0b0f13": 17,
+    "#a2b2b2/#212b30": 70,
+    "#b8f78c/#101418": 8,
+    "#ffc299/#101418": 2,
+    "#53665d/#e8eeea": 70,
+    "#a43f23/#f4f5f2": 2,
+    "#5c6a60/#e8e4d8": 70,
+    "#226e50/#f3efe6": 8,
+    "#963d28/#f3efe6": 2,
+    "#e2f5d5/#182d28": 6,
+    "#f1f5f3/#212b30": 18,
+    "#182b25/#e8eeea": 18,
+    "#24322b/#e8e4d8": 18,
+    "#ffc299/#212b30": 4,
+    "#a43f23/#e8eeea": 4,
+    "#963d28/#e8e4d8": 4
+  },
+  "failures": [
+    {
+      "root": "D1 v0.2 | Atelier | Fleet gallery | 1500×860 | Selected",
+      "id": "9:401",
+      "text": "Reference photo pending",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet gallery | 1500×860 | Selected",
+      "id": "9:415",
+      "text": "Reference photo pending",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet gallery | 1500×860 | Selected",
+      "id": "9:429",
+      "text": "Reference photo pending",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet gallery | 1500×860 | Selected",
+      "id": "9:443",
+      "text": "Reference photo pending",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet gallery | 1500×860 | Selected",
+      "id": "9:457",
+      "text": "Reference photo pending",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet gallery | 1500×860 | Selected",
+      "id": "9:471",
+      "text": "Reference photo pending",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet gallery | 1500×860 | Selected",
+      "id": "9:486",
+      "text": "Reference photo pending",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet gallery | 1500×860 | Selected",
+      "id": "9:498",
+      "text": "Remove • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet gallery | 1280×720 | Selected",
+      "id": "9:842",
+      "text": "Reference photo pending",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet gallery | 1280×720 | Selected",
+      "id": "9:856",
+      "text": "Reference photo pending",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet gallery | 1280×720 | Selected",
+      "id": "9:870",
+      "text": "Reference photo pending",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet gallery | 1280×720 | Selected",
+      "id": "9:884",
+      "text": "Reference photo pending",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet gallery | 1280×720 | Selected",
+      "id": "9:899",
+      "text": "Reference photo pending",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet gallery | 1280×720 | Selected",
+      "id": "9:911",
+      "text": "Remove • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Unselected",
+      "id": "9:1220",
+      "text": "ID",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Unselected",
+      "id": "9:1221",
+      "text": "Vehicle",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Unselected",
+      "id": "9:1222",
+      "text": "Rate / day",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Unselected",
+      "id": "9:1223",
+      "text": "Type",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Unselected",
+      "id": "9:1224",
+      "text": "Status",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Unselected",
+      "id": "9:1279",
+      "text": "Start rental (disabled)",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Unselected",
+      "id": "9:1281",
+      "text": "Photo options",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Unselected",
+      "id": "9:1283",
+      "text": "Remove",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Selected",
+      "id": "9:1604",
+      "text": "ID",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Selected",
+      "id": "9:1605",
+      "text": "Vehicle",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Selected",
+      "id": "9:1606",
+      "text": "Rate / day",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Selected",
+      "id": "9:1607",
+      "text": "Type",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Selected",
+      "id": "9:1608",
+      "text": "Status",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Selected",
+      "id": "9:1661",
+      "text": "Reference photo pending",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | Fleet table | 1500×860 | Selected",
+      "id": "9:1673",
+      "text": "Remove • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1500×860",
+      "id": "12:236",
+      "text": "ID",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1500×860",
+      "id": "12:237",
+      "text": "Vehicle / Customer",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1500×860",
+      "id": "12:238",
+      "text": "Booked value",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1500×860",
+      "id": "12:239",
+      "text": "Status",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1500×860",
+      "id": "12:243",
+      "text": "Demo Customer A",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1500×860",
+      "id": "12:245",
+      "text": "30 Oct 2026",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1500×860",
+      "id": "12:272",
+      "text": "Archive • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1500×860",
+      "id": "12:274",
+      "text": "Delete • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1280×720",
+      "id": "12:508",
+      "text": "ID",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1280×720",
+      "id": "12:509",
+      "text": "Vehicle / Customer",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1280×720",
+      "id": "12:510",
+      "text": "Booked value",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1280×720",
+      "id": "12:511",
+      "text": "Status",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1280×720",
+      "id": "12:515",
+      "text": "Demo Customer A",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1280×720",
+      "id": "12:517",
+      "text": "30 Oct 2026",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1280×720",
+      "id": "12:544",
+      "text": "Archive • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | register | 1280×720",
+      "id": "12:546",
+      "text": "Delete • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | return-review | 1500×860",
+      "id": "12:984",
+      "text": "Expected 30 Oct 2026",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | booking-states | 1500×860",
+      "id": "12:1212",
+      "text": "Confirm • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | booking-states | 1500×860",
+      "id": "12:1224",
+      "text": "No receipt",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | booking-states | 1500×860",
+      "id": "12:1236",
+      "text": "Not a payment receipt",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | lab | 1500×860",
+      "id": "14:744",
+      "text": "Confirm booking",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | lab | 1500×860",
+      "id": "14:747",
+      "text": "Return rental",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | lab | 1500×860",
+      "id": "14:750",
+      "text": "Archive rental",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | lab | 1500×860",
+      "id": "14:753",
+      "text": "Retire vehicle",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | inspector-states | 1500×860",
+      "id": "14:988",
+      "text": "Delete • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | inspector-states | 1500×860",
+      "id": "14:1000",
+      "text": "Return • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | inspector-states | 1500×860",
+      "id": "14:1010",
+      "text": "Return • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | inspector-states | 1500×860",
+      "id": "14:1012",
+      "text": "Archive / delete • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | fleet-min | 1024×660",
+      "id": "16:257",
+      "text": "ID",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | fleet-min | 1024×660",
+      "id": "16:258",
+      "text": "Model",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | fleet-min | 1024×660",
+      "id": "16:259",
+      "text": "Daily rate",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | fleet-min | 1024×660",
+      "id": "16:260",
+      "text": "Status",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | fleet-min | 1024×660",
+      "id": "16:303",
+      "text": "Remove • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | rental-min | 1024×660",
+      "id": "16:522",
+      "text": "ID",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | rental-min | 1024×660",
+      "id": "16:523",
+      "text": "Vehicle",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | rental-min | 1024×660",
+      "id": "16:524",
+      "text": "Booked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | rental-min | 1024×660",
+      "id": "16:525",
+      "text": "Status",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | rental-min | 1024×660",
+      "id": "16:552",
+      "text": "Archive • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | rental-min | 1024×660",
+      "id": "16:554",
+      "text": "Delete • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | lab-lifecycle | 1500×860",
+      "id": "16:815",
+      "text": "No further action",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    },
+    {
+      "root": "D1 v0.2 | Atelier | feedback-states | 1500×860",
+      "id": "16:1058",
+      "text": "Confirm • locked",
+      "ratio": 4.48,
+      "threshold": 4.5,
+      "pair": "#5c6a60/#e8e4d8"
+    }
+  ],
+  "focus": [
+    {
+      "root": "D1 v0.2 | Obsidian | fleet-min | 1024×660",
+      "id": "16:51",
+      "inner": 14.73,
+      "outer": 13.42,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Precision | fleet-min | 1024×660",
+      "id": "16:133",
+      "inner": 6.26,
+      "outer": 6.85,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Atelier | fleet-min | 1024×660",
+      "id": "16:243",
+      "inner": 5.36,
+      "outer": 6.05,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Obsidian | rental-min | 1024×660",
+      "id": "16:353",
+      "inner": 14.73,
+      "outer": 13.42,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Precision | rental-min | 1024×660",
+      "id": "16:418",
+      "inner": 6.26,
+      "outer": 6.85,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Atelier | rental-min | 1024×660",
+      "id": "16:511",
+      "inner": 5.36,
+      "outer": 6.05,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Obsidian | feedback-states | 1500×860",
+      "id": "16:869",
+      "inner": 14.73,
+      "outer": 13.42,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Precision | feedback-states | 1500×860",
+      "id": "16:931",
+      "inner": 6.26,
+      "outer": 6.85,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Atelier | feedback-states | 1500×860",
+      "id": "16:1022",
+      "inner": 5.36,
+      "outer": 6.05,
+      "width": 2
+    }
+  ],
+  "method": "nearest solid ancestor fill; no sibling occlusion, raster pixel or actual keyboard check; conservative 4.5 for text below 24px, 3 otherwise; includes disabled labels"
+}

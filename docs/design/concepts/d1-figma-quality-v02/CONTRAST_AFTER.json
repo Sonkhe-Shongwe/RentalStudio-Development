@@ -1,0 +1,130 @@
+{
+  "counts": {
+    "frames": 54,
+    "text": 2871,
+    "checked": 2871,
+    "skipped": 0,
+    "below": 0
+  },
+  "min": 4.97,
+  "pairs": {
+    "#b3c2c2/#0b0f13": 108,
+    "#b8f78c/#0b0f13": 1,
+    "#e3f8d4/#24372b": 18,
+    "#a2b2b2/#101418": 71,
+    "#122018/#b8f78c": 54,
+    "#f1f5f3/#101418": 48,
+    "#bcd2be/#1e3027": 3,
+    "#f0f7ed/#1e3027": 2,
+    "#b8f78c/#1e3027": 1,
+    "#bdd1bd/#1e3027": 1,
+    "#ffc299/#171e23": 15,
+    "#f1f5f3/#171e23": 258,
+    "#a2b2b2/#171e23": 251,
+    "#b8f78c/#171e23": 14,
+    "#52645c/#ffffff": 90,
+    "#182b25/#ffffff": 265,
+    "#53665d/#ffffff": 262,
+    "#21664a/#ffffff": 32,
+    "#ffffff/#21664a": 54,
+    "#53665d/#f4f5f2": 61,
+    "#182b25/#f4f5f2": 51,
+    "#21664a/#f4f5f2": 9,
+    "#a43f23/#ffffff": 15,
+    "#c1d0c5/#182d28": 120,
+    "#f0f5ee/#182d28": 12,
+    "#e2f5d5/#30493b": 18,
+    "#5c6a60/#f3efe6": 71,
+    "#ffffff/#226e50": 54,
+    "#24322b/#f3efe6": 48,
+    "#bcd2be/#203f34": 3,
+    "#f0f7ed/#203f34": 2,
+    "#5c6a60/#fffdf7": 251,
+    "#24322b/#fffdf7": 258,
+    "#226e50/#fffdf7": 14,
+    "#963d28/#fffdf7": 15,
+    "#e3f8d4/#0b0f13": 17,
+    "#a2b2b2/#212b30": 70,
+    "#b8f78c/#101418": 8,
+    "#ffc299/#101418": 2,
+    "#53665d/#e8eeea": 70,
+    "#a43f23/#f4f5f2": 2,
+    "#506056/#e8e4d8": 70,
+    "#226e50/#f3efe6": 8,
+    "#963d28/#f3efe6": 2,
+    "#e2f5d5/#182d28": 6,
+    "#f1f5f3/#212b30": 18,
+    "#182b25/#e8eeea": 18,
+    "#24322b/#e8e4d8": 18,
+    "#ffc299/#212b30": 4,
+    "#a43f23/#e8eeea": 4,
+    "#963d28/#e8e4d8": 4
+  },
+  "failures": [],
+  "focus": [
+    {
+      "root": "D1 v0.2 | Obsidian | fleet-min | 1024×660",
+      "id": "16:51",
+      "inner": 14.73,
+      "outer": 13.42,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Precision | fleet-min | 1024×660",
+      "id": "16:133",
+      "inner": 6.26,
+      "outer": 6.85,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Atelier | fleet-min | 1024×660",
+      "id": "16:243",
+      "inner": 5.36,
+      "outer": 6.05,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Obsidian | rental-min | 1024×660",
+      "id": "16:353",
+      "inner": 14.73,
+      "outer": 13.42,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Precision | rental-min | 1024×660",
+      "id": "16:418",
+      "inner": 6.26,
+      "outer": 6.85,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Atelier | rental-min | 1024×660",
+      "id": "16:511",
+      "inner": 5.36,
+      "outer": 6.05,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Obsidian | feedback-states | 1500×860",
+      "id": "16:869",
+      "inner": 14.73,
+      "outer": 13.42,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Precision | feedback-states | 1500×860",
+      "id": "16:931",
+      "inner": 6.26,
+      "outer": 6.85,
+      "width": 2
+    },
+    {
+      "root": "D1 v0.2 | Atelier | feedback-states | 1500×860",
+      "id": "16:1022",
+      "inner": 5.36,
+      "outer": 6.05,
+      "width": 2
+    }
+  ],
+  "method": "nearest solid ancestor fill; no sibling occlusion, raster pixel or actual keyboard check; conservative 4.5 for text below 24px, 3 otherwise; includes disabled labels"
+}
