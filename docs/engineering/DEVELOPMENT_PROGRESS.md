@@ -132,3 +132,7 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 Checkpoint 41: audit and continuity consolidation, zero earned delta. Browser v1.1 verified; prior preliminary design score 69/100 independent of accepted progress. Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit.
 
 [Audit](PROJECT_INTEGRITY_AUDIT_2026-12-11.md) · [Historical progress and detailed evidence](CHECKPOINT_HISTORY.md) · [Current state](../../CONTINUATION_STATE.json).
+
+
+## Checkpoint 42 | D1 state closure source
+[Provisional v1.2 closure candidate](../design/concepts/d1-cobalt-closure-v12/README.md) adds interactive fictional state rehearsals and original generic illustration alternative. Source syntax parsed; browser test execution pending. v1.1 preserved. Windows job 150078502973 of run 48812263381 completed success; actual log 150/150 CTests (242.51 s). No native changes or accepted-point delta. D1-02/03 pending; D1-04 owner gate unchanged.

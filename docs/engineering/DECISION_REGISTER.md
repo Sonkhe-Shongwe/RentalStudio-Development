@@ -53,3 +53,7 @@ Owner requests integrated logo, smooth white-space background and quiet sidebar.
 Cobalt v1.1 verified: provisional original geometric slash emblem and wordmark, atmospheric cool-white surface and graphite rail. Original artwork unchanged, final brand selection separate. Tiny compact tagline and contour density noted.
 
 Checkpoint 41: owner-requested full audit/cleanup. Current routing and evidence consolidated; exact historical docs pinned in [history index](CHECKPOINT_HISTORY.md). No native/source, scope, approval, original asset, workflow or weight changes. No deletion or force-push. [Audit](PROJECT_INTEGRITY_AUDIT_2026-12-11.md).
+
+
+## Checkpoint 42 | D1 state closure source
+[Provisional v1.2 closure candidate](../design/concepts/d1-cobalt-closure-v12/README.md) adds interactive fictional state rehearsals and original generic illustration alternative. Source syntax parsed; browser test execution pending. v1.1 preserved. Windows job 150078502973 of run 48812263381 completed success; actual log 150/150 CTests (242.51 s). No native changes or accepted-point delta. D1-02/03 pending; D1-04 owner gate unchanged.

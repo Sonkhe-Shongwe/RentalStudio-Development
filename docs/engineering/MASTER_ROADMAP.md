@@ -28,3 +28,7 @@ M0, R0 and D0 are accepted. Design selection and feature scope remain owner deci
 Current [Quiet Luxury v1.1](../design/concepts/d1-cobalt-experience-v11/README.md) is the provisional owner-led candidate. [Owner preferences](../design/OWNER_CREATIVE_DIRECTION_2026-12-11.md). v1.1 browser evidence verified, prior v1.0 preliminary rubric 69/100 below 80; no native redesign acceptance. Complete a bounded closure package, not more speculative palettes. [Approved brief](../design/MASTER_DESIGN_BRIEF.md) controls gates. D2 and all later phases remain pending.
 
 [Weighted register](DEVELOPMENT_PROGRESS.md) / [JSON](DEVELOPMENT_PROGRESS.json): 17/100, D1 2/10, provisional weights unchanged. [Technical debt](TECHNICAL_DEBT_REGISTER.md): 12 findings open. [RAPID](RAPID_DIRECTIVE.md) governs delivery. [Audit](PROJECT_INTEGRITY_AUDIT_2026-12-11.md) and [historical evidence](CHECKPOINT_HISTORY.md) retain exact prior milestone notes; live state is authoritative.
+
+
+## Checkpoint 42 | D1 state closure source
+[Provisional v1.2 closure candidate](../design/concepts/d1-cobalt-closure-v12/README.md) adds interactive fictional state rehearsals and original generic illustration alternative. Source syntax parsed; browser test execution pending. v1.1 preserved. Windows job 150078502973 of run 48812263381 completed success; actual log 150/150 CTests (242.51 s). No native changes or accepted-point delta. D1-02/03 pending; D1-04 owner gate unchanged.

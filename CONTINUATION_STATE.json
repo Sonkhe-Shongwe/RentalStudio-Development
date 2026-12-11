@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-continuity-integrity-audit-41",
-  "status": "D1_quiet_luxury_verified_continuity_consolidated_acceptance_pending",
-  "last_verified_parent": "d38e9bcad55447209d6c336af68a98f901141303",
+  "checkpoint": "D1-cobalt-closure-v12-source-42",
+  "status": "D1_closure_candidate_source_pending_browser_evidence",
+  "last_verified_parent": "2f346ac774048eb4a14673c6459a08e707b58dbe",
   "next_task": {
     "id": "D1-03",
-    "action": "Complete bounded D1 closure package for Quiet Luxury v1.1: owner creative feedback, photo rights or original labelled fallbacks, complete state/essential-action and adaptive/contrast/focus evidence, native component/resource feasibility; compare prior directions and repeat approved rubric. Preserve original assets and all separate gates; no broad redesign absent specific defect.",
+    "action": "Review automatic v1.2 closure browser job and correct reproducible defects; inspect captures, compare prior directions, complete remaining rights/contrast/focus/long-content/native feasibility and repeat rubric before D1-04. Do not award points before criteria pass.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "Current owner-led Quiet Luxury v1.1 browser candidate: integrated provisional emblem/wordmark, expanded graphite rail, porcelain ambient background and cobalt #174DAB; original assets preserved. Actual wide overview and minimum gallery reviewed. Tiny compact tagline, contour visibility and ordinary source photo quality noted. Prior three directions, 54 Figma studies and all concept iterations preserved via historical index. v1.0 preliminary rubric 69/100 below 80; no final design or brand approval.",
+    "aesthetic": "Current owner-led Quiet Luxury v1.1 browser candidate: integrated provisional emblem/wordmark, expanded graphite rail, porcelain ambient background and cobalt #174DAB; original assets preserved. Actual wide overview and minimum gallery reviewed. Tiny compact tagline, contour visibility and ordinary source photo quality noted. Prior three directions, 54 Figma studies and all concept iterations preserved via historical index. v1.0 preliminary rubric 69/100 below 80; no final design or brand approval. v1.2 derives v1.1 with integrated state rehearsals, contract register and original labeled category illustration option. No visual evidence or final score yet.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "v1.1 browser run 48812263261/job 150078504620 passed three viewport sequences; local ZIP CRC/SHA256, HTML and 21 PNG hashes reverified, photo manifest byte-identical to v1.0. Input baseline parity 208/208, all 99 state references and 87 relative file links resolve. Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit. Detailed historical evidence in CHECKPOINT_HISTORY.md; native timing, full accessibility and release not accepted.",
+    "verification": "v1.1 browser run 48812263261/job 150078504620 passed three viewport sequences; local ZIP CRC/SHA256, HTML and 21 PNG hashes reverified, photo manifest byte-identical to v1.0. Input baseline parity 208/208, all 99 state references and 87 relative file links resolve. Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit. Detailed historical evidence in CHECKPOINT_HISTORY.md; native timing, full accessibility and release not accepted. Later Windows job 150078502973 completed success; actual log 150/150 CTests, 242.51 seconds. v1.2 closure source added; new browser results pending.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -142,11 +142,17 @@
     "docs/design/concepts/d1-cobalt-experience-v11/test_experience.py",
     "docs/design/concepts/d1-cobalt-experience-v11/evidence/report.json",
     "docs/engineering/CHECKPOINT_HISTORY.md",
-    "docs/engineering/PROJECT_INTEGRITY_AUDIT_2026-12-11.md"
+    "docs/engineering/PROJECT_INTEGRITY_AUDIT_2026-12-11.md",
+    "docs/design/concepts/d1-cobalt-closure-v12/closure.js",
+    "docs/design/concepts/d1-cobalt-closure-v12/closure.css",
+    "docs/design/concepts/d1-cobalt-closure-v12/build.py",
+    "docs/design/concepts/d1-cobalt-closure-v12/test_closure.py",
+    "docs/design/concepts/d1-cobalt-closure-v12/README.md"
   ],
   "blockers": [
     "D1-02/03 pending: whole-workspace/state coverage, photo rights/quality, full accessibility and native feasibility evidence; v1.0 preliminary design rubric 69/100 below 80. v1.1 verified in browser only; final direction and brand approvals separate.",
-    "Native frame timing and representative hardware performance unmeasured; no release acceptance."
+    "Native frame timing and representative hardware performance unmeasured; no release acceptance.",
+    "v1.2 closure browser execution/captures pending; no native change, photo rights or new acceptance."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -659,7 +665,12 @@
       "docs/design/concepts/d1-cobalt-experience-v10/DESIGN_REVIEW.md",
       "docs/design/concepts/d1-cobalt-experience-v10/evidence/photo-framing.json",
       "docs/design/concepts/d1-cobalt-v07/README.md",
-      "docs/design/concepts/d1-figma-quality-v02/README.md"
+      "docs/design/concepts/d1-figma-quality-v02/README.md",
+      "docs/design/concepts/d1-cobalt-closure-v12/closure.js",
+      "docs/design/concepts/d1-cobalt-closure-v12/closure.css",
+      "docs/design/concepts/d1-cobalt-closure-v12/build.py",
+      "docs/design/concepts/d1-cobalt-closure-v12/test_closure.py",
+      "docs/design/concepts/d1-cobalt-closure-v12/README.md"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -698,5 +709,11 @@
     "browser_artifact_reverified": true,
     "native_latest_observation": "Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit.",
     "approval_scope": "documentation and continuity cleanup only; no weight, native source, workflow or showcase change"
+  },
+  "closure_candidate": {
+    "path": "docs/design/concepts/d1-cobalt-closure-v12/README.md",
+    "baseline": "2f346ac774048eb4a14673c6459a08e707b58dbe",
+    "verification": "JS syntax parsed; browser checks pending",
+    "approval": "provisional only"
   }
 }

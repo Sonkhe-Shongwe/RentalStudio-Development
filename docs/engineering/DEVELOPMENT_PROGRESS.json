@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 17,
   "overall_percent": 17,
-  "source_revision": "d38e9bcad55447209d6c336af68a98f901141303",
+  "source_revision": "2f346ac774048eb4a14673c6459a08e707b58dbe",
   "phases": [
     {
       "id": "BOOT",
@@ -132,14 +132,14 @@
           "weight": 3,
           "criterion": "Overview, fleet and rental/booking screens across concepts",
           "status": "pending",
-          "evidence": "Prior 54 Figma studies and 21 core slots represented; v0.4–v0.7 verified browser evidence and v0.6 six gallery failures corrected in v0.7. v0.8–v1.1 interactive prototype evidence indexed in docs/engineering/CHECKPOINT_HISTORY.md. Latest v1.1 run 48812263261/job 150078504620: three viewport sequences and 21 captures verified; original photos preserved. v1.0 preliminary rubric 69/100; current candidate not selected. Full prior evidence strings preserved at d38e9bcad55447209d6c336af68a98f901141303. Mandatory workspace/state coverage and photo/brand fidelity/rights still pending."
+          "evidence": "Prior 54 Figma studies and 21 core slots represented; v0.4–v0.7 verified browser evidence and v0.6 six gallery failures corrected in v0.7. v0.8–v1.1 interactive prototype evidence indexed in docs/engineering/CHECKPOINT_HISTORY.md. Latest v1.1 run 48812263261/job 150078504620: three viewport sequences and 21 captures verified; original photos preserved. v1.0 preliminary rubric 69/100; current candidate not selected. Full prior evidence strings preserved at d38e9bcad55447209d6c336af68a98f901141303. Mandatory workspace/state coverage and photo/brand fidelity/rights still pending. Checkpoint 42: v1.2 state closure candidate source added; browser verification pending, no acceptance credit."
         },
         {
           "id": "D1-03",
           "weight": 2,
           "criterion": "Compact layouts and key state variants reviewed",
           "status": "pending",
-          "evidence": "Prior 54 Figma studies and 21 core slots represented; v0.4–v0.7 verified browser evidence and v0.6 six gallery failures corrected in v0.7. v0.8–v1.1 interactive prototype evidence indexed in docs/engineering/CHECKPOINT_HISTORY.md. Latest v1.1 run 48812263261/job 150078504620: three viewport sequences and 21 captures verified; original photos preserved. v1.0 preliminary rubric 69/100; current candidate not selected. Full prior evidence strings preserved at d38e9bcad55447209d6c336af68a98f901141303. Compact brand fit and keyboard/resize/modal/reduced-motion checks passed at browser scope; full accessibility, native feasibility and repeat rubric pending."
+          "evidence": "Prior 54 Figma studies and 21 core slots represented; v0.4–v0.7 verified browser evidence and v0.6 six gallery failures corrected in v0.7. v0.8–v1.1 interactive prototype evidence indexed in docs/engineering/CHECKPOINT_HISTORY.md. Latest v1.1 run 48812263261/job 150078504620: three viewport sequences and 21 captures verified; original photos preserved. v1.0 preliminary rubric 69/100; current candidate not selected. Full prior evidence strings preserved at d38e9bcad55447209d6c336af68a98f901141303. Compact brand fit and keyboard/resize/modal/reduced-motion checks passed at browser scope; full accessibility, native feasibility and repeat rubric pending. Checkpoint 42: v1.2 state closure candidate source added; browser verification pending, no acceptance credit."
         },
         {
           "id": "D1-04",

@@ -32,3 +32,7 @@ The following exact documents at audited revision `d38e9bcad55447209d6c336af68a9
 | v1.1 | [Quiet Luxury current candidate](../design/concepts/d1-cobalt-experience-v11/README.md), [verified report](../design/concepts/d1-cobalt-experience-v11/evidence/report.json) |
 
 Owner preference history: [creative direction](../design/OWNER_CREATIVE_DIRECTION_2026-12-11.md). [Original brand artwork](../design/brand/references/rent_in_motion_precision_in_every_mile.png). Full screenshot/HTML ZIPs have limited workflow retention; source, prior hashes and available archived previews are durable. Rebuild active prototype from source rather than assume an old CI artifact remains available.
+
+
+## Checkpoint 42 | D1 state closure source
+[Provisional v1.2 closure candidate](../design/concepts/d1-cobalt-closure-v12/README.md) adds interactive fictional state rehearsals and original generic illustration alternative. Source syntax parsed; browser test execution pending. v1.1 preserved. Windows job 150078502973 of run 48812263381 completed success; actual log 150/150 CTests (242.51 s). No native changes or accepted-point delta. D1-02/03 pending; D1-04 owner gate unchanged.

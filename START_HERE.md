@@ -7,6 +7,7 @@
 - Live state: [CONTINUATION_STATE.json](CONTINUATION_STATE.json). Verify actual main HEAD and read [AGENTS.md](AGENTS.md) and [RAPID v1.0](docs/engineering/RAPID_DIRECTIVE.md). Use the state active_context to retrieve only relevant evidence.
 - Accepted development **17/100**, D1 **2/10** under provisional plan v0.1. No earned-point delta. [Progress](docs/engineering/DEVELOPMENT_PROGRESS.md), [QA](docs/qa/ACCEPTANCE_REGISTER.md).
 - Current candidate: [Quiet Luxury v1.1](docs/design/concepts/d1-cobalt-experience-v11/README.md), [browser report](docs/design/concepts/d1-cobalt-experience-v11/evidence/report.json). 3 viewport sequences and 21 captures verified. Browser-only design; original native baseline unchanged. Original brand retained, new emblem provisional. Photo rights and final approvals open.
+- [v1.2 state closure candidate](docs/design/concepts/d1-cobalt-closure-v12/README.md): derived source added; automatic browser verification pending. v1.1 remains verified historical baseline.
 - Next: bounded D1-02/03 closure (states, imagery/rights, adaptability/accessibility, native feasibility and repeat rubric); then D1-04 explicit owner selection if all prerequisites pass. v1.0 preliminary score 69/100, required 80. No final brand, design, scope or release approval.
 - [Owner preferences](docs/design/OWNER_CREATIVE_DIRECTION_2026-12-11.md) and [approved brief](docs/design/MASTER_DESIGN_BRIEF.md) govern current design; R0 target, fictional data, native Qt stack and separate owner gates remain binding.
 
