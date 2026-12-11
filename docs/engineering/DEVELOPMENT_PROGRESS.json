@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 17,
   "overall_percent": 17,
-  "source_revision": "e0385b3d5d0a9dda2639976aa1a237ee1259801f",
+  "source_revision": "ad73d8f47e68e308c983c7576146fe0db87f1a8f",
   "phases": [
     {
       "id": "BOOT",
@@ -132,14 +132,14 @@
           "weight": 3,
           "criterion": "Overview, fleet and rental/booking screens across concepts",
           "status": "pending",
-          "evidence": "54 Figma frames/boards; 21 core slots represented. v0.3 authentic-photo/brand browser renders reviewed (run 48791894322 at e0385b3d5d0a9dda2639976aa1a237ee1259801f); v0.4 corrections published. Mandatory cross-workspace fidelity and remaining gates pending."
+          "evidence": "54 prior Figma frames/boards; all 21 core slots represented. v0.4 original-photo/brand wide overview renders verified in run 48792444074 at ad73d8f47e68e308c983c7576146fe0db87f1a8f; remaining mandatory cross-workspace fidelity and formal acceptance pending."
         },
         {
           "id": "D1-03",
           "weight": 2,
           "criterion": "Compact layouts and key state variants reviewed",
           "status": "pending",
-          "evidence": "v0.3 full board and three 1500x860 renders, 190 text nodes, 0 outside viewport, 1 collision. v0.4 corrections published; post-fix render, compact/state propagation and scored rubric pending. No new points."
+          "evidence": "Automatic run 48792444074, job 150008788518, source ad73d8f47e68e308c983c7576146fe0db87f1a8f: completed success; Chrome 158.0.8127.88; three 1500x860 PNGs and one 1500x2636 composite; exact board, 194 unique text elements across the three frames, zero viewport overflow, zero glyph-bounds overlaps; three 1050x602 JPEG previews inspected and archived. Full PNG hashes in evidence/report.json, temporary full-resolution artifact 16524938761. Compact/minimum propagation, complete state/contrast/keyboard evidence and scored rubric pending."
         },
         {
           "id": "D1-04",

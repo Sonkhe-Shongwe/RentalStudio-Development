@@ -50,3 +50,5 @@ D1 v0.2: [minimum layouts, feedback, Lab lifecycle and contrast correction](../d
 D1 v0.3: [flagship refinement reset](../design/concepts/d1-flagship-v03/README.md); prioritize automated asset handling and quality over frame count, preserve all existing coverage and gates. Composite rendering pending.
 
 D1 v0.4: [actual render-led corrections](../design/concepts/d1-flagship-v04/README.md). First original-asset visual review succeeded; re-render and propagate corrections to mandatory states, complete rubric and owner gate. No new points.
+
+D1 v0.4: post-fix browser run 48792444074 passes (all three wide concepts, zero detected overlaps/overflow); [archived visual review](../design/concepts/d1-flagship-v04/README.md). Next adaptive and cross-workspace propagation and complete scored review, then D1-04. No new weighted points.

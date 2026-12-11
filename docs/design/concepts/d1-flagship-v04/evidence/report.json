@@ -1,0 +1,50 @@
+{
+  "source": "ad73d8f47e68e308c983c7576146fe0db87f1a8f",
+  "board_exact": true,
+  "frames": [
+    {
+      "width": 1500,
+      "height": 860,
+      "text_count": 67,
+      "outside": [],
+      "overlaps": [],
+      "preview_sha256": "f76a4c11b6cba9dc7614900cbd76e77b4a8f4b76ccf0b825d701e7631d30e3ad",
+      "name": "obsidian",
+      "png_sha256": "32872c3b90a5a6115b167169681f297d7e07d3867ec0c4338f11a1f44a0142af",
+      "png_bytes": 305971
+    },
+    {
+      "width": 1500,
+      "height": 860,
+      "text_count": 60,
+      "outside": [],
+      "overlaps": [],
+      "preview_sha256": "944a3b1dcd2286182ea21a3cc01d1a75e1df0097994ecbea489659d7989d8562",
+      "name": "precision",
+      "png_sha256": "d695b980e6f7440b6213250f39b839a8c1b5ec6c384a5759cd2bb91ed601e38e",
+      "png_bytes": 296122
+    },
+    {
+      "width": 1500,
+      "height": 860,
+      "text_count": 67,
+      "outside": [],
+      "overlaps": [],
+      "preview_sha256": "db4257647865f243034c4c3f102f675de53ab02989646f7471fdfb1baee0fcfe",
+      "name": "atelier",
+      "png_sha256": "5ec619e8195ecba317350b984dcd237bf82bd86d0a9615db58d5c916b97d8c3a",
+      "png_bytes": 301476
+    },
+    {
+      "width": 1500,
+      "height": 2636,
+      "text_count": 194,
+      "outside": [],
+      "overlaps": [],
+      "name": "flagships",
+      "png_sha256": "9611a008e937d0f6ec4c22339ff4d4938a9406511029eb3f301acbc23d7caf8c",
+      "png_bytes": 904837
+    }
+  ],
+  "browser": "158.0.8127.88"
+}

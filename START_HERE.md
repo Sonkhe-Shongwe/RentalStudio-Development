@@ -4,7 +4,7 @@ Development: Sonkhe-Shongwe/RentalStudio-Development, public main. Showcase: Son
 
 Read [AGENTS.md](AGENTS.md), [live state](CONTINUATION_STATE.json) and [RAPID directive](docs/engineering/RAPID_DIRECTIVE.md) at verified live HEAD. Use active_context for task-specific retrieval, not the full historical inventory. The [compact continuation prompt](docs/engineering/MASTER_CONTINUATION_PROMPT.md) is the reusable launcher.
 
-Current handoff (D1-flagship-v04-25): 17/100 accepted points under provisional v0.1, D0 complete, D1 2/10. [21 editable static concept frames and generator](docs/design/concepts/d1-v01/README.md) archived; [Figma overview studies v0.2](docs/design/concepts/d1-figma-v02/README.md) archived; complete D1-02/03 coverage and higher-polish refinements before D1-04 owner selection. Approved [design brief](docs/design/MASTER_DESIGN_BRIEF.md), provisional RENTinMOTION brand, [archived original artwork](docs/design/brand/references/rent_in_motion_precision_in_every_mile.png). Final name and direction remain owner gates.
+Current handoff (D1-flagship-v04-render-26): 17/100 accepted points under provisional v0.1, D0 complete, D1 2/10. [21 editable static concept frames and generator](docs/design/concepts/d1-v01/README.md) archived; [Figma overview studies v0.2](docs/design/concepts/d1-figma-v02/README.md) archived; complete D1-02/03 coverage and higher-polish refinements before D1-04 owner selection. Approved [design brief](docs/design/MASTER_DESIGN_BRIEF.md), provisional RENTinMOTION brand, [archived original artwork](docs/design/brand/references/rent_in_motion_precision_in_every_mile.png). Final name and direction remain owner gates.
 
 Baseline and history: [migration](docs/engineering/SOURCE_MIGRATION.md), [reconciliation](docs/engineering/RECONCILIATION_ACCEPTANCE.md), [recovery evidence](docs/engineering/RECOVERY_TEST_EVIDENCE.md), [progress](docs/engineering/DEVELOPMENT_PROGRESS.md). The state and evidence registers are authoritative; historical checkpoints are not current progress.
 
@@ -19,3 +19,5 @@ Current priority: [three asset-integrated flagship SVG studies v0.3](docs/design
 Automatic original-asset browser rendering is configured; inspect actual workflow results and visual evidence before scoring or choosing a direction.
 
 Current flagship: [v0.4 corrections](docs/design/concepts/d1-flagship-v04/README.md); v0.3 automatic visual review succeeded and durable previews are archived. Review v0.4 before D1 acceptance.
+
+Current evidence: [v0.4 rendered flagship review](docs/design/concepts/d1-flagship-v04/README.md#post-fix-render-and-review-checkpoint-26), [verification report](docs/design/concepts/d1-flagship-v04/evidence/report.json). Successful wide browser correction; propagate to existing compact and mandatory workspaces before D1-02/03 acceptance.

@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-flagship-v04-25",
-  "status": "D1_flagship_v03_render_verified_v04_corrections_published",
-  "last_verified_parent": "e0385b3d5d0a9dda2639976aa1a237ee1259801f",
+  "checkpoint": "D1-flagship-v04-render-26",
+  "status": "D1_flagship_v04_wide_browser_render_verified_cross_workspace_propagation_pending",
+  "last_verified_parent": "ad73d8f47e68e308c983c7576146fe0db87f1a8f",
   "next_task": {
     "id": "D1-03",
-    "action": "Inspect v0.4 automatic browser render, correct any remaining glyph/visual issues; propagate accepted refinements to prior compact and required workspace states, score design rubric with limitations. Do not request direction choice until D1-02/03 complete.",
+    "action": "Propagate reviewed v0.4 refinements and original assets to the existing compact/minimum overview and mandatory fleet/rental/booking variants; render and correct actual outputs, finish remaining state/keyboard/contrast and native feasibility annotations, then score all directions against the approved rubric. Do not request final selection until D1-02/03 complete.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "Three original-asset flagship v0.3 studies actually browser-rendered and visually reviewed; v0.4 corrected readiness spacing, branding, footer spacing and operational detail. Historical 54 Figma frames retained.",
+    "aesthetic": "Three original-asset v0.4 flagship overview concepts browser-rendered, inspected and corrected; historical 54 Figma frames and v0.3 source/previews preserved. Cross-workspace/adaptive fidelity and full rubric remain open.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "Run 48791894322 job 150006856188 succeeded at e0385b3d5d0a9dda2639976aa1a237ee1259801f; four PNGs, 190 text nodes, zero outside viewport, one Obsidian collision; visual previews archived. v0.4 automatic re-render pending.",
+    "verification": "Automatic run 48792444074, job 150008788518, source ad73d8f47e68e308c983c7576146fe0db87f1a8f: completed success; Chrome 158.0.8127.88; three 1500x860 PNGs and one 1500x2636 composite; exact board, 194 unique text elements across the three frames, zero viewport overflow, zero glyph-bounds overlaps; three 1050x602 JPEG previews inspected and archived. Full PNG hashes in evidence/report.json, temporary full-resolution artifact 16524938761. Local smoke only; no new native acceptance.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -102,10 +102,11 @@
     "docs/design/concepts/d1-flagship-v04/generate.mjs",
     "docs/design/concepts/d1-flagship-v04/rebuild.mjs",
     "docs/design/concepts/d1-flagship-v04/render.py",
-    "docs/design/concepts/d1-flagship-v04/flagships.svg"
+    "docs/design/concepts/d1-flagship-v04/flagships.svg",
+    "docs/design/concepts/d1-flagship-v04/evidence/report.json"
   ],
   "blockers": [
-    "Local GitHub DNS still unavailable; automatic free browser pipeline now works. v0.4 render, full cross-workspace visual/state review and rubric pending. No final selection or native acceptance."
+    "No current blocker to automated browser rendering: R0 public hosted route verified. Cross-workspace propagation, compact/minimum layout, accessibility/state evidence, full rubric and owner gate remain incomplete. Native verification runs not evaluated for new acceptance."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -149,7 +150,7 @@
   },
   "design_workspace": {
     "url": "https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78",
-    "status": "54 existing editable Figma frames preserved; three original-asset browser-rendered v0.3 studies reviewed; v0.4 corrections published and awaiting actual render. Prior source and visual evidence preserved.",
+    "status": "54 existing editable Figma frames preserved; v0.4 exact original-asset flagship browser captures inspected and archived, zero detected glyph overlaps or viewport overflow. Compact/workspace propagation and D1 acceptance pending.",
     "proof_node": "4:2",
     "proof_children": [
       "4:3",
@@ -600,7 +601,8 @@
       "docs/design/concepts/d1-flagship-v03/evidence/report.json",
       "docs/design/concepts/d1-flagship-v04/README.md",
       "docs/design/concepts/d1-flagship-v04/flagships.svg",
-      "docs/design/concepts/d1-flagship-v04/render.py"
+      "docs/design/concepts/d1-flagship-v04/render.py",
+      "docs/design/concepts/d1-flagship-v04/evidence/report.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
