@@ -148,3 +148,5 @@ Checkpoint D1-brand-input-11: naming requirement and preliminary shortlist recor
 Checkpoint D1-brand-continuity-12: continuation health audit, leading brand and logo reference fingerprint recorded; exact PNG archival and independent fresh-chat recovery pending. Overall 15%, D1 0%; no new acceptance points.
 
 Checkpoint D1-asset-archived-13: exact logo archived by owner, Git blob identity verified; no points awarded. Overall 15%, D1 0%. Fresh-chat recovery remains outstanding.
+
+Checkpoint D1-recovery-verified-14: owner-returned recovery diagnostic reconciled with live state; practical recovery passed, isolation limitation retained. No development points added; 15%, D1 0%. Next D1-01 editable workflow and concepts.

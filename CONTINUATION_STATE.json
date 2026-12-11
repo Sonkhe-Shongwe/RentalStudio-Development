@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-asset-archived-13",
+  "checkpoint": "D1-recovery-verified-14",
   "status": "ready_for_D1_concept_exploration",
-  "last_verified_parent": "63accf3c9acbedee35b6b7ea07710f15cd3604e3",
+  "last_verified_parent": "a07cf5a6c2169abdb75966f2cb77e4dcfd552764",
   "next_task": {
     "id": "D1-01",
-    "action": "Develop three distinct overview concepts using provisional RENTinMOTION identity and archived reference PNG; verify editable Figma authoring or documented free alternative. Final identity and visual direction remain owner gates. Independent fresh-chat recovery test is a separate outstanding continuity obligation.",
+    "action": "Establish a verified zero-additional-cost editable design workflow (Figma or documented alternative), then develop three distinct overview concepts using provisional RENTinMOTION identity and archived reference PNG; preserve recoverable editable artifacts and evidence. Final identity and visual direction remain owner gates.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -63,7 +63,8 @@
     "docs/design/MASTER_DESIGN_BRIEF.md",
     "docs/design/BRAND_EXPLORATION.md",
     "docs/engineering/CONTINUATION_HEALTH_AUDIT.md",
-    "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png"
+    "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png",
+    "docs/engineering/RECOVERY_TEST_EVIDENCE.md"
   ],
   "blockers": [],
   "updated": "2026-12-11",
@@ -108,7 +109,7 @@
   },
   "design_workspace": {
     "url": "https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78",
-    "status": "empty at last verified inspection; authoring not yet verified"
+    "status": "Read access and empty Page 1 reported again in owner-returned recovery diagnostic; authoring and durable editable exports not verified"
   },
   "brand": {
     "working_codename": "Rental Studio",
@@ -134,7 +135,18 @@
       "verification": "Owner upload commit 63accf3c9acbedee35b6b7ea07710f15cd3604e3; remote tree blob a49e2b4871852dceccfb3f76a4798d04e4ca790b, 1556775 bytes. Independently computed local original SHA-256 matches recorded digest and Git blob SHA-1 (header + bytes) matches remote tree. PNG 1448x1086. UTF-8 blob fetch rejected binary; identity verified by Git blob digest comparison, not remote byte download."
     }
   },
-  "open_continuity_items": [
-    "Run independent repository-only recovery in a fresh chat; do not count current same-chat audit as independent recovery."
+  "open_continuity_items": [],
+  "recovery_test": {
+    "status": "passed_with_documented_limitations",
+    "audited_head": "a07cf5a6c2169abdb75966f2cb77e4dcfd552764",
+    "date": "2026-12-11",
+    "evidence": "docs/engineering/RECOVERY_TEST_EVIDENCE.md",
+    "provenance": "Owner-returned recovery diagnostic; live repository corroboration",
+    "isolation": "Not independently certifiable; no formal claim of memory isolation",
+    "reported_remote_png_sha256": "df379a908349b7c3be9b096b7360cf6757c701bc272081b3135e5eb74b53603e"
+  },
+  "governance_advisories": [
+    "Audited main unprotected and audited HEAD unsigned; no configuration changes authorized or made.",
+    "Weighted plan v0.1 remains provisional."
   ]
 }

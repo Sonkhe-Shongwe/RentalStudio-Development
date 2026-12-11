@@ -70,7 +70,9 @@ Authoritative full criteria remain in the individual registers. No item closed b
 
 No exhaustive line-by-line proof, external rights clearance, new performance data, new defect reproduction, completed redesign or primary SQLite integration is asserted. Routine public hosted CI permitted within R0-cost target; manual dispatch and paid resources require approval. No showcase modification. Development weights v0.1 remain provisional, not silently ratified by continuation.
 
-## 5. D0 handoff
+## 5. Historical D0 handoff (R0-accepted-07)
+
+Historical status only: D0 was subsequently accepted. For current progress and next task see [continuation state](../../CONTINUATION_STATE.json).
 
 Next authorized task D0-01 (2 weighted points): research representative premium desktop and automotive design/interaction patterns, then publish a source-grounded comparative study with concrete transferable patterns, anti-patterns and Qt-native feasibility considerations. Research alone does not choose branding, fonts, assets or final layout. Use current public primary sources where appropriate and no paid services.
 

@@ -1,5 +1,7 @@
 # D1 | Marketable product identity exploration
 
+**Current status:** RENTinMOTION leading candidate; original PNG archived and verified, no final name/logo approval. Earlier naming rounds and pending archive notes below are historical evidence. See original reference archival section and [recovery evidence](../engineering/RECOVERY_TEST_EVIDENCE.md).
+
 Owner direction, 2026-12-11: "the project need marketablity we cannot call it Rental Studio or some generic". Rental Studio is a working engineering codename only; the final public product must use a distinctive owner-approved identity. This refines DB-01 in the approved brief without changing weights or acceptance thresholds.
 
 Proposed positioning: premium fleet and rental operations software. Future module names and scope remain subject to approval. Aim for a memorable, pronounceable, differentiated wordmark with an automotive association, rather than a literal feature label or a generic suffix. Distinguish product brand from repository name and application internals; do not rename Git repos, persistent storage paths, executable identifiers or showcase yet.

@@ -17,3 +17,6 @@ Current consolidation and obligation routing: [RECONCILIATION_ACCEPTANCE.md](REC
 D0-02 draft ready: MASTER_DESIGN_BRIEF.md v0.1. Explicit owner approval required before D1. No technical blocker; all 20 findings remain open.
 
 D0-02 owner gate cleared. D1-01 authorized; D1-04 remains owner-only. All technical and visual findings open.
+
+## Current D1 obligations (supersede historical pending D0 statements)
+Recovery exercise passed with documented limitations. D1-01 remains authorized; establish free editable authoring, preserve recoverable design artifacts. Final brand and direction unapproved, weights provisional, 20 findings open. Advisory: audited main unprotected and commit unsigned; owner review required before settings changes.

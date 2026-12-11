@@ -78,7 +78,9 @@ E0 must record exact machine CPU/GPU/RAM, display refresh, OS, DPI, Qt version, 
 
 D2 must specify semantic light/dark-ready color roles, type scale, numeric formatting, spacing grid (proposed 4/8), radius/elevation, icon family and theme-aware asset treatment, component variants and state coverage. Include shell/nav, toolbar/search/filter, gallery/table, status, KPI, inspector, form, quote/receipt, dialogs and feedback. Preserve existing focus/reduced-motion semantics and original notices. Prefer a lightweight native rendering path; no blanket blur, per-card shaders, custom chrome, gratuitous 3D or external runtime fonts. Asset improvement target: coherent presentation for all 70 model families, whether approved licensed reference photo or clearly labeled designed fallback; no unsupported promise of 100% photo coverage. Preserve or improve current source-mapped coverage (60/131 records) unless owner approves a documented tradeoff; final release rights review is separate.
 
-## 8. Approval and progress
+## 8. Historical preapproval criteria and progress
+
+This section records the original draft gate and historical progress. Owner approval below supersedes the pending status; live progress is in [continuation state](../../CONTINUATION_STATE.json).
 
 Owner review is required for this v0.1 brief, identity goals, rubric thresholds and proposed quality targets. D0-02 earns 3 points only after explicit approval of this exact version or a revised version. Current accepted development remains 12/100 and D0 2/5. Approval of this brief authorizes concept exploration, not selection of Obsidian/Precision/Atelier, final branding, new operational feature scope, paid tools or showcase publication. The separate provisional development weighting plan remains provisional unless explicitly approved. D1-04 and D2-04 retain their separate owner gates. If owner requests changes, revise/version the brief and do not award D0-02 credit until accepted.
 

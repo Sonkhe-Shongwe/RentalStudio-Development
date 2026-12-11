@@ -14,4 +14,4 @@ Product goal: a premium native C++/Qt Quick rental management application, with 
 
 Marketable identity requirement: Rental Studio is an internal codename only. See [brand exploration](docs/design/BRAND_EXPLORATION.md). D1 remains 0/10.
 
-Current brand input: RENTinMOTION (leading candidate, not final), tagline Precision in every mile., requested car silhouette beside three forward-leaning motion stripes. See brand exploration and [continuation health audit](docs/engineering/CONTINUATION_HEALTH_AUDIT.md). Original PNG archived and verified in GitHub. Independent fresh-chat recovery test remains pending. Continue D1-01; 15/100 earned.
+Current brand input: RENTinMOTION (leading candidate, not final), tagline Precision in every mile., requested car silhouette beside three forward-leaning motion stripes. See brand exploration and [continuation health audit](docs/engineering/CONTINUATION_HEALTH_AUDIT.md). Original PNG archived and verified in GitHub. Repository-based recovery exercise passed with documented isolation limitations; see [recovery evidence](docs/engineering/RECOVERY_TEST_EVIDENCE.md). Continue D1-01; 15/100 earned.
