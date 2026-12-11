@@ -6,55 +6,55 @@ const sampleContracts=Object.freeze([
  Object.freeze({id:'R001',vehicle:'C002',model:'Ford Ranger',value:'R1,400.00',state:'Overdue',date:'30 Oct 2026'}),
  Object.freeze({id:'R002',vehicle:'C001',model:'Toyota Corolla',value:'R900.00',state:'Returned',date:'Returned'})
 ]);
-function closureImage(v){
- if(!illustration)return '<div class="photo-stage" style="--image:url('+photo(v)+')"><img src="'+photo(v)+'" alt="'+safe(v.name)+' model reference"></div><span class="disclosure">FRAMED MODEL REFERENCE / NOT A UNIT PHOTO</span>';
+function closureImage(v,useIllustration=illustration){
+ if(!useIllustration)return '<div class="photo-stage" style="--image:url('+photo(v)+')"><img src="'+photo(v)+'" alt="'+safe(v.name)+' model reference"></div><span class="disclosure">FRAMED MODEL REFERENCE / NOT A UNIT PHOTO</span>';
  // Original generic silhouette, not a reproduction of a specific vehicle/model.
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#1C2430"/><stop offset="1" stop-color="#101114"/></linearGradient></defs><rect width="640" height="300" fill="url(#g)"/><path d="M64 213H576M116 171l35-57 85-16 122 4 72 56 67 14 16 30H104z" fill="#B8C6D8" stroke="#E6EDF7" stroke-width="3"/><path d="M163 119l75-12 112 4 58 47H137z" fill="#344961"/><circle cx="185" cy="201" r="31" fill="#101114" stroke="#9AA9BD" stroke-width="6"/><circle cx="442" cy="201" r="31" fill="#101114" stroke="#9AA9BD" stroke-width="6"/><path d="M79 234H561" stroke="#659AFF" stroke-width="2"/></svg>';
  return '<div class="photo-stage"><img src="data:image/svg+xml,'+encodeURIComponent(svg)+'" alt="Original generic car category illustration"></div><span class="disclosure">ORIGINAL CATEGORY ILLUSTRATION / NOT A MODEL OR UNIT PHOTO</span>';
 }
-function eligibility(action,id,restricted){
+function eligibility(action,id,restricted,archived=false){
  if(restricted&&['add','remove','photo','delete'].includes(action))return 'Unavailable in the fixed fictional session.';
  if(action==='remove'&&['C001','C002'].includes(id))return 'Vehicle has rental history or an active rental.';
  if(action==='return'&&id!=='R001')return 'Only an active rental can be returned.';
  if(action==='archive'&&id!=='R002')return 'Only a returned rental can be archived.';
- if(action==='delete')return 'Neither pinned contract is archived. Permanent deletion is unavailable.';
+ if(action==='delete'&&!(id==='R002'&&archived))return 'Neither pinned contract is archived. Permanent deletion is unavailable.';
  return '';
 }
 const closureDialog=document.createElement('dialog');
 closureDialog.id='closure-dialog';closureDialog.setAttribute('aria-labelledby','closure-title');
 document.body.append(closureDialog);
-let closureOrigin=null, closureAction='', closureId='', closureRestricted=false;
+let closureOrigin=null, closureAction='', closureId='', closureRestricted=false, closureArchived=false, closurePreviewIllustration=false;
 const actionTitle={add:'Add vehicle',remove:'Remove vehicle',photo:'Photo treatment',return:'Review return',archive:'Review archive',delete:'Permanent deletion',stale:'Stale quote',failure:'Write failure',receipt:'Receipt design'};
 function showClosure(action,id,trigger){
- closureOrigin=trigger;closureAction=action;closureId=id;closureRestricted=false;
+ closureOrigin=trigger;closureAction=action;closureId=id;closureRestricted=false;closureArchived=false;closurePreviewIllustration=illustration;
  drawClosure();closureDialog.showModal();
 }
 function drawClosure(){
- const a=closureAction,id=closureId,reason=eligibility(a,id,closureRestricted),phrase=a==='remove'?'REMOVE '+id:'';
+ const a=closureAction,id=closureId,reason=eligibility(a,id,closureRestricted,closureArchived),phrase=a==='remove'?'REMOVE '+id:a==='delete'?'DELETE '+id:'';
  let body='';
- if(a==='add')body='<div class="fields"><div class="field"><label for="demo-type">Vehicle category</label><select id="demo-type"><option>Car</option><option>Motorcycle</option></select></div><div class="field"><label>Illustrative model</label><output>Fictional sample model</output></div><div class="field"><label for="demo-rate">Daily rate (R)</label><input id="demo-rate" type="number" min="0.01" step="0.01" value="450" required></div><div class="field"><label for="demo-spec">Doors / engine capacity</label><input id="demo-spec" type="number" min="1" step="1" value="4" required></div></div><p class="sub">Native controller generates the ID and validates the category-specific specification. No ID is generated here.</p>';
+ if(a==='add')body='<div class="fields"><div class="field"><label for="demo-type">Vehicle category</label><select id="demo-type"><option>Car</option><option>Motorcycle</option></select></div><div class="field"><label>Illustrative model</label><output>Fictional sample model</output></div><div class="field"><label for="demo-rate">Daily rate (R)</label><input id="demo-rate" type="number" min="0.01" max="1000000" step="0.01" value="450" required></div><div class="field"><label for="demo-spec" id="demo-spec-label">Doors (2–8)</label><input id="demo-spec" type="number" min="2" max="8" step="1" value="4" required></div></div><p class="sub">Native controller generates the ID and validates the category-specific specification. No ID is generated here.</p>';
  if(a==='remove')body='<p>Selected vehicle: <strong>'+safe(id)+'</strong>. Native removal requires no active or historical rental reference.</p><div class="field"><label for="closure-phrase">Type '+safe(phrase)+' to rehearse confirmation</label><input id="closure-phrase" autocomplete="off" placeholder="'+safe(phrase)+'" '+(reason?'disabled':'')+'></div>';
- if(a==='photo')body='<p>Original photo remains unchanged. Review a generic category illustration rather than importing a third-party asset.</p><div class="closure-art">'+closureImage(get(id)||vehicles[0])+'</div><button class="secondary" data-closure-dialog="art">Toggle reference / illustration</button><p class="sub">Native replace/restore remains subject to catalogue mode and verified local asset rules.</p>';
+ if(a==='photo')body='<p>Original photo remains unchanged. Review a generic category illustration rather than importing a third-party asset.</p><div class="closure-art">'+closureImage(get(id)||vehicles[0],closurePreviewIllustration)+'</div><button class="secondary" data-closure-dialog="art">Toggle reference / illustration</button><p class="sub">Native replace/restore remains subject to catalogue mode and verified local asset rules.</p>';
  if(a==='return')body='<div class="fields"><div class="field"><label>Contract</label><output>'+safe(id)+'</output></div><div class="field"><label>Actual return date (fixed sample)</label><output>13 Nov 2026</output></div></div><p>Review the actual return date; save must succeed before fleet availability changes.</p>';
  if(a==='archive')body='<p>Archive '+safe(id)+' only after return. History and vehicle references are retained.</p>';
- if(a==='delete')body='<p>Only an archived rental may be permanently deleted in catalogue mode. Exact DELETE ID confirmation is required in native workflow.</p>';
+ if(a==='delete')body='<p>Only an archived rental may be permanently deleted in catalogue mode. Exact DELETE ID confirmation is required in native workflow.</p>'+(id==='R002'?'<label><input type="checkbox" id="closure-archived" '+(closureArchived?'checked':'')+'> Rehearse hypothetical archived R002</label><p class="sub">Hypothetical state only; the pinned R002 remains returned, not archived.</p>':'')+'<div class="field"><label for="closure-phrase">Type '+safe(phrase)+' to rehearse confirmation</label><input id="closure-phrase" autocomplete="off" placeholder="'+safe(phrase)+'" '+(reason?'disabled':'')+'></div>';
  if(a==='stale')body='<p class="overdue">Quote is no longer current. Recheck availability, daily rate and dates before submitting again.</p>';
  if(a==='failure')body='<p class="overdue">Simulated write rejected. No rental ID, receipt or availability change. Preserve the draft and retry after resolving the cause.</p>';
  if(a==='receipt')body='<div class="notice"><strong>Illustrative receipt layout only</strong><p>No rental was created. A native receipt is shown only after confirmed durable save.</p></div><div class="fields"><div class="field"><label>Rental identifier</label><output>Not issued</output></div><div class="field"><label>Booked value</label><output>'+fmt(get(selected).rate*duration)+'</output></div></div>';
  const administrative=['add','remove','photo','return','archive','delete'].includes(a);
  closureDialog.innerHTML='<div class="closure-head"><div><p class="eyebrow">D1 / Fictional state rehearsal</p><h2 id="closure-title">'+actionTitle[a]+'</h2></div><button class="secondary" data-closure-dialog="close" autofocus>Close</button></div><div class="closure-body">'+(administrative?'<label for="closure-mode">Rehearsal mode</label><select id="closure-mode"><option value="catalogue">Catalogue</option><option value="fixed" '+(closureRestricted?'selected':'')+'>Fixed fictional session</option></select>':'')+body+(reason?'<p class="closure-error" role="status">'+safe(reason)+'</p>':'')+'<div class="notice">Prototype only. No application, file, rental or database changes.</div><div class="closure-actions"><button class="secondary" data-closure-dialog="close">Cancel</button>'+(administrative?'<button id="closure-confirm" class="primary" data-closure-dialog="confirm" '+(reason||phrase?'disabled':'')+'>Rehearse action</button>':a==='stale'?'<button class="primary" data-closure-dialog="refresh">Re-review details</button>':'')+'</div><p id="closure-result" role="status"></p></div>';
 }
-closureDialog.addEventListener('change',e=>{if(e.target.id==='closure-mode'){closureRestricted=e.target.value==='fixed';drawClosure();document.getElementById('closure-mode').focus()}});
-closureDialog.addEventListener('input',e=>{if(e.target.id==='closure-phrase')document.getElementById('closure-confirm').disabled=!!eligibility(closureAction,closureId,closureRestricted)||e.target.value!=='REMOVE '+closureId;});
+closureDialog.addEventListener('change',e=>{if(e.target.id==='closure-mode'){closureRestricted=e.target.value==='fixed';drawClosure();document.getElementById('closure-mode').focus()}else if(e.target.id==='closure-archived'){closureArchived=e.target.checked;drawClosure();document.getElementById('closure-archived').focus()}else if(e.target.id==='demo-type'){const car=e.target.value==='Car',spec=document.getElementById('demo-spec');spec.min=car?2:50;spec.max=car?8:3000;spec.value=car?4:250;document.getElementById('demo-spec-label').textContent=car?'Doors (2–8)':'Engine capacity cc (50–3000)'}});
+closureDialog.addEventListener('input',e=>{if(e.target.id==='closure-phrase')document.getElementById('closure-confirm').disabled=!!eligibility(closureAction,closureId,closureRestricted,closureArchived)||e.target.value!==(closureAction==='delete'?'DELETE ':'REMOVE ')+closureId;});
 closureDialog.addEventListener('click',e=>{
  const b=e.target.closest('[data-closure-dialog]');if(!b||b.disabled)return;
  const a=b.dataset.closureDialog;
  if(a==='close')closureDialog.close();
- if(a==='art'){illustration=!illustration;drawClosure();closureDialog.querySelector('[data-closure-dialog=art]').focus();}
+ if(a==='art'){closurePreviewIllustration=!closurePreviewIllustration;drawClosure();closureDialog.querySelector('[data-closure-dialog=art]').focus();}
  if(a==='refresh'){closureDialog.close();step=1;openPage('booking');}
  if(a==='confirm'){
-  if(eligibility(closureAction,closureId,closureRestricted))return;
-  if(closureAction==='remove'&&document.getElementById('closure-phrase').value!=='REMOVE '+closureId)return;
+  if(eligibility(closureAction,closureId,closureRestricted,closureArchived))return;
+  if(['remove','delete'].includes(closureAction)&&document.getElementById('closure-phrase').value!==(closureAction==='delete'?'DELETE ':'REMOVE ')+closureId)return;
   if(closureAction==='add'&&(!document.getElementById('demo-rate').reportValidity()||!document.getElementById('demo-spec').reportValidity()))return;
   document.getElementById('closure-result').textContent='Rehearsal complete. No record changed.';b.disabled=true;
  }
@@ -64,8 +64,8 @@ fleet=function(){return baseFleet().replace('<div class="fleet-layout">','<div c
 paintInspector=function(){baseInspector();const el=document.querySelector('#inspector .inspector-copy');if(el){el.insertAdjacentHTML('beforeend','<button class="secondary" data-closure="photo">Photo treatment</button><button class="secondary" data-closure="remove">Removal eligibility</button>')}};
 function contractMatches(r){
  const q=rentalQuery.trim().toLowerCase();
- const search=(r.id+' '+r.vehicle+' '+r.model).toLowerCase().includes(q);
- return search&&(rentalFilter==='all'||rentalFilter==='history'||(rentalFilter==='active'&&r.state==='Overdue')||r.state.toLowerCase()===rentalFilter);
+ const search=r.id.toLowerCase().includes(q)||r.vehicle.toLowerCase().includes(q);
+ return search&&(rentalFilter==='all'||(rentalFilter==='history'&&r.state!=='Overdue')||(rentalFilter==='active'&&r.state==='Overdue')||r.state.toLowerCase()===rentalFilter);
 }
 function paintContracts(){
  const list=sampleContracts.filter(contractMatches);

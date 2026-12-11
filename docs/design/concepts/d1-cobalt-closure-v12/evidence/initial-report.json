@@ -1,0 +1,226 @@
+{
+  "source": "bbb31abadcf5879db41ac7902ab5ae2d37cc4e93",
+  "prototype_sha256": "9bb3d5f743dee877f3b73221f0689de6894013cfb5f8b8c740ff344224f35469",
+  "scenarios": [
+    {
+      "name": "illustrations",
+      "width": 1500,
+      "height": 860,
+      "sha256": "50ec5387e323ad96a8c33eb1b2d90e0b7d45cb8c629bae2d1ebe44228808012e"
+    },
+    {
+      "name": "fixed-add-disabled",
+      "width": 1500,
+      "height": 860,
+      "sha256": "f51d0424dd10c683c77cdf997902eebd2356b5239f389c4489cf82d37555facb"
+    },
+    {
+      "name": "history-removal-blocked",
+      "width": 1500,
+      "height": 860,
+      "sha256": "507af373f8472910248c19d0ba7bfdc9cd081a834ebaedf3f641d285f65999d1"
+    },
+    {
+      "name": "photo-treatment",
+      "width": 1500,
+      "height": 860,
+      "sha256": "b66fa473a792f37650dde5d731bd45f182321fa06f9f18c7bbd9514621a23853"
+    },
+    {
+      "name": "register",
+      "width": 1500,
+      "height": 860,
+      "sha256": "349ec2cd378de90a9ef7608d2ad674907da64d1a8c4787de17624965b191f19d"
+    },
+    {
+      "name": "return-review",
+      "width": 1500,
+      "height": 860,
+      "sha256": "e4a80861d6fe2adff92ffc12af3e001b3c0459d73d40e7f149b6dcc93a501c8f"
+    },
+    {
+      "name": "archive-review",
+      "width": 1500,
+      "height": 860,
+      "sha256": "5bccb6e2bff6baf0a305e60a49c790914f7819a29e3efc539d284af365297d3b"
+    },
+    {
+      "name": "empty-register",
+      "width": 1500,
+      "height": 860,
+      "sha256": "82222185f4cc8d9b1d66864a52f4201bca436e83176cc8170546899fcc1d3a40"
+    },
+    {
+      "name": "stale-quote",
+      "width": 1500,
+      "height": 860,
+      "sha256": "4cab5dcda2c4e7e64cc3518547a8cdfbb5ef12199b79027b03bb066fbdb9c222"
+    },
+    {
+      "name": "failed-write",
+      "width": 1500,
+      "height": 860,
+      "sha256": "360fff09004bb574450ddb89eedad0adac808fc0232ef39011e3b66f1a87cd97"
+    },
+    {
+      "name": "receipt-design",
+      "width": 1500,
+      "height": 860,
+      "sha256": "3f13d11d60fc7ac2faac8f18392a92c0e50ec17fb317086e91cb28e9f31005c5"
+    },
+    {
+      "name": "lab-finished",
+      "width": 1500,
+      "height": 860,
+      "sha256": "cd00946b3d7c5b994b49dd03caaf591e8d3b274a478ca65c61af9e1653da084c"
+    },
+    {
+      "name": "illustrations",
+      "width": 1280,
+      "height": 720,
+      "sha256": "6907dc44bd53deaf0917168f002cfe8baaa0d18aa45519e9f542e78614b6f407"
+    },
+    {
+      "name": "fixed-add-disabled",
+      "width": 1280,
+      "height": 720,
+      "sha256": "678f7e77675e43eacddeb12a40e42683e98930884383f13b042a7124efa40052"
+    },
+    {
+      "name": "history-removal-blocked",
+      "width": 1280,
+      "height": 720,
+      "sha256": "d02c238691c8dc94cad1326b062443109adfce6c5d60eed8b7d81dfcd90379b5"
+    },
+    {
+      "name": "photo-treatment",
+      "width": 1280,
+      "height": 720,
+      "sha256": "5893eb57ac757e34cdaa00128ace5fc7e7ed6a38b0fe944ef7820eb186e6d87d"
+    },
+    {
+      "name": "register",
+      "width": 1280,
+      "height": 720,
+      "sha256": "9fdf5c36b40d064187eb04635fd79831040feaafb61521c8a1db1e06607b4eda"
+    },
+    {
+      "name": "return-review",
+      "width": 1280,
+      "height": 720,
+      "sha256": "fbf5ab2064063c4c3c2739defe00be4ea0af03e7bfd8a9554c2059733f28eba4"
+    },
+    {
+      "name": "archive-review",
+      "width": 1280,
+      "height": 720,
+      "sha256": "f65275bbfa4479c19e2874bbf1eb6cc1a4266558230a795f019ee6485eba077a"
+    },
+    {
+      "name": "empty-register",
+      "width": 1280,
+      "height": 720,
+      "sha256": "dc8156c51fc1bd11706b9d0e0e293ec2e3361e1d597270160030b0b6eedd054a"
+    },
+    {
+      "name": "stale-quote",
+      "width": 1280,
+      "height": 720,
+      "sha256": "bd1af215b329837d503f294374907103abaf62c14d57953ac62fd5b608e5a5ba"
+    },
+    {
+      "name": "failed-write",
+      "width": 1280,
+      "height": 720,
+      "sha256": "412f601a188d4c71c8995d02c4f4553de6f93c1bbf0df66afb73ffd1fbcb6258"
+    },
+    {
+      "name": "receipt-design",
+      "width": 1280,
+      "height": 720,
+      "sha256": "2a0049415ae0fd4f001166e82d91d74dd5ba14e4b8f20b6747c53195faa835c8"
+    },
+    {
+      "name": "lab-finished",
+      "width": 1280,
+      "height": 720,
+      "sha256": "f40e1a12945a0310584bec6cd091018542b494834335fb792abd1b413144e46b"
+    },
+    {
+      "name": "illustrations",
+      "width": 1024,
+      "height": 660,
+      "sha256": "bae005afbed3339244649872707efe0f3bbe477f0a7f4a8e91c8cafb1ede7431"
+    },
+    {
+      "name": "fixed-add-disabled",
+      "width": 1024,
+      "height": 660,
+      "sha256": "34ba880351cdb8e5c57ff0fd2c2441ae851ee69e09f9954289f180316187c23e"
+    },
+    {
+      "name": "history-removal-blocked",
+      "width": 1024,
+      "height": 660,
+      "sha256": "e0396aafcc674ddcee230ff4f586fffd46f6d7a6584cead9bd9028e543e55925"
+    },
+    {
+      "name": "photo-treatment",
+      "width": 1024,
+      "height": 660,
+      "sha256": "684f145d6ae167c64742a13c85be16486021ec712691a28f7f04f2faeb9d4141"
+    },
+    {
+      "name": "register",
+      "width": 1024,
+      "height": 660,
+      "sha256": "ba53027331350e9486315dfa86f3d076466fdc88a66d518ae763b9eee1c6e7f2"
+    },
+    {
+      "name": "return-review",
+      "width": 1024,
+      "height": 660,
+      "sha256": "b55fe8d79d2e67f2807929afd395a16218c8ee50a4708e9610b380ed7abe8bbe"
+    },
+    {
+      "name": "archive-review",
+      "width": 1024,
+      "height": 660,
+      "sha256": "a2dd6d774b14fbad018c463c72e883aaf2bff17c0ca278912dd6d105c9161665"
+    },
+    {
+      "name": "empty-register",
+      "width": 1024,
+      "height": 660,
+      "sha256": "690d197aadc9fc89c859d7873466ab4fdf1e836343a3e95268835476390da287"
+    },
+    {
+      "name": "stale-quote",
+      "width": 1024,
+      "height": 660,
+      "sha256": "5899cba991bf1bc79d3316bcac803e8c57d2cda8e38b98470f5c542fc49ae36e"
+    },
+    {
+      "name": "failed-write",
+      "width": 1024,
+      "height": 660,
+      "sha256": "02467246a48673f5f7610827419a49321c14e00b7622e69f5f47330845585c07"
+    },
+    {
+      "name": "receipt-design",
+      "width": 1024,
+      "height": 660,
+      "sha256": "598305c1e3c24de2fbd66d3b1cd822ecc13557e64f3cad3c9b7b40369a99baa2"
+    },
+    {
+      "name": "lab-finished",
+      "width": 1024,
+      "height": 660,
+      "sha256": "945c9225013791285343fcefff0e107ca20681bbe89be84e5e895d7dd4d0a6e2"
+    }
+  ],
+  "browser": "158.0.8127.88",
+  "run_id": 48816523510,
+  "job_id": 150093589158,
+  "scope": "Initial v1.2 before source-parity correction; browser log record, not independent image review."
+}

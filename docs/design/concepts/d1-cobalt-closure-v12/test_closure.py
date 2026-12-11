@@ -31,7 +31,14 @@ with sync_playwright() as p:
         page.get_by_label('Daily rate (R)').fill('0')
         click('Rehearse action')
         assert page.locator('#closure-result').inner_text()==''
+        page.get_by_label('Daily rate (R)').fill('1000001')
+        click('Rehearse action')
+        assert page.locator('#closure-result').inner_text()==''
         page.get_by_label('Daily rate (R)').fill('450')
+        page.get_by_label('Vehicle category').select_option('Motorcycle')
+        page.get_by_label('Engine capacity cc (50–3000)').fill('49')
+        click('Rehearse action')
+        assert page.locator('#closure-result').inner_text()==''
         page.get_by_label('Rehearsal mode').select_option('fixed')
         assert page.get_by_role('button',name='Rehearse action').is_disabled()
         capture('fixed-add-disabled')
@@ -67,7 +74,23 @@ with sync_playwright() as p:
         close()
         click('Deletion eligibility')
         assert page.get_by_role('button',name='Rehearse action').is_disabled()
+        page.get_by_label('Rehearse hypothetical archived R002').check()
+        page.locator('#closure-phrase').fill('DELETE R002')
+        assert page.get_by_role('button',name='Rehearse action').is_enabled()
+        capture('hypothetical-archive-delete')
+        click('Rehearse action')
+        assert page.get_by_text('Rehearsal complete. No record changed.').is_visible()
         close()
+        page.get_by_label('Contract status').select_option('history')
+        assert page.locator('[data-contract=R002]').count()==1
+        assert page.locator('[data-contract=R001]').count()==0
+        page.get_by_label('Contract status').select_option('all')
+        page.get_by_label('Search contracts').fill('Ford')
+        assert page.get_by_text('No matching contracts in the pinned sample.').is_visible()
+        page.get_by_label('Search contracts').fill('c002')
+        assert page.locator('[data-contract=R001]').count()==1
+        assert page.locator('[data-contract=R002]').count()==0
+        page.get_by_label('Search contracts').fill('')
         page.get_by_label('Contract status').select_option('archived')
         assert page.get_by_text('No matching contracts in the pinned sample.').is_visible()
         capture('empty-register')

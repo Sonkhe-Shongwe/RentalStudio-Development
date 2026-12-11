@@ -136,3 +136,7 @@ Checkpoint 41: audit and continuity consolidation, zero earned delta. Browser v1
 
 ## Checkpoint 42 | D1 state closure source
 [Provisional v1.2 closure candidate](../design/concepts/d1-cobalt-closure-v12/README.md) adds interactive fictional state rehearsals and original generic illustration alternative. Source syntax parsed; browser test execution pending. v1.1 preserved. Windows job 150078502973 of run 48812263381 completed success; actual log 150/150 CTests (242.51 s). No native changes or accepted-point delta. D1-02/03 pending; D1-04 owner gate unchanged.
+
+
+## Checkpoint 43 | Source-parity correction
+Initial v1.2 browser run 48816523510/job 150093589158 passed 36 new captures at three viewports; v1.1 regression 21 captures passed. Actual log report [archived](../design/concepts/d1-cobalt-closure-v12/evidence/initial-report.json). Native RentalListModel::filtered and FleetAddController source review found and corrected History (exclude active), ID-only search, maximum rate and category-specific specification bounds. Added isolated hypothetical archived R002 exact DELETE confirmation, separated dialog illustration preview from fleet-wide display. JS syntax, 14 eligibility and 11 filter/search checks pass; corrected browser execution pending. No point delta, native or showcase changes.

@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-cobalt-closure-v12-source-42",
-  "status": "D1_closure_candidate_source_pending_browser_evidence",
-  "last_verified_parent": "2f346ac774048eb4a14673c6459a08e707b58dbe",
+  "checkpoint": "D1-cobalt-closure-v12-parity-43",
+  "status": "D1_closure_initial_browser_passed_parity_correction_pending_browser",
+  "last_verified_parent": "bbb31abadcf5879db41ac7902ab5ae2d37cc4e93",
   "next_task": {
     "id": "D1-03",
-    "action": "Review automatic v1.2 closure browser job and correct reproducible defects; inspect captures, compare prior directions, complete remaining rights/contrast/focus/long-content/native feasibility and repeat rubric before D1-04. Do not award points before criteria pass.",
+    "action": "Review automatic browser run for corrected v1.2, inspect captures and finish rights/contrast/long-content/native feasibility and rubric before D1-04. Initial 36 captures passed but corrected behavior pending verification.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -30,7 +30,7 @@
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
     "aesthetic": "Current owner-led Quiet Luxury v1.1 browser candidate: integrated provisional emblem/wordmark, expanded graphite rail, porcelain ambient background and cobalt #174DAB; original assets preserved. Actual wide overview and minimum gallery reviewed. Tiny compact tagline, contour visibility and ordinary source photo quality noted. Prior three directions, 54 Figma studies and all concept iterations preserved via historical index. v1.0 preliminary rubric 69/100 below 80; no final design or brand approval. v1.2 derives v1.1 with integrated state rehearsals, contract register and original labeled category illustration option. No visual evidence or final score yet.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "v1.1 browser run 48812263261/job 150078504620 passed three viewport sequences; local ZIP CRC/SHA256, HTML and 21 PNG hashes reverified, photo manifest byte-identical to v1.0. Input baseline parity 208/208, all 99 state references and 87 relative file links resolve. Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit. Detailed historical evidence in CHECKPOINT_HISTORY.md; native timing, full accessibility and release not accepted. Later Windows job 150078502973 completed success; actual log 150/150 CTests, 242.51 seconds. v1.2 closure source added; new browser results pending.",
+    "verification": "v1.1 browser run 48812263261/job 150078504620 passed three viewport sequences; local ZIP CRC/SHA256, HTML and 21 PNG hashes reverified, photo manifest byte-identical to v1.0. Input baseline parity 208/208, all 99 state references and 87 relative file links resolve. Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit. Detailed historical evidence in CHECKPOINT_HISTORY.md; native timing, full accessibility and release not accepted. Later Windows job 150078502973 completed success; actual log 150/150 CTests, 242.51 seconds. v1.2 closure source added; new browser results pending. Initial v1.2 run 48816523510/job 150093589158 succeeded, Chrome 158.0.8127.88, 36 new captures plus original v1.1 21 captures; actual log report archived. Source-parity audit found History incorrectly included active and search used model text. Corrected ID-only and non-active History, add rate/spec limits, scoped illustration preview, hypothetical archived R002 exact delete rehearsal. 14 eligibility and 11 filter/search direct JS checks passed; corrected browser run pending.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -147,12 +147,13 @@
     "docs/design/concepts/d1-cobalt-closure-v12/closure.css",
     "docs/design/concepts/d1-cobalt-closure-v12/build.py",
     "docs/design/concepts/d1-cobalt-closure-v12/test_closure.py",
-    "docs/design/concepts/d1-cobalt-closure-v12/README.md"
+    "docs/design/concepts/d1-cobalt-closure-v12/README.md",
+    "docs/design/concepts/d1-cobalt-closure-v12/evidence/initial-report.json"
   ],
   "blockers": [
     "D1-02/03 pending: whole-workspace/state coverage, photo rights/quality, full accessibility and native feasibility evidence; v1.0 preliminary design rubric 69/100 below 80. v1.1 verified in browser only; final direction and brand approvals separate.",
     "Native frame timing and representative hardware performance unmeasured; no release acceptance.",
-    "v1.2 closure browser execution/captures pending; no native change, photo rights or new acceptance."
+    "Corrected v1.2 browser verification and visual inspection pending; photo rights remain open; original category alternative is not native coverage."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -670,7 +671,8 @@
       "docs/design/concepts/d1-cobalt-closure-v12/closure.css",
       "docs/design/concepts/d1-cobalt-closure-v12/build.py",
       "docs/design/concepts/d1-cobalt-closure-v12/test_closure.py",
-      "docs/design/concepts/d1-cobalt-closure-v12/README.md"
+      "docs/design/concepts/d1-cobalt-closure-v12/README.md",
+      "docs/design/concepts/d1-cobalt-closure-v12/evidence/initial-report.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -713,7 +715,14 @@
   "closure_candidate": {
     "path": "docs/design/concepts/d1-cobalt-closure-v12/README.md",
     "baseline": "2f346ac774048eb4a14673c6459a08e707b58dbe",
-    "verification": "JS syntax parsed; browser checks pending",
-    "approval": "provisional only"
+    "verification": "Initial browser run passed, archived report; parity correction syntax and 25 JS cases pass; corrected browser evidence pending",
+    "approval": "provisional only",
+    "initial_run": {
+      "run": 48816523510,
+      "job": 150093589158,
+      "source": "bbb31abadcf5879db41ac7902ab5ae2d37cc4e93",
+      "captures": 36,
+      "report": "docs/design/concepts/d1-cobalt-closure-v12/evidence/initial-report.json"
+    }
   }
 }
