@@ -51,3 +51,5 @@ Cobalt v1.0: preserve exact original images, use crop derivatives, accessible or
 Owner requests integrated logo, smooth white-space background and quiet sidebar. v1.1 provisional wordmark/emblem, atmospheric gradient/contours and graphite shell; original brand asset retained, no final approval.
 
 Cobalt v1.1 verified: provisional original geometric slash emblem and wordmark, atmospheric cool-white surface and graphite rail. Original artwork unchanged, final brand selection separate. Tiny compact tagline and contour density noted.
+
+Checkpoint 41: owner-requested full audit/cleanup. Current routing and evidence consolidated; exact historical docs pinned in [history index](CHECKPOINT_HISTORY.md). No native/source, scope, approval, original asset, workflow or weight changes. No deletion or force-push. [Audit](PROJECT_INTEGRITY_AUDIT_2026-12-11.md).

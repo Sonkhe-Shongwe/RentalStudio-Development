@@ -14,65 +14,17 @@
 | E4 | Polish and performance | Real hardware profiling, accessibility, visual regression and owner signoff |
 | REL | Release | Clean offline Windows acceptance, legal asset checks, reproducible package; explicit showcase authorization |
 
-Order is preliminary. M0/R0 are authorized first; design selection and feature scope remain owner decisions. Keep separate evidence for functional, engineering, aesthetics, fluidity, verification and release; do not invent percentages.
+M0, R0 and D0 are accepted. Design selection and feature scope remain owner decisions. Keep separate evidence for functional, engineering, aesthetics, fluidity, verification and release; do not invent percentages.
 
-## Transparent progress
-See [weighted progress register](DEVELOPMENT_PROGRESS.md) and [machine-readable checks](DEVELOPMENT_PROGRESS.json) for provisional 100-point plan v0.1 and acceptance criteria. No silent weight changes. R0-01 through R0-05 and D0-01 accepted; D0-02 accepted; D1-01 accepted for editable concept delivery; D1-02/03 next. See [capability register](CAPABILITY_REGISTER.md).
+## Active delivery path
 
-Technical obligations tracked in [technical debt register](TECHNICAL_DEBT_REGISTER.md); fixes are not yet accepted.
+| Step | Current status |
+|---|---|
+| D1-01 | Accepted: three distinct concepts, 2 points |
+| D1-02 | Pending: full mandatory workspace/asset/state fidelity and comparison |
+| D1-03 | Pending: compact/minimum, state/accessibility/native-feasibility evidence and rubric |
+| D1-04 | Owner-only after prerequisites: explicit direction selection; final brand separate |
 
-Visual audit and open design obligations: [visual baseline](../design/VISUAL_BASELINE_AUDIT.md).
+Current [Quiet Luxury v1.1](../design/concepts/d1-cobalt-experience-v11/README.md) is the provisional owner-led candidate. [Owner preferences](../design/OWNER_CREATIVE_DIRECTION_2026-12-11.md). v1.1 browser evidence verified, prior v1.0 preliminary rubric 69/100 below 80; no native redesign acceptance. Complete a bounded closure package, not more speculative palettes. [Approved brief](../design/MASTER_DESIGN_BRIEF.md) controls gates. D2 and all later phases remain pending.
 
-[Consolidated reconciliation and handoff](RECONCILIATION_ACCEPTANCE.md). D0-02 requires owner approval; all future scope and visual gates unchanged.
-
-D0 research: [comparative study](../design/COMPARATIVE_DESIGN_RESEARCH.md). No creative direction approved.
-
-D0-02 [master design brief v0.1](../design/MASTER_DESIGN_BRIEF.md) ready for owner approval. No progress credit until approval.
-
-D0-02 approved at e6978a8f157e2b7e9bbb31a8b52875f3f482f967; D1-04 direction selection remains owner gate.
-
-## Execution approach
-Adopted [RAPID v1.0](RAPID_DIRECTIVE.md): batch authorised outcome delivery and proportionate verification, without skipping acceptance gates. Live state controls next task; older D0 statements above are historical. No change to weights or product scope.
-
-## D1 checkpoint
-[Concept set v0.1](../design/concepts/d1-v01/README.md): 21 core-size SVGs and reproducible generator; D1-01 engineering acceptance only (2/10 phase points). Complete coverage, visual polish, state variants and scored review before owner selection. No native redesign or release credit.
-
-D1 v0.2: [Figma overview refinement and actual PNG archive](../design/concepts/d1-figma-v02/README.md). Complete D1-02/03 before owner selection; no new earned points.
-
-D1 v0.2: [fleet gallery and table](../design/concepts/d1-figma-fleet-v02/README.md) added. Next rentals and booking, remaining photo/brand/state/compact/Lab/rubric work before D1-04.
-
-D1 v0.2: [rentals and booking](../design/concepts/d1-figma-rentals-v02/README.md) expanded by 15 frames/boards. Remaining compact overview, Lab, state variants, imagery, contrast/keyboard and rubric before D1-04.
-
-D1 v0.2: [compact/minimum overview, isolated Lab and inspector states](../design/concepts/d1-figma-adaptive-lab-v02/README.md). All 21 core slots now represented; photo/brand fidelity, remaining states, minimum workspace layouts, accessibility and rubric still open.
-
-D1 v0.2: [minimum layouts, feedback, Lab lifecycle and contrast correction](../design/concepts/d1-figma-quality-v02/README.md). Next original image/logo staging and actual visual polish, remaining feasibility/state and rubric checks before D1-04.
-
-D1 v0.3: [flagship refinement reset](../design/concepts/d1-flagship-v03/README.md); prioritize automated asset handling and quality over frame count, preserve all existing coverage and gates. Composite rendering pending.
-
-D1 v0.4: [actual render-led corrections](../design/concepts/d1-flagship-v04/README.md). First original-asset visual review succeeded; re-render and propagate corrections to mandatory states, complete rubric and owner gate. No new points.
-
-D1 v0.4: post-fix browser run 48792444074 passes (all three wide concepts, zero detected overlaps/overflow); [archived visual review](../design/concepts/d1-flagship-v04/README.md). Next adaptive and cross-workspace propagation and complete scored review, then D1-04. No new weighted points.
-
-D1 v0.5: additive 36-frame source and automatic render route; visual review and D1-02/03 pending.
-
-D1 v0.6: corrected compact card visibility and photo framing, added return/Lab studies, stronger visual checks pending. D1-02/03 still open.
-
-D1 v0.7: owner-led cobalt candidate (15 frame specs) and six targeted historical gallery regressions; final creative review and acceptance pending.
-
-D1 Cobalt v0.7: 21/21 browser checks passed, including six old gallery failures. Creative feedback and full rubric remain open.
-
-D1 v0.8: focused interactive design prototype for overview, fleet and fictional quote; no change to D1 gates or scope.
-
-D1 v0.8 browser prototype: all three interaction sequences succeeded, creative review and acceptance remain open.
-
-D1 v0.9 focused editorial polish and keyboard/resize regression pending; no scope change.
-
-D1 v0.9 verified: three browser interaction sequences passed, including keyboard/sort/resize; owner creative review and formal rubric pending.
-
-D1 v1.0: targeted source-photo framing and reference viewer, no native changes or new acceptance.
-
-D1 v1.0 browser verified; preliminary qualitative candidate review 69/100 below 80. Rights/state/accessibility/native feasibility package and formal owner gate remain open.
-
-D1 v1.1: owner-requested shell/branding/background refinement; unchanged acceptance scope.
-
-D1 v1.1 requested shell refinement verified in browser; final rubric and owner approval still open.
+[Weighted register](DEVELOPMENT_PROGRESS.md) / [JSON](DEVELOPMENT_PROGRESS.json): 17/100, D1 2/10, provisional weights unchanged. [Technical debt](TECHNICAL_DEBT_REGISTER.md): 12 findings open. [RAPID](RAPID_DIRECTIVE.md) governs delivery. [Audit](PROJECT_INTEGRITY_AUDIT_2026-12-11.md) and [historical evidence](CHECKPOINT_HISTORY.md) retain exact prior milestone notes; live state is authoritative.

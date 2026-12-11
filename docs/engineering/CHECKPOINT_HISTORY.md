@@ -1,0 +1,34 @@
+# RENTinMOTION | Historical evidence index
+
+Current handoff: [START_HERE](../../START_HERE.md), [live state](../../CONTINUATION_STATE.json). Do not treat the historical instructions here as current. All prior revisions remain reachable from main; no history rewrite or deletion of creative assets.
+
+## Pre-cleanup immutable snapshot
+
+The following exact documents at audited revision `d38e9bcad55447209d6c336af68a98f901141303` preserve the prior chronological notes and evidence, including superseded instructions and pending-at-the-time status. They are an archive, not live routing.
+
+| Document | Pinned original |
+|---|---|
+| Continuation state, detailed history and approval records | [JSON](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/d38e9bcad55447209d6c336af68a98f901141303/CONTINUATION_STATE.json) |
+| Start here, all previous handoff entries | [Markdown](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/d38e9bcad55447209d6c336af68a98f901141303/START_HERE.md) |
+| Roadmap, all previous milestone notes | [Markdown](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/d38e9bcad55447209d6c336af68a98f901141303/docs/engineering/MASTER_ROADMAP.md) |
+| Weighted register, previous full evidence strings | [JSON](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/d38e9bcad55447209d6c336af68a98f901141303/docs/engineering/DEVELOPMENT_PROGRESS.json) |
+| Readable progress history | [Markdown](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/d38e9bcad55447209d6c336af68a98f901141303/docs/engineering/DEVELOPMENT_PROGRESS.md) |
+| Acceptance history | [Markdown](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/d38e9bcad55447209d6c336af68a98f901141303/docs/qa/ACCEPTANCE_REGISTER.md) |
+| Continuation health and recovery notes | [Markdown](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/d38e9bcad55447209d6c336af68a98f901141303/docs/engineering/CONTINUATION_HEALTH_AUDIT.md) |
+| RAPID v1.0 adopted directive and historical example | [Markdown](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/d38e9bcad55447209d6c336af68a98f901141303/docs/engineering/RAPID_DIRECTIVE.md) |
+
+## Design evidence, chronological index
+
+| Iteration | Recoverable source and evidence |
+|---|---|
+| D1 v0.1 | [21 static core concepts](../design/concepts/d1-v01/README.md) |
+| D1 v0.2 | [54 Figma frames/boards: overview](../design/concepts/d1-figma-v02/README.md), [fleet](../design/concepts/d1-figma-fleet-v02/README.md), [rentals](../design/concepts/d1-figma-rentals-v02/README.md), [adaptive/Lab](../design/concepts/d1-figma-adaptive-lab-v02/README.md), [quality/contrast](../design/concepts/d1-figma-quality-v02/README.md) |
+| v0.3 and v0.4 | [Flagship v0.3](../design/concepts/d1-flagship-v03/README.md), [verified wide corrections v0.4](../design/concepts/d1-flagship-v04/README.md) |
+| v0.5 and v0.6 | [36 renders](../design/concepts/d1-workspaces-v05/README.md), [42 revised designs / failed gallery evidence](../design/concepts/d1-workspaces-v06/README.md) |
+| v0.7 | [15 Cobalt static studies + six gallery regressions](../design/concepts/d1-cobalt-v07/README.md) |
+| v0.8 | [Interactive flagship](../design/concepts/d1-cobalt-experience-v08/README.md), corrected quote punctuation |
+| v0.9 | [Editorial refinement](../design/concepts/d1-cobalt-experience-v09/README.md), arrow selection/sort/resize |
+| v1.0 | [Framed references](../design/concepts/d1-cobalt-experience-v10/README.md), [provenance](../design/concepts/d1-cobalt-experience-v10/evidence/photo-framing.json), [preliminary rubric 69/100](../design/concepts/d1-cobalt-experience-v10/DESIGN_REVIEW.md) |
+| v1.1 | [Quiet Luxury current candidate](../design/concepts/d1-cobalt-experience-v11/README.md), [verified report](../design/concepts/d1-cobalt-experience-v11/evidence/report.json) |
+
+Owner preference history: [creative direction](../design/OWNER_CREATIVE_DIRECTION_2026-12-11.md). [Original brand artwork](../design/brand/references/rent_in_motion_precision_in_every_mile.png). Full screenshot/HTML ZIPs have limited workflow retention; source, prior hashes and available archived previews are durable. Rebuild active prototype from source rather than assume an old CI artifact remains available.

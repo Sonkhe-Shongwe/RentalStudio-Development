@@ -10,17 +10,17 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-cobalt-quiet-luxury-v11-verified-40",
-  "status": "D1_owner_requested_shell_refinement_verified_review_pending",
-  "last_verified_parent": "35e3765b99c336efd76ec48baeec542d4877af6e",
+  "checkpoint": "D1-continuity-integrity-audit-41",
+  "status": "D1_quiet_luxury_verified_continuity_consolidated_acceptance_pending",
+  "last_verified_parent": "d38e9bcad55447209d6c336af68a98f901141303",
   "next_task": {
     "id": "D1-03",
-    "action": "Review v1.1 integrated branding and atmospheric shell with owner; retain original mark and treat inline emblem as provisional. Complete bounded D1 rights/state/accessibility/native feasibility package and rubric before final direction approval.",
+    "action": "Complete bounded D1 closure package for Quiet Luxury v1.1: owner creative feedback, photo rights or original labelled fallbacks, complete state/essential-action and adaptive/contrast/focus evidence, native component/resource feasibility; compare prior directions and repeat approved rubric. Preserve original assets and all separate gates; no broad redesign absent specific defect.",
     "owner_action_required": false
   },
   "subsequent_task": {
     "id": "D1-04",
-    "action": "After D1-02 and D1-03 criteria and scored review are complete, present three directions and request explicit owner selection. Final brand remains separate.",
+    "action": "After D1-02/03 criteria, rubric >=80/100 with every category >=3/5 and hard gates are satisfied, present the three directions and current refined candidate for explicit owner selection. Final brand is separate.",
     "owner_action_required": true
   },
   "progress": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "Three original-asset v0.4 flagship overview concepts browser-rendered, inspected and corrected; historical 54 Figma frames and v0.3 source/previews preserved. Cross-workspace/adaptive fidelity and full rubric remain open. Additive v0.5 cross-workspace source specifies 36 static designs; browser evidence pending. v0.5 browser rendered 36/36, visually inspected 3 contact sheets and full minimum Precision gallery and Atelier booking. Compact inner scroll clips card rates; photo crops too aggressive. v0.6 correction source and additional return/Lab frames published, render pending. Owner prefers expanded sidebar, luxury automotive personality, prominent black and white; exact accent and direction undecided. Owner selected blue from the cobalt/racing green/oxblood accent comparison (cobalt #174DAB preferred for next iteration; not final design approval). v0.7 source introduces one owner-led monochrome/cobalt candidate (15 frame specifications) with expanded sidebar, original model-reference images, dark contextual inspector and refined overview; six earlier gallery corrections retained for verification. All 15 candidate frames actually rendered; full contact sheet and wide overview/fleet visually reviewed. Strong monochrome shell and cobalt actions; historical teal logo clashes and its tagline is partly cropped, original reference photo quality varies, sparse registers/forms need polish. Owner finds v0.7 slightly business-like; requested exceptional aesthetics, responsive behaviour and animation. v0.8 interactive design prototype created: editorial priority hero, consolidated stats, image-led gallery, dark inspector, filter/search/table, fictional booking review and demo outcome. v0.8 actual wide overview/gallery and minimum quote review inspected. Editorial priority hero and grouped stats improve hierarchy; original teal logo and inconsistent reference photo composition still undermine luxury, gallery scrolls by design. No final aesthetic acceptance. v0.9 focused editorial refinement: original logo monochrome display-only, full-reference imagery on blurred matching backdrops, panoramic hero, borderless aligned metrics and registers, six-card wide gallery, selected marker and keyboard arrow selection. v0.9 actual wide overview and gallery reviewed: monochrome logo, stronger editorial metrics and six cards fit wide. Existing source backgrounds, embedded white photo borders and inconsistent compositions still limit luxury; no final brand/photo acceptance. v1.0 authored six model-specific editorial crop derivatives, retains original source photographs in an accessible reference dialog, original logo unchanged. No external asset or false unit-specific image. v1.0 actual wide overview/gallery inspected; stronger vehicle framing and monochrome identity, still ordinary surroundings and photo aspect mismatch. Preliminary candidate rubric 69/100, below 80 threshold; no formal selection. Owner requested integrated logo, subtle design behind white space and smooth silent sidebar; v1.1 implements provisional inline typographic lockup with original geometric road/slash study, restrained cool-white ambient gradients and contour lines, matte graphite navigation and quiet cobalt selection. v1.1 wide overview and minimum gallery visually inspected; integrated typography and restrained ambient lines more cohesive, graphite rail quieter. At 1024 tagline is tiny and background contour lines pass behind translucent metrics/registers; consider hiding tagline at minimum and lowering line opacity if warranted. Original photos remain ordinary; new emblem provisional.",
+    "aesthetic": "Current owner-led Quiet Luxury v1.1 browser candidate: integrated provisional emblem/wordmark, expanded graphite rail, porcelain ambient background and cobalt #174DAB; original assets preserved. Actual wide overview and minimum gallery reviewed. Tiny compact tagline, contour visibility and ordinary source photo quality noted. Prior three directions, 54 Figma studies and all concept iterations preserved via historical index. v1.0 preliminary rubric 69/100 below 80; no final design or brand approval.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "Cobalt v0.7 auto run 48802326025 job 150043360507 on e9e4258d2b7726438ca8bb56f2fc187c28b58802: 21/21 passed implemented browser checks, including six v0.6 gallery regression cases. Chrome 158.0.8127.88. Downloaded artifact 16530213082 SHA-256 9b32b10b5a7f692e1dd9c196a5f0c033b8be7bec60be41b7534fb857b6666c45; all 21 PNG hashes matched report locally. Prior v0.5/v0.6 native jobs both OS success (job conclusions checked only). Current native run separate. Preview archived; no full D1 rubric/native acceptance. v0.8 source published; automatic browser interaction checks pending. Initial run 48805206922 failed quote display punctuation, corrected in 57cc9e808c8193e0438779ed8030beb4eedd55d4. Corrected run 48805269345/job 150053801781 succeeded across three viewport sequences and 15 screenshot captures (Chrome 158.0.8127.88); ZIP and all screenshot/HTML SHA256 verified locally. No native frame timing or full accessibility acceptance. v0.9 source published; full prior interaction sequence plus keyboard selection, rate sort and live resize regression pending. v0.9 run 48808858363/job 150066525581 succeeded across 3 viewport sequences, including new arrow selection/focus, sorting and resize; all 15 PNG hashes and self-contained HTML hash verified locally from ZIP artifact 16536370366. Chrome 158.0.8127.88. Transient connector 404 resolved by reading live main and workflow evidence; no forced writes. v1.0 source published; prior interaction tests plus original photo identity, dialog dismissal/focus and booking isolation pending. v1.0 run 48810243614/job 150071380490 passed three viewport sequences and 18 screenshot captures, modal and focus tests. ZIP, HTML, all PNGs and six original/derivative SHA256 verified locally; original URIs byte-identical to v0.9. Chrome 158.0.8127.88. v1.1 source published; all previous prototype tests plus brand fit, decorative background inertness and collapsed shell capture pending. Run 48812263261/job 150078504620 passed three viewport sequences, 21 screenshot captures including collapsed sidebar; ZIP, HTML and all PNG hashes verified locally; photo-framing manifest identical to v1.0. Chrome 158.0.8127.88.",
+    "verification": "v1.1 browser run 48812263261/job 150078504620 passed three viewport sequences; local ZIP CRC/SHA256, HTML and 21 PNG hashes reverified, photo manifest byte-identical to v1.0. Input baseline parity 208/208, all 99 state references and 87 relative file links resolve. Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit. Detailed historical evidence in CHECKPOINT_HISTORY.md; native timing, full accessibility and release not accepted.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -140,10 +140,13 @@
     "docs/design/concepts/d1-cobalt-experience-v11/prototype.html",
     "docs/design/concepts/d1-cobalt-experience-v11/build.py",
     "docs/design/concepts/d1-cobalt-experience-v11/test_experience.py",
-    "docs/design/concepts/d1-cobalt-experience-v11/evidence/report.json"
+    "docs/design/concepts/d1-cobalt-experience-v11/evidence/report.json",
+    "docs/engineering/CHECKPOINT_HISTORY.md",
+    "docs/engineering/PROJECT_INTEGRITY_AUDIT_2026-12-11.md"
   ],
   "blockers": [
-    "Final brand/direction, photographic rights, full state/accessibility/native feasibility and D1 rubric still open. v1.1 shell validated in browser only; no new acceptance."
+    "D1-02/03 pending: whole-workspace/state coverage, photo rights/quality, full accessibility and native feasibility evidence; v1.0 preliminary design rubric 69/100 below 80. v1.1 verified in browser only; final direction and brand approvals separate.",
+    "Native frame timing and representative hardware performance unmeasured; no release acceptance."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -646,81 +649,24 @@
       "CONTINUATION_STATE.json"
     ],
     "current_task": [
-      "docs/design/concepts/d1-v01/README.md",
-      "docs/design/concepts/d1-v01/ASSET_HASHES.tsv",
-      "docs/design/concepts/d1-v01/generate.mjs",
       "docs/design/MASTER_DESIGN_BRIEF.md",
-      "docs/design/BRAND_EXPLORATION.md",
-      "docs/design/VISUAL_BASELINE_AUDIT.md",
-      "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png",
-      "docs/design/FIGMA_AUTHORING_PROOF.md",
-      "docs/design/concepts/d1-figma-v02/README.md",
-      "docs/design/concepts/d1-figma-v02/reconstruct.js",
-      "docs/design/concepts/d1-figma-fleet-v02/README.md",
-      "docs/design/concepts/d1-figma-fleet-v02/PHOTO_TRANSFER.json",
-      "docs/design/concepts/d1-figma-fleet-v02/reconstruct.js",
-      "docs/design/concepts/d1-figma-rentals-v02/README.md",
-      "docs/design/concepts/d1-figma-rentals-v02/reconstruct.js",
-      "docs/design/concepts/d1-figma-adaptive-lab-v02/README.md",
-      "docs/design/concepts/d1-figma-adaptive-lab-v02/LAB_INTERACTION_CONTRACT.md",
-      "docs/design/concepts/d1-figma-adaptive-lab-v02/reconstruct.js",
-      "docs/design/concepts/d1-figma-quality-v02/README.md",
-      "docs/design/concepts/d1-figma-quality-v02/ASSET_STAGING.md",
-      "docs/design/concepts/d1-figma-quality-v02/CONTRAST_AFTER.json",
-      "docs/design/concepts/d1-flagship-v03/README.md",
-      "docs/design/concepts/d1-flagship-v03/verification.json",
-      "docs/design/concepts/d1-flagship-v03/flagships.svg",
-      "docs/design/concepts/d1-flagship-v03/render.py",
-      ".github/workflows/design-visual.yml",
-      "docs/design/concepts/d1-flagship-v03/evidence/report.json",
-      "docs/design/concepts/d1-flagship-v04/README.md",
-      "docs/design/concepts/d1-flagship-v04/flagships.svg",
-      "docs/design/concepts/d1-flagship-v04/render.py",
-      "docs/design/concepts/d1-flagship-v04/evidence/report.json",
-      "docs/design/concepts/d1-workspaces-v05/README.md",
-      "docs/design/concepts/d1-workspaces-v05/generate.py",
-      "docs/design/concepts/d1-workspaces-v05/render.py",
-      ".github/workflows/design-workspaces.yml",
-      "docs/design/concepts/d1-workspaces-v05/evidence/report.json",
-      "docs/design/concepts/d1-workspaces-v06/README.md",
-      "docs/design/concepts/d1-workspaces-v06/generate.py",
-      "docs/design/concepts/d1-workspaces-v06/render.py",
       "docs/design/OWNER_CREATIVE_DIRECTION_2026-12-11.md",
-      "docs/design/concepts/d1-workspaces-v06/evidence/report.json",
-      "docs/design/concepts/d1-cobalt-v07/README.md",
-      "docs/design/concepts/d1-cobalt-v07/generate.py",
-      "docs/design/concepts/d1-cobalt-v07/render.py",
-      "docs/design/concepts/d1-cobalt-v07/evidence/report.json",
-      "docs/design/concepts/d1-cobalt-v07/evidence/cobalt-review.jpg",
-      "docs/design/concepts/d1-cobalt-experience-v08/README.md",
-      "docs/design/concepts/d1-cobalt-experience-v08/prototype.html",
-      "docs/design/concepts/d1-cobalt-experience-v08/build.py",
-      "docs/design/concepts/d1-cobalt-experience-v08/test_experience.py",
-      "docs/design/concepts/d1-cobalt-experience-v08/evidence/report.json",
-      "docs/design/concepts/d1-cobalt-experience-v09/README.md",
-      "docs/design/concepts/d1-cobalt-experience-v09/prototype.html",
-      "docs/design/concepts/d1-cobalt-experience-v09/build.py",
-      "docs/design/concepts/d1-cobalt-experience-v09/test_experience.py",
-      "docs/design/concepts/d1-cobalt-experience-v09/evidence/report.json",
-      "docs/design/concepts/d1-cobalt-experience-v10/README.md",
-      "docs/design/concepts/d1-cobalt-experience-v10/prototype.html",
-      "docs/design/concepts/d1-cobalt-experience-v10/build.py",
-      "docs/design/concepts/d1-cobalt-experience-v10/test_experience.py",
-      "docs/design/concepts/d1-cobalt-experience-v10/evidence/report.json",
-      "docs/design/concepts/d1-cobalt-experience-v10/evidence/photo-framing.json",
-      "docs/design/concepts/d1-cobalt-experience-v10/DESIGN_REVIEW.md",
       "docs/design/concepts/d1-cobalt-experience-v11/README.md",
       "docs/design/concepts/d1-cobalt-experience-v11/prototype.html",
       "docs/design/concepts/d1-cobalt-experience-v11/build.py",
       "docs/design/concepts/d1-cobalt-experience-v11/test_experience.py",
-      "docs/design/concepts/d1-cobalt-experience-v11/evidence/report.json"
+      "docs/design/concepts/d1-cobalt-experience-v11/evidence/report.json",
+      "docs/design/concepts/d1-cobalt-experience-v10/DESIGN_REVIEW.md",
+      "docs/design/concepts/d1-cobalt-experience-v10/evidence/photo-framing.json",
+      "docs/design/concepts/d1-cobalt-v07/README.md",
+      "docs/design/concepts/d1-figma-quality-v02/README.md"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
       "docs/qa/ACCEPTANCE_REGISTER.md",
       "docs/engineering/DECISION_REGISTER.md"
     ],
-    "retrieval_rule": "Read current task requirements and relevant evidence only; references remain the full integrity inventory. Refresh this routing when active task changes."
+    "retrieval_rule": "Read current task paths only as necessary. Full references are integrity inventory, not instructions to reopen all files. Historical checkpoints and evidence: docs/engineering/CHECKPOINT_HISTORY.md. Live audit: docs/engineering/PROJECT_INTEGRITY_AUDIT_2026-12-11.md."
   },
   "design_concepts": {
     "version": "0.1",
@@ -736,5 +682,21 @@
     "status": "static provisional first iteration; no direction selected",
     "verification": "21 rasterized, zero text viewport/overlap violations in stated check, 22 blob hashes match local; remaining fidelity/state/rubric requirements not accepted"
   },
-  "owner_workflow_preference": "Avoid routine owner downloads/uploads or moving files between systems. Automate asset handling where possible; reserve owner involvement for consequential approvals and unavoidable blockers."
+  "owner_workflow_preference": "Avoid routine owner downloads/uploads or moving files between systems. Automate asset handling where possible; reserve owner involvement for consequential approvals and unavoidable blockers.",
+  "continuity_audit": {
+    "path": "docs/engineering/PROJECT_INTEGRITY_AUDIT_2026-12-11.md",
+    "history_index": "docs/engineering/CHECKPOINT_HISTORY.md",
+    "audited_input": "d38e9bcad55447209d6c336af68a98f901141303",
+    "input_tree": "3770242273f0a704cb60ed68f07205dfc115a21f",
+    "baseline_files_verified": 208,
+    "baseline_mismatches": 0,
+    "input_references_verified": 99,
+    "input_active_context_paths": 68,
+    "current_active_context_paths": 11,
+    "relative_file_links_verified": 87,
+    "showcase_head": "5a40c597096024e15041d9354e65f659da012eea",
+    "browser_artifact_reverified": true,
+    "native_latest_observation": "Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit.",
+    "approval_scope": "documentation and continuity cleanup only; no weight, native source, workflow or showcase change"
+  }
 }

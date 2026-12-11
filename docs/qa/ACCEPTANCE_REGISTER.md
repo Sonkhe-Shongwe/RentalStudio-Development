@@ -1,4 +1,6 @@
-# Acceptance register | R0 accepted
+# Acceptance register | Current D1, baseline gates accepted
+
+Current status is summarised at the end. Migration, R0, D0 and early D1 sections are historical acceptance records at their stated checkpoints.
 
 | ID | Gate | Evidence / current status |
 |---|---|---|
@@ -10,7 +12,7 @@
 | VIS-BASE | Baseline wide and compact screenshots | PASS audit: all eight committed Windows screenshots inspected, not aesthetic signoff |
 | VIS-TARGET | Approved design fidelity | NOT STARTED; no approved reference |
 | MOTION | Native response and frame timing | NOT MEASURED |
-| ACCESS | Final keyboard, scaling, contrast, reduced-motion | NOT RUN for new design |
+| ACCESS | Final keyboard, scaling, contrast, reduced-motion | Browser subset verified; full native/accessibility acceptance pending |
 | DATA | Primary SQLite, migration, rollback, integrity | NOT IMPLEMENTED as main persistence |
 | REL | Clean offline Windows distribution | NOT ACCEPTED; no release |
 
@@ -75,26 +77,12 @@ Run 48791894322, job 150006856188, source e0385b3d5d0a9dda2639976aa1a237ee125980
 
 Automatic run 48792444074, job 150008788518, source ad73d8f47e68e308c983c7576146fe0db87f1a8f: completed success; Chrome 158.0.8127.88; three 1500x860 PNGs and one 1500x2636 composite; exact board, 194 unique text elements across the three frames, zero viewport overflow, zero glyph-bounds overlaps; three 1050x602 JPEG previews inspected and archived. Full PNG hashes in evidence/report.json, temporary full-resolution artifact 16524938761. Narrow wide-overview render gate passes; no formal D1-02/03, native, contrast, accessibility or release acceptance. [Review and limitations](../design/concepts/d1-flagship-v04/README.md).
 
-D1 v0.5 source checkpoint: 36 frame specifications; browser evidence and review pending, no acceptance.
+## Current D1 evidence and outstanding acceptance
 
-D1 v0.5 36/36 browser pass (run 48798757447), inner compact clipping found by visual review. v0.6 corrective source and expanded checks pending; no acceptance.
+D1-01 accepted; D1-02, D1-03 and D1-04 pending. Earlier v0.5–v1.0 chronology preserved in [historical evidence index](../engineering/CHECKPOINT_HISTORY.md). v0.7 browser 21/21 including six prior gallery failures; v0.8–v1.1 interactive regressions verified. Latest v1.1 run 48812263261/job 150078504620 passed three viewport sequences, 21 PNG and HTML hashes independently reverified; photo manifest unchanged. [Report](../design/concepts/d1-cobalt-experience-v11/evidence/report.json). No final brand/direction, asset rights, full accessibility, native frame timing, D2 or release acceptance. Prior rubric 69/100 below 80; [review](../design/concepts/d1-cobalt-experience-v10/DESIGN_REVIEW.md).
 
-D1 v0.6 failure report archived; six gallery visibility failures. v0.7 focused cobalt and regression render pending; no new acceptance.
+## Native CI reconciliation
 
-D1 v0.7 actual browser run 48802326025/job 150043360507: 21/21 checks pass; all PNG hashes verified. No formal D1 or native acceptance; logo/photo/sparse-layout concerns recorded.
+Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit.
 
-D1 v0.8 offline interactive prototype source; 3 viewport interaction verification pending. No D2 or native acceptance.
-
-D1 v0.8 initial quote punctuation test failed; corrected run 48805269345 succeeded, 15 screenshot/HTML hashes verified. Browser-only evidence; no native/D2 acceptance.
-
-D1 v0.9 source: full v0.8 interaction regression plus arrow/Home/End selection, sorting and live resize; actual verification pending.
-
-D1 v0.9 run 48808858363 succeeded; 15 screenshots and HTML hashes locally verified. Native, full accessibility and formal D1 acceptance remain open.
-
-D1 v1.0: source-photo crop provenance and modal/focus regression checks pending actual run; no rights or native acceptance.
-
-D1 v1.0 run 48810243614 passed, 18 captures and all six original/derivative hashes locally verified. Preliminary rubric 69/100; no D1-02/03/04 or D2/native acceptance.
-
-D1 v1.1 source: prior regression plus brand fit, inert decorative layer and collapsed shell verification pending.
-
-D1 v1.1 run 48812263261 succeeded, 21 PNG and HTML hashes verified; prior photo manifest unchanged. Native and formal D1 acceptance remain open.
+All 208 inherited files match upstream exact path/mode/type/blob. No new native code changes. [Integrity audit](../engineering/PROJECT_INTEGRITY_AUDIT_2026-12-11.md). Accepted weighted points unchanged: 17/100, D1 2/10. Preserve historical failures and original acceptance evidence.
