@@ -34,3 +34,11 @@ Records below distinguish adopted authority, historical exploration and current 
 I approve Cobalt Quiet Luxury v1.8 as the D1 design direction. Record D1-04 acceptance and proceed to D2 design system and motion refinement. Final brand and final product acceptance remain separate.
 
 Approved source: 87403d18ac71851f84a8140ed96f93105d884815. D2-04, final brand, expanded scope, primary persistence contract, paid action, manual CI dispatch and release/publication retain independent gates. Prior aesthetic preferences and original artwork are preserved. [Historical index](CHECKPOINT_HISTORY.md).
+
+## DEC-026 | D2 system approval and transferred Windows viewport evidence
+
+Owner explicit approval, 2026-12-11, reviewed checkpoint 71 5ab0f8a31da07d1e5a0fe1ec94775a61b40c29f1:
+
+> I approve the Cobalt D2 design system and motion specification. Accept D2-01 and D2-04, transfer the outstanding larger Windows viewport verification to E0/E4 without weakening the original requirements, and proceed to E0. Final brand and product acceptance remain separate.
+
+D2-01 and D2-04 accepted, +5 points. D2 10/10; overall 35/100. Larger Windows viewport verification transferred to E0/E4, not waived; original requirements, weights, final brand, product acceptance, expanded scope, primary persistence and release boundaries unchanged. [E0 contract](E0_FOUNDATION.md).

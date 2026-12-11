@@ -10,27 +10,27 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D2-system-review-owner-boundary-71",
-  "status": "D2_component_prototype_accepted_owner_token_and_viewport_gate_pending",
-  "last_verified_parent": "07902366d2f8d62b8e55ab197a064637d717a514",
+  "checkpoint": "E0-foundation-first-extraction-72",
+  "status": "D2_accepted_E0_source_CI_pending",
+  "last_verified_parent": "5ab0f8a31da07d1e5a0fe1ec94775a61b40c29f1",
   "next_task": {
-    "id": "D2-01/D2-04",
-    "action": "Present D2_SYSTEM_REVIEW.md for explicit owner token/system review. Resolve wide Windows evidence with suitable native display or explicit owner-authorized transfer of remaining viewport verification to E0/E4 without lowering requirements. No production redesign until D2 gate closed.",
-    "owner_action_required": true
+    "id": "E0-01",
+    "action": "Recover first E0 native CI; verify exact 150-name inventory, builds, runtime and screenshot/relocation parity. Correct failures, then continue small runtime/test harness and UI boundary extraction under E0.",
+    "owner_action_required": false
   },
   "subsequent_task": {
-    "id": "E0",
-    "action": "After D2 closure only, reconcile E0 engineering foundations and representative hardware measurement plan.",
+    "id": "E0-03",
+    "action": "Establish representative hardware measurement and actual larger Windows viewport evidence; preserve E4 revalidation and original quality targets.",
     "owner_action_required": false
   },
   "progress": {
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
-    "engineering": "R0 reconciliation accepted; 12 technical findings remain recorded, no unverified fixes credited. Native D2 laboratory compiled and passed targeted interactions.",
-    "aesthetic": "D2 native candidate reviewed at exact Linux wide and compact Windows/Linux; D2 owner review pending.",
+    "engineering": "E0 first extraction and exact CTest inventory guard implemented; CI pending, no E0 points.",
+    "aesthetic": "D2 design and motion system explicitly approved; production E1 and final visual acceptance remain pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 71 verified checkpoint 70 native 6/6 per OS, 288 PNGs, both archive hashes, 26 visual samples, baseline 150/150 per OS; D2-02/03 accepted at specification/prototype scope, +5 points; D2-01 and D2-04 pending explicit approval and resolution of Windows wide viewport.",
+    "verification": "Checkpoint 72: explicit D2 owner approval recorded against checkpoint 71 and verified native source 0790236; +5 points, D2 10/10, overall 35/100. E0 first source increment extracts the unchanged FleetModel/FleetProxy/FleetController boundary and moves existing root/Quick test registration into included CMake modules; adds exact 150-name configured CTest inventory enforcement in native CI. Source preflight passed; compilation and runtime regression pending. No behavioral, fixture, imagery, final brand or release change.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -265,7 +265,13 @@
     "docs/design/system/d2-native-v01/verification-68.json",
     "docs/design/system/d2-native-v01/component-contract-70.md",
     "docs/design/system/d2-native-v01/verification-70.json",
-    "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md"
+    "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md",
+    "docs/engineering/E0_FOUNDATION.md",
+    "docs/design/system/d2-native-v01/D2_APPROVAL.md",
+    "spikes/qtquick_p2/fleet_presentation.h",
+    "spikes/qtquick_p2/NativeTests.cmake",
+    "cmake/LegacyTests.cmake",
+    "tests/verify_ctest_inventory.py"
   ],
   "blockers": [
     "Native booking/Lab state specimens pending new automatic CI; complete D2 criteria and owner approval outstanding.",
@@ -775,11 +781,19 @@
       "CONTINUATION_STATE.json"
     ],
     "current_task": [
-      "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md",
-      "docs/design/system/d2-native-v01/verification-70.json",
-      "docs/design/MASTER_DESIGN_BRIEF.md",
-      "docs/engineering/DEVELOPMENT_PROGRESS.json",
-      "docs/qa/ACCEPTANCE_REGISTER.md"
+      "docs/engineering/E0_FOUNDATION.md",
+      "docs/engineering/TECHNICAL_DEBT_REGISTER.md",
+      "docs/engineering/CAPABILITY_REGISTER.md",
+      "docs/qa/BASELINE_TEST_INVENTORY.md",
+      "CMakeLists.txt",
+      "spikes/qtquick_p2/CMakeLists.txt",
+      "spikes/qtquick_p2/main.cpp",
+      "spikes/qtquick_p2/fleet_presentation.h",
+      "spikes/qtquick_p2/NativeTests.cmake",
+      "cmake/LegacyTests.cmake",
+      "tests/verify_ctest_inventory.py",
+      ".github/workflows/native.yml",
+      "docs/design/MASTER_DESIGN_BRIEF.md"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -936,9 +950,15 @@
   },
   "d2_system": {
     "path": "docs/design/system/d2-native-v01/README.md",
-    "status": "D2-02/03 accepted; D2-01 and D2-04 pending owner approval and Windows viewport resolution",
+    "status": "D2 fully accepted, larger Windows proof transferred to E0/E4",
     "evidence": "docs/design/system/d2-native-v01/verification-70.json",
     "current_contract": "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md",
-    "selected_baseline": "87403d18ac71851f84a8140ed96f93105d884815"
+    "selected_baseline": "87403d18ac71851f84a8140ed96f93105d884815",
+    "approval": {
+      "date": "2026-12-11",
+      "review_revision": "5ab0f8a31da07d1e5a0fe1ec94775a61b40c29f1",
+      "quote": "I approve the Cobalt D2 design system and motion specification. Accept D2-01 and D2-04, transfer the outstanding larger Windows viewport verification to E0/E4 without weakening the original requirements, and proceed to E0. Final brand and product acceptance remain separate.",
+      "record": "docs/design/system/d2-native-v01/D2_APPROVAL.md"
+    }
   }
 }

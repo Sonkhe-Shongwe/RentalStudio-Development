@@ -7,3 +7,7 @@ Checkpoint 71: latest native run 48870992787 passed 6/6 per OS; 288 PNGs, both Z
 [Verification and artifact hashes](verification-70.json) · [rendered feedback evidence](verification-68.json) · [source contrast](component-contract-68.md) · [prior checkpoints](../../../engineering/CHECKPOINT_HISTORY.md). Historical full guide and incremental contracts preserved at [verified source revision](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/07902366d2f8d62b8e55ab197a064637d717a514/docs/design/system/d2-native-v01/README.md).
 
 Build: `cmake -S spikes/cobalt_d2 -B build-d2 -DCMAKE_BUILD_TYPE=Release`; `cmake --build build-d2 --config Release`; `ctest --test-dir build-d2 -C Release --output-on-failure -V`. Linux use xvfb-run. No release or final brand approval. Larger Windows display, production accessibility and hardware evidence remain open. [Live state](../../../../CONTINUATION_STATE.json).
+
+## Owner approval
+
+D2 fully accepted at checkpoint 72. [Exact approval](D2_APPROVAL.md); prior review and 30/100 figures above are historical. Current E0 and 35/100: [foundation](../../../engineering/E0_FOUNDATION.md).

@@ -4,9 +4,9 @@
   "as_of": "2026-12-11",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 30,
-  "overall_percent": 30,
-  "source_revision": "07902366d2f8d62b8e55ab197a064637d717a514",
+  "earned_points": 35,
+  "overall_percent": 35,
+  "source_revision": "5ab0f8a31da07d1e5a0fe1ec94775a61b40c29f1",
   "phases": [
     {
       "id": "BOOT",
@@ -158,8 +158,8 @@
           "id": "D2-01",
           "weight": 3,
           "criterion": "Approved theme, typography, spacing, icon and semantic token system",
-          "status": "pending",
-          "evidence": "Candidate token/type/icon system consolidated in docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md and Theme.qml; source contrast and targeted rendered contrast verified. Explicit owner approval pending."
+          "status": "accepted",
+          "evidence": "Explicit owner approval, 2026-12-11, checkpoint 71 review 5ab0f8a31da07d1e5a0fe1ec94775a61b40c29f1; DEC-026 records exact approval. Approved D2 tokens/type/spacing/icons and semantic roles."
         },
         {
           "id": "D2-02",
@@ -179,8 +179,8 @@
           "id": "D2-04",
           "weight": 2,
           "criterion": "Native feasibility and owner approval of design/motion system",
-          "status": "pending",
-          "evidence": "Native feasibility verified at 07902366d2f8d62b8e55ab197a064637d717a514, run 48870992787 passed both OS. Exact minimum Windows and all Linux sizes; larger Windows requests clamped, owner approval and resolution of that evidence required. See docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md."
+          "status": "accepted",
+          "evidence": "Explicit owner approval, 2026-12-11, DEC-026; native feasibility verified at 07902366d2f8d62b8e55ab197a064637d717a514, run 48870992787, 6/6 per OS. Larger Windows viewport proof transferred to E0/E4 by owner, not waived; final brand/product/release separate."
         }
       ]
     },
@@ -193,7 +193,7 @@
           "weight": 3,
           "criterion": "Application and test orchestration modularized without regression",
           "status": "pending",
-          "evidence": null
+          "evidence": "Checkpoint 72 first increment: unchanged fleet presentation classes extracted from main.cpp and test registrations moved verbatim into cmake/LegacyTests.cmake and spikes/qtquick_p2/NativeTests.cmake. Exact CTest inventory guard added; runtime parity pending. See E0_FOUNDATION.md."
         },
         {
           "id": "E0-02",
@@ -214,7 +214,7 @@
           "weight": 2,
           "criterion": "Regression parity and maintainability acceptance verified",
           "status": "pending",
-          "evidence": null
+          "evidence": "Exact 150-name configured test inventory guard added; full Windows/Linux baseline and relocated checks required before acceptance."
         }
       ]
     },

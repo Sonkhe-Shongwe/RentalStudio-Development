@@ -1,6 +1,6 @@
 # Development progress | plan v0.1 (provisional)
 
-**30/100 accepted points (30%).** D1 complete (10/10); active D2 5/10. Checkpoint 71 earns 5 points for D2-02/03 engineering criteria; D2-01 and D2-04 pending explicit owner approval and remaining viewport evidence. This is upgrade-roadmap progress, not original application's feature completeness or test pass rate. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
+**35/100 accepted points (35%).** D2 complete (10/10); active E0 0/10. Checkpoint 72 earns 5 points from explicit D2 approval. E0 source increment not yet verified. This is upgrade-roadmap progress, not original application's feature completeness or test pass rate. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -9,14 +9,14 @@
 | R0 | Comprehensive reconciliation | 5 | 5 | 100.0% |
 | D0 | Identity and design research | 5 | 5 | 100.0% |
 | D1 | High-fidelity concepts | 10 | 10 | 100.0% |
-| D2 | Design system and motion | 10 | 5 | 50.0% |
+| D2 | Design system and motion | 10 | 10 | 100.0% |
 | E0 | Engineering foundation | 10 | 0 | 0.0% |
 | E1 | Core workspace redesign | 18 | 0 | 0.0% |
 | E2 | Unified SQLite persistence | 12 | 0 | 0.0% |
 | E3 | Expanded operations (provisional) | 12 | 0 | 0.0% |
 | E4 | Visual refinement and performance | 10 | 0 | 0.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 30 | 30.0% |
+| Total | | 100 | 35 | 35.0% |
 
 ## Rules
 
@@ -69,19 +69,19 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
-| D2-01 | 3 | Approved theme, typography, spacing, icon and semantic token system | pending | Candidate token/type/icon system consolidated in docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md and Theme.qml; source contrast and targeted rendered contrast verified. Explicit owner approval pending. |
+| D2-01 | 3 | Approved theme, typography, spacing, icon and semantic token system | accepted | Explicit owner approval, 2026-12-11, checkpoint 71 review 5ab0f8a31da07d1e5a0fe1ec94775a61b40c29f1; DEC-026 records exact approval. Approved D2 tokens/type/spacing/icons and semantic roles. |
 | D2-02 | 3 | Reusable components and states specified with accessibility | accepted | Checkpoint 71 engineering acceptance of specified reusable component/state contract with accessibility: docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md; verified native source 07902366d2f8d62b8e55ab197a064637d717a514, run 48870992787 6/6 per OS, 288 captures and 26 reviewed frames; browser evidence and targeted rendered contrast. Production integration, full keyboard/assistive technology, scaling and complete rendered accessibility remain separate. |
 | D2-03 | 2 | Interactive prototype of navigation, panels, booking and motion | accepted | Checkpoint 71 engineering acceptance of interactive prototype at 07902366d2f8d62b8e55ab197a064637d717a514: native run 48870992787 6/6 per OS; navigation, gallery/table, panels, quote/confirmation/stale/cancel, keyboard focus reveal, dialogue return, sidebar reversal and reduced motion verified. Browser v0.1/v0.2 interaction evidence retained. Actual writes, physical timing and final design approval not inferred. docs/design/system/d2-native-v01/verification-70.json. |
-| D2-04 | 2 | Native feasibility and owner approval of design/motion system | pending | Native feasibility verified at 07902366d2f8d62b8e55ab197a064637d717a514, run 48870992787 passed both OS. Exact minimum Windows and all Linux sizes; larger Windows requests clamped, owner approval and resolution of that evidence required. See docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md. |
+| D2-04 | 2 | Native feasibility and owner approval of design/motion system | accepted | Explicit owner approval, 2026-12-11, DEC-026; native feasibility verified at 07902366d2f8d62b8e55ab197a064637d717a514, run 48870992787, 6/6 per OS. Larger Windows viewport proof transferred to E0/E4 by owner, not waived; final brand/product/release separate. |
 
 ### E0 | Engineering foundation
 
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
-| E0-01 | 3 | Application and test orchestration modularized without regression | pending | Pending |
+| E0-01 | 3 | Application and test orchestration modularized without regression | pending | Checkpoint 72 first increment: unchanged fleet presentation classes extracted from main.cpp and test registrations moved verbatim into cmake/LegacyTests.cmake and spikes/qtquick_p2/NativeTests.cmake. Exact CTest inventory guard added; runtime parity pending. See E0_FOUNDATION.md. |
 | E0-02 | 2 | Reusable native UI architecture and domain boundaries established | pending | Pending |
 | E0-03 | 3 | Representative runtime performance baseline measured and documented | pending | Pending |
-| E0-04 | 2 | Regression parity and maintainability acceptance verified | pending | Pending |
+| E0-04 | 2 | Regression parity and maintainability acceptance verified | pending | Exact 150-name configured test inventory guard added; full Windows/Linux baseline and relocated checks required before acceptance. |
 
 ### E1 | Core workspace redesign
 

@@ -162,3 +162,7 @@ Checkpoint 70: recovered checkpoint 68 native 6/6 per OS and 276 screenshots; bo
 ## Checkpoint 71 | D2 engineering criterion closure and owner boundary
 
 Checkpoint 71: latest native run 48870992787 passed 6/6 per OS; 288 PNGs, both ZIP hashes and 26 selected captures reviewed. Baseline run 48870992687 passed on both OS. Reconciled D2 reusable component and interactive prototype criteria, +5 accepted points; D2-01 and D2-04 remain owner/viewport gates. Overall 30/100, D2 5/10. [System review](../design/system/d2-native-v01/D2_SYSTEM_REVIEW.md) · [Evidence](../design/system/d2-native-v01/verification-70.json). No production change or approval inferred.
+
+## Checkpoint 72 | D2 approval and first E0 source extraction
+
+Checkpoint 72: explicit D2 owner approval recorded against checkpoint 71 and verified native source 0790236; +5 points, D2 10/10, overall 35/100. E0 first source increment extracts the unchanged FleetModel/FleetProxy/FleetController boundary and moves existing root/Quick test registration into included CMake modules; adds exact 150-name configured CTest inventory enforcement in native CI. Source preflight passed; compilation and runtime regression pending. No behavioral, fixture, imagery, final brand or release change. [DEC-026](DECISION_REGISTER.md) · [E0 contract](E0_FOUNDATION.md).

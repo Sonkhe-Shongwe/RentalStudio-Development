@@ -5,10 +5,10 @@
 ## Live handoff
 
 - Read [state](CONTINUATION_STATE.json), [authority](AGENTS.md) and [RAPID](docs/engineering/RAPID_DIRECTIVE.md) at verified live HEAD. Use active_context for the current task; historical records are not instructions.
-- Accepted development **30/100**; D1 **10/10** complete, D2 **5/10** formally accepted. Cobalt Quiet Luxury v1.8 explicitly selected; final brand and final product remain separate.
+- Accepted development **35/100**; D1 **10/10** complete, D2 **10/10** complete; E0 **0/10** formally accepted. Cobalt Quiet Luxury v1.8 explicitly selected; final brand and final product remain separate.
 - [Native D2 laboratory](spikes/cobalt_d2/) and [current system guide](docs/design/system/d2-native-v01/README.md): 12/12 native tests and 300/300 baseline test executions passed across Windows/Linux; 131 fictional records and 70 model reference hashes verified. Windows larger requested windows are clamped by hosted display; full visual/native acceptance pending.
-- Checkpoint 71: latest native run 48870992787 passed 6/6 per OS; 288 PNGs, both ZIP hashes and 26 selected captures reviewed. Baseline run 48870992687 passed on both OS. Reconciled D2 reusable component and interactive prototype criteria, +5 accepted points; D2-01 and D2-04 remain owner/viewport gates. Overall 30/100, D2 5/10. [Owner review package](docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md).
-- Next: explicit owner review of D2-01 tokens and D2-04 system; resolve larger Windows viewport evidence as described in review package. No production redesign or SQLite/expanded scope before gates.
+- Checkpoint 72: explicit D2 owner approval recorded against checkpoint 71 and verified native source 0790236; +5 points, D2 10/10, overall 35/100. E0 first source increment extracts the unchanged FleetModel/FleetProxy/FleetController boundary and moves existing root/Quick test registration into included CMake modules; adds exact 150-name configured CTest inventory enforcement in native CI. Source preflight passed; compilation and runtime regression pending. No behavioral, fixture, imagery, final brand or release change. [E0 foundation](docs/engineering/E0_FOUNDATION.md).
+- Next: verify E0 extraction CI and exact test parity, correct failures, continue engineering foundations and representative measurement. Larger Windows proof transferred to E0/E4, not waived; final brand, SQLite, expanded scope and release remain separate.
 
 ## Essential navigation
 

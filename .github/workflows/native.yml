@@ -78,6 +78,8 @@ jobs:
           if (Get-Command Set-DisplayResolution -ErrorAction SilentlyContinue) {
             Set-DisplayResolution -Width 1920 -Height 1080 -Force
           }
+      - name: Verify exact accepted CTest inventory
+        run: python tests/verify_ctest_inventory.py build/ci --config Release
       - name: Run native CTests
         run: ctest --test-dir build/ci -C Release --output-on-failure
       - name: Verify the screenshot files

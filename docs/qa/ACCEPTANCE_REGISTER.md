@@ -1,4 +1,4 @@
-# Acceptance register | D2 active
+# Acceptance register | E0 active
 
 The [weighted register](../engineering/DEVELOPMENT_PROGRESS.json) defines unchanged criteria and earned points. Test success, implementation, design approval and release are separate.
 
@@ -10,8 +10,8 @@ The [weighted register](../engineering/DEVELOPMENT_PROGRESS.json) defines unchan
 | D1 | Accepted 10/10: concept review 80/100 and owner explicitly selected Cobalt v1.8; [review](../design/concepts/d1-cobalt-photo-v18/DESIGN_REVIEW.md), [decisions](../engineering/DECISION_REGISTER.md). |
 | QA-DEST | Latest baseline run 48870992687: both jobs passed, 150/150 per OS; screenshot and relocated Windows checks passed. |
 | D2 native | Run 48870992787: 6/6 per OS; 131/70 verified catalogue, 288 PNGs and ZIP digests checked. [Evidence](../design/system/d2-native-v01/verification-70.json). |
-| D2-01/02/03 | D2-02 and D2-03 engineering accepted (+5); D2-01 explicit token approval pending. [System review](../design/system/d2-native-v01/D2_SYSTEM_REVIEW.md). |
-| D2-04 | Native feasibility verified; owner approval and larger Windows viewport evidence resolution pending. |
+| D2-01/02/03 | Accepted; D2-01 explicit owner approval, D2-02/03 engineering acceptance. [Approval](../design/system/d2-native-v01/D2_APPROVAL.md). |
+| D2-04 | Accepted by owner with larger Windows viewport proof transferred to E0/E4, not waived. |
 | VIS-TARGET | Direction selected; production fidelity/final 90/100 target pending. |
 | MOTION | Native reversal and reduced-motion cases pass. Physical frame timing/latency not measured. |
 | ACCESS | Source contrast and targeted keyboard states verified; full scaling, assistive technology, essential-path and rendered accessibility pending. |
@@ -23,3 +23,5 @@ Evidence must contain source revision, environment, command, outcome and limitat
 ## Scope and recovery
 
 All previous migration, R0, D0, D1 and failed/passed D2 notes preserved in [pinned pre-audit register](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/docs/qa/ACCEPTANCE_REGISTER.md) and [checkpoint history](../engineering/CHECKPOINT_HISTORY.md). No criteria removed, no source or acceptance change in checkpoint 64. Windows larger screenshot requests clamped; full native quality acceptance not inferred. [Live state](../../CONTINUATION_STATE.json).
+
+E0 first source extraction and inventory guard pending automatic native CI; no points yet. [Foundation](../engineering/E0_FOUNDATION.md).
