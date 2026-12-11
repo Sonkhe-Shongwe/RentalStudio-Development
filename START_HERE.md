@@ -29,3 +29,5 @@ Current [v0.6 correction](docs/design/concepts/d1-workspaces-v06/README.md): v0.
 Current creative discussion: [owner preferences and monochrome proposal](docs/design/OWNER_CREATIVE_DIRECTION_2026-12-11.md); final selection and D1 acceptance remain open.
 
 Current [focused Cobalt v0.7 candidate](docs/design/concepts/d1-cobalt-v07/README.md): 15 candidate designs and six gallery regression cases; automatic render and creative review pending.
+
+Current [Cobalt v0.7 actual visual evidence](docs/design/concepts/d1-cobalt-v07/README.md#actual-browser-render-and-review-checkpoint-32): all 21 checks passed, creative feedback and D1 gates remain open.

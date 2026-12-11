@@ -80,3 +80,5 @@ D1 v0.5 source checkpoint: 36 frame specifications; browser evidence and review 
 D1 v0.5 36/36 browser pass (run 48798757447), inner compact clipping found by visual review. v0.6 corrective source and expanded checks pending; no acceptance.
 
 D1 v0.6 failure report archived; six gallery visibility failures. v0.7 focused cobalt and regression render pending; no new acceptance.
+
+D1 v0.7 actual browser run 48802326025/job 150043360507: 21/21 checks pass; all PNG hashes verified. No formal D1 or native acceptance; logo/photo/sparse-layout concerns recorded.

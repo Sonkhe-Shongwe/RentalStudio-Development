@@ -178,3 +178,5 @@ D1 v0.5 source checkpoint: 36 frame specifications; visual review pending; 17/10
 D1 v0.6 correction checkpoint: v0.5 36 renders, actual review found inner clipping; 42 revised frame specs, 17/100, D1 2/10, delta 0.
 
 D1 v0.7 candidate source: 15 candidate specifications, six gallery regressions; 17/100, D1 2/10, delta 0.
+
+D1 v0.7 browser evidence checkpoint: 15 candidate renders + six gallery regressions passed implemented checks. 17/100, D1 2/10, delta 0; creative and formal acceptance gates open.
