@@ -114,3 +114,7 @@ CI 48830874035/job 150144643682 succeeded: 111 captures across all four suites; 
 
 ## Checkpoint 48 | Owner imagery clarification
 Owner: "every vehicle should have an image i dont know if i said this". [Requirement addendum](../design/VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md) records working interpretation: model-matched images across 131 records/70 families, shared model reference allowed for fictional units; generic category art is not sufficient. [Coverage inventory](../design/VEHICLE_IMAGE_COVERAGE.tsv) records 60 mapped records/28 families; 71 records/42 families missing, rights and identity revalidation pending. Original artwork and brief retained. Prior 80/100 rating historical under earlier scope, D1-02/03 pending. No weights, points, native changes or spending.
+
+
+## Checkpoint 50 | Batch 06 acquisition staging
+Pinned 19 real Commons file candidates covering 48 missing records; local DNS and direct web download failed, automatic read-only hosted staging workflow added. No actual file or map changes yet. Prior quality run 48833080068 and native 48833080261 concluded success; job logs not yet inspected. Next verify actual image bytes, contact sheet and provenance, commit reviewed batch, integrate updated catalogue. No weighted change or native source changes.

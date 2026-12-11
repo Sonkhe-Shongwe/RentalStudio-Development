@@ -64,3 +64,7 @@ Owner: "every vehicle should have an image i dont know if i said this". [Require
 
 ## Checkpoint 49 | Portfolio-first proportional engineering
 Owner clarified that this is not a commercial app and security should not dominate. AGENTS.md and RAPID now specify portfolio/demo-first implementation, basic existing safeguards, straightforward imagery provenance, focused regression checks, no speculative enterprise controls or repeated security audits. No mandatory acceptance or authority boundary silently waived. Next priority full model-matched imagery and functional native application within phase gates; no earned-point delta.
+
+
+## Checkpoint 50 | Batch 06 acquisition staging
+Pinned 19 real Commons file candidates covering 48 missing records; local DNS and direct web download failed, automatic read-only hosted staging workflow added. No actual file or map changes yet. Prior quality run 48833080068 and native 48833080261 concluded success; job logs not yet inspected. Next verify actual image bytes, contact sheet and provenance, commit reviewed batch, integrate updated catalogue. No weighted change or native source changes.

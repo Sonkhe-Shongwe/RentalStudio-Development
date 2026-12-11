@@ -1,0 +1,116 @@
+[
+  {
+    "make": "Haval",
+    "model": "Jolion",
+    "file": "2025 Haval Jolion white front.jpg",
+    "slug": "haval_jolion"
+  },
+  {
+    "make": "Mazda",
+    "model": "CX-5",
+    "file": "Mazda CX-5 G 2WD (5AA-KMYSDP) front.jpg",
+    "slug": "mazda_cx_5"
+  },
+  {
+    "make": "Hyundai",
+    "model": "Creta",
+    "file": "Hyundai Creta orange.jpg",
+    "slug": "hyundai_creta"
+  },
+  {
+    "make": "Nissan",
+    "model": "Navara",
+    "file": "Nissan Navara (D23) 2.5 VE Calibre 4x2 2024 (1).jpg",
+    "slug": "nissan_navara"
+  },
+  {
+    "make": "Jeep",
+    "model": "Wrangler",
+    "file": "Jeep Wrangler 2.0 4xe front.jpg",
+    "slug": "jeep_wrangler"
+  },
+  {
+    "make": "Renault",
+    "model": "Kiger",
+    "file": "Renault Kiger front 20230602.jpg",
+    "slug": "renault_kiger"
+  },
+  {
+    "make": "Hyundai",
+    "model": "Grand i10",
+    "file": "Hyundai Grand i10 Hatchback -- Front.jpg",
+    "slug": "hyundai_grand_i10"
+  },
+  {
+    "make": "Mazda",
+    "model": "Mazda3",
+    "file": "2014-2018 Mazda3 Sedan (Front).jpg",
+    "slug": "mazda_mazda3"
+  },
+  {
+    "make": "Mercedes-Benz",
+    "model": "C-Class",
+    "file": "Mercedes-Benz C 200 4MATIC AVANTGARDE (W206) front.jpg",
+    "slug": "mercedes_benz_c_class"
+  },
+  {
+    "make": "Nissan",
+    "model": "Magnite",
+    "file": "2020 Nissan Magnite front view (India) 01.png",
+    "slug": "nissan_magnite"
+  },
+  {
+    "make": "Toyota",
+    "model": "Starlet",
+    "file": "Toyota Starlet 1.5 XR Auto (2022).jpg",
+    "slug": "toyota_starlet"
+  },
+  {
+    "make": "Toyota",
+    "model": "Urban Cruiser",
+    "file": "2022 Toyota Urban Cruiser Hyryder V Hybrid (India) front view.jpg",
+    "slug": "toyota_urban_cruiser"
+  },
+  {
+    "make": "Volkswagen",
+    "model": "Caddy",
+    "file": "VW Caddy 124824.jpg",
+    "slug": "volkswagen_caddy"
+  },
+  {
+    "make": "Volkswagen",
+    "model": "T-Cross",
+    "file": "Volkswagen T-Cross TSI R-Line (3BA-C1DKR) front.jpg",
+    "slug": "volkswagen_t_cross"
+  },
+  {
+    "make": "BMW",
+    "model": "G 310 R",
+    "file": "BMW G 310 R.jpg",
+    "slug": "bmw_g_310_r"
+  },
+  {
+    "make": "Honda",
+    "model": "CBR500R",
+    "file": "2023 Honda CBR500R.jpg",
+    "slug": "honda_cbr500r"
+  },
+  {
+    "make": "Kawasaki",
+    "model": "Ninja 400",
+    "file": "Kawasaki Ninja 400.jpg",
+    "slug": "kawasaki_ninja_400"
+  },
+  {
+    "make": "Suzuki",
+    "model": "V-Strom 650",
+    "file": "Suzuki vstrom dl650 motorcycle.jpg",
+    "slug": "suzuki_v_strom_650"
+  },
+  {
+    "make": "Yamaha",
+    "model": "Tenere 700",
+    "file": "Tenere 700.jpg",
+    "slug": "yamaha_tenere_700"
+  }
+]
