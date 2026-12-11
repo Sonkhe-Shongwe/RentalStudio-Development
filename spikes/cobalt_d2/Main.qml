@@ -33,9 +33,10 @@ ApplicationWindow {
      Layout.fillWidth: true; spacing: Theme.s1
      Label { text: "COBALT / NATIVE COMPONENT LAB"; color: Theme.accent; font.pixelSize: Theme.captionSize; font.weight: Font.DemiBold }
      Label { text: win.workspace; color: Theme.ink; font.pixelSize: win.width<=1060 ? 28 : Theme.titleSize; font.weight: Font.DemiBold }
-     Label { text: "Selected design direction · Fictional specimens only"; color: Theme.muted; font.pixelSize: Theme.smallSize }
+     Label { text: "Selected design direction · Fictional catalogue"; color: Theme.muted; font.pixelSize: Theme.smallSize }
     }
-    RimButton { text: "New rental"; onClicked: win.navigate("Booking") }
+    Item { Layout.fillWidth: true }
+    RimButton { text: "New rental"; Layout.preferredWidth: 144; Layout.alignment: Qt.AlignTop; onClicked: win.navigate("Booking") }
    }
    ScrollView {
     id: scroll
@@ -53,11 +54,11 @@ ApplicationWindow {
      RowLayout {
       visible: win.workspace==="Vehicles"
       Layout.fillWidth: true
-      RimSelect { objectName: "presentationSelect"; purpose: "Presentation"; model: ["Gallery","Table"]; currentIndex: win.tableMode ? 1 : 0; onActivated: index => win.tableMode=index===1 }
+      RimSelect { objectName: "presentationSelect"; Layout.preferredWidth: 140; purpose: "Presentation"; model: ["Gallery","Table"]; currentIndex: win.tableMode ? 1 : 0; onActivated: index => win.tableMode=index===1 }
       Item { Layout.fillWidth: true }
-      RimButton { objectName: "previousPage"; text: "Previous"; variant: "secondary"; enabled: win.cataloguePage>0; onClicked: win.cataloguePage-- }
+      RimButton { objectName: "previousPage"; text: "Previous"; variant: "secondary"; enabled: win.cataloguePage>0; onClicked: { win.cataloguePage--; win.selectedIndex=win.cataloguePage*win.pageSize } }
       Label { text: (win.cataloguePage+1)+" / "+win.pageCount; color: Theme.muted; font.pixelSize: Theme.smallSize }
-      RimButton { objectName: "nextPage"; text: "Next"; variant: "secondary"; enabled: win.cataloguePage+1<win.pageCount; onClicked: win.cataloguePage++ }
+      RimButton { objectName: "nextPage"; text: "Next"; variant: "secondary"; enabled: win.cataloguePage+1<win.pageCount; onClicked: { win.cataloguePage++; win.selectedIndex=win.cataloguePage*win.pageSize } }
      }
      RowLayout {
       visible: win.workspace==="Vehicles"
@@ -98,7 +99,7 @@ ApplicationWindow {
       }
       RimInspector {
        id: inspector
-       Layout.preferredWidth: win.width<=1060 ? 248 : 308; Layout.preferredHeight: 385; Layout.alignment: Qt.AlignTop
+       compact: win.width<=1060; Layout.preferredWidth: win.width<=1060 ? 248 : 308; Layout.preferredHeight: implicitHeight; Layout.alignment: Qt.AlignTop
        modelName: win.currentCar.name; vehicleId: win.currentCar.vid; rate: win.money(win.currentCar.rate); availability: win.currentCar.state; photo: win.currentCar.photo
        onReviewRequested: win.navigate("Booking")
        onReferenceRequested: { detail.returnFocus=inspector.referenceControl; detail.message=win.currentCar.creator+" · "+win.currentCar.licence+"\n"+win.currentCar.source+"\n"+win.currentCar.licenceUrl+"\n"+win.currentCar.modification+"\nModel reference, not an individual fictional unit."; detail.open() }

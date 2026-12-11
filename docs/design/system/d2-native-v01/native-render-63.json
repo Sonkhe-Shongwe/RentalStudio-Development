@@ -1,0 +1,79 @@
+{
+  "source": "35a5567daeaff5729be7da45e5a5561948dbc9da",
+  "run": 48856119316,
+  "linuxJob": 150234235278,
+  "artifact": {
+    "id": 16560049206,
+    "bytes": 3824157,
+    "sha256": "4147d663f9b7efbe72d081ddaf7184cf99aa780606ed8d4eb6b2c8da348336aa",
+    "crc": "pass",
+    "pngs": [
+      {
+        "file": "startup-1500x860-normal.png",
+        "sha256": "88dbf44e6bf6e68d4859a106d06ad3dffcfa25c99b59eb7e1c3cc311bffa2bbe"
+      },
+      {
+        "file": "collapsed-1500x860-normal.png",
+        "sha256": "6c7dc379d83d6ef232a6fdf1b599ecb4a16992a5d6843c096e671f7c91872a71"
+      },
+      {
+        "file": "startup-1500x860-reduced.png",
+        "sha256": "5e7315cfed06b3bc2f4bca82189c0233879b9ea556919d24cf8696ef8ea44c7d"
+      },
+      {
+        "file": "collapsed-1500x860-reduced.png",
+        "sha256": "39ec7b4404b1a436401cec245f6a9d229d17370557652a57c89b5a31cdca95fd"
+      },
+      {
+        "file": "startup-1280x720-normal.png",
+        "sha256": "5f88d1a11e061961a579ee4d8ed1ea6bc0722019cf2c053a07dab849c692ebb3"
+      },
+      {
+        "file": "collapsed-1280x720-normal.png",
+        "sha256": "b067adb24a3101b3a60bd5bcd07e8ca5fbcc10e18e20321ff62ee5457d98295d"
+      },
+      {
+        "file": "startup-1280x720-reduced.png",
+        "sha256": "3d8f28dd33f455f27fd185ace79154acdc845a796bcb75acefbf31a7fce23218"
+      },
+      {
+        "file": "collapsed-1280x720-reduced.png",
+        "sha256": "abc3072de15b18f5f4d0d6174c5061208ff5d045877e00bf8930681e3d06e0f3"
+      },
+      {
+        "file": "startup-1024x660-normal.png",
+        "sha256": "71703cd3db0b358bd24382c9dc54dcbd26ff728bf892f893caf34eb29d100301"
+      },
+      {
+        "file": "collapsed-1024x660-normal.png",
+        "sha256": "63516ab3b200986ce50aa68913b9b969c42c7a600c8eedefb97e02db61098134"
+      },
+      {
+        "file": "startup-1024x660-reduced.png",
+        "sha256": "6caddffacf1f63e2d7e2eb175e73a8fcc8cb4a5c371a2a371f0809ca90c89cd3"
+      },
+      {
+        "file": "collapsed-1024x660-reduced.png",
+        "sha256": "f81a13593c461ea219e34a5627b0a2967ad4d1b9133a48104bda894b916f0a88"
+      }
+    ],
+    "verification": "12/12 actual downloaded PNG SHA-256 matches CI log; all image sizes checked, normal/reduced contact sheets visually inspected"
+  },
+  "result": {
+    "build": "success",
+    "catalogue": "131 70 130 all six executions",
+    "startupAndCollapse": "6/6 each",
+    "completeTests": "0/6",
+    "failure": "silent after collapse; exact exit code and root cause not established"
+  },
+  "visualIssues": [
+    "selector too narrow to display Gallery/Table label",
+    "collapsed Expand label clipped",
+    "compact inspector lower action below viewport; scroll remains available",
+    "header action sits near heading instead of far right",
+    "photo matte and small source framing need further aesthetic refinement"
+  ],
+  "changes": "Fix visible issues and explicit diagnostics; use visual tree lookup for Repeater delegates, hypothesized test-harness defect; pending native verification.",
+  "windows": "latest build successful, runtime in progress at cutoff; prior checkpoint 61 Windows 0/6 without diagnostics",
+  "limits": "Native source/CI lab only, no full interaction or hardware acceptance."
+}

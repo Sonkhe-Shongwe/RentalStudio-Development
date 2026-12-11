@@ -4,6 +4,9 @@ ComboBox {
  id: control
  property string purpose: ""
  implicitHeight: Theme.controlHeight
+ implicitWidth: 140
+ leftPadding: Theme.s3
+ rightPadding: Theme.s6
  activeFocusOnTab: true
  Accessible.name: purpose
  font.family: Theme.family
