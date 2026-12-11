@@ -1,0 +1,618 @@
+{
+  "source": "77d8cd140869f56b057e0949a6badb460f1a6c45",
+  "run": 48826838800,
+  "job": 150130249342,
+  "artifact": 16546200507,
+  "zip_sha256": "f60afab2a2bf3ec665da5d8b588e1c5b9089f92c5daf2d69bddfe4c74fdaf878",
+  "crc": "pass",
+  "png_hashes_verified": 84,
+  "html_hashes_verified": 4,
+  "html_sha256": {
+    "experience": "6cc695cf96555f609c6fea2e3a7191d4016e9d120794c405c23e41f527460ec2",
+    "closure": "b36750fd4587cb5469564eabca8680651777651e2867e3d9ffc6db17eb6948ca",
+    "catalogue": "7ffacca09d41b9dd31206b3065e292e880d73c52d72c69ced40945dcde367760",
+    "original_only": "6142f33e51d24cac727199f7a8b4e624290f173580e396f09da94a9dad26423e"
+  },
+  "original_only_embedded_jpeg_count": 0,
+  "visual_review": "24 new captures reviewed in contact sheet at all three viewport sizes; no claim all 84 visually reviewed",
+  "reports": {
+    "EXPERIENCE_REPORT": {
+      "source": "77d8cd140869f56b057e0949a6badb460f1a6c45",
+      "scenarios": [
+        {
+          "name": "overview",
+          "width": 1500,
+          "height": 860,
+          "sha256": "c7f930d4c716bdb14eb6880c1441c55c1a68c1d2c2b546e9133a76e4e438430f"
+        },
+        {
+          "name": "collapsed",
+          "width": 1500,
+          "height": 860,
+          "sha256": "b267a83467ea26be331b5dbc2151b99abbdfdff87d5cb8ea9aee940283a1f416"
+        },
+        {
+          "name": "gallery",
+          "width": 1500,
+          "height": 860,
+          "sha256": "abc0ac2876b50b34df583f236233f3942208cf8eb20c81c51faa526975eaf2fc"
+        },
+        {
+          "name": "original-reference",
+          "width": 1500,
+          "height": 860,
+          "sha256": "a4d57d0098e510c5c268bc1e2116a3ebe6b0b9f1600495a4d05b823220cc57ce"
+        },
+        {
+          "name": "booking",
+          "width": 1500,
+          "height": 860,
+          "sha256": "9fa3f36d459c7709db239414d1f26a9c9ee788bfa34aa5e271d67a4f80131818"
+        },
+        {
+          "name": "review",
+          "width": 1500,
+          "height": 860,
+          "sha256": "4303ff78faa707a3c8a0d37e7fd08f730f1187773787cfe1c822b4c8bdaa34bd"
+        },
+        {
+          "name": "demo-outcome",
+          "width": 1500,
+          "height": 860,
+          "sha256": "ba8d54175b5565055598ba5356501af634024a5ee62cedc91cb3ffe7909aeaf3"
+        },
+        {
+          "name": "overview",
+          "width": 1280,
+          "height": 720,
+          "sha256": "0755a0bee9019e842c146dacdff8c2738aaa12b79797fbe9746c7993d3d3dd43"
+        },
+        {
+          "name": "collapsed",
+          "width": 1280,
+          "height": 720,
+          "sha256": "b7e2762cbfb30dadcfc8e8b651166642f62ca5c8a704447cf3a27d4280e35970"
+        },
+        {
+          "name": "gallery",
+          "width": 1280,
+          "height": 720,
+          "sha256": "3e8c96e20338f6331cc20c7a26ee32c21e95cd4ecabe0e841ecc310a049e1935"
+        },
+        {
+          "name": "original-reference",
+          "width": 1280,
+          "height": 720,
+          "sha256": "ccf6813353868feba448b35fcee9824d928e5b07145bfddea0cbf030f9b5e29d"
+        },
+        {
+          "name": "booking",
+          "width": 1280,
+          "height": 720,
+          "sha256": "f183c872d30e467c10ec1cde4ba9eb781f77f89d1b6f33f10d7a1bea91e206c1"
+        },
+        {
+          "name": "review",
+          "width": 1280,
+          "height": 720,
+          "sha256": "947d9d9fca0810f507b99992cdb5c42590067daa36be1c740a630f292a745c26"
+        },
+        {
+          "name": "demo-outcome",
+          "width": 1280,
+          "height": 720,
+          "sha256": "85b4733e11f1370b2f6a012626e77688f603bbd9da7ad1c0ee4d82437d2fc87e"
+        },
+        {
+          "name": "overview",
+          "width": 1024,
+          "height": 660,
+          "sha256": "b0f63b6f3634e38601d38012d96efa15bf81d0fb894c5e0b333427794140d7a5"
+        },
+        {
+          "name": "collapsed",
+          "width": 1024,
+          "height": 660,
+          "sha256": "292dd066fd5c3cb842557375b349f2dca45b5ac7a07132155f0bf693c9eb02d5"
+        },
+        {
+          "name": "gallery",
+          "width": 1024,
+          "height": 660,
+          "sha256": "8a02c233bb60a7bdbbf56c6a7c244e4b308299c0a97b4d72becd0e32f02206dc"
+        },
+        {
+          "name": "original-reference",
+          "width": 1024,
+          "height": 660,
+          "sha256": "b5e97749be5d417a4e0a4f26ea6bce38160f92fea5d76ef89a102ebd5c7599b1"
+        },
+        {
+          "name": "booking",
+          "width": 1024,
+          "height": 660,
+          "sha256": "41b46cd4e08b97c9eb2887a02d400c0625898b49ab2907770fb0bb5c1fb14b3a"
+        },
+        {
+          "name": "review",
+          "width": 1024,
+          "height": 660,
+          "sha256": "92560ce527fd9e7ccf37f39b27bc13e08e1d0d4d4e4ffe0fdbe168e08fee487b"
+        },
+        {
+          "name": "demo-outcome",
+          "width": 1024,
+          "height": 660,
+          "sha256": "8c0980ebc4420cf2168bece55c35aef3005afa3329c225c7b3e7da4ad21cd218"
+        }
+      ],
+      "prototype_sha256": "6cc695cf96555f609c6fea2e3a7191d4016e9d120794c405c23e41f527460ec2",
+      "browser": "158.0.8127.88"
+    },
+    "CLOSURE_REPORT": {
+      "source": "77d8cd140869f56b057e0949a6badb460f1a6c45",
+      "prototype_sha256": "b36750fd4587cb5469564eabca8680651777651e2867e3d9ffc6db17eb6948ca",
+      "scenarios": [
+        {
+          "name": "illustrations",
+          "width": 1500,
+          "height": 860,
+          "sha256": "062af25967f19389202094202615ef7475e6b9498fc050a784a33796bbc16405"
+        },
+        {
+          "name": "fixed-add-disabled",
+          "width": 1500,
+          "height": 860,
+          "sha256": "55696246261e6fb2bca39f26420e7217220561eb3b9432f45d9e7a57952d937f"
+        },
+        {
+          "name": "history-removal-blocked",
+          "width": 1500,
+          "height": 860,
+          "sha256": "507af373f8472910248c19d0ba7bfdc9cd081a834ebaedf3f641d285f65999d1"
+        },
+        {
+          "name": "photo-treatment",
+          "width": 1500,
+          "height": 860,
+          "sha256": "b66fa473a792f37650dde5d731bd45f182321fa06f9f18c7bbd9514621a23853"
+        },
+        {
+          "name": "register",
+          "width": 1500,
+          "height": 860,
+          "sha256": "349ec2cd378de90a9ef7608d2ad674907da64d1a8c4787de17624965b191f19d"
+        },
+        {
+          "name": "return-review",
+          "width": 1500,
+          "height": 860,
+          "sha256": "e4a80861d6fe2adff92ffc12af3e001b3c0459d73d40e7f149b6dcc93a501c8f"
+        },
+        {
+          "name": "archive-review",
+          "width": 1500,
+          "height": 860,
+          "sha256": "492342cec78c99744d9e41c090762cec96c27f74d02165194ba31e07695bf987"
+        },
+        {
+          "name": "hypothetical-archive-delete",
+          "width": 1500,
+          "height": 860,
+          "sha256": "3423b4ad29e48d1dfefd01bff088dc63c6ad27f58047f8fc1225fa6a5ffc20f0"
+        },
+        {
+          "name": "empty-register",
+          "width": 1500,
+          "height": 860,
+          "sha256": "7a567487a5a2e63c6f0dbd131634120827e523032350e0c8df6ca91ae39c6316"
+        },
+        {
+          "name": "stale-quote",
+          "width": 1500,
+          "height": 860,
+          "sha256": "4cab5dcda2c4e7e64cc3518547a8cdfbb5ef12199b79027b03bb066fbdb9c222"
+        },
+        {
+          "name": "failed-write",
+          "width": 1500,
+          "height": 860,
+          "sha256": "360fff09004bb574450ddb89eedad0adac808fc0232ef39011e3b66f1a87cd97"
+        },
+        {
+          "name": "receipt-design",
+          "width": 1500,
+          "height": 860,
+          "sha256": "3f13d11d60fc7ac2faac8f18392a92c0e50ec17fb317086e91cb28e9f31005c5"
+        },
+        {
+          "name": "lab-finished",
+          "width": 1500,
+          "height": 860,
+          "sha256": "cd00946b3d7c5b994b49dd03caaf591e8d3b274a478ca65c61af9e1653da084c"
+        },
+        {
+          "name": "illustrations",
+          "width": 1280,
+          "height": 720,
+          "sha256": "6907dc44bd53deaf0917168f002cfe8baaa0d18aa45519e9f542e78614b6f407"
+        },
+        {
+          "name": "fixed-add-disabled",
+          "width": 1280,
+          "height": 720,
+          "sha256": "814119260029879ee6e9faa4399ed5afb1481aec4c82f81b018cd0f300b35ed2"
+        },
+        {
+          "name": "history-removal-blocked",
+          "width": 1280,
+          "height": 720,
+          "sha256": "d02c238691c8dc94cad1326b062443109adfce6c5d60eed8b7d81dfcd90379b5"
+        },
+        {
+          "name": "photo-treatment",
+          "width": 1280,
+          "height": 720,
+          "sha256": "5893eb57ac757e34cdaa00128ace5fc7e7ed6a38b0fe944ef7820eb186e6d87d"
+        },
+        {
+          "name": "register",
+          "width": 1280,
+          "height": 720,
+          "sha256": "9fdf5c36b40d064187eb04635fd79831040feaafb61521c8a1db1e06607b4eda"
+        },
+        {
+          "name": "return-review",
+          "width": 1280,
+          "height": 720,
+          "sha256": "fbf5ab2064063c4c3c2739defe00be4ea0af03e7bfd8a9554c2059733f28eba4"
+        },
+        {
+          "name": "archive-review",
+          "width": 1280,
+          "height": 720,
+          "sha256": "f65275bbfa4479c19e2874bbf1eb6cc1a4266558230a795f019ee6485eba077a"
+        },
+        {
+          "name": "hypothetical-archive-delete",
+          "width": 1280,
+          "height": 720,
+          "sha256": "b4df87af24327e7e1cfbba482f9226243b96e5340623bea828d7886f7f2c5888"
+        },
+        {
+          "name": "empty-register",
+          "width": 1280,
+          "height": 720,
+          "sha256": "d2851a96e2093fdb2e0c1039565ee52857158e0159960bedbfdcea7358144c2d"
+        },
+        {
+          "name": "stale-quote",
+          "width": 1280,
+          "height": 720,
+          "sha256": "bd1af215b329837d503f294374907103abaf62c14d57953ac62fd5b608e5a5ba"
+        },
+        {
+          "name": "failed-write",
+          "width": 1280,
+          "height": 720,
+          "sha256": "412f601a188d4c71c8995d02c4f4553de6f93c1bbf0df66afb73ffd1fbcb6258"
+        },
+        {
+          "name": "receipt-design",
+          "width": 1280,
+          "height": 720,
+          "sha256": "2a0049415ae0fd4f001166e82d91d74dd5ba14e4b8f20b6747c53195faa835c8"
+        },
+        {
+          "name": "lab-finished",
+          "width": 1280,
+          "height": 720,
+          "sha256": "f40e1a12945a0310584bec6cd091018542b494834335fb792abd1b413144e46b"
+        },
+        {
+          "name": "illustrations",
+          "width": 1024,
+          "height": 660,
+          "sha256": "beee0bfa8e993a95e26febb4590bb5c9e7c3e2d943f308a8f57d9fa43fcf64c8"
+        },
+        {
+          "name": "fixed-add-disabled",
+          "width": 1024,
+          "height": 660,
+          "sha256": "dfc994672ffc9f50bc9998c5beb3b1b888d8938ac680df12d46216985d201477"
+        },
+        {
+          "name": "history-removal-blocked",
+          "width": 1024,
+          "height": 660,
+          "sha256": "e0396aafcc674ddcee230ff4f586fffd46f6d7a6584cead9bd9028e543e55925"
+        },
+        {
+          "name": "photo-treatment",
+          "width": 1024,
+          "height": 660,
+          "sha256": "684f145d6ae167c64742a13c85be16486021ec712691a28f7f04f2faeb9d4141"
+        },
+        {
+          "name": "register",
+          "width": 1024,
+          "height": 660,
+          "sha256": "ba53027331350e9486315dfa86f3d076466fdc88a66d518ae763b9eee1c6e7f2"
+        },
+        {
+          "name": "return-review",
+          "width": 1024,
+          "height": 660,
+          "sha256": "b55fe8d79d2e67f2807929afd395a16218c8ee50a4708e9610b380ed7abe8bbe"
+        },
+        {
+          "name": "archive-review",
+          "width": 1024,
+          "height": 660,
+          "sha256": "a2dd6d774b14fbad018c463c72e883aaf2bff17c0ca278912dd6d105c9161665"
+        },
+        {
+          "name": "hypothetical-archive-delete",
+          "width": 1024,
+          "height": 660,
+          "sha256": "7e6186e670bbcce74e27b01ba7de568bfe6823bb3d7b077e4698350bccf5ac11"
+        },
+        {
+          "name": "empty-register",
+          "width": 1024,
+          "height": 660,
+          "sha256": "c0cda93111542e6de4c38573099d2d75e9e7301fa0fcee27c346ad340a81256b"
+        },
+        {
+          "name": "stale-quote",
+          "width": 1024,
+          "height": 660,
+          "sha256": "5899cba991bf1bc79d3316bcac803e8c57d2cda8e38b98470f5c542fc49ae36e"
+        },
+        {
+          "name": "failed-write",
+          "width": 1024,
+          "height": 660,
+          "sha256": "02467246a48673f5f7610827419a49321c14e00b7622e69f5f47330845585c07"
+        },
+        {
+          "name": "receipt-design",
+          "width": 1024,
+          "height": 660,
+          "sha256": "598305c1e3c24de2fbd66d3b1cd822ecc13557e64f3cad3c9b7b40369a99baa2"
+        },
+        {
+          "name": "lab-finished",
+          "width": 1024,
+          "height": 660,
+          "sha256": "945c9225013791285343fcefff0e107ca20681bbe89be84e5e895d7dd4d0a6e2"
+        }
+      ],
+      "browser": "158.0.8127.88"
+    },
+    "CATALOGUE_REPORT": {
+      "source": "77d8cd140869f56b057e0949a6badb460f1a6c45",
+      "scenarios": [
+        {
+          "name": "overview",
+          "width": 1500,
+          "height": 860,
+          "original_only": false,
+          "sha256": "fb5768bdd61596ed42fe72771acef2a9541d9fadbe88fec38089a1147c001582"
+        },
+        {
+          "name": "motorcycle",
+          "width": 1500,
+          "height": 860,
+          "original_only": false,
+          "sha256": "a6c0cd64a6ccd3c4475ab073f105a8709289a2713e454a3d6a1f9e54aaf94eda"
+        },
+        {
+          "name": "catalogue",
+          "width": 1500,
+          "height": 860,
+          "original_only": false,
+          "sha256": "2254bfa85f58ba0a012012ec1c125b79af1af8e5c8509c3c8b7f3faee7dad687"
+        },
+        {
+          "name": "long-content",
+          "width": 1500,
+          "height": 860,
+          "original_only": false,
+          "sha256": "8e9717b5a9ec70b7542fec1d4150cbf569a3c00483e1c75e8eab2c0d9387f150"
+        },
+        {
+          "name": "overview",
+          "width": 1500,
+          "height": 860,
+          "original_only": true,
+          "sha256": "d7257e9bbcec2b312831fd2292be86d8e301a68437c9aeaa6284d4ccd51fb936"
+        },
+        {
+          "name": "motorcycle",
+          "width": 1500,
+          "height": 860,
+          "original_only": true,
+          "sha256": "1e475a50c34fda5639015cbdd4418e7f65568ca4c3d4c9939734cc5aa5380a79"
+        },
+        {
+          "name": "catalogue",
+          "width": 1500,
+          "height": 860,
+          "original_only": true,
+          "sha256": "3297cd3b63e7b7a93af34b1d2eac1fd550b24aa06bb8840d4b3443312471146d"
+        },
+        {
+          "name": "long-content",
+          "width": 1500,
+          "height": 860,
+          "original_only": true,
+          "sha256": "d67411c7bbafcfbef1a3d77808748c4a5a77aa09ed384734b670021e48ece7e9"
+        },
+        {
+          "name": "overview",
+          "width": 1280,
+          "height": 720,
+          "original_only": false,
+          "sha256": "730afb5854e08a09eb243bb643222c514538458cc427ad1515a93b5e01bb98f0"
+        },
+        {
+          "name": "motorcycle",
+          "width": 1280,
+          "height": 720,
+          "original_only": false,
+          "sha256": "40c3c80215aa6519cc0b216e83eb4566023b1c2ee1d80096369c5d74d871012e"
+        },
+        {
+          "name": "catalogue",
+          "width": 1280,
+          "height": 720,
+          "original_only": false,
+          "sha256": "af4b04df2f1dfbc654e8c7564bd17c4f7870dcc6454f5caeba9d554ed560841d"
+        },
+        {
+          "name": "long-content",
+          "width": 1280,
+          "height": 720,
+          "original_only": false,
+          "sha256": "05fbae2ad2a33679e9099ed899a93b49261892ee88aadc98127603ca30c18be5"
+        },
+        {
+          "name": "overview",
+          "width": 1280,
+          "height": 720,
+          "original_only": true,
+          "sha256": "b7d631ef17dfc939e3096f7b6ecea63085c2f48128877b286efb08f2534845d1"
+        },
+        {
+          "name": "motorcycle",
+          "width": 1280,
+          "height": 720,
+          "original_only": true,
+          "sha256": "bdf9cb3214dbc36973ac15a648158a88bbb1beff61d6a5b6a0c7aa9e3a182b18"
+        },
+        {
+          "name": "catalogue",
+          "width": 1280,
+          "height": 720,
+          "original_only": true,
+          "sha256": "1033285362b36de754f77017a6cbe30c5eaad928b337f5333c9d056663dcaf56"
+        },
+        {
+          "name": "long-content",
+          "width": 1280,
+          "height": 720,
+          "original_only": true,
+          "sha256": "1cb7b1bf7756166b54771e3d236d866fe1f7274f4805d2dcdb1fbe577306c2b3"
+        },
+        {
+          "name": "overview",
+          "width": 1024,
+          "height": 660,
+          "original_only": false,
+          "sha256": "46fce74ba4cdba077c7d6fe7f77ebaf4c8cc19fffbcf6fe06d07ed96f7988cad"
+        },
+        {
+          "name": "motorcycle",
+          "width": 1024,
+          "height": 660,
+          "original_only": false,
+          "sha256": "65bbf1326f18f0fa1265bcbee0102313097bb624d40cd0716516f840781fb613"
+        },
+        {
+          "name": "catalogue",
+          "width": 1024,
+          "height": 660,
+          "original_only": false,
+          "sha256": "c3992e5c00f8599b9a08914207e6f8860299df34a85fecd45359bcc7d3bf2efa"
+        },
+        {
+          "name": "long-content",
+          "width": 1024,
+          "height": 660,
+          "original_only": false,
+          "sha256": "b8def84dd93a82f5a16ffdcb1aa211eaeee9d4df490652b8b12cf91640058d5c"
+        },
+        {
+          "name": "overview",
+          "width": 1024,
+          "height": 660,
+          "original_only": true,
+          "sha256": "74dbf45684181f8c16cacf0396249d3d3aa3f1d214e2edc7f1688300fd48ed1e"
+        },
+        {
+          "name": "motorcycle",
+          "width": 1024,
+          "height": 660,
+          "original_only": true,
+          "sha256": "d0c16fd78b3d327822ca32c2e697c57683d86563b3127a1a5cda70a7aedfd360"
+        },
+        {
+          "name": "catalogue",
+          "width": 1024,
+          "height": 660,
+          "original_only": true,
+          "sha256": "06f4b7f1f62b792cd3418f186a6f654336bcfc4633820defe9d932d6f6b9747a"
+        },
+        {
+          "name": "long-content",
+          "width": 1024,
+          "height": 660,
+          "original_only": true,
+          "sha256": "8c9797ac5d2fa7d9bb53a4395df32d40c8553fdb2492c3bafcba2e4297cd8b16"
+        }
+      ],
+      "browser": "158.0.8127.88"
+    }
+  },
+  "local_browser": {
+    "version": "144.0.7559.96",
+    "method": "Playwright set_content on independently verified HTML; file:// blocked by local environment",
+    "solid_background_text": {
+      "samples": 744,
+      "below_threshold": 0,
+      "views": 16,
+      "widths": [
+        1500,
+        1024
+      ],
+      "excluded_gradient_or_opacity": 232
+    },
+    "rendered_background_samples": {
+      "scope": "Overview direct text ranges in sidebar, stats, lower and header; screenshot with transparent text, sample each pixel in range; original-only",
+      "samples": 168,
+      "below_threshold": 0,
+      "minimum_ratio": 5.7,
+      "widths": [
+        1500,
+        1280,
+        1024
+      ]
+    },
+    "reference_focus": {
+      "before": 2.3,
+      "after": 9.03,
+      "against_button_after": 6.96,
+      "verified_widths": [
+        1500,
+        1280,
+        1024
+      ],
+      "patch_only": true
+    },
+    "tagline": {
+      "before_px": [
+        9,
+        8,
+        7.5
+      ],
+      "after_px": [
+        10,
+        10,
+        9
+      ],
+      "verified_no_horizontal_overflow": true
+    },
+    "limitations": "Not exhaustive: repeated occurrences, native form text/pseudo elements, all interaction states, full nontext boundaries, OS scaling and screen reader not established. Broader local audit attempt failed before execution; no result claimed."
+  }
+}

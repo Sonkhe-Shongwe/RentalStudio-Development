@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-cobalt-catalogue-v13-source-44",
-  "status": "D1_corrected_v12_verified_v13_source_pending",
-  "last_verified_parent": "c5815e21a4eb62141e24b50ea7d2e82d3301f98d",
+  "checkpoint": "D1-cobalt-v13-contrast-45",
+  "status": "D1_catalogue_verified_targeted_contrast_correction_pending_ci",
+  "last_verified_parent": "77d8cd140869f56b057e0949a6badb460f1a6c45",
   "next_task": {
     "id": "D1-03",
-    "action": "Verify full catalogue v1.3 browser run, correct any defects, review captures, complete contrast/rights/rubric before D1-04.",
+    "action": "Verify corrected v1.3 automatic CI and finish remaining text/nontext accessibility and premium category art/photo presentation; rerate against 80 before D1-04. Original-only review candidate avoids third-party reference bytes; native photo rights separate and unresolved.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "Current owner-led Quiet Luxury v1.1 browser candidate: integrated provisional emblem/wordmark, expanded graphite rail, porcelain ambient background and cobalt #174DAB; original assets preserved. Actual wide overview and minimum gallery reviewed. Tiny compact tagline, contour visibility and ordinary source photo quality noted. Prior three directions, 54 Figma studies and all concept iterations preserved via historical index. v1.0 preliminary rubric 69/100 below 80; no final design or brand approval. v1.2 derives v1.1 with integrated state rehearsals, contract register and original labeled category illustration option. No visual evidence or final score yet.",
+    "aesthetic": "Current owner-led Quiet Luxury v1.1 browser candidate: integrated provisional emblem/wordmark, expanded graphite rail, porcelain ambient background and cobalt #174DAB; original assets preserved. Actual wide overview and minimum gallery reviewed. Tiny compact tagline, contour visibility and ordinary source photo quality noted. Prior three directions, 54 Figma studies and all concept iterations preserved via historical index. v1.0 preliminary rubric 69/100 below 80; no final design or brand approval. v1.2 derives v1.1 with integrated state rehearsals, contract register and original labeled category illustration option. No visual evidence or final score yet. v1.3 24 new captures reviewed; full catalogue and original-only variant confirmed. Preliminary approved-rubric score 72/100, threshold 80. Repetitive generic art and heterogeneous source photo finish remain. No approval.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "v1.1 browser run 48812263261/job 150078504620 passed three viewport sequences; local ZIP CRC/SHA256, HTML and 21 PNG hashes reverified, photo manifest byte-identical to v1.0. Input baseline parity 208/208, all 99 state references and 87 relative file links resolve. Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit. Detailed historical evidence in CHECKPOINT_HISTORY.md; native timing, full accessibility and release not accepted. Later Windows job 150078502973 completed success; actual log 150/150 CTests, 242.51 seconds. v1.2 closure source added; new browser results pending. Initial v1.2 run 48816523510/job 150093589158 succeeded, Chrome 158.0.8127.88, 36 new captures plus original v1.1 21 captures; actual log report archived. Source-parity audit found History incorrectly included active and search used model text. Corrected ID-only and non-active History, add rate/spec limits, scoped illustration preview, hypothetical archived R002 exact delete rehearsal. 14 eligibility and 11 filter/search direct JS checks passed; corrected browser run pending. Corrected v1.2 run 48817017028/job 150095314421 passed 39+21 captures; ZIP CRC and all 60 PNG/2 HTML hashes independently verified. Eight frames sampled. v1.3 source adds catalogue and original-only alternative; browser proof pending.",
+    "verification": "v1.1 browser run 48812263261/job 150078504620 passed three viewport sequences; local ZIP CRC/SHA256, HTML and 21 PNG hashes reverified, photo manifest byte-identical to v1.0. Input baseline parity 208/208, all 99 state references and 87 relative file links resolve. Run 48812263381 on 35e3765b99c336efd76ec48baeec542d4877af6e: Linux job 150078503932 succeeded, 150/150 CTests from actual logs, eight screenshot checks step succeeded. Windows job 150078502973 still in progress at audit cutoff; previous Windows job 150053803607 succeeded and actual logs show 150/150 CTests. Earlier v0.9 Linux job 150066526215 failed before configure/build: Microsoft apt repository HTTP 403, exit 100. No source defect inferred. No new native execution initiated by this docs-only audit. Detailed historical evidence in CHECKPOINT_HISTORY.md; native timing, full accessibility and release not accepted. Later Windows job 150078502973 completed success; actual log 150/150 CTests, 242.51 seconds. v1.2 closure source added; new browser results pending. Initial v1.2 run 48816523510/job 150093589158 succeeded, Chrome 158.0.8127.88, 36 new captures plus original v1.1 21 captures; actual log report archived. Source-parity audit found History incorrectly included active and search used model text. Corrected ID-only and non-active History, add rate/spec limits, scoped illustration preview, hypothetical archived R002 exact delete rehearsal. 14 eligibility and 11 filter/search direct JS checks passed; corrected browser run pending. Corrected v1.2 run 48817017028/job 150095314421 passed 39+21 captures; ZIP CRC and all 60 PNG/2 HTML hashes independently verified. Eight frames sampled. v1.3 source adds catalogue and original-only alternative; browser proof pending. Checkpoint 45: v1.3 run 48826838800/job 150130249342 succeeded, all 84 PNG/4 HTML hashes and ZIP CRC independently matched. Local contrast sample 744 solid and 168 overview rendered text occurrences passed; dark reference focus defect 2.30:1 corrected locally 9.03:1; corrected CI pending.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -154,12 +154,13 @@
     "docs/design/concepts/d1-cobalt-catalogue-v13/catalogue.css",
     "docs/design/concepts/d1-cobalt-catalogue-v13/test_catalogue.py",
     "docs/design/concepts/d1-cobalt-catalogue-v13/README.md",
-    "docs/design/concepts/d1-cobalt-closure-v12/evidence/corrected-verification.json"
+    "docs/design/concepts/d1-cobalt-closure-v12/evidence/corrected-verification.json",
+    "docs/design/concepts/d1-cobalt-catalogue-v13/evidence/verification-45.json",
+    "docs/design/concepts/d1-cobalt-catalogue-v13/DESIGN_REVIEW.md"
   ],
   "blockers": [
-    "D1-02/03 pending: whole-workspace/state coverage, photo rights/quality, full accessibility and native feasibility evidence; v1.0 preliminary design rubric 69/100 below 80. v1.1 verified in browser only; final direction and brand approvals separate.",
-    "Native frame timing and representative hardware performance unmeasured; no release acceptance.",
-    "v1.3 browser/visual verification, full contrast and rights/rubric pending."
+    "D1-02/03 pending: score 72/100 below 80, remaining nontext/text state contrast and premium imagery treatment, corrected CI verification; photo clearance unresolved, original-only demonstration available.",
+    "Native frame timing, representative hardware performance, actual OS scaling/screen reader unmeasured; no release acceptance."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -684,7 +685,9 @@
       "docs/design/concepts/d1-cobalt-catalogue-v13/catalogue.css",
       "docs/design/concepts/d1-cobalt-catalogue-v13/test_catalogue.py",
       "docs/design/concepts/d1-cobalt-catalogue-v13/README.md",
-      "docs/design/concepts/d1-cobalt-closure-v12/evidence/corrected-verification.json"
+      "docs/design/concepts/d1-cobalt-closure-v12/evidence/corrected-verification.json",
+      "docs/design/concepts/d1-cobalt-catalogue-v13/evidence/verification-45.json",
+      "docs/design/concepts/d1-cobalt-catalogue-v13/DESIGN_REVIEW.md"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -739,6 +742,12 @@
   },
   "catalogue_candidate": {
     "path": "docs/design/concepts/d1-cobalt-catalogue-v13/README.md",
-    "status": "source; browser pending"
+    "status": "v1.3 verified browser 24+60 captures; locally tested focus correction pending CI",
+    "run": 48826838800,
+    "job": 150130249342,
+    "artifact": 16546200507,
+    "report": "docs/design/concepts/d1-cobalt-catalogue-v13/evidence/verification-45.json",
+    "rubric": "docs/design/concepts/d1-cobalt-catalogue-v13/DESIGN_REVIEW.md",
+    "score": 72
   }
 }

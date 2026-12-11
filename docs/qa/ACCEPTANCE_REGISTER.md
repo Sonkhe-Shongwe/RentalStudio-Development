@@ -98,3 +98,7 @@ Initial v1.2 browser run 48816523510/job 150093589158 passed 36 new captures at 
 
 ## Checkpoint 44
 Corrected v1.2 run 48817017028/job 150095314421 passed 39+21 captures; independent ZIP CRC, 60 PNG and two HTML hashes verified. Eight actual frames reviewed; six-record limitation, repetitive silhouettes and small compact labels noted. [v1.3 catalogue candidate](../design/concepts/d1-cobalt-catalogue-v13/README.md) adds full fixture, original-only mode, focus loop and category art; source syntax parsed, browser pending. No native changes or acceptance delta.
+
+
+## Checkpoint 45 | Verified catalogue and targeted accessibility correction
+Run 48826838800/job 150130249342 succeeded: 24 catalogue + 60 prior captures; independent artifact ZIP CRC, all 84 PNG and 4 HTML hashes matched. Reviewed 24 new captures. Original-only HTML contains zero embedded JPEG references. Local Chromium 144.0.7559.96: 744 solid-background text occurrences and 168 rendered overview text ranges passed (minimum sampled overview ratio 5.70:1); scope limited. Reference dialog focus ring 2.30:1 failed, locally corrected to 9.03:1 with pale cobalt; compact tagline wrapped at 10/10/9px and tested. Source correction and targeted regression added; automatic CI pending. [Review](../design/concepts/d1-cobalt-catalogue-v13/DESIGN_REVIEW.md) 72/100 versus 80 floor; photo clearance and remaining accessibility open. No earned delta or native application changes.

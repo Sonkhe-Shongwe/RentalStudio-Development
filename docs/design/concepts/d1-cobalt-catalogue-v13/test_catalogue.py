@@ -21,6 +21,8 @@ with sync_playwright() as p:
         assert page.evaluate('vehicles.length')==131
         assert page.evaluate('vehicles.filter(v=>!v.rented).length')==130
         assert page.evaluate('Object.keys(originals).length')==(0 if original else 28)
+        brand=page.locator('.brand-tagline').evaluate('(e)=>({width:e.clientWidth,scrollWidth:e.scrollWidth,rect:e.getBoundingClientRect().right,sidebar:e.closest(".sidebar").getBoundingClientRect().right,font:parseFloat(getComputedStyle(e).fontSize)})')
+        assert brand['scrollWidth']<=brand['width']+1 and brand['rect']<=brand['sidebar']+1 and brand['font']>=9
         capture('overview')
         click('Vehicles')
         seen=[]
@@ -41,7 +43,12 @@ with sync_playwright() as p:
         page.locator('[data-car=C002]').click()
         assert page.get_by_role('button',name='Review booking ›').is_disabled()
         if not original:
-            click('View original reference');assert page.get_by_role('dialog').is_visible();page.keyboard.press('Escape')
+            click('View original reference');assert page.get_by_role('dialog').is_visible()
+            page.keyboard.press('Tab')
+            focus=page.locator('#reference-dialog button').evaluate('(e)=>{e.focus();const c=getComputedStyle(e);return {color:c.outlineColor,width:c.outlineWidth,visible:e.matches(":focus-visible")}}')
+            assert focus=={'color':'rgb(144, 185, 255)','width':'3px','visible':True},focus
+            capture('reference-focus')
+            page.keyboard.press('Escape')
         else:assert page.get_by_role('button',name='No model reference in this variant').is_disabled()
         page.get_by_label('Search vehicles').fill('')
         page.get_by_label('Availability filter').select_option('available')
