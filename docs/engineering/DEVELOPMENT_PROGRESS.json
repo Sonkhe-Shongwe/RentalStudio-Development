@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 17,
   "overall_percent": 17,
-  "source_revision": "c460ac348c98a0b97db2f1e4f254e3fb41412620",
+  "source_revision": "c4084d51ed93e99da91683f62dfcc1643fe8c301",
   "phases": [
     {
       "id": "BOOT",
@@ -132,14 +132,14 @@
           "weight": 3,
           "criterion": "Overview, fleet and rental/booking screens across concepts",
           "status": "pending",
-          "evidence": "54 prior Figma frames/boards; all 21 core slots represented. v0.4 original-photo/brand wide overview renders verified in run 48792444074 at ad73d8f47e68e308c983c7576146fe0db87f1a8f; remaining mandatory cross-workspace fidelity and formal acceptance pending. v0.5 additive 36-frame source; render/review pending."
+          "evidence": "54 prior Figma frames/boards; all 21 core slots represented. v0.4 original-photo/brand wide overview renders verified in run 48792444074 at ad73d8f47e68e308c983c7576146fe0db87f1a8f; remaining mandatory cross-workspace fidelity and formal acceptance pending. v0.5 additive 36-frame source; render/review pending. v0.5 36/36 browser pass run 48798757447; visual review found inner clipping and crop issues; v0.6 42-frame corrections pending render."
         },
         {
           "id": "D1-03",
           "weight": 2,
           "criterion": "Compact layouts and key state variants reviewed",
           "status": "pending",
-          "evidence": "Automatic run 48792444074, job 150008788518, source ad73d8f47e68e308c983c7576146fe0db87f1a8f: completed success; Chrome 158.0.8127.88; three 1500x860 PNGs and one 1500x2636 composite; exact board, 194 unique text elements across the three frames, zero viewport overflow, zero glyph-bounds overlaps; three 1050x602 JPEG previews inspected and archived. Full PNG hashes in evidence/report.json, temporary full-resolution artifact 16524938761. Compact/minimum propagation, complete state/contrast/keyboard evidence and scored rubric pending. v0.5 additive 36-frame source; render/review pending."
+          "evidence": "Automatic run 48792444074, job 150008788518, source ad73d8f47e68e308c983c7576146fe0db87f1a8f: completed success; Chrome 158.0.8127.88; three 1500x860 PNGs and one 1500x2636 composite; exact board, 194 unique text elements across the three frames, zero viewport overflow, zero glyph-bounds overlaps; three 1050x602 JPEG previews inspected and archived. Full PNG hashes in evidence/report.json, temporary full-resolution artifact 16524938761. Compact/minimum propagation, complete state/contrast/keyboard evidence and scored rubric pending. v0.5 additive 36-frame source; render/review pending. v0.5 36/36 browser pass run 48798757447; visual review found inner clipping and crop issues; v0.6 42-frame corrections pending render."
         },
         {
           "id": "D1-04",

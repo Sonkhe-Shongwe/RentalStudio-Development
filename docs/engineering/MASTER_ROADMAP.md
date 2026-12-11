@@ -54,3 +54,5 @@ D1 v0.4: [actual render-led corrections](../design/concepts/d1-flagship-v04/READ
 D1 v0.4: post-fix browser run 48792444074 passes (all three wide concepts, zero detected overlaps/overflow); [archived visual review](../design/concepts/d1-flagship-v04/README.md). Next adaptive and cross-workspace propagation and complete scored review, then D1-04. No new weighted points.
 
 D1 v0.5: additive 36-frame source and automatic render route; visual review and D1-02/03 pending.
+
+D1 v0.6: corrected compact card visibility and photo framing, added return/Lab studies, stronger visual checks pending. D1-02/03 still open.

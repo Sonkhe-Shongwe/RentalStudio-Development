@@ -76,3 +76,5 @@ Run 48791894322, job 150006856188, source e0385b3d5d0a9dda2639976aa1a237ee125980
 Automatic run 48792444074, job 150008788518, source ad73d8f47e68e308c983c7576146fe0db87f1a8f: completed success; Chrome 158.0.8127.88; three 1500x860 PNGs and one 1500x2636 composite; exact board, 194 unique text elements across the three frames, zero viewport overflow, zero glyph-bounds overlaps; three 1050x602 JPEG previews inspected and archived. Full PNG hashes in evidence/report.json, temporary full-resolution artifact 16524938761. Narrow wide-overview render gate passes; no formal D1-02/03, native, contrast, accessibility or release acceptance. [Review and limitations](../design/concepts/d1-flagship-v04/README.md).
 
 D1 v0.5 source checkpoint: 36 frame specifications; browser evidence and review pending, no acceptance.
+
+D1 v0.5 36/36 browser pass (run 48798757447), inner compact clipping found by visual review. v0.6 corrective source and expanded checks pending; no acceptance.

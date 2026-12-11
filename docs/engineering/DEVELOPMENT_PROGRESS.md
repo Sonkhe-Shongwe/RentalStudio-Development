@@ -174,3 +174,5 @@ Checkpoint D1-flagship-v04-25: first complete original-asset browser render run 
 Checkpoint D1-flagship-v04-render-26: Automatic run 48792444074, job 150008788518, source ad73d8f47e68e308c983c7576146fe0db87f1a8f: completed success; Chrome 158.0.8127.88; three 1500x860 PNGs and one 1500x2636 composite; exact board, 194 unique text elements across the three frames, zero viewport overflow, zero glyph-bounds overlaps; three 1050x602 JPEG previews inspected and archived. Full PNG hashes in evidence/report.json, temporary full-resolution artifact 16524938761. No new weighted credit (17% overall, D1 20%); existing Figma and earlier evidence preserved. [Review](../design/concepts/d1-flagship-v04/README.md).
 
 D1 v0.5 source checkpoint: 36 frame specifications; visual review pending; 17/100, D1 2/10, delta 0.
+
+D1 v0.6 correction checkpoint: v0.5 36 renders, actual review found inner clipping; 42 revised frame specs, 17/100, D1 2/10, delta 0.

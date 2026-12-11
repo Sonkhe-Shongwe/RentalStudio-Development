@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-workspaces-v05-source-27",
-  "status": "D1_cross_workspace_v05_source_published_browser_evidence_pending",
-  "last_verified_parent": "c460ac348c98a0b97db2f1e4f254e3fb41412620",
+  "checkpoint": "D1-workspaces-v06-correction-28",
+  "status": "D1_v05_render_pass_review_found_compact_clipping_v06_correction_published",
+  "last_verified_parent": "c4084d51ed93e99da91683f62dfcc1643fe8c301",
   "next_task": {
     "id": "D1-03",
-    "action": "Inspect automatic v0.5 36-frame render and contact sheets; correct actual viewport/asset/visual findings and archive evidence; complete state/contrast/keyboard/native feasibility and rubric before D1-02/03 acceptance.",
+    "action": "Inspect v0.6 42-frame CI result and actual review sheets; verify compact gallery cards, inspector actions, full photo framing and return/Lab additions. Archive previews via CI log chunks and report, correct failures, finish rubric and D1-02/03 acceptance only with evidence.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "Three original-asset v0.4 flagship overview concepts browser-rendered, inspected and corrected; historical 54 Figma frames and v0.3 source/previews preserved. Cross-workspace/adaptive fidelity and full rubric remain open. Additive v0.5 cross-workspace source specifies 36 static designs; browser evidence pending.",
+    "aesthetic": "Three original-asset v0.4 flagship overview concepts browser-rendered, inspected and corrected; historical 54 Figma frames and v0.3 source/previews preserved. Cross-workspace/adaptive fidelity and full rubric remain open. Additive v0.5 cross-workspace source specifies 36 static designs; browser evidence pending. v0.5 browser rendered 36/36, visually inspected 3 contact sheets and full minimum Precision gallery and Atelier booking. Compact inner scroll clips card rates; photo crops too aggressive. v0.6 correction source and additional return/Lab frames published, render pending.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "Automatic run 48792444074, job 150008788518, source ad73d8f47e68e308c983c7576146fe0db87f1a8f: completed success; Chrome 158.0.8127.88; three 1500x860 PNGs and one 1500x2636 composite; exact board, 194 unique text elements across the three frames, zero viewport overflow, zero glyph-bounds overlaps; three 1050x602 JPEG previews inspected and archived. Full PNG hashes in evidence/report.json, temporary full-resolution artifact 16524938761. Local smoke only; no new native acceptance.",
+    "verification": "v0.5 automatic run 48798757447, job 150030795852 successful, 36 frames, Chrome 158.0.8127.88, zero checked outer overflow/broken images. Downloaded artifact 16529385673 verified SHA-256 029a63ccd629ed3d5884754ff458a9ae690f1c5cc10a8ff1ea71d9cc6d8c3921. Inner gallery clipping escaped original check; not accepted. v0.6 pending.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -107,10 +107,14 @@
     "docs/design/concepts/d1-workspaces-v05/README.md",
     "docs/design/concepts/d1-workspaces-v05/generate.py",
     "docs/design/concepts/d1-workspaces-v05/render.py",
-    ".github/workflows/design-workspaces.yml"
+    ".github/workflows/design-workspaces.yml",
+    "docs/design/concepts/d1-workspaces-v05/evidence/report.json",
+    "docs/design/concepts/d1-workspaces-v06/README.md",
+    "docs/design/concepts/d1-workspaces-v06/generate.py",
+    "docs/design/concepts/d1-workspaces-v06/render.py"
   ],
   "blockers": [
-    "Direct container Git clone failed DNS; GitHub connector and automatic free rendering route available. v0.5 visual result and review, contrast, rubric and acceptance pending."
+    "v0.6 rendering and actual visual review pending; no formal design rubric or native acceptance. v0.5 ZIP retrieved successfully; durable report archived, image ZIP temporary on GitHub, v0.6 log preview archival route added."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -522,7 +526,7 @@
     ],
     "flagship_archive": "docs/design/concepts/d1-flagship-v04/README.md",
     "flagship_board": "docs/design/concepts/d1-flagship-v04/flagships.svg",
-    "cross_workspace_archive": "docs/design/concepts/d1-workspaces-v05/README.md"
+    "cross_workspace_archive": "docs/design/concepts/d1-workspaces-v06/README.md"
   },
   "brand": {
     "working_codename": "Rental Studio",
@@ -611,7 +615,11 @@
       "docs/design/concepts/d1-workspaces-v05/README.md",
       "docs/design/concepts/d1-workspaces-v05/generate.py",
       "docs/design/concepts/d1-workspaces-v05/render.py",
-      ".github/workflows/design-workspaces.yml"
+      ".github/workflows/design-workspaces.yml",
+      "docs/design/concepts/d1-workspaces-v05/evidence/report.json",
+      "docs/design/concepts/d1-workspaces-v06/README.md",
+      "docs/design/concepts/d1-workspaces-v06/generate.py",
+      "docs/design/concepts/d1-workspaces-v06/render.py"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
