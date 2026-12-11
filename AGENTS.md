@@ -20,3 +20,6 @@ Read START_HERE.md, CONTINUATION_STATE.json and the referenced current documents
 
 ## Recovery
 If interrupted, inspect actual HEAD and changed paths, compare state with source and tests, resume only authorized work. Do not replay writes blindly. Do not overwrite owner changes. Source migration gate M0 must pass before editing application source. Public docs must be safe to publish.
+
+## Weighted progress reporting
+Use docs/engineering/DEVELOPMENT_PROGRESS.json as the authoritative earned-point register and DEVELOPMENT_PROGRESS.md as the human-readable mirror. Every checkpoint reports overall percent, current phase percent, phase weights and earned points, delta and traceable evidence. Award only predeclared accepted check weights, revoke invalidated evidence; never estimate partial completion. Provisional weights and scope changes require owner approval and versioned rebaseline; preserve previous progress. Baseline CI pass rate is not product progress. Visual direction and final aesthetic acceptance remain owner gates.

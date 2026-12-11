@@ -6,7 +6,7 @@
 | M0-01 | Pinned upstream main ancestry | PASS: pinned upstream is direct merge parent |
 | M0-02 | Original paths/modes/blob SHA parity | PASS: 208/208 upstream files, 11/11 bootstrap files, zero mismatches or unexpected entries |
 | QA-BASE | Historical upstream CI | Verified run 43417462156: Windows MSVC and Linux GCC 150/150 CTests each, 8 screenshots each, 8 relocated Windows checks |
-| QA-DEST | Destination native build and regression | Run [48740332013](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/actions/runs/48740332013): in_progress; logs not reviewed, no acceptance credit |
+| QA-DEST | Destination native build and regression | PASS: Run 48740332013 at d5ea4073a0ed9483f918617b7055642f7c7a57ff, jobs 149830716930 and 149830717345; logs checked 2026-12-11: 150/150 CTests each, 8 PNG checks each, 8 relocated Windows checks and walkthrough capture passed. |
 | VIS-BASE | Baseline wide screenshots | Four upstream Windows screenshots reviewed; compact screen visual audit pending |
 | VIS-TARGET | Approved design fidelity | NOT STARTED; no approved reference |
 | MOTION | Native response and frame timing | NOT MEASURED |

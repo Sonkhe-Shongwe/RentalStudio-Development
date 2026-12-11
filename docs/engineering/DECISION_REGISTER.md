@@ -11,3 +11,4 @@
 | DEC-007 | SQLite as main persistence; expanded operations | Proposed; exact scope and migration contract unapproved |
 | DEC-008 | R0 additional cost, evidence-based checks and explicit release boundary | Working defaults from agreed setup; no paid action authorized |
 | DEC-009 | Keep standard public GitHub Actions enabled; monitor storage and avoid paid resources | Agreed during migration |
+| DEC-010 | Transparent weighted percentage progress with check-level evidence | Owner requested; initial weights v0.1 provisional pending approval |

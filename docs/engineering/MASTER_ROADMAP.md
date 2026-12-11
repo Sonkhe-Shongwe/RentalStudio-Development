@@ -15,3 +15,6 @@
 | REL | Release | Clean offline Windows acceptance, legal asset checks, reproducible package; explicit showcase authorization |
 
 Order is preliminary. M0/R0 are authorized first; design selection and feature scope remain owner decisions. Keep separate evidence for functional, engineering, aesthetics, fluidity, verification and release; do not invent percentages.
+
+## Transparent progress
+See [weighted progress register](DEVELOPMENT_PROGRESS.md) and [machine-readable checks](DEVELOPMENT_PROGRESS.json) for provisional 100-point plan v0.1 and acceptance criteria. No silent weight changes. R0-01 accepted; R0-02 through R0-05 remain pending.

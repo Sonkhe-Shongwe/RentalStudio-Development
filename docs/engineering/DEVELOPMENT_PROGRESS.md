@@ -1,0 +1,130 @@
+# Development progress | plan v0.1 (provisional)
+
+**Overall accepted development: 6.0% (6/100 weighted points).** R0: 20% (1/5). This measures the proposed upgrade roadmap, not the original application's feature completeness. 53 points are allocated to design research, concepts, design system, redesigned workspaces and final refinement (D0+D1+D2+E1+E4). Weights are a proposed initial allocation, not final scope approval.
+
+| Phase | Package | Weight | Earned | Completion |
+|---|---|---:|---:|---:|
+| BOOT | Continuation infrastructure | 2 | 2 | 100.0% |
+| M0 | Source migration | 3 | 3 | 100.0% |
+| R0 | Comprehensive reconciliation | 5 | 1 | 20.0% |
+| D0 | Identity and design research | 5 | 0 | 0.0% |
+| D1 | High-fidelity concepts | 10 | 0 | 0.0% |
+| D2 | Design system and motion | 10 | 0 | 0.0% |
+| E0 | Engineering foundation | 10 | 0 | 0.0% |
+| E1 | Core workspace redesign | 18 | 0 | 0.0% |
+| E2 | Unified SQLite persistence | 12 | 0 | 0.0% |
+| E3 | Expanded operations (provisional) | 12 | 0 | 0.0% |
+| E4 | Visual refinement and performance | 10 | 0 | 0.0% |
+| REL | Release | 3 | 0 | 0.0% |
+| Total | | 100 | 6 | 6.0% |
+
+## Rules
+Overall = sum of weights of accepted checks / total weights × 100. Phase = accepted check weights / phase weight × 100. No credit for pending, blocked, partially implemented or unverified checks. Revoked acceptance reduces progress. A check is credited only after its full criterion and evidence are recorded. Test pass rate and source migration parity are separate from overall product development. Changes to weights/scope require owner approval, versioned before/after totals and preserved history. No arbitrary percentage estimates. Update JSON, readable report and continuation state together at each checkpoint; report delta, current phase, blockers, evidence and next action. Design/visual gates require actual approved references and appropriate owner signoff; no inferred acceptance from CI screenshots. Additional scope in E3 is provisional.
+
+## Check inventory
+### BOOT | Continuation infrastructure
+
+| Check | Points | Acceptance criterion | Status | Evidence |
+|---|---:|---|---|---|
+| BOOT-01 | 1 | Required governance and state files exist and resolve | accepted | Merge d5ea4073a0ed9483f918617b7055642f7c7a57ff; remote comparison recorded in checkpoint 706ce7223b43ed9bd48f12d0618799f546e687fb. |
+| BOOT-02 | 1 | Roadmap, product/design draft and evidence register committed and verified | accepted | Merge d5ea4073a0ed9483f918617b7055642f7c7a57ff; remote comparison recorded in checkpoint 706ce7223b43ed9bd48f12d0618799f546e687fb. |
+
+### M0 | Source migration
+
+| Check | Points | Acceptance criterion | Status | Evidence |
+|---|---:|---|---|---|
+| M0-01 | 1 | Pinned upstream commit reachable in destination history | accepted | Merge d5ea4073a0ed9483f918617b7055642f7c7a57ff; remote comparison recorded in checkpoint 706ce7223b43ed9bd48f12d0618799f546e687fb. |
+| M0-02 | 1 | All 208 original paths, modes, types and blob hashes match | accepted | Merge d5ea4073a0ed9483f918617b7055642f7c7a57ff; remote comparison recorded in checkpoint 706ce7223b43ed9bd48f12d0618799f546e687fb. |
+| M0-03 | 1 | All 11 bootstrap documents preserved at merge; no unexpected paths; showcase unchanged | accepted | Merge d5ea4073a0ed9483f918617b7055642f7c7a57ff; remote comparison recorded in checkpoint 706ce7223b43ed9bd48f12d0618799f546e687fb. |
+
+### R0 | Comprehensive reconciliation
+
+| Check | Points | Acceptance criterion | Status | Evidence |
+|---|---:|---|---|---|
+| R0-01 | 1 | Destination native baseline CI and logs verified | accepted | Run 48740332013 at d5ea4073a0ed9483f918617b7055642f7c7a57ff, jobs 149830716930 and 149830717345; logs checked 2026-12-11: 150/150 CTests each, 8 PNG checks each, 8 relocated Windows checks and walkthrough capture passed. |
+| R0-02 | 1 | Complete feature, mode and reachable code inventory reconciled | pending | Pending |
+| R0-03 | 1 | Architecture, persistence, business rules, defects and tests mapped | pending | Pending |
+| R0-04 | 1 | Wide/compact visual, interaction and asset provenance audit completed | pending | Pending |
+| R0-05 | 1 | Reconciled baseline, limitations and acceptance inventory published | pending | Pending |
+
+### D0 | Identity and design research
+
+| Check | Points | Acceptance criterion | Status | Evidence |
+|---|---:|---|---|---|
+| D0-01 | 2 | Research representative premium desktop/automotive design and interaction patterns | pending | Pending |
+| D0-02 | 3 | Owner approves design brief, identity goals and measurable visual evaluation criteria | pending | Pending |
+
+### D1 | High-fidelity concepts
+
+| Check | Points | Acceptance criterion | Status | Evidence |
+|---|---:|---|---|---|
+| D1-01 | 2 | Three substantially distinct coherent visual concepts | pending | Pending |
+| D1-02 | 3 | Overview, fleet and rental/booking screens across concepts | pending | Pending |
+| D1-03 | 2 | Compact layouts and key state variants reviewed | pending | Pending |
+| D1-04 | 3 | Owner approves direction and records rationale | pending | Pending |
+
+### D2 | Design system and motion
+
+| Check | Points | Acceptance criterion | Status | Evidence |
+|---|---:|---|---|---|
+| D2-01 | 3 | Approved theme, typography, spacing, icon and semantic token system | pending | Pending |
+| D2-02 | 3 | Reusable components and states specified with accessibility | pending | Pending |
+| D2-03 | 2 | Interactive prototype of navigation, panels, booking and motion | pending | Pending |
+| D2-04 | 2 | Native feasibility and owner approval of design/motion system | pending | Pending |
+
+### E0 | Engineering foundation
+
+| Check | Points | Acceptance criterion | Status | Evidence |
+|---|---:|---|---|---|
+| E0-01 | 3 | Application and test orchestration modularized without regression | pending | Pending |
+| E0-02 | 2 | Reusable native UI architecture and domain boundaries established | pending | Pending |
+| E0-03 | 3 | Representative runtime performance baseline measured and documented | pending | Pending |
+| E0-04 | 2 | Regression parity and maintainability acceptance verified | pending | Pending |
+
+### E1 | Core workspace redesign
+
+| Check | Points | Acceptance criterion | Status | Evidence |
+|---|---:|---|---|---|
+| E1-01 | 4 | Approved native shell/navigation and adaptive layout implemented and accepted | pending | Pending |
+| E1-02 | 4 | Overview redesign accepted against approved visual and behavior criteria | pending | Pending |
+| E1-03 | 4 | Fleet gallery/table/inspector redesign accepted | pending | Pending |
+| E1-04 | 4 | Rentals, booking and return flow redesign accepted | pending | Pending |
+| E1-05 | 2 | Integrated states, keyboard and regression acceptance across redesigned workspaces | pending | Pending |
+
+### E2 | Unified SQLite persistence
+
+| Check | Points | Acceptance criterion | Status | Evidence |
+|---|---:|---|---|---|
+| E2-01 | 3 | Approved schema/repository and migration contract with fictional-only safety | pending | Pending |
+| E2-02 | 3 | Exact money, IDs, transactional booking and history rules verified | pending | Pending |
+| E2-03 | 3 | Safe migration/recovery with preserved records verified | pending | Pending |
+| E2-04 | 3 | Primary UI and persistent lifecycle integrated and regression-tested | pending | Pending |
+
+### E3 | Expanded operations (provisional)
+
+| Check | Points | Acceptance criterion | Status | Evidence |
+|---|---:|---|---|---|
+| E3-01 | 3 | Approved persistent fleet management scope implemented and accepted | pending | Pending |
+| E3-02 | 3 | Approved customer and reservation scope implemented and accepted | pending | Pending |
+| E3-03 | 3 | Approved rental extension/inspection and maintenance scope implemented and accepted | pending | Pending |
+| E3-04 | 3 | Approved reporting/export/settings scope implemented and accepted | pending | Pending |
+
+### E4 | Visual refinement and performance
+
+| Check | Points | Acceptance criterion | Status | Evidence |
+|---|---:|---|---|---|
+| E4-01 | 3 | Native motion/latency/frame pacing meets agreed measured targets | pending | Pending |
+| E4-02 | 3 | Accessibility, scaling, reduced motion and all state paths verified | pending | Pending |
+| E4-03 | 2 | Visual consistency and regression captures approved | pending | Pending |
+| E4-04 | 2 | Owner final visual/interaction quality acceptance and integrated regression | pending | Pending |
+
+### REL | Release
+
+| Check | Points | Acceptance criterion | Status | Evidence |
+|---|---:|---|---|---|
+| REL-01 | 1 | Reproducible Windows package, asset/license and clean offline acceptance | pending | Pending |
+| REL-02 | 1 | Release notes, showcase media and documentation verified | pending | Pending |
+| REL-03 | 1 | Owner authorizes publication; curated release verified | pending | Pending |
+
+## Baseline verification (not additional development credit)
+Run 48740332013 at d5ea4073a0ed9483f918617b7055642f7c7a57ff, jobs 149830716930 and 149830717345; logs checked 2026-12-11: 150/150 CTests each, 8 PNG checks each, 8 relocated Windows checks and walkthrough capture passed. Clean independent offline Windows machine acceptance remains pending. No native redesign or performance profiling completed. See [acceptance register](../qa/ACCEPTANCE_REGISTER.md).

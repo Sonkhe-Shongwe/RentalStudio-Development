@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "M0-accepted-02",
+  "checkpoint": "R0-progress-03",
   "status": "ready_for_R0_reconciliation",
-  "last_verified_parent": "d5ea4073a0ed9483f918617b7055642f7c7a57ff",
+  "last_verified_parent": "706ce7223b43ed9bd48f12d0618799f546e687fb",
   "next_task": {
     "id": "R0",
-    "action": "Complete source, feature, reachable-mode, test and asset reconciliation; inspect destination CI result and compact screenshots; record remaining runtime and design uncertainties",
+    "action": "Continue R0-02 through R0-05: reconcile feature modes, architecture, tests, compact visuals and assets; publish baseline and unresolved issues",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -25,11 +25,11 @@
   "progress": {
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
-    "functional": "upstream_evidence_only",
+    "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "source_imported; R0 pending",
     "aesthetic": "baseline_screens_reviewed; target_unapproved",
     "fluidity": "unmeasured",
-    "verification": "upstream_CI_verified; destination_CI_in_progress",
+    "verification": "destination baseline CI passed; logs verified",
     "release": "not_accepted"
   },
   "constraints": {
@@ -49,7 +49,9 @@
     "docs/product/MASTER_SPECIFICATION.md",
     "docs/design/DESIGN_BLUEPRINT.md",
     "docs/qa/ACCEPTANCE_REGISTER.md",
-    "docs/engineering/DECISION_REGISTER.md"
+    "docs/engineering/DECISION_REGISTER.md",
+    "docs/engineering/DEVELOPMENT_PROGRESS.md",
+    "docs/engineering/DEVELOPMENT_PROGRESS.json"
   ],
   "blockers": [],
   "updated": "2026-12-11",
@@ -65,7 +67,19 @@
   "destination_ci": {
     "run_id": 48740332013,
     "source": "d5ea4073a0ed9483f918617b7055642f7c7a57ff",
-    "status_at_checkpoint": "in_progress",
-    "logs_verified": false
+    "status_at_checkpoint": "completed_success",
+    "logs_verified": true,
+    "evidence": "Run 48740332013 at d5ea4073a0ed9483f918617b7055642f7c7a57ff, jobs 149830716930 and 149830717345; logs checked 2026-12-11: 150/150 CTests each, 8 PNG checks each, 8 relocated Windows checks and walkthrough capture passed."
+  },
+  "weighted_progress": {
+    "plan_version": "0.1-provisional",
+    "earned_points": 6,
+    "total_points": 100,
+    "overall_percent": 6,
+    "current_phase": "R0",
+    "phase_earned": 1,
+    "phase_total": 5,
+    "phase_percent": 20,
+    "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   }
 }

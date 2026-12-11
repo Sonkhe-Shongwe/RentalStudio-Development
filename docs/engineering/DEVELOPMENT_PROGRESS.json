@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "plan_version": "0.1-provisional",
+  "as_of": "2026-12-11",
+  "measurement": "accepted weighted checks only; not application maturity or elapsed time",
+  "weights_total": 100,
+  "earned_points": 6,
+  "overall_percent": 6,
+  "source_revision": "706ce7223b43ed9bd48f12d0618799f546e687fb",
+  "phases": [
+    {
+      "id": "BOOT",
+      "title": "Continuation infrastructure",
+      "checks": [
+        {
+          "id": "BOOT-01",
+          "weight": 1,
+          "criterion": "Required governance and state files exist and resolve",
+          "status": "accepted",
+          "evidence": "Merge d5ea4073a0ed9483f918617b7055642f7c7a57ff; remote comparison recorded in checkpoint 706ce7223b43ed9bd48f12d0618799f546e687fb."
+        },
+        {
+          "id": "BOOT-02",
+          "weight": 1,
+          "criterion": "Roadmap, product/design draft and evidence register committed and verified",
+          "status": "accepted",
+          "evidence": "Merge d5ea4073a0ed9483f918617b7055642f7c7a57ff; remote comparison recorded in checkpoint 706ce7223b43ed9bd48f12d0618799f546e687fb."
+        }
+      ]
+    },
+    {
+      "id": "M0",
+      "title": "Source migration",
+      "checks": [
+        {
+          "id": "M0-01",
+          "weight": 1,
+          "criterion": "Pinned upstream commit reachable in destination history",
+          "status": "accepted",
+          "evidence": "Merge d5ea4073a0ed9483f918617b7055642f7c7a57ff; remote comparison recorded in checkpoint 706ce7223b43ed9bd48f12d0618799f546e687fb."
+        },
+        {
+          "id": "M0-02",
+          "weight": 1,
+          "criterion": "All 208 original paths, modes, types and blob hashes match",
+          "status": "accepted",
+          "evidence": "Merge d5ea4073a0ed9483f918617b7055642f7c7a57ff; remote comparison recorded in checkpoint 706ce7223b43ed9bd48f12d0618799f546e687fb."
+        },
+        {
+          "id": "M0-03",
+          "weight": 1,
+          "criterion": "All 11 bootstrap documents preserved at merge; no unexpected paths; showcase unchanged",
+          "status": "accepted",
+          "evidence": "Merge d5ea4073a0ed9483f918617b7055642f7c7a57ff; remote comparison recorded in checkpoint 706ce7223b43ed9bd48f12d0618799f546e687fb."
+        }
+      ]
+    },
+    {
+      "id": "R0",
+      "title": "Comprehensive reconciliation",
+      "checks": [
+        {
+          "id": "R0-01",
+          "weight": 1,
+          "criterion": "Destination native baseline CI and logs verified",
+          "status": "accepted",
+          "evidence": "Run 48740332013 at d5ea4073a0ed9483f918617b7055642f7c7a57ff, jobs 149830716930 and 149830717345; logs checked 2026-12-11: 150/150 CTests each, 8 PNG checks each, 8 relocated Windows checks and walkthrough capture passed."
+        },
+        {
+          "id": "R0-02",
+          "weight": 1,
+          "criterion": "Complete feature, mode and reachable code inventory reconciled",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "R0-03",
+          "weight": 1,
+          "criterion": "Architecture, persistence, business rules, defects and tests mapped",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "R0-04",
+          "weight": 1,
+          "criterion": "Wide/compact visual, interaction and asset provenance audit completed",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "R0-05",
+          "weight": 1,
+          "criterion": "Reconciled baseline, limitations and acceptance inventory published",
+          "status": "pending",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "D0",
+      "title": "Identity and design research",
+      "checks": [
+        {
+          "id": "D0-01",
+          "weight": 2,
+          "criterion": "Research representative premium desktop/automotive design and interaction patterns",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "D0-02",
+          "weight": 3,
+          "criterion": "Owner approves design brief, identity goals and measurable visual evaluation criteria",
+          "status": "pending",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "title": "High-fidelity concepts",
+      "checks": [
+        {
+          "id": "D1-01",
+          "weight": 2,
+          "criterion": "Three substantially distinct coherent visual concepts",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "D1-02",
+          "weight": 3,
+          "criterion": "Overview, fleet and rental/booking screens across concepts",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "D1-03",
+          "weight": 2,
+          "criterion": "Compact layouts and key state variants reviewed",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "D1-04",
+          "weight": 3,
+          "criterion": "Owner approves direction and records rationale",
+          "status": "pending",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "title": "Design system and motion",
+      "checks": [
+        {
+          "id": "D2-01",
+          "weight": 3,
+          "criterion": "Approved theme, typography, spacing, icon and semantic token system",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "D2-02",
+          "weight": 3,
+          "criterion": "Reusable components and states specified with accessibility",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "D2-03",
+          "weight": 2,
+          "criterion": "Interactive prototype of navigation, panels, booking and motion",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "D2-04",
+          "weight": 2,
+          "criterion": "Native feasibility and owner approval of design/motion system",
+          "status": "pending",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "E0",
+      "title": "Engineering foundation",
+      "checks": [
+        {
+          "id": "E0-01",
+          "weight": 3,
+          "criterion": "Application and test orchestration modularized without regression",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E0-02",
+          "weight": 2,
+          "criterion": "Reusable native UI architecture and domain boundaries established",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E0-03",
+          "weight": 3,
+          "criterion": "Representative runtime performance baseline measured and documented",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E0-04",
+          "weight": 2,
+          "criterion": "Regression parity and maintainability acceptance verified",
+          "status": "pending",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "title": "Core workspace redesign",
+      "checks": [
+        {
+          "id": "E1-01",
+          "weight": 4,
+          "criterion": "Approved native shell/navigation and adaptive layout implemented and accepted",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E1-02",
+          "weight": 4,
+          "criterion": "Overview redesign accepted against approved visual and behavior criteria",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E1-03",
+          "weight": 4,
+          "criterion": "Fleet gallery/table/inspector redesign accepted",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E1-04",
+          "weight": 4,
+          "criterion": "Rentals, booking and return flow redesign accepted",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E1-05",
+          "weight": 2,
+          "criterion": "Integrated states, keyboard and regression acceptance across redesigned workspaces",
+          "status": "pending",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "title": "Unified SQLite persistence",
+      "checks": [
+        {
+          "id": "E2-01",
+          "weight": 3,
+          "criterion": "Approved schema/repository and migration contract with fictional-only safety",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E2-02",
+          "weight": 3,
+          "criterion": "Exact money, IDs, transactional booking and history rules verified",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E2-03",
+          "weight": 3,
+          "criterion": "Safe migration/recovery with preserved records verified",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E2-04",
+          "weight": 3,
+          "criterion": "Primary UI and persistent lifecycle integrated and regression-tested",
+          "status": "pending",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "title": "Expanded operations (provisional)",
+      "checks": [
+        {
+          "id": "E3-01",
+          "weight": 3,
+          "criterion": "Approved persistent fleet management scope implemented and accepted",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E3-02",
+          "weight": 3,
+          "criterion": "Approved customer and reservation scope implemented and accepted",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E3-03",
+          "weight": 3,
+          "criterion": "Approved rental extension/inspection and maintenance scope implemented and accepted",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E3-04",
+          "weight": 3,
+          "criterion": "Approved reporting/export/settings scope implemented and accepted",
+          "status": "pending",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "title": "Visual refinement and performance",
+      "checks": [
+        {
+          "id": "E4-01",
+          "weight": 3,
+          "criterion": "Native motion/latency/frame pacing meets agreed measured targets",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E4-02",
+          "weight": 3,
+          "criterion": "Accessibility, scaling, reduced motion and all state paths verified",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E4-03",
+          "weight": 2,
+          "criterion": "Visual consistency and regression captures approved",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "E4-04",
+          "weight": 2,
+          "criterion": "Owner final visual/interaction quality acceptance and integrated regression",
+          "status": "pending",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "id": "REL",
+      "title": "Release",
+      "checks": [
+        {
+          "id": "REL-01",
+          "weight": 1,
+          "criterion": "Reproducible Windows package, asset/license and clean offline acceptance",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "REL-02",
+          "weight": 1,
+          "criterion": "Release notes, showcase media and documentation verified",
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "REL-03",
+          "weight": 1,
+          "criterion": "Owner authorizes publication; curated release verified",
+          "status": "pending",
+          "evidence": null
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "pending_or_blocked_points": 0,
+    "partial_credit": "only predeclared discrete checks; no subjective fractions",
+    "regression": "revoke affected acceptance until evidence restored",
+    "scope_change": "owner approval, versioned weights and old/new denominator and percentage recorded; never silently rebaseline",
+    "evidence": "accepted checks require source revision and traceable proof; owner signoff where specified",
+    "reports": "show overall and current phase %, all phase weights and accepted points, change since checkpoint, blockers, evidence and next gate; baseline regression separately",
+    "provisional": "weights and expanded scope proposed pending owner approval; no release authorization"
+  }
+}
