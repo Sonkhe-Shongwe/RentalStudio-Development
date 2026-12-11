@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-owner-creative-direction-29",
-  "status": "D1_collaborative_monochrome_direction_preferences_recorded_not_selected",
-  "last_verified_parent": "e775b123992481484edab610387959176567159c",
+  "checkpoint": "D1-owner-cobalt-preference-30",
+  "status": "D1_owner_cobalt_accent_preferred_candidate_refinement_pending",
+  "last_verified_parent": "05303d10c4292e266c54dcbba4b5584f4c32131a",
   "next_task": {
     "id": "D1-03",
-    "action": "Refine one monochrome luxury automotive candidate with expanded sidebar and owner feedback on accent. Retain prior concepts and approved D1 criteria; address six v0.6 gallery clipping failures, review evidence and complete rubric before final owner selection.",
+    "action": "Develop and show one focused luxury monochrome/cobalt candidate with expanded sidebar, original brand and model-reference assets; fix gallery clipping and preserve D1 comparison criteria and owner selection boundary.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,7 +28,7 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "Three original-asset v0.4 flagship overview concepts browser-rendered, inspected and corrected; historical 54 Figma frames and v0.3 source/previews preserved. Cross-workspace/adaptive fidelity and full rubric remain open. Additive v0.5 cross-workspace source specifies 36 static designs; browser evidence pending. v0.5 browser rendered 36/36, visually inspected 3 contact sheets and full minimum Precision gallery and Atelier booking. Compact inner scroll clips card rates; photo crops too aggressive. v0.6 correction source and additional return/Lab frames published, render pending. Owner prefers expanded sidebar, luxury automotive personality, prominent black and white; exact accent and direction undecided.",
+    "aesthetic": "Three original-asset v0.4 flagship overview concepts browser-rendered, inspected and corrected; historical 54 Figma frames and v0.3 source/previews preserved. Cross-workspace/adaptive fidelity and full rubric remain open. Additive v0.5 cross-workspace source specifies 36 static designs; browser evidence pending. v0.5 browser rendered 36/36, visually inspected 3 contact sheets and full minimum Precision gallery and Atelier booking. Compact inner scroll clips card rates; photo crops too aggressive. v0.6 correction source and additional return/Lab frames published, render pending. Owner prefers expanded sidebar, luxury automotive personality, prominent black and white; exact accent and direction undecided. Owner selected blue from the cobalt/racing green/oxblood accent comparison (cobalt #174DAB preferred for next iteration; not final design approval).",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
     "verification": "v0.5 automatic run 48798757447, job 150030795852 successful, 36 frames, Chrome 158.0.8127.88, zero checked outer overflow/broken images. Downloaded artifact 16529385673 verified SHA-256 029a63ccd629ed3d5884754ff458a9ae690f1c5cc10a8ff1ea71d9cc6d8c3921. Inner gallery clipping escaped original check; not accepted. v0.6 pending. v0.6 run 48799859619 failed: 42 rendered, 6 gallery card visibility failures at 1500/1280 across three directions; no new acceptance.",
     "release": "not_accepted"
@@ -115,7 +115,7 @@
     "docs/design/OWNER_CREATIVE_DIRECTION_2026-12-11.md"
   ],
   "blockers": [
-    "Creative direction and accent undecided; v0.6 six gallery failures remain open, D1 rubric and acceptance not complete."
+    "Focused monochrome/cobalt candidate not yet rendered; six historical v0.6 gallery failures and full D1 rubric remain open."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -528,7 +528,13 @@
     "flagship_archive": "docs/design/concepts/d1-flagship-v04/README.md",
     "flagship_board": "docs/design/concepts/d1-flagship-v04/flagships.svg",
     "cross_workspace_archive": "docs/design/concepts/d1-workspaces-v06/README.md",
-    "owner_creative_direction": "docs/design/OWNER_CREATIVE_DIRECTION_2026-12-11.md"
+    "owner_creative_direction": "docs/design/OWNER_CREATIVE_DIRECTION_2026-12-11.md",
+    "preferred_accent": {
+      "name": "Cobalt",
+      "hex": "#174DAB",
+      "status": "owner preference for next iteration, not final design or brand approval",
+      "date": "2026-12-11"
+    }
   },
   "brand": {
     "working_codename": "Rental Studio",

@@ -16,3 +16,6 @@ Expanded sidebar should be readable with text and icons, narrow at the minimum v
 v0.6 run 48799859619, job 150034682017, source e775b123992481484edab610387959176567159c: completed failure; 42 frames rendered, six gallery failures across all three directions at 1500 and 1280 widths (clipped second row). Minimum 1024 galleries did not trigger the new checks. No weighted change. Preserve all earlier concepts and evidence. Correct gallery sizing and re-evaluate the selected candidate after collaborative review; D1-02/03 and D1-04 remain separate and open. Owner has not approved changing the rubric or coverage.
 
 Next: obtain feedback on accent and luxury monochrome composition, refine one focused candidate with the original assets, and finish the required acceptance work without additional broad exploration. No owner-local file transfer needed.
+
+## Owner accent preference
+Owner selected “blue” in response to the three-option colour study (Cobalt #174DAB, Racing Green, Oxblood). Use cobalt as the preferred candidate accent; black and white remain dominant, expanded sidebar and luxury automotive intent retained. This is not final D1 direction, final token-system or brand approval. Next: show the focused candidate with original imagery; do not create more palette alternatives unless requested.
