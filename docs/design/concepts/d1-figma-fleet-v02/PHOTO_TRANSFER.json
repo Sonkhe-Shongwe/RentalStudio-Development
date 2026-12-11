@@ -1,0 +1,428 @@
+{
+  "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+  "photoSources": [
+    {
+      "path": "assets/toyota_corolla.jpg",
+      "sha": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "size": 474168
+    },
+    {
+      "path": "assets/ford_ranger.jpg",
+      "sha": "b187e9365e9bdf49b461a307c2953c665f354ced",
+      "size": 245836
+    },
+    {
+      "path": "assets/hyundai_i20.jpg",
+      "sha": "3b2cb4f3474b4053f2767a801956c7f80f01d116",
+      "size": 449047
+    },
+    {
+      "path": "assets/portfolio/suzuki_swift.jpg",
+      "sha": "7793413579024028f0f7bb83029de2af870df477",
+      "size": 133746
+    },
+    {
+      "path": "assets/portfolio/kia_picanto.jpg",
+      "sha": "b0ba4025de477143ce4e27fb84dc514385621625",
+      "size": 239319
+    },
+    {
+      "path": "assets/portfolio/toyota_hilux.jpg",
+      "sha": "e788a5dd6dc7fea91c601c64d0a3075798f14f65",
+      "size": 194002
+    }
+  ],
+  "slots": [
+    {
+      "frame": "obsidian-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:70",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "obsidian-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:84",
+      "vehicle": "C002",
+      "source": "assets/ford_ranger.jpg",
+      "sourceGitBlob": "b187e9365e9bdf49b461a307c2953c665f354ced",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "obsidian-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:98",
+      "vehicle": "C003",
+      "source": "assets/hyundai_i20.jpg",
+      "sourceGitBlob": "3b2cb4f3474b4053f2767a801956c7f80f01d116",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "obsidian-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:112",
+      "vehicle": "C004",
+      "source": "assets/portfolio/suzuki_swift.jpg",
+      "sourceGitBlob": "7793413579024028f0f7bb83029de2af870df477",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "obsidian-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:126",
+      "vehicle": "C005",
+      "source": "assets/portfolio/kia_picanto.jpg",
+      "sourceGitBlob": "b0ba4025de477143ce4e27fb84dc514385621625",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "obsidian-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:140",
+      "vehicle": "C006",
+      "source": "assets/portfolio/toyota_hilux.jpg",
+      "sourceGitBlob": "e788a5dd6dc7fea91c601c64d0a3075798f14f65",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "obsidian-gallery-1500-selected",
+      "role": "inspector",
+      "nodeId": "9:155",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "precision-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:217",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "precision-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:231",
+      "vehicle": "C002",
+      "source": "assets/ford_ranger.jpg",
+      "sourceGitBlob": "b187e9365e9bdf49b461a307c2953c665f354ced",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "precision-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:245",
+      "vehicle": "C003",
+      "source": "assets/hyundai_i20.jpg",
+      "sourceGitBlob": "3b2cb4f3474b4053f2767a801956c7f80f01d116",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "precision-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:259",
+      "vehicle": "C004",
+      "source": "assets/portfolio/suzuki_swift.jpg",
+      "sourceGitBlob": "7793413579024028f0f7bb83029de2af870df477",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "precision-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:273",
+      "vehicle": "C005",
+      "source": "assets/portfolio/kia_picanto.jpg",
+      "sourceGitBlob": "b0ba4025de477143ce4e27fb84dc514385621625",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "precision-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:287",
+      "vehicle": "C006",
+      "source": "assets/portfolio/toyota_hilux.jpg",
+      "sourceGitBlob": "e788a5dd6dc7fea91c601c64d0a3075798f14f65",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "precision-gallery-1500-selected",
+      "role": "inspector",
+      "nodeId": "9:302",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "atelier-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:393",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "atelier-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:407",
+      "vehicle": "C002",
+      "source": "assets/ford_ranger.jpg",
+      "sourceGitBlob": "b187e9365e9bdf49b461a307c2953c665f354ced",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "atelier-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:421",
+      "vehicle": "C003",
+      "source": "assets/hyundai_i20.jpg",
+      "sourceGitBlob": "3b2cb4f3474b4053f2767a801956c7f80f01d116",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "atelier-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:435",
+      "vehicle": "C004",
+      "source": "assets/portfolio/suzuki_swift.jpg",
+      "sourceGitBlob": "7793413579024028f0f7bb83029de2af870df477",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "atelier-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:449",
+      "vehicle": "C005",
+      "source": "assets/portfolio/kia_picanto.jpg",
+      "sourceGitBlob": "b0ba4025de477143ce4e27fb84dc514385621625",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "atelier-gallery-1500-selected",
+      "role": "gallery",
+      "nodeId": "9:463",
+      "vehicle": "C006",
+      "source": "assets/portfolio/toyota_hilux.jpg",
+      "sourceGitBlob": "e788a5dd6dc7fea91c601c64d0a3075798f14f65",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "atelier-gallery-1500-selected",
+      "role": "inspector",
+      "nodeId": "9:478",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "obsidian-gallery-1280-selected",
+      "role": "gallery",
+      "nodeId": "9:568",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "obsidian-gallery-1280-selected",
+      "role": "gallery",
+      "nodeId": "9:582",
+      "vehicle": "C002",
+      "source": "assets/ford_ranger.jpg",
+      "sourceGitBlob": "b187e9365e9bdf49b461a307c2953c665f354ced",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "obsidian-gallery-1280-selected",
+      "role": "gallery",
+      "nodeId": "9:596",
+      "vehicle": "C003",
+      "source": "assets/hyundai_i20.jpg",
+      "sourceGitBlob": "3b2cb4f3474b4053f2767a801956c7f80f01d116",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "obsidian-gallery-1280-selected",
+      "role": "gallery",
+      "nodeId": "9:610",
+      "vehicle": "C004",
+      "source": "assets/portfolio/suzuki_swift.jpg",
+      "sourceGitBlob": "7793413579024028f0f7bb83029de2af870df477",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "obsidian-gallery-1280-selected",
+      "role": "inspector",
+      "nodeId": "9:625",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "precision-gallery-1280-selected",
+      "role": "gallery",
+      "nodeId": "9:687",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "precision-gallery-1280-selected",
+      "role": "gallery",
+      "nodeId": "9:701",
+      "vehicle": "C002",
+      "source": "assets/ford_ranger.jpg",
+      "sourceGitBlob": "b187e9365e9bdf49b461a307c2953c665f354ced",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "precision-gallery-1280-selected",
+      "role": "gallery",
+      "nodeId": "9:715",
+      "vehicle": "C003",
+      "source": "assets/hyundai_i20.jpg",
+      "sourceGitBlob": "3b2cb4f3474b4053f2767a801956c7f80f01d116",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "precision-gallery-1280-selected",
+      "role": "gallery",
+      "nodeId": "9:729",
+      "vehicle": "C004",
+      "source": "assets/portfolio/suzuki_swift.jpg",
+      "sourceGitBlob": "7793413579024028f0f7bb83029de2af870df477",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "precision-gallery-1280-selected",
+      "role": "inspector",
+      "nodeId": "9:744",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "atelier-gallery-1280-selected",
+      "role": "gallery",
+      "nodeId": "9:834",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "atelier-gallery-1280-selected",
+      "role": "gallery",
+      "nodeId": "9:848",
+      "vehicle": "C002",
+      "source": "assets/ford_ranger.jpg",
+      "sourceGitBlob": "b187e9365e9bdf49b461a307c2953c665f354ced",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "atelier-gallery-1280-selected",
+      "role": "gallery",
+      "nodeId": "9:862",
+      "vehicle": "C003",
+      "source": "assets/hyundai_i20.jpg",
+      "sourceGitBlob": "3b2cb4f3474b4053f2767a801956c7f80f01d116",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "atelier-gallery-1280-selected",
+      "role": "gallery",
+      "nodeId": "9:876",
+      "vehicle": "C004",
+      "source": "assets/portfolio/suzuki_swift.jpg",
+      "sourceGitBlob": "7793413579024028f0f7bb83029de2af870df477",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "atelier-gallery-1280-selected",
+      "role": "inspector",
+      "nodeId": "9:891",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "obsidian-table-1500-selected",
+      "role": "inspector",
+      "nodeId": "9:1402",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "precision-table-1500-selected",
+      "role": "inspector",
+      "nodeId": "9:1513",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    },
+    {
+      "frame": "atelier-table-1500-selected",
+      "role": "inspector",
+      "nodeId": "9:1653",
+      "vehicle": "C001",
+      "source": "assets/toyota_corolla.jpg",
+      "sourceGitBlob": "feb7045dd44d6b20fa2f42f76eb3ed2644383b4b",
+      "sourceRevision": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+      "transferStatus": "pending"
+    }
+  ],
+  "disclosure": "Pending model-reference imagery, not unit-specific photo or final rights clearance; preserve original repository assets."
+}

@@ -51,3 +51,6 @@ D1-02 and D1-03 remain pending. Native, final visual, accessibility and motion c
 
 ## D1 Figma v0.2 overview refinement
 Three editable 1500x860 frames produced and visually reviewed; corrected clipping/overlap and archived actual PNG bytes with source. [Evidence and limitations](../design/concepts/d1-figma-v02/README.md). No additional acceptance points, native test or final aesthetic signoff.
+
+## D1 fleet v0.2 static review
+12 Figma screenshots inspected and corrected, including immutable rental-history guard on C001. Actual final PNGs, node manifest and source archived. [Evidence](../design/concepts/d1-figma-fleet-v02/README.md). Pending authentic photo transfer, full state/width and accessibility/interaction verification; no new native or acceptance credit.

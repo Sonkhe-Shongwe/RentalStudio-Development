@@ -1,0 +1,17 @@
+const roots=[{"name":"Obsidian","mode":"gallery","W":1500,"H":860,"selected":true,"id":"9:2","key":"obsidian-gallery-1500-selected"},{"name":"Precision","mode":"gallery","W":1500,"H":860,"selected":true,"id":"9:177","key":"precision-gallery-1500-selected"},{"name":"Atelier","mode":"gallery","W":1500,"H":860,"selected":true,"id":"9:324","key":"atelier-gallery-1500-selected"},{"name":"Obsidian","mode":"gallery","W":1280,"H":720,"selected":true,"id":"9:500","key":"obsidian-gallery-1280-selected"},{"name":"Precision","mode":"gallery","W":1280,"H":720,"selected":true,"id":"9:647","key":"precision-gallery-1280-selected"},{"name":"Atelier","mode":"gallery","W":1280,"H":720,"selected":true,"id":"9:766","key":"atelier-gallery-1280-selected"},{"name":"Obsidian","mode":"table","W":1500,"H":860,"selected":false,"id":"9:913","key":"obsidian-table-1500-unselected"},{"name":"Precision","mode":"table","W":1500,"H":860,"selected":false,"id":"9:1046","key":"precision-table-1500-unselected"},{"name":"Atelier","mode":"table","W":1500,"H":860,"selected":false,"id":"9:1151","key":"atelier-table-1500-unselected"},{"name":"Obsidian","mode":"table","W":1500,"H":860,"selected":true,"id":"9:1285","key":"obsidian-table-1500-selected"},{"name":"Precision","mode":"table","W":1500,"H":860,"selected":true,"id":"9:1424","key":"precision-table-1500-selected"},{"name":"Atelier","mode":"table","W":1500,"H":860,"selected":true,"id":"9:1535","key":"atelier-table-1500-selected"}];
+const ids=[];
+const colors={Obsidian:{soft:"#212B30",muted:"#A2B2B2"},Precision:{soft:"#E8EEEA",muted:"#53665D"},Atelier:{soft:"#E8E4D8",muted:"#5C6A60"}};
+const paint=h=>({type:"SOLID",color:{r:parseInt(h.slice(1,3),16)/255,g:parseInt(h.slice(3,5),16)/255,b:parseInt(h.slice(5,7),16)/255}});
+const font={family:"Inter",style:"Semi Bold"};await figma.loadFontAsync(font);await figma.loadFontAsync({family:"Inter",style:"Regular"});await figma.loadFontAsync({family:"Inter",style:"Medium"});
+for(const r of roots){
+ const root=await figma.getNodeByIdAsync(r.id);if(root?.type!=="FRAME")throw Error("Missing root "+r.id);
+ const inspector=root.children.find(n=>n.name==="Vehicle inspector"&&n.type==="FRAME");if(!inspector)throw Error("No inspector "+r.id);
+ const find=(name,type)=>{const n=inspector.children.find(a=>a.name===name&&a.type===type);if(!n)throw Error("Missing "+name+" in "+r.id);return n};
+ const changeText=(n,v)=>{n.characters=v;ids.push(n.id)};
+ const buttonLabel=(btn)=>{const n=btn.children.find(a=>a.type==="TEXT"&&a.name==="Label");if(!n)throw Error("No label "+btn.id);return n};
+ const c=colors[r.name];
+ if(r.selected){const rem=find("Remove vehicle","FRAME");rem.fills=[paint(c.soft)];rem.strokes=[];ids.push(rem.id);const label=buttonLabel(rem);changeText(label,"Remove • locked");label.fills=[paint(c.muted)];const note=find("Safety note","TEXT");changeText(note,"Removal locked: rental history R002.");
+ if(r.W===1280){const detail=find("Vehicle details","TEXT");detail.y-=6;ids.push(detail.id);}
+ }else{changeText(buttonLabel(find("Disabled photo","FRAME")),"Photo options");changeText(buttonLabel(find("Disabled remove","FRAME")),"Remove");const note=find("Disabled explanation","TEXT");changeText(note,"Actions disabled until a vehicle is selected.");}
+}
+return {mutatedNodeIds:ids,count:ids.length};

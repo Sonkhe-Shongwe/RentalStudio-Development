@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-figma-overviews-v02-18",
-  "status": "D1_figma_overviews_reviewed_refinement_pending",
-  "last_verified_parent": "80c40c973de2b872d32efedbc7936ecac867e751",
+  "checkpoint": "D1-figma-fleet-v02-19",
+  "status": "D1_figma_fleet_and_overviews_reviewed_refinement_pending",
+  "last_verified_parent": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
   "next_task": {
     "id": "D1-02",
-    "action": "Continue premium Figma concept expansion: authentic approved vehicle reference asset transfer (R0), brand fidelity, gallery/table and selected/unselected inspector, rental and quote screens across all directions; complete compact/state/Lab coverage and rubric under D1-03 before D1-04. Keep v0.1 and v0.2 archived; do not select a direction or final brand without owner.",
+    "action": "Deliver Figma rental register/return inspector and booking quote screens in all three directions. Continue R0 image transfer, provisional brand fidelity, compact/state/Lab coverage and rubric under D1-03. Use photo transfer manifest if owner-assisted staging becomes available. Preserve all prior assets; D1-04 remains owner gate.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "Three editable Figma v0.2 overviews, 390 original created nodes plus two correction nodes; exact 1500x860 screenshots archived. Historical v0.1 21 SVGs retained; full premium imagery, brand and screen/state coverage still open.",
+    "aesthetic": "15 editable Figma v0.2 overview/fleet frames, 12 new fleet screens reviewed; historical 21 SVG frames retained. Photography, brand and full coverage pending.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "Figma 3 overview screenshots returned as base64 PNG and archived by Git blob; visual corrections applied and visually reinspected. No new native tests.",
+    "verification": "All 12 new fleet frames inspected and corrected; actual final PNGs archived; 1,673 created IDs and 39 mutated IDs on live correction; no new native tests.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -72,9 +72,15 @@
     "docs/design/concepts/d1-v01/generate.mjs",
     "docs/design/FIGMA_AUTHORING_PROOF.md",
     "docs/design/concepts/d1-figma-v02/README.md",
-    "docs/design/concepts/d1-figma-v02/reconstruct.js"
+    "docs/design/concepts/d1-figma-v02/reconstruct.js",
+    "docs/design/concepts/d1-figma-fleet-v02/README.md",
+    "docs/design/concepts/d1-figma-fleet-v02/PHOTO_TRANSFER.json",
+    "docs/design/concepts/d1-figma-fleet-v02/reconstruct.js",
+    "docs/design/concepts/d1-figma-fleet-v02/NODE_MANIFEST.json"
   ],
-  "blockers": [],
+  "blockers": [
+    "R0 photo transfer into Figma not verified: repository JPEGs exist, container raw GitHub DNS failed; exact source/slot manifest preserved. Other D1 work can continue."
+  ],
   "updated": "2026-12-11",
   "migration_evidence": {
     "merge": "d5ea4073a0ed9483f918617b7055642f7c7a57ff",
@@ -117,7 +123,7 @@
   },
   "design_workspace": {
     "url": "https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78",
-    "status": "Editable authoring and screenshot-byte archival verified. Three 1500x860 overview frames v0.2 visually reviewed and corrected; no Figma plan change or AI credit use.",
+    "status": "Editable Figma v0.2: three overview plus twelve fleet frames; actual screenshots archived; six mapped photo sources, 39 pending slot transfers. No paid AI use.",
     "proof_node": "4:2",
     "proof_children": [
       "4:3",
@@ -142,7 +148,71 @@
         "git_blob": "fb26b3335dafa9c10e1ed6e8baf397a05d72307c"
       }
     ],
-    "concept_archive": "docs/design/concepts/d1-figma-v02/README.md"
+    "concept_archive": "docs/design/concepts/d1-figma-v02/README.md",
+    "fleet_archive": "docs/design/concepts/d1-figma-fleet-v02/README.md",
+    "fleet_nodes": [
+      {
+        "key": "obsidian-gallery-1500-selected",
+        "node_id": "9:2",
+        "git_blob": "3fceca2e3508a30372238dfbc87a4d2d15a0199c"
+      },
+      {
+        "key": "precision-gallery-1500-selected",
+        "node_id": "9:177",
+        "git_blob": "76b3410880eb11ce4147a16b65cd5fee7fa5aa64"
+      },
+      {
+        "key": "atelier-gallery-1500-selected",
+        "node_id": "9:324",
+        "git_blob": "8ed2b6ad5a4ce20c35595d9114061e195c3a9285"
+      },
+      {
+        "key": "obsidian-gallery-1280-selected",
+        "node_id": "9:500",
+        "git_blob": "f2d2a263309d05619caf12b462065bafb6df7592"
+      },
+      {
+        "key": "precision-gallery-1280-selected",
+        "node_id": "9:647",
+        "git_blob": "a2f4c5957ab83782113f754a8693a160d7dfb6f7"
+      },
+      {
+        "key": "atelier-gallery-1280-selected",
+        "node_id": "9:766",
+        "git_blob": "fb0ed54eae7c6a8ca4a051dc7903a310c91b75f9"
+      },
+      {
+        "key": "obsidian-table-1500-unselected",
+        "node_id": "9:913",
+        "git_blob": "c1d3d3d8bf66082bb72e2fbfb5df685d2a95ade3"
+      },
+      {
+        "key": "precision-table-1500-unselected",
+        "node_id": "9:1046",
+        "git_blob": "f25440834a9cd66c91308670a84e114faf2c3f26"
+      },
+      {
+        "key": "atelier-table-1500-unselected",
+        "node_id": "9:1151",
+        "git_blob": "07580753c640695fdece13cdea31bb36831bd597"
+      },
+      {
+        "key": "obsidian-table-1500-selected",
+        "node_id": "9:1285",
+        "git_blob": "1487bf2a248cd4838f968a813cf2abcb75cf1708"
+      },
+      {
+        "key": "precision-table-1500-selected",
+        "node_id": "9:1424",
+        "git_blob": "3667cdd52256a84c59c21a2c443c6763858f7c4d"
+      },
+      {
+        "key": "atelier-table-1500-selected",
+        "node_id": "9:1535",
+        "git_blob": "58bb116c05981344d93bd4312d168088339692cf"
+      }
+    ],
+    "photo_transfer_manifest": "docs/design/concepts/d1-figma-fleet-v02/PHOTO_TRANSFER.json"
   },
   "brand": {
     "working_codename": "Rental Studio",
@@ -206,7 +276,10 @@
       "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png",
       "docs/design/FIGMA_AUTHORING_PROOF.md",
       "docs/design/concepts/d1-figma-v02/README.md",
-      "docs/design/concepts/d1-figma-v02/reconstruct.js"
+      "docs/design/concepts/d1-figma-v02/reconstruct.js",
+      "docs/design/concepts/d1-figma-fleet-v02/README.md",
+      "docs/design/concepts/d1-figma-fleet-v02/PHOTO_TRANSFER.json",
+      "docs/design/concepts/d1-figma-fleet-v02/reconstruct.js"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
