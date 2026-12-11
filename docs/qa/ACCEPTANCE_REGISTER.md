@@ -21,3 +21,6 @@ Migration merge d5ea4073a0ed9483f918617b7055642f7c7a57ff: direct parents 521eae0
 
 ## R0-02 capability inventory
 PASS: Source-mode and feature register docs/engineering/CAPABILITY_REGISTER.md, audited at 57ceee26930f0513afe67680e786c0bfa6acb16e; 61 explicit Quick options, 2 targets, default/persistent/SQL Lab/font/capture/compact/test modes, legacy paths, source-to-capability and regression-family map. Native baseline CI previously verified. No new runtime test or design acceptance. R0-03/04/05 remain open.
+
+## R0-03 architecture, rules and tests
+PASS (mapping only): Architecture/contract and 12 technical debt findings with future regression obligations in docs/engineering/TECHNICAL_DEBT_REGISTER.md; exact 150-name identical Windows/Linux baseline test inventory docs/qa/BASELINE_TEST_INVENTORY.md; source audited at ddff49c1293e50f1ae11985a215062e29dbeec48, run 48740332013 logs reviewed. Static diagnosis, no new native tests.

@@ -18,3 +18,6 @@ Evidence:
 
 ## R0-02 detailed reconciliation
 See [CAPABILITY_REGISTER.md](CAPABILITY_REGISTER.md) for the source-verified operating mode distinctions, full flag inventory, capability matrix, legacy target and unresolved boundaries. The 131-vehicle catalogue is the no-argument default, not the persistent or lab fixture. The legacy Widgets target has source-adjacent file storage; the Quick application explicitly isolates fictional data.
+
+## R0-03 architecture and debt map
+See [TECHNICAL_DEBT_REGISTER.md](TECHNICAL_DEBT_REGISTER.md) and [baseline test inventory](../qa/BASELINE_TEST_INVENTORY.md). Twelve open findings; write/reopen cap mismatch and fractional-cent persistence mismatch are source-supported but not newly runtime reproduced. Existing baseline CTest suite unchanged.

@@ -4,9 +4,9 @@
   "as_of": "2026-12-11",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 7,
-  "overall_percent": 7.000000000000001,
-  "source_revision": "57ceee26930f0513afe67680e786c0bfa6acb16e",
+  "earned_points": 8,
+  "overall_percent": 8,
+  "source_revision": "ddff49c1293e50f1ae11985a215062e29dbeec48",
   "phases": [
     {
       "id": "BOOT",
@@ -77,8 +77,8 @@
           "id": "R0-03",
           "weight": 1,
           "criterion": "Architecture, persistence, business rules, defects and tests mapped",
-          "status": "pending",
-          "evidence": null
+          "status": "accepted",
+          "evidence": "Architecture/contract and 12 technical debt findings with future regression obligations in docs/engineering/TECHNICAL_DEBT_REGISTER.md; exact 150-name identical Windows/Linux baseline test inventory docs/qa/BASELINE_TEST_INVENTORY.md; source audited at ddff49c1293e50f1ae11985a215062e29dbeec48, run 48740332013 logs reviewed. Static diagnosis, no new native tests."
         },
         {
           "id": "R0-04",
