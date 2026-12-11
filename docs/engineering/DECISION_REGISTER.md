@@ -45,3 +45,5 @@ D1 v0.9: display-only grayscale original mark, matched blurred photo backdrops, 
 Cobalt v0.9 verified editorial composition; grayscale display only, source assets unchanged. Existing photography limits luxury finish. Final selection separate.
 
 D1 v1.0: use conservative, reproducible per-model crop derivatives; retain original bytes, disclose model reference and unresolved rights; original view is prototype-only. No brand or direction approval.
+
+Cobalt v1.0: preserve exact original images, use crop derivatives, accessible original viewer in prototype only. Preliminary rubric 69/100 below selection floor, no direction or rights approval; targeted closure package next.

@@ -70,3 +70,5 @@ D1 v0.9 focused editorial polish and keyboard/resize regression pending; no scop
 D1 v0.9 verified: three browser interaction sequences passed, including keyboard/sort/resize; owner creative review and formal rubric pending.
 
 D1 v1.0: targeted source-photo framing and reference viewer, no native changes or new acceptance.
+
+D1 v1.0 browser verified; preliminary qualitative candidate review 69/100 below 80. Rights/state/accessibility/native feasibility package and formal owner gate remain open.

@@ -1,0 +1,122 @@
+{
+  "C001": {
+    "source_path": "assets/toyota_corolla.jpg",
+    "source_sha256": "b65aff8f4ac6af427a2c6747da159d2ac1b03b69eca57def52c68281141cf968",
+    "source_size": [
+      1300,
+      975
+    ],
+    "crop_px": [
+      221,
+      341,
+      936,
+      829
+    ],
+    "derived_size": [
+      715,
+      488
+    ],
+    "derived_sha256": "dd9508a208f1e903457212a0291867579de8e4f0c91278d000e41e8e13e272a5",
+    "disclosure": "model reference; not unit photo; publication rights unresolved"
+  },
+  "C002": {
+    "source_path": "assets/ford_ranger.jpg",
+    "source_sha256": "747c5afbe5a3f2b6369b1df5d1228ae8762452ff2f065cdcdde26bd757b8cdc3",
+    "source_size": [
+      1280,
+      720
+    ],
+    "crop_px": [
+      141,
+      47,
+      1152,
+      670
+    ],
+    "derived_size": [
+      1000,
+      616
+    ],
+    "derived_sha256": "0ad9a024fa638383f68ff4ef37b6c877b7e1f3901521caeba754e9496bd0a003",
+    "disclosure": "model reference; not unit photo; publication rights unresolved"
+  },
+  "C003": {
+    "source_path": "assets/hyundai_i20.jpg",
+    "source_sha256": "bfa8cce6c3275c87231e7e77edcb1d8aae34adabdcca02398e0ad11a7861d276",
+    "source_size": [
+      1255,
+      975
+    ],
+    "crop_px": [
+      345,
+      195,
+      916,
+      722
+    ],
+    "derived_size": [
+      571,
+      527
+    ],
+    "derived_sha256": "4fae64676e17651ed27729785fb533789caa283fdf2c918f12d76f0e4536a5ba",
+    "disclosure": "model reference; not unit photo; publication rights unresolved"
+  },
+  "C004": {
+    "source_path": "assets/portfolio/suzuki_swift.jpg",
+    "source_sha256": "16b566edaea3fed2843d7732b2b5ea70f1d34b4ca8603b7b13a7840eeeb78c39",
+    "source_size": [
+      1024,
+      680
+    ],
+    "crop_px": [
+      15,
+      109,
+      1009,
+      598
+    ],
+    "derived_size": [
+      994,
+      489
+    ],
+    "derived_sha256": "cb53fddf09217789110a07da5c2f2d68eceb0963da0f04931c39f58d76f34cc6",
+    "disclosure": "model reference; not unit photo; publication rights unresolved"
+  },
+  "C005": {
+    "source_path": "assets/portfolio/kia_picanto.jpg",
+    "source_sha256": "094d691c6332e943f61cf638844daa254f0dd1bfb2deb55c7210a04490317ddf",
+    "source_size": [
+      1024,
+      680
+    ],
+    "crop_px": [
+      174,
+      109,
+      891,
+      510
+    ],
+    "derived_size": [
+      717,
+      401
+    ],
+    "derived_sha256": "39c4ad0c9a62e4f97a41fb3a27fb957776faf2007ad52ff2f1910bf10784cad0",
+    "disclosure": "model reference; not unit photo; publication rights unresolved"
+  },
+  "C006": {
+    "source_path": "assets/portfolio/toyota_hilux.jpg",
+    "source_sha256": "9b53b7621ca741b13275ecaebca21cae8bf99668d826f25c5cb7f1e1f7915164",
+    "source_size": [
+      1024,
+      680
+    ],
+    "crop_px": [
+      174,
+      150,
+      922,
+      639
+    ],
+    "derived_size": [
+      748,
+      489
+    ],
+    "derived_sha256": "0bab39200683d3c0a0a8def60fb9b1c3ce7a6951a5cc4a5cb28719c6ded15fe0",
+    "disclosure": "model reference; not unit photo; publication rights unresolved"
+  }
+}
