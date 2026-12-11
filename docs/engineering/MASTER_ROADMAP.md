@@ -66,3 +66,5 @@ D1 v0.8: focused interactive design prototype for overview, fleet and fictional 
 D1 v0.8 browser prototype: all three interaction sequences succeeded, creative review and acceptance remain open.
 
 D1 v0.9 focused editorial polish and keyboard/resize regression pending; no scope change.
+
+D1 v0.9 verified: three browser interaction sequences passed, including keyboard/sort/resize; owner creative review and formal rubric pending.

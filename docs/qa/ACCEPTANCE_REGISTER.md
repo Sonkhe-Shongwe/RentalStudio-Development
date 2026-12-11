@@ -88,3 +88,5 @@ D1 v0.8 offline interactive prototype source; 3 viewport interaction verificatio
 D1 v0.8 initial quote punctuation test failed; corrected run 48805269345 succeeded, 15 screenshot/HTML hashes verified. Browser-only evidence; no native/D2 acceptance.
 
 D1 v0.9 source: full v0.8 interaction regression plus arrow/Home/End selection, sorting and live resize; actual verification pending.
+
+D1 v0.9 run 48808858363 succeeded; 15 screenshots and HTML hashes locally verified. Native, full accessibility and formal D1 acceptance remain open.

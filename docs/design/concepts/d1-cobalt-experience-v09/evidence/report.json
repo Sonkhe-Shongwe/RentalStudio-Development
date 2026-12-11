@@ -1,0 +1,97 @@
+{
+  "source": "1692652b8fde334947f7a251bfbfbfb9bcce1d27",
+  "scenarios": [
+    {
+      "name": "overview",
+      "width": 1500,
+      "height": 860,
+      "sha256": "6ce041d1622913334c3bd96f407a8e07cd4a2fa5d390e92ac53e019e43a262dd"
+    },
+    {
+      "name": "gallery",
+      "width": 1500,
+      "height": 860,
+      "sha256": "ca4efd38549f157dd160d1a316c7b94695744c4107f397a48c5095342280e70d"
+    },
+    {
+      "name": "booking",
+      "width": 1500,
+      "height": 860,
+      "sha256": "616e02c851ea6b42ae1c60e976b7cd41c02a2c308fb3de03f1fede8eb579680b"
+    },
+    {
+      "name": "review",
+      "width": 1500,
+      "height": 860,
+      "sha256": "52c622a537cab7ef9793a7d648db5cdd74663dea28459a5bbbfadebb943bbe17"
+    },
+    {
+      "name": "demo-outcome",
+      "width": 1500,
+      "height": 860,
+      "sha256": "0a289cd4bf29843505866be8237865151568040dee2c77d70481d11621608a27"
+    },
+    {
+      "name": "overview",
+      "width": 1280,
+      "height": 720,
+      "sha256": "8aec0ebd0868abdbf5bf6c68e51b1670fc9f87d3679baba3996a10ad359838e1"
+    },
+    {
+      "name": "gallery",
+      "width": 1280,
+      "height": 720,
+      "sha256": "4b7519c83e42156122ed26e39574cb0f35998a79c825a9521503f0d6345deb0c"
+    },
+    {
+      "name": "booking",
+      "width": 1280,
+      "height": 720,
+      "sha256": "7c7f94c0f94ba2949b6cb833f5aa22ceca796062f6074608967d27d6770e3063"
+    },
+    {
+      "name": "review",
+      "width": 1280,
+      "height": 720,
+      "sha256": "e498fa779f133faab07e8ef4b6924355e168d7dc7ae68a57e990a1c0c4b25530"
+    },
+    {
+      "name": "demo-outcome",
+      "width": 1280,
+      "height": 720,
+      "sha256": "864b01f3363863fc7b6999cf16788e606a2f9a5ecaca001d14da3e0c5ba46be7"
+    },
+    {
+      "name": "overview",
+      "width": 1024,
+      "height": 660,
+      "sha256": "bf51662b44f7d8905829c590f751d1a72ef4b5aebe3daf115e8ebc3b71169661"
+    },
+    {
+      "name": "gallery",
+      "width": 1024,
+      "height": 660,
+      "sha256": "95e9f136e81d8b89002ff7e3d7f06e547ca1d309f55c7b0407ab1f2119c779dd"
+    },
+    {
+      "name": "booking",
+      "width": 1024,
+      "height": 660,
+      "sha256": "e3c4b828994feec22f3990d0eb74edcf49a56f294f132d57b0624738ac18f268"
+    },
+    {
+      "name": "review",
+      "width": 1024,
+      "height": 660,
+      "sha256": "103573544f26a64b20137361e68cbc9898dc69fbd6cd75639d76b38bfb08e22c"
+    },
+    {
+      "name": "demo-outcome",
+      "width": 1024,
+      "height": 660,
+      "sha256": "f477540f129fb06943ef99f50fbbf3a8b31bcd6a7cd248477d681a30694fdeb6"
+    }
+  ],
+  "prototype_sha256": "bf9eaacfedc5287f278d561d51517d79eec4cf9cb1a7f3ceb2e54d849354e833",
+  "browser": "158.0.8127.88"
+}

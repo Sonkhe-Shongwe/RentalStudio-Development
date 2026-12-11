@@ -41,3 +41,5 @@ D1 v0.8: owner considers v0.7 slightly business-like and seeks exceptional aesth
 Cobalt v0.8 verified prototype: retain original logo/photos; future visual refinement requires creative review. Currency punctuation corrected to pinned fixture. No scope/acceptance change.
 
 D1 v0.9: display-only grayscale original mark, matched blurred photo backdrops, less boxed composition and keyboard gallery navigation. Preserve original assets and separate final brand approval.
+
+Cobalt v0.9 verified editorial composition; grayscale display only, source assets unchanged. Existing photography limits luxury finish. Final selection separate.

@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-cobalt-editorial-v09-source-35",
-  "status": "D1_editorial_refinement_source_published_render_pending",
-  "last_verified_parent": "b6fae7648bac001607cd4ee2bb66652a39da55a1",
+  "checkpoint": "D1-cobalt-editorial-v09-verified-36",
+  "status": "D1_editorial_refinement_verified_creative_selection_pending",
+  "last_verified_parent": "1692652b8fde334947f7a251bfbfbfb9bcce1d27",
   "next_task": {
     "id": "D1-03",
-    "action": "Inspect v0.9 automated browser result and actual visual output; resolve defects and archive evidence. Assess candidate against D1 rubric and obtain owner creative direction approval separately.",
+    "action": "Owner review of v0.9 interactive design; complete evidence-based D1 rubric and unresolved state/asset/accessibility feasibility obligations. No further broad redesign without a concrete creative reason. Final direction/brand require explicit separate owner approval.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "Three original-asset v0.4 flagship overview concepts browser-rendered, inspected and corrected; historical 54 Figma frames and v0.3 source/previews preserved. Cross-workspace/adaptive fidelity and full rubric remain open. Additive v0.5 cross-workspace source specifies 36 static designs; browser evidence pending. v0.5 browser rendered 36/36, visually inspected 3 contact sheets and full minimum Precision gallery and Atelier booking. Compact inner scroll clips card rates; photo crops too aggressive. v0.6 correction source and additional return/Lab frames published, render pending. Owner prefers expanded sidebar, luxury automotive personality, prominent black and white; exact accent and direction undecided. Owner selected blue from the cobalt/racing green/oxblood accent comparison (cobalt #174DAB preferred for next iteration; not final design approval). v0.7 source introduces one owner-led monochrome/cobalt candidate (15 frame specifications) with expanded sidebar, original model-reference images, dark contextual inspector and refined overview; six earlier gallery corrections retained for verification. All 15 candidate frames actually rendered; full contact sheet and wide overview/fleet visually reviewed. Strong monochrome shell and cobalt actions; historical teal logo clashes and its tagline is partly cropped, original reference photo quality varies, sparse registers/forms need polish. Owner finds v0.7 slightly business-like; requested exceptional aesthetics, responsive behaviour and animation. v0.8 interactive design prototype created: editorial priority hero, consolidated stats, image-led gallery, dark inspector, filter/search/table, fictional booking review and demo outcome. v0.8 actual wide overview/gallery and minimum quote review inspected. Editorial priority hero and grouped stats improve hierarchy; original teal logo and inconsistent reference photo composition still undermine luxury, gallery scrolls by design. No final aesthetic acceptance. v0.9 focused editorial refinement: original logo monochrome display-only, full-reference imagery on blurred matching backdrops, panoramic hero, borderless aligned metrics and registers, six-card wide gallery, selected marker and keyboard arrow selection.",
+    "aesthetic": "Three original-asset v0.4 flagship overview concepts browser-rendered, inspected and corrected; historical 54 Figma frames and v0.3 source/previews preserved. Cross-workspace/adaptive fidelity and full rubric remain open. Additive v0.5 cross-workspace source specifies 36 static designs; browser evidence pending. v0.5 browser rendered 36/36, visually inspected 3 contact sheets and full minimum Precision gallery and Atelier booking. Compact inner scroll clips card rates; photo crops too aggressive. v0.6 correction source and additional return/Lab frames published, render pending. Owner prefers expanded sidebar, luxury automotive personality, prominent black and white; exact accent and direction undecided. Owner selected blue from the cobalt/racing green/oxblood accent comparison (cobalt #174DAB preferred for next iteration; not final design approval). v0.7 source introduces one owner-led monochrome/cobalt candidate (15 frame specifications) with expanded sidebar, original model-reference images, dark contextual inspector and refined overview; six earlier gallery corrections retained for verification. All 15 candidate frames actually rendered; full contact sheet and wide overview/fleet visually reviewed. Strong monochrome shell and cobalt actions; historical teal logo clashes and its tagline is partly cropped, original reference photo quality varies, sparse registers/forms need polish. Owner finds v0.7 slightly business-like; requested exceptional aesthetics, responsive behaviour and animation. v0.8 interactive design prototype created: editorial priority hero, consolidated stats, image-led gallery, dark inspector, filter/search/table, fictional booking review and demo outcome. v0.8 actual wide overview/gallery and minimum quote review inspected. Editorial priority hero and grouped stats improve hierarchy; original teal logo and inconsistent reference photo composition still undermine luxury, gallery scrolls by design. No final aesthetic acceptance. v0.9 focused editorial refinement: original logo monochrome display-only, full-reference imagery on blurred matching backdrops, panoramic hero, borderless aligned metrics and registers, six-card wide gallery, selected marker and keyboard arrow selection. v0.9 actual wide overview and gallery reviewed: monochrome logo, stronger editorial metrics and six cards fit wide. Existing source backgrounds, embedded white photo borders and inconsistent compositions still limit luxury; no final brand/photo acceptance.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "Cobalt v0.7 auto run 48802326025 job 150043360507 on e9e4258d2b7726438ca8bb56f2fc187c28b58802: 21/21 passed implemented browser checks, including six v0.6 gallery regression cases. Chrome 158.0.8127.88. Downloaded artifact 16530213082 SHA-256 9b32b10b5a7f692e1dd9c196a5f0c033b8be7bec60be41b7534fb857b6666c45; all 21 PNG hashes matched report locally. Prior v0.5/v0.6 native jobs both OS success (job conclusions checked only). Current native run separate. Preview archived; no full D1 rubric/native acceptance. v0.8 source published; automatic browser interaction checks pending. Initial run 48805206922 failed quote display punctuation, corrected in 57cc9e808c8193e0438779ed8030beb4eedd55d4. Corrected run 48805269345/job 150053801781 succeeded across three viewport sequences and 15 screenshot captures (Chrome 158.0.8127.88); ZIP and all screenshot/HTML SHA256 verified locally. No native frame timing or full accessibility acceptance. v0.9 source published; full prior interaction sequence plus keyboard selection, rate sort and live resize regression pending.",
+    "verification": "Cobalt v0.7 auto run 48802326025 job 150043360507 on e9e4258d2b7726438ca8bb56f2fc187c28b58802: 21/21 passed implemented browser checks, including six v0.6 gallery regression cases. Chrome 158.0.8127.88. Downloaded artifact 16530213082 SHA-256 9b32b10b5a7f692e1dd9c196a5f0c033b8be7bec60be41b7534fb857b6666c45; all 21 PNG hashes matched report locally. Prior v0.5/v0.6 native jobs both OS success (job conclusions checked only). Current native run separate. Preview archived; no full D1 rubric/native acceptance. v0.8 source published; automatic browser interaction checks pending. Initial run 48805206922 failed quote display punctuation, corrected in 57cc9e808c8193e0438779ed8030beb4eedd55d4. Corrected run 48805269345/job 150053801781 succeeded across three viewport sequences and 15 screenshot captures (Chrome 158.0.8127.88); ZIP and all screenshot/HTML SHA256 verified locally. No native frame timing or full accessibility acceptance. v0.9 source published; full prior interaction sequence plus keyboard selection, rate sort and live resize regression pending. v0.9 run 48808858363/job 150066525581 succeeded across 3 viewport sequences, including new arrow selection/focus, sorting and resize; all 15 PNG hashes and self-contained HTML hash verified locally from ZIP artifact 16536370366. Chrome 158.0.8127.88. Transient connector 404 resolved by reading live main and workflow evidence; no forced writes.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -127,10 +127,11 @@
     "docs/design/concepts/d1-cobalt-experience-v09/README.md",
     "docs/design/concepts/d1-cobalt-experience-v09/prototype.html",
     "docs/design/concepts/d1-cobalt-experience-v09/build.py",
-    "docs/design/concepts/d1-cobalt-experience-v09/test_experience.py"
+    "docs/design/concepts/d1-cobalt-experience-v09/test_experience.py",
+    "docs/design/concepts/d1-cobalt-experience-v09/evidence/report.json"
   ],
   "blockers": [
-    "v0.9 browser validation and visual review pending; original photo composition and final image rights/brand approval still unresolved. D1 rubric and approval remain open."
+    "D1 rubric and final owner selection remain open; existing photo rights and composition, full accessibility/native performance not accepted. No further broad exploration required unless owner requests."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -565,19 +566,19 @@
     },
     "interactive_candidate": "docs/design/concepts/d1-cobalt-experience-v09/README.md",
     "interactive_candidate_evidence": {
-      "source": "57cc9e808c8193e0438779ed8030beb4eedd55d4",
-      "run": 48805269345,
-      "job": 150053801781,
-      "prototype_sha256": "71760e06d3076be419ff0886844f7af133b25b2aa4da1e461cdb6325d423b6ad",
-      "artifact": 16533251942,
-      "artifact_sha256": "e47b586249138c6342b1da80ef768e040d688cf6cae7f7de877c1235e3891f5a",
+      "source": "1692652b8fde334947f7a251bfbfbfb9bcce1d27",
+      "run": 48808858363,
+      "job": 150066525581,
+      "prototype_sha256": "bf9eaacfedc5287f278d561d51517d79eec4cf9cb1a7f3ceb2e54d849354e833",
+      "artifact": 16536370366,
+      "artifact_sha256": "185778d427d50ca0f30c4b316cb788c4964bc0d3aa9f8b568110e62933ec83b7",
       "scenarios": 15,
       "viewports": [
         1500,
         1280,
         1024
       ],
-      "approval": "provisional; no D2/native acceptance"
+      "approval": "provisional; no D1/D2/native acceptance"
     }
   },
   "brand": {
@@ -687,7 +688,8 @@
       "docs/design/concepts/d1-cobalt-experience-v09/README.md",
       "docs/design/concepts/d1-cobalt-experience-v09/prototype.html",
       "docs/design/concepts/d1-cobalt-experience-v09/build.py",
-      "docs/design/concepts/d1-cobalt-experience-v09/test_experience.py"
+      "docs/design/concepts/d1-cobalt-experience-v09/test_experience.py",
+      "docs/design/concepts/d1-cobalt-experience-v09/evidence/report.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
