@@ -168,3 +168,5 @@ Checkpoint D1-figma-adaptive-lab-v02-21: 12 new editable Figma frames/boards and
 Checkpoint D1-figma-quality-v02-22: 12 new frames; 70 Atelier text corrections and rerun 2871 checked/0 below threshold. Nine focus examples measured. 54 total frames/boards; no new weighted points (17% overall, D1 20%). [Evidence](../design/concepts/d1-figma-quality-v02/README.md). Original imagery/identity and formal design review pending.
 
 Checkpoint D1-flagship-v03-23: three asset-integrated flagship SVG studies, exact original asset bytes verified in self-contained board. Owner preference against routine manual transfers recorded; composite render and rubric pending. No weighted change (17% overall, D1 20%). [Evidence](../design/concepts/d1-flagship-v03/README.md).
+
+Checkpoint D1-flagship-v04-25: first complete original-asset browser render run 48791894322 succeeded; reviewed three previews, zero viewport overflow, one bounding collision. v0.4 corrects observed defects and improves hierarchy; post-fix render and cross-workspace gate pending. No earned delta: 17% overall, D1 20%. [Evidence](../design/concepts/d1-flagship-v04/README.md).

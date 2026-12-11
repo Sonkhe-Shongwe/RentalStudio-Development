@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-flagship-browser-render-24",
-  "status": "D1_flagship_automatic_browser_render_pipeline_published_pending_execution",
-  "last_verified_parent": "f9f64da2c4a5a1af7e3dc0f7ff791743e5d676c6",
+  "checkpoint": "D1-flagship-v04-25",
+  "status": "D1_flagship_v03_render_verified_v04_corrections_published",
+  "last_verified_parent": "e0385b3d5d0a9dda2639976aa1a237ee1259801f",
   "next_task": {
     "id": "D1-03",
-    "action": "Inspect automatic D1 flagship visual workflow at current HEAD; recover full-composite and individual screenshots and glyph bounds, review/correct against rubric, propagate refinements. No manual dispatch or routine owner asset transfer.",
+    "action": "Inspect v0.4 automatic browser render, correct any remaining glyph/visual issues; propagate accepted refinements to prior compact and required workspace states, score design rubric with limitations. Do not request direction choice until D1-02/03 complete.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "Three new asset-integrated repository-native flagship SVG studies, exact original model-reference photo and brand PNG embedded; 54 prior Figma frames preserved. Full visual render/review and design quality acceptance pending.",
+    "aesthetic": "Three original-asset flagship v0.3 studies actually browser-rendered and visually reviewed; v0.4 corrected readiness spacing, branding, footer spacing and operational detail. Historical 54 Figma frames retained.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "Pinned v0.3 board reconstructed exactly from original remote assets (2,443,158 characters). Automated browser render pipeline added; local Playwright smoke test passed on synthetic SVG only, actual CI render pending.",
+    "verification": "Run 48791894322 job 150006856188 succeeded at e0385b3d5d0a9dda2639976aa1a237ee1259801f; four PNGs, 190 text nodes, zero outside viewport, one Obsidian collision; visual previews archived. v0.4 automatic re-render pending.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -96,10 +96,16 @@
     "docs/design/concepts/d1-flagship-v03/rebuild.mjs",
     "docs/design/concepts/d1-flagship-v03/verification.json",
     "docs/design/concepts/d1-flagship-v03/render.py",
-    ".github/workflows/design-visual.yml"
+    ".github/workflows/design-visual.yml",
+    "docs/design/concepts/d1-flagship-v03/evidence/report.json",
+    "docs/design/concepts/d1-flagship-v04/README.md",
+    "docs/design/concepts/d1-flagship-v04/generate.mjs",
+    "docs/design/concepts/d1-flagship-v04/rebuild.mjs",
+    "docs/design/concepts/d1-flagship-v04/render.py",
+    "docs/design/concepts/d1-flagship-v04/flagships.svg"
   ],
   "blockers": [
-    "Local GitHub DNS unavailable; local browser cannot retrieve exact remote asset bytes. Automatic read-only public-repository render workflow provides an R0 route; actual execution and visual quality not yet verified."
+    "Local GitHub DNS still unavailable; automatic free browser pipeline now works. v0.4 render, full cross-workspace visual/state review and rubric pending. No final selection or native acceptance."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -143,7 +149,7 @@
   },
   "design_workspace": {
     "url": "https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78",
-    "status": "54 existing editable Figma frames preserved; v0.3 three flagship SVG studies with exact embedded original photo and brand bytes, source verified, actual composite render pending. Figma remains secondary where transfer blocked.",
+    "status": "54 existing editable Figma frames preserved; three original-asset browser-rendered v0.3 studies reviewed; v0.4 corrections published and awaiting actual render. Prior source and visual evidence preserved.",
     "proof_node": "4:2",
     "proof_children": [
       "4:3",
@@ -509,8 +515,8 @@
         "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-16-968.png"
       }
     ],
-    "flagship_archive": "docs/design/concepts/d1-flagship-v03/README.md",
-    "flagship_board": "docs/design/concepts/d1-flagship-v03/flagships.svg"
+    "flagship_archive": "docs/design/concepts/d1-flagship-v04/README.md",
+    "flagship_board": "docs/design/concepts/d1-flagship-v04/flagships.svg"
   },
   "brand": {
     "working_codename": "Rental Studio",
@@ -590,7 +596,11 @@
       "docs/design/concepts/d1-flagship-v03/verification.json",
       "docs/design/concepts/d1-flagship-v03/flagships.svg",
       "docs/design/concepts/d1-flagship-v03/render.py",
-      ".github/workflows/design-visual.yml"
+      ".github/workflows/design-visual.yml",
+      "docs/design/concepts/d1-flagship-v03/evidence/report.json",
+      "docs/design/concepts/d1-flagship-v04/README.md",
+      "docs/design/concepts/d1-flagship-v04/flagships.svg",
+      "docs/design/concepts/d1-flagship-v04/render.py"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

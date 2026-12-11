@@ -48,3 +48,5 @@ D1 v0.2: [compact/minimum overview, isolated Lab and inspector states](../design
 D1 v0.2: [minimum layouts, feedback, Lab lifecycle and contrast correction](../design/concepts/d1-figma-quality-v02/README.md). Next original image/logo staging and actual visual polish, remaining feasibility/state and rubric checks before D1-04.
 
 D1 v0.3: [flagship refinement reset](../design/concepts/d1-flagship-v03/README.md); prioritize automated asset handling and quality over frame count, preserve all existing coverage and gates. Composite rendering pending.
+
+D1 v0.4: [actual render-led corrections](../design/concepts/d1-flagship-v04/README.md). First original-asset visual review succeeded; re-render and propagate corrections to mandatory states, complete rubric and owner gate. No new points.

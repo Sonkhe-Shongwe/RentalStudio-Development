@@ -1,0 +1,64 @@
+{
+  "source": "e0385b3d5d0a9dda2639976aa1a237ee1259801f",
+  "board_exact": true,
+  "frames": [
+    {
+      "width": 1500,
+      "height": 860,
+      "text_count": 65,
+      "outside": [],
+      "overlaps": [
+        {
+          "a": "FLEET READINESS",
+          "b": "130",
+          "w": 113,
+          "h": 11
+        }
+      ],
+      "preview_sha256": "ff0a49a1f4fdc8738d813254d8fdc20710063dd747ad58b2545cbddd5a9bcf9a",
+      "name": "obsidian",
+      "png_sha256": "9c0c04eb57043cb805f2ee68a160ed20d5850c4890339b2d7e4578ae54e4cb9b",
+      "png_bytes": 296924
+    },
+    {
+      "width": 1500,
+      "height": 860,
+      "text_count": 59,
+      "outside": [],
+      "overlaps": [],
+      "preview_sha256": "aec1290b5428d90a6c585d68d7477e548b23d0c6ddbef36f782b64eed76acb6c",
+      "name": "precision",
+      "png_sha256": "cde4d87715899105afa1bb6e13c6709569867722a4e1d1a65fadf3f6f2e7e75e",
+      "png_bytes": 297161
+    },
+    {
+      "width": 1500,
+      "height": 860,
+      "text_count": 66,
+      "outside": [],
+      "overlaps": [],
+      "preview_sha256": "ac2cb9a052783c90eeefd0d5d95ac50ed0d320a8686b4853a9da59bbab5c5e1a",
+      "name": "atelier",
+      "png_sha256": "ceb757fabec0b2f6f7c4d600add5a0950e4222f6fec6748f3de06f54720293e4",
+      "png_bytes": 298336
+    },
+    {
+      "width": 1500,
+      "height": 2636,
+      "text_count": 190,
+      "outside": [],
+      "overlaps": [
+        {
+          "a": "FLEET READINESS",
+          "b": "130",
+          "w": 113,
+          "h": 11
+        }
+      ],
+      "name": "flagships",
+      "png_sha256": "71e0cd7a88922d9eebffcba51f943bc2b36a935cc3086033dc204fb496b7188d",
+      "png_bytes": 892302
+    }
+  ],
+  "browser": "158.0.8127.88"
+}

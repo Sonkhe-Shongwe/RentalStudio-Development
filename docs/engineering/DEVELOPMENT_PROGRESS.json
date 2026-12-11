@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 17,
   "overall_percent": 17,
-  "source_revision": "01b6eaea65afbd6a77b5f346ea3578f6c90a009f",
+  "source_revision": "e0385b3d5d0a9dda2639976aa1a237ee1259801f",
   "phases": [
     {
       "id": "BOOT",
@@ -132,14 +132,14 @@
           "weight": 3,
           "criterion": "Overview, fleet and rental/booking screens across concepts",
           "status": "pending",
-          "evidence": "21 core-size frames exist; mandatory alternate gallery/table, unselected inspector, fidelity and isolated Lab state/annotations incomplete. See D1 concept v0.1 README."
+          "evidence": "54 Figma frames/boards; 21 core slots represented. v0.3 authentic-photo/brand browser renders reviewed (run 48791894322 at e0385b3d5d0a9dda2639976aa1a237ee1259801f); v0.4 corrections published. Mandatory cross-workspace fidelity and remaining gates pending."
         },
         {
           "id": "D1-03",
           "weight": 2,
           "criterion": "Compact layouts and key state variants reviewed",
           "status": "pending",
-          "evidence": "Wide/compact core frames rendered and text checked; 1024x660 and state matrix incomplete."
+          "evidence": "v0.3 full board and three 1500x860 renders, 190 text nodes, 0 outside viewport, 1 collision. v0.4 corrections published; post-fix render, compact/state propagation and scored rubric pending. No new points."
         },
         {
           "id": "D1-04",

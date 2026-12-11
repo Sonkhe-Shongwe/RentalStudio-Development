@@ -66,3 +66,7 @@ Three editable 1500x860 frames produced and visually reviewed; corrected clippin
 
 ## D1 flagship v0.3 source verification
 Three SVG source outputs deterministic; rectangle/image viewport geometry and text origins checked; exact embedded photo/logo bytes verified after GitHub readback. No actual composite render or aesthetic rubric pass; prior Figma and native acceptance unchanged. [Evidence](../design/concepts/d1-flagship-v03/verification.json).
+
+## D1 flagship browser verification and correction
+
+Run 48791894322, job 150006856188, source e0385b3d5d0a9dda2639976aa1a237ee1259801f: actual four PNG renders succeeded, board regenerated exactly, 190 text nodes, zero viewport overflow and one glyph-bounds collision. Three preview JPEGs inspected and archived. Corrected v0.4 pending automatic render. D1-02/03 remain pending; no native or rubric pass. [Evidence](../design/concepts/d1-flagship-v04/README.md).
