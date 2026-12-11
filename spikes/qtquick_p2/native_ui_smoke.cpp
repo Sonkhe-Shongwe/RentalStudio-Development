@@ -17,6 +17,7 @@
 #include <QQuickItem>
 #include <QTimer>
 #include <QImage>
+#include <QImageReader>
 #include <QColor>
 #include <QTest>
 #include <QPointF>
@@ -429,6 +430,24 @@ int runNativeUiSmoke(
                fleetPhotos.imageFor("C001").isNull()) {
                 qCritical()<<"Fleet seeded photo / generic motorcycle fallback failed";
                 app.exit(711);return;
+            }
+            // Direct decoder is the pixel oracle; repeat full and scaled
+            // requests to exercise the immutable resource cache without changing
+            // the existing fixture, view or mutable-sidecar regressions.
+            QImageReader reference(QStringLiteral(":/fleet-demo-photos/toyota_corolla.jpg"));
+            reference.setAutoTransform(true);
+            const QImage expectedReference=reference.read();
+            const QSize thumbnail(180,120);
+            const QImage expectedThumb=expectedReference.scaled(
+                thumbnail,Qt::KeepAspectRatio,Qt::SmoothTransformation);
+            const auto firstReference=fleetPhotos.imageFor("C001");
+            const auto secondReference=fleetPhotos.imageFor("C001");
+            if(expectedReference.isNull() || firstReference!=expectedReference ||
+               secondReference!=expectedReference ||
+               fleetPhotos.imageFor("C001",thumbnail)!=expectedThumb ||
+               fleetPhotos.imageFor("C001",thumbnail)!=expectedThumb) {
+                qCritical()<<"Immutable reference cache changed decoded or scaled pixels";
+                app.exit(783);return;
             }
             const auto demoCredit=fleetPhotos.attributionFor("C001");
             if(demoCredit.value("creator").toString()!="01x07x2022000" ||

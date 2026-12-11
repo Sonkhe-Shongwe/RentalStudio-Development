@@ -1,5 +1,8 @@
 #include "fleet_photo_store.h"
 #include <QBuffer>
+#include <QCache>
+#include <QMutex>
+#include <QMutexLocker>
 #include <QDir>
 #include <QFileInfo>
 #include <QFile>
@@ -138,6 +141,30 @@ QVariantMap photoAttribution(const QString &resource) {
     }();
     return credits.value(resource);
 }
+// Cache decoded immutable embedded references only, never editable sidecars.
+// Resolve the live model and check for overrides before calling this function.
+// The resource path is the identity key, not an ID that can later be reused.
+// QImage copies share storage; decoding occurs outside the lock.
+QImage immutableReference(const QString &resource) {
+    constexpr qsizetype budgetKiB=32*1024;
+    static QMutex mutex;
+    static QCache<QString,QImage> decoded(budgetKiB);
+    {
+        QMutexLocker lock(&mutex);
+        if(const auto *hit=decoded.object(resource))
+            return *hit;
+    }
+    QImageReader reader(resource);
+    reader.setAutoTransform(true);
+    const QImage image=reader.read();
+    if(image.isNull())return {};
+    const qsizetype costKiB=(image.sizeInBytes()+1023)/1024;
+    if(costKiB>0 && costKiB<=budgetKiB) {
+        QMutexLocker lock(&mutex);
+        decoded.insert(resource,new QImage(image),costKiB);
+    }
+    return image;
+}
 // Only app-reencoded fictional sidecars are expected on disk. Validate
 // bounds from image headers before ever asking Qt to decompress the pixels.
 bool safeSidecarFolder(const QString &root) {
@@ -207,10 +234,16 @@ QImage FleetPhotoStore::imageFor(const QString &id,const QSize &requested) const
     if(local && !safeSidecar(m_root,file))return {};
     const QString origin=local?file:seededResource(id);
     if(origin.isEmpty())return {};
-    QImageReader reader(origin);
-    reader.setAutoTransform(true);
-    // The provider sees only fixed repo resources or our re-encoded PNG.
-    QImage image=reader.read();
+    QImage image;
+    if(local) {
+        // Never cache mutable sidecars: retain existing refusal/restore and
+        // tamper detection, including changes outside this process.
+        QImageReader reader(origin);
+        reader.setAutoTransform(true);
+        image=reader.read();
+    } else {
+        image=immutableReference(origin);
+    }
     if(image.isNull())return {};
     if(requested.isValid() && requested.width()>0 && requested.height()>0)
         image=image.scaled(requested,Qt::KeepAspectRatio,Qt::SmoothTransformation);

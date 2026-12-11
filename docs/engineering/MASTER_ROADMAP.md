@@ -18,7 +18,7 @@ M0, R0 and D0 are accepted. Cobalt v1.8 direction explicitly accepted; final bra
 
 ## Active delivery path: E0
 
-D2 10/10 accepted; overall 40/100; E0 5/10. E0-01/02 accepted on verified native regression. Owner approval DEC-026 transfers outstanding larger Windows viewport validation to E0/E4 without weakening requirements. E0-03 diagnostic implemented, physical evidence pending. [E0 foundation](E0_FOUNDATION.md).
+D2 10/10 accepted; overall 42/100; E0 7/10. E0-01/02/04 accepted on verified native evidence; E0-03 hosted diagnostics complete but representative physical evidence outstanding. DEC-026 transferred larger Windows viewport validation to E0/E4 without weakening requirements. [E0 foundation](E0_FOUNDATION.md).
 
 | Check | Points | Current action |
 |---|---:|---|

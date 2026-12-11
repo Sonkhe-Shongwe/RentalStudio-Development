@@ -21,6 +21,8 @@
 #include <algorithm>
 #include <functional>
 #include <vector>
+#include <memory>
+#include <mutex>
 
 namespace {
 QQuickItem *findVisible(QQuickItem *item, const QString &name) {
@@ -42,18 +44,30 @@ int runRuntimeProbe(QQuickWindow &window, const QElapsedTimer &startup,
         qCritical()<<"E0 probe requires fresh fictional portfolio and unused output path";
         return 780;
     }
-    // Use GUI-thread arrival of Qt swap notifications. Neither this signal
-    // nor the timestamp proves DWM/display presentation; queued delivery
-    // and observer overhead are explicitly included.
-    std::vector<qint64> swaps;
+    // Timestamp the actual Qt signal emission, rather than queued GUI
+    // delivery which can compress several notifications into microseconds.
+    // Shared state survives any in-flight render-thread callback; the
+    // callback never touches GUI objects. This is still NOT physical present.
+    struct SwapSamples {
+        std::mutex mutex;
+        std::vector<qint64> times;
+    };
+    auto samples=std::make_shared<SwapSamples>();
     QObject observer;
     QObject::connect(&window, &QQuickWindow::frameSwapped, &observer,
-                     [&]{ swaps.push_back(startup.nsecsElapsed()); },
-                     Qt::QueuedConnection);
+                     [samples,clock=startup]{
+        const std::lock_guard<std::mutex> lock(samples->mutex);
+        samples->times.push_back(clock.nsecsElapsed());
+    }, Qt::DirectConnection);
+    const auto snapshot=[&] {
+        const std::lock_guard<std::mutex> lock(samples->mutex);
+        return samples->times;
+    };
     const auto awaitSwap=[&](qint64 since, int timeoutMs) -> QJsonValue {
         QElapsedTimer timeout; timeout.start();
         do {
             QCoreApplication::processEvents();
+            const auto swaps=snapshot();
             const auto it=std::upper_bound(swaps.begin(),swaps.end(),since);
             if(it!=swaps.end()) return QJsonValue(ms(*it-since));
             QTest::qWait(5);
@@ -76,7 +90,7 @@ int runRuntimeProbe(QQuickWindow &window, const QElapsedTimer &startup,
         {"device_pixel_ratio",window.devicePixelRatio()},
         {"fixture_vehicles",131}, {"fixture_initial_rentals",2},
         {"reduced_motion",window.property("reducedMotion").toBool()},
-        {"timing_kind","Qt queued frameSwapped diagnostic; not physical presentation"}
+        {"timing_kind","Qt direct frameSwapped signal diagnostic; not physical presentation"}
     };
     if(screen) {
         const auto area=screen->availableGeometry(), geometry=screen->geometry();
@@ -120,6 +134,7 @@ int runRuntimeProbe(QQuickWindow &window, const QElapsedTimer &startup,
         QTest::qWait(settleMs);
         QJsonArray intervals;
         if(render) {
+            const auto swaps=snapshot();
             auto it=std::lower_bound(swaps.begin(),swaps.end(),t);
             if(it!=swaps.end()) {
                 auto previous=*it++;

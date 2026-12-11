@@ -1,0 +1,175 @@
+{
+  "source": "33f1439d67c06c80f228b03c74137bc18718f936",
+  "run": 48885574347,
+  "windows": {
+    "job": 150338348872,
+    "tests": 150,
+    "seconds": 227.46
+  },
+  "linux": {
+    "job": 150338348875,
+    "tests": 150,
+    "seconds": 203.39
+  },
+  "verification": "Both exact inventory and 150/150 CTests; Windows walkthrough/relocation and screenshots passed. Diagnostic harness completed all eight operations with exactly 30 successful trials each, zero failures; independent count and nearest-rank p50/p95 recalculation matched summary. Startup-only diagnostic also passed.",
+  "artifact": {
+    "id": 16574582818,
+    "bytes": 8788,
+    "sha256": "16d83b15a27724bf112fa147547ddf5dae0a98ebe12a19c7d50ab028bc546f57",
+    "entries": {
+      "e0-hosted-runtime/run-1.json": "5f459d1997f3e9344d76a478d3ddec1ce9d1e85e6e03a1eb409c0295f3243fae",
+      "e0-hosted-runtime/summary.json": "1a2770e3267e0ef462ed5a6edd30a19a762ec3be24ac62b06476c63ca14d3983",
+      "e0-hosted-startup/run-1.json": "b508a6c2dc7e9944100119950a7baed266c7f4c0b766a6e08191bc8297826975",
+      "e0-hosted-startup/summary.json": "aeac18e6264427c338ca351a022e7436a948737c08117908a9790d153240b6a2"
+    }
+  },
+  "environment": {
+    "qt": "6.8.3",
+    "os": "Windows Server 2022",
+    "cpu": "AMD EPYC 9V74, 2 allocated cores/4 logical",
+    "gpu": "Microsoft Hyper-V Video",
+    "ram_bytes": 17174360064,
+    "backend": "software",
+    "reduced_motion": true,
+    "window": [
+      1500,
+      860
+    ],
+    "work_area": [
+      1920,
+      1040
+    ],
+    "dpr": 1,
+    "logical_dpi": 96,
+    "qt_reported_refresh_hz": 64,
+    "cim_reported_refresh_hz": 1,
+    "fixture_vehicles": 131
+  },
+  "startup_observed_qt_swap_ms": [
+    230.6623,
+    234.404
+  ],
+  "operations": {
+    "keyboard_workspace": {
+      "trials": 30,
+      "command_ms": {
+        "p50": 1.3035,
+        "p95": 1.4262
+      },
+      "state_observed_ms": {
+        "p50": 1.3099,
+        "p95": 1.4322
+      },
+      "state_to_next_queued_qt_swap_ms": {
+        "p50": 10.8324,
+        "p95": 11.362
+      }
+    },
+    "keyboard_sidebar": {
+      "trials": 30,
+      "command_ms": {
+        "p50": 0.4792,
+        "p95": 0.544
+      },
+      "state_observed_ms": {
+        "p50": 0.4851,
+        "p95": 0.5504
+      },
+      "state_to_next_queued_qt_swap_ms": {
+        "p50": 11.1427,
+        "p95": 12.7528
+      }
+    },
+    "controller_filter": {
+      "trials": 30,
+      "command_ms": {
+        "p50": 0.436,
+        "p95": 0.7082
+      },
+      "state_observed_ms": {
+        "p50": 27.2511,
+        "p95": 94.1437
+      },
+      "state_to_next_queued_qt_swap_ms": {
+        "p50": 4.1033,
+        "p95": 6.0348
+      }
+    },
+    "controller_inspector": {
+      "trials": 30,
+      "command_ms": {
+        "p50": 24.3921,
+        "p95": 26.0522
+      },
+      "state_observed_ms": {
+        "p50": 60.702,
+        "p95": 156.8859
+      },
+      "state_to_next_queued_qt_swap_ms": {
+        "p50": 0.165,
+        "p95": 137.4536
+      }
+    },
+    "programmatic_gallery_scroll": {
+      "trials": 30,
+      "command_ms": {
+        "p50": 0.1649,
+        "p95": 0.4686
+      },
+      "state_observed_ms": {
+        "p50": 0.178,
+        "p95": 0.5121
+      },
+      "state_to_next_queued_qt_swap_ms": {
+        "p50": 9.3952,
+        "p95": 20.8391
+      }
+    },
+    "controller_quote_valid": {
+      "trials": 30,
+      "command_ms": {
+        "p50": 0.241,
+        "p95": 0.3351
+      },
+      "state_observed_ms": {
+        "p50": 0.7555,
+        "p95": 0.9529
+      },
+      "state_to_next_queued_qt_swap_ms": {
+        "p50": null,
+        "p95": null
+      }
+    },
+    "controller_booking_rejected": {
+      "trials": 30,
+      "command_ms": {
+        "p50": 0.0792,
+        "p95": 0.1029
+      },
+      "state_observed_ms": {
+        "p50": 0.0852,
+        "p95": 0.453
+      },
+      "state_to_next_queued_qt_swap_ms": {
+        "p50": null,
+        "p95": null
+      }
+    },
+    "controller_booking_commit": {
+      "trials": 30,
+      "command_ms": {
+        "p50": 179.2142,
+        "p95": 182.5931
+      },
+      "state_observed_ms": {
+        "p50": 187.7455,
+        "p95": 191.9932
+      },
+      "state_to_next_queued_qt_swap_ms": {
+        "p50": null,
+        "p95": null
+      }
+    }
+  },
+  "limitations": "Hosted software renderer, reduced motion enabled; inconsistent refresh reports; GUI-queued notifications clustered into microsecond intervals. Not physical presented frames, input-to-visible latency, cold/warm baseline, or 125/150% display proof. Artifact retention temporary; digests and aggregate measurements preserved here. New cache and direct-signal diagnostic not compiled/run at this revision."
+}

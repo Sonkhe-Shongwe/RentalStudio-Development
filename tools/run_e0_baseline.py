@@ -99,7 +99,7 @@ def main():
     report = {"mode": args.mode, "condition_label_only": args.condition,
               "hardware": windows_hardware(), "samples": samples,
               "startup_qt_swap_ms": stats([s["startup_ms"] for s in samples]),
-              "limitation": "Queued Qt swap notifications and state observations are not actual displayed frames or input-to-photon measurements. Fresh boot is user-labelled, not verified cold cache."}
+              "limitation": "Qt frameSwapped signal timestamps and state observations are not actual displayed frames or input-to-photon measurements. Fresh boot is user-labelled, not verified cold cache."}
     (out/"summary.json").write_text(json.dumps(report,indent=2), encoding="utf-8")
     print(f"Diagnostic reports saved: {out}")
 

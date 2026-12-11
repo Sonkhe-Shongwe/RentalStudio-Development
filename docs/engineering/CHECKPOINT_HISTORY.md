@@ -186,3 +186,7 @@ Checkpoint 76: checkpoint 75 native parity verified (150/150 exact names and pas
 ## Checkpoint 77 | Runtime diagnostic instrumentation
 
 Checkpoint 77: checkpoint 76 native parity verified (150/150 exact names and passing tests per OS; shell/motion, screenshot, Windows walkthrough and relocation). E0-02 accepted +2 points. Implemented opt-in disposable portfolio runtime/startup probes, 30 diagnostic trials per operation, raw JSON and owner-local repeatable runner with hardware metadata; added hosted Windows diagnostic execution separate from the unchanged CTest inventory. Qt swap/state timing is not physical presentation; no E0-03 credit. New native CI pending.
+
+## Checkpoint 78 | Verified runtime diagnostic and immutable photo caching
+
+Checkpoint 78: checkpoint 77 full native parity and hosted diagnostic verified, 240/240 successful trials, artifact archive and per-entry SHA-256 verified; independent timing summary checked. E0-04 accepted +2 points on the verified maintainable architecture and unchanged baseline. Implemented 32 MiB bounded decoded immutable reference-photo cache (mutable sidecars unchanged), added pixel parity assertions within existing photo smoke, corrected diagnostic timestamp capture from queued delivery to direct Qt signal emission. Source checks passed; new native CI pending. Physical E0-03 remains open.

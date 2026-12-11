@@ -4,9 +4,9 @@
   "as_of": "2026-12-11",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 40,
-  "overall_percent": 40,
-  "source_revision": "81e98eee2b5334e949e876d088f71106a78e5e13",
+  "earned_points": 42,
+  "overall_percent": 42,
+  "source_revision": "33f1439d67c06c80f228b03c74137bc18718f936",
   "phases": [
     {
       "id": "BOOT",
@@ -207,14 +207,14 @@
           "weight": 3,
           "criterion": "Representative runtime performance baseline measured and documented",
           "status": "pending",
-          "evidence": "Checkpoint 77 source adds opt-in runtime/startup diagnostic and local runner. Native CI pending; actual physical viewport, input-to-visible and presented frame measurement outstanding; E0_RUNTIME_PROBE.md."
+          "evidence": "Checkpoint 77 hosted 240/240 diagnostic trials, verified archive and summary; E0_VERIFICATION_77.json. Checkpoint 78 cache/direct timestamp source pending CI. Representative actual physical viewport, input-to-visible, presented frames and cold/warm measurement remain outstanding."
         },
         {
           "id": "E0-04",
           "weight": 2,
           "criterion": "Regression parity and maintainability acceptance verified",
-          "status": "pending",
-          "evidence": "Checkpoint 76 full native parity verified; new checkpoint 77 harness and maintainability acceptance pending."
+          "status": "accepted",
+          "evidence": "Checkpoint 77 33f1439d67c06c80f228b03c74137bc18718f936 native run 48885574347: exact 150-name inventory and 150/150 per OS, screenshots, Windows 54-frame walkthrough/relocation, 240/240 hosted diagnostic operations. Maintainability of modular orchestration and reusable shell/service boundaries verified at checkpoints 75–77. E0_VERIFICATION_77.json. New checkpoint 78 parity pending; physical E0-03 separate."
         }
       ]
     },

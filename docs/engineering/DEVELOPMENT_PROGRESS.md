@@ -1,6 +1,6 @@
 # Development progress | plan v0.1 (provisional)
 
-**40/100 accepted points (40%).** D2 complete (10/10); active E0 5/10. Checkpoint 77 earns 2 points for E0-02 on verified checkpoint 76 native parity. E0-03 diagnostic source pending CI and physical evidence. This is upgrade-roadmap progress, not original application feature completeness or test pass rate. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
+**42/100 accepted points (42%).** D2 complete (10/10); active E0 7/10. Checkpoint 78 earns 2 points for E0-04 on verified checkpoint 77 regression and maintainability. Physical E0-03 remains open; new cache/diagnostic correction pending CI. This is upgrade-roadmap progress, not original application feature completeness or test pass rate. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -10,13 +10,13 @@
 | D0 | Identity and design research | 5 | 5 | 100.0% |
 | D1 | High-fidelity concepts | 10 | 10 | 100.0% |
 | D2 | Design system and motion | 10 | 10 | 100.0% |
-| E0 | Engineering foundation | 10 | 5 | 50.0% |
+| E0 | Engineering foundation | 10 | 7 | 70.0% |
 | E1 | Core workspace redesign | 18 | 0 | 0.0% |
 | E2 | Unified SQLite persistence | 12 | 0 | 0.0% |
 | E3 | Expanded operations (provisional) | 12 | 0 | 0.0% |
 | E4 | Visual refinement and performance | 10 | 0 | 0.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 40 | 40.0% |
+| Total | | 100 | 42 | 42.0% |
 
 ## Rules
 
@@ -80,8 +80,8 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 |---|---:|---|---|---|
 | E0-01 | 3 | Application and test orchestration modularized without regression | accepted | Verified checkpoint 75 e2001cb38401d655a97b81a33c38138d68cdcf91; run 48879046643, both native jobs exact 150-name inventory and 150/150 tests, screenshots, Windows 54-frame walkthrough and relocation. Main reduced to 462 lines; test orchestration independently compiled. E0_VERIFICATION_75.json. |
 | E0-02 | 2 | Reusable native UI architecture and domain boundaries established | accepted | Checkpoint 76 81e98eee2b5334e949e876d088f71106a78e5e13 native run 48881389224: exact 150-name inventory and 150/150 per OS, shell, motion, startup fit, screenshots, Windows walkthrough and relocation. Reusable sidebar/header and explicit domain bindings established. E0_VERIFICATION_76.json. |
-| E0-03 | 3 | Representative runtime performance baseline measured and documented | pending | Checkpoint 77 source adds opt-in runtime/startup diagnostic and local runner. Native CI pending; actual physical viewport, input-to-visible and presented frame measurement outstanding; E0_RUNTIME_PROBE.md. |
-| E0-04 | 2 | Regression parity and maintainability acceptance verified | pending | Checkpoint 76 full native parity verified; new checkpoint 77 harness and maintainability acceptance pending. |
+| E0-03 | 3 | Representative runtime performance baseline measured and documented | pending | Checkpoint 77 hosted 240/240 diagnostic trials, verified archive and summary; E0_VERIFICATION_77.json. Checkpoint 78 cache/direct timestamp source pending CI. Representative actual physical viewport, input-to-visible, presented frames and cold/warm measurement remain outstanding. |
+| E0-04 | 2 | Regression parity and maintainability acceptance verified | accepted | Checkpoint 77 33f1439d67c06c80f228b03c74137bc18718f936 native run 48885574347: exact 150-name inventory and 150/150 per OS, screenshots, Windows 54-frame walkthrough/relocation, 240/240 hosted diagnostic operations. Maintainability of modular orchestration and reusable shell/service boundaries verified at checkpoints 75–77. E0_VERIFICATION_77.json. New checkpoint 78 parity pending; physical E0-03 separate. |
 
 ### E1 | Core workspace redesign
 
