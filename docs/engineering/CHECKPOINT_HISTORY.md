@@ -170,3 +170,7 @@ Checkpoint 72: explicit D2 owner approval recorded against checkpoint 71 and ver
 ## Checkpoint 73 | Launch options and portfolio walkthrough extraction
 
 Checkpoint 73: extracted launch option registration (61 declared options plus built-in help) and the original 54-frame fictional portfolio walkthrough into independently compiled modules. Existing option order, feature guards, parser dispatch, capture stages, commands, and caller-owned fixture isolation preserved; no business-rule or QML changes. Checkpoint 72 CI Qt 6.8.3 / Linux GCC: in_progress; Qt 6.8.3 / Windows MSVC: in_progress at cutoff. New native regression pending.
+
+## Checkpoint 74 | Process test orchestration extraction
+
+Checkpoint 74: recovered full native CI for checkpoints 72 and 73, 150/150 exact configured names and passing tests per OS per checkpoint (600 executions); both Windows walkthroughs and relocated checks passed. Extracted the complete P6 restart/integrated-process parent orchestration and child fixture validation into process_test_harness.cpp, preserving original branch bodies, markers, isolation, diagnostics and exit codes; optional result distinguishes completed or failed tests from continuing startup. New native regression pending. No E0 credit before criterion closure.

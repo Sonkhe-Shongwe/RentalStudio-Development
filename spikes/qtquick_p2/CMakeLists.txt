@@ -4,6 +4,7 @@ qt_add_executable(rental_studio_qtquick_spike main.cpp
     fleet_presentation.h
     launch_options.h launch_options.cpp
     portfolio_walkthrough.h portfolio_walkthrough.cpp
+    process_test_harness.h process_test_harness.cpp
     p5_synthetic_session.h p5_synthetic_session.cpp
     motion_policy.h motion_policy.cpp
     fleet_add_controller.h fleet_add_controller.cpp

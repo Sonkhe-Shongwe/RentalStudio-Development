@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 35,
   "overall_percent": 35,
-  "source_revision": "adf6c0736739e8d9eca96ebe241077067f6a439c",
+  "source_revision": "94248d97ccbad302ae2af0c009016c680cb5849d",
   "phases": [
     {
       "id": "BOOT",
@@ -193,7 +193,7 @@
           "weight": 3,
           "criterion": "Application and test orchestration modularized without regression",
           "status": "pending",
-          "evidence": "Checkpoint 72 fleet presentation and test registration extraction; checkpoint 73 launch registry and portfolio walkthrough modules with original code preserved. Exact inventory guard and automatic native regression required; new runtime pending. See E0_FOUNDATION.md."
+          "evidence": "Checkpoints 72/73 modules verified by both native CI runs; checkpoint 74 independently compiled process harness source extraction, pending runtime. Remaining native smoke dispatch separation open. See E0_FOUNDATION.md and E0_VERIFICATION_73.json."
         },
         {
           "id": "E0-02",
@@ -214,7 +214,7 @@
           "weight": 2,
           "criterion": "Regression parity and maintainability acceptance verified",
           "status": "pending",
-          "evidence": "Exact 150-name configured test inventory guard added; full Windows/Linux baseline and relocated checks required before acceptance."
+          "evidence": "Checkpoint 72/73 exact 150-name configured inventory, 150/150 per OS per checkpoint, Windows relocated and walkthrough checks passed. Latest checkpoint 74 source changes awaiting native parity; maintainability acceptance pending."
         }
       ]
     },

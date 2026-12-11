@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E0-launch-and-walkthrough-extraction-73",
-  "status": "E0_launch_and_walkthrough_source_CI_pending",
-  "last_verified_parent": "adf6c0736739e8d9eca96ebe241077067f6a439c",
+  "checkpoint": "E0-process-harness-extraction-74",
+  "status": "E0_process_harness_source_CI_pending",
+  "last_verified_parent": "94248d97ccbad302ae2af0c009016c680cb5849d",
   "next_task": {
     "id": "E0-01",
-    "action": "Recover checkpoint 72/73 CI; verify exact 150-name inventory and full native regression, screenshot and relocated Windows parity, including 54 walkthrough frames. Correct failures; then extract coherent test orchestration and establish E0 UI/domain boundaries and runtime measurement.",
+    "action": "Recover checkpoint 74 CI, verify exact inventory, P6 wide/compact parent/child lifecycle tests, 150/150 per OS and relocated/visual checks; correct failures. Separate remaining native smoke dispatch from runtime and establish E0 reusable UI boundaries.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -27,10 +27,10 @@
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
-    "engineering": "Checkpoint 73: extracted launch option registration (61 declared options plus built-in help) and the original 54-frame fictional portfolio walkthrough into independently compiled modules. Existing option order, feature guards, parser dispatch, capture stages, commands, and caller-owned fixture isolation preserved; no business-rule or QML changes. Checkpoint 72 CI Qt 6.8.3 / Linux GCC: in_progress; Qt 6.8.3 / Windows MSVC: in_progress at cutoff. New native regression pending.",
+    "engineering": "Checkpoint 74: recovered full native CI for checkpoints 72 and 73, 150/150 exact configured names and passing tests per OS per checkpoint (600 executions); both Windows walkthroughs and relocated checks passed. Extracted the complete P6 restart/integrated-process parent orchestration and child fixture validation into process_test_harness.cpp, preserving original branch bodies, markers, isolation, diagnostics and exit codes; optional result distinguishes completed or failed tests from continuing startup. New native regression pending. No E0 credit before criterion closure.",
     "aesthetic": "D2 design and motion system explicitly approved; production E1 and final visual acceptance remain pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 73: extracted launch option registration (61 declared options plus built-in help) and the original 54-frame fictional portfolio walkthrough into independently compiled modules. Existing option order, feature guards, parser dispatch, capture stages, commands, and caller-owned fixture isolation preserved; no business-rule or QML changes. Checkpoint 72 CI Qt 6.8.3 / Linux GCC: in_progress; Qt 6.8.3 / Windows MSVC: in_progress at cutoff. New native regression pending.",
+    "verification": "Checkpoint 74: recovered full native CI for checkpoints 72 and 73, 150/150 exact configured names and passing tests per OS per checkpoint (600 executions); both Windows walkthroughs and relocated checks passed. Extracted the complete P6 restart/integrated-process parent orchestration and child fixture validation into process_test_harness.cpp, preserving original branch bodies, markers, isolation, diagnostics and exit codes; optional result distinguishes completed or failed tests from continuing startup. New native regression pending. No E0 credit before criterion closure.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -275,7 +275,10 @@
     "spikes/qtquick_p2/launch_options.h",
     "spikes/qtquick_p2/launch_options.cpp",
     "spikes/qtquick_p2/portfolio_walkthrough.h",
-    "spikes/qtquick_p2/portfolio_walkthrough.cpp"
+    "spikes/qtquick_p2/portfolio_walkthrough.cpp",
+    "spikes/qtquick_p2/process_test_harness.h",
+    "spikes/qtquick_p2/process_test_harness.cpp",
+    "docs/engineering/E0_VERIFICATION_73.json"
   ],
   "blockers": [
     "Native booking/Lab state specimens pending new automatic CI; complete D2 criteria and owner approval outstanding.",
@@ -801,7 +804,10 @@
       "spikes/qtquick_p2/launch_options.h",
       "spikes/qtquick_p2/launch_options.cpp",
       "spikes/qtquick_p2/portfolio_walkthrough.h",
-      "spikes/qtquick_p2/portfolio_walkthrough.cpp"
+      "spikes/qtquick_p2/portfolio_walkthrough.cpp",
+      "spikes/qtquick_p2/process_test_harness.h",
+      "spikes/qtquick_p2/process_test_harness.cpp",
+      "docs/engineering/E0_VERIFICATION_73.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

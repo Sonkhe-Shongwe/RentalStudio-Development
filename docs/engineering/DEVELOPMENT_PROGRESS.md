@@ -78,10 +78,10 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
-| E0-01 | 3 | Application and test orchestration modularized without regression | pending | Checkpoint 72 fleet presentation and test registration extraction; checkpoint 73 launch registry and portfolio walkthrough modules with original code preserved. Exact inventory guard and automatic native regression required; new runtime pending. See E0_FOUNDATION.md. |
+| E0-01 | 3 | Application and test orchestration modularized without regression | pending | Checkpoints 72/73 modules verified by both native CI runs; checkpoint 74 independently compiled process harness source extraction, pending runtime. Remaining native smoke dispatch separation open. See E0_FOUNDATION.md and E0_VERIFICATION_73.json. |
 | E0-02 | 2 | Reusable native UI architecture and domain boundaries established | pending | Pending |
 | E0-03 | 3 | Representative runtime performance baseline measured and documented | pending | Pending |
-| E0-04 | 2 | Regression parity and maintainability acceptance verified | pending | Exact 150-name configured test inventory guard added; full Windows/Linux baseline and relocated checks required before acceptance. |
+| E0-04 | 2 | Regression parity and maintainability acceptance verified | pending | Checkpoint 72/73 exact 150-name configured inventory, 150/150 per OS per checkpoint, Windows relocated and walkthrough checks passed. Latest checkpoint 74 source changes awaiting native parity; maintainability acceptance pending. |
 
 ### E1 | Core workspace redesign
 

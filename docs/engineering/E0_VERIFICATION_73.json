@@ -1,0 +1,33 @@
+{
+  "checkpoint72": {
+    "source": "adf6c0736739e8d9eca96ebe241077067f6a439c",
+    "run": 48873739203,
+    "linux": {
+      "job": 150296812990,
+      "tests": 150,
+      "seconds": 203.7
+    },
+    "windows": {
+      "job": 150296813626,
+      "tests": 150,
+      "seconds": 238.74
+    }
+  },
+  "checkpoint73": {
+    "source": "94248d97ccbad302ae2af0c009016c680cb5849d",
+    "run": 48874119089,
+    "linux": {
+      "job": 150298148406,
+      "tests": 150,
+      "seconds": 202.55
+    },
+    "windows": {
+      "job": 150298147707,
+      "tests": 150,
+      "seconds": 236.84
+    }
+  },
+  "environment": "Qt 6.8.3; Windows MSVC 2022 and Ubuntu GCC; configured exact 150-name inventory passed on all four jobs; screenshots and Windows 54-frame walkthrough/relocated checks passed per job steps; software rendering; not physical runtime measurement",
+  "command": "ctest --test-dir build/ci -C Release --output-on-failure",
+  "limitation": "No checkpoint 74 execution yet."
+}
