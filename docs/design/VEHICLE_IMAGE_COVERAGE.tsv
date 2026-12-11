@@ -1,55 +1,55 @@
 category	make	model	record_count	vehicle_ids	current_mapped_reference	status
 Car	Audi	Q5	1	C111	catalogue_acquisition/batch05/images/audi_q5.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Audi	R8	1	C101	catalogue_acquisition/batch04/images/audi_r8.jpg	mapped_rights_and_identity_revalidation_pending
-Car	Audi	RS6 Avant	1	C094		missing_model_reference
+Car	Audi	RS6 Avant	1	C094	catalogue_acquisition/batch07/images/audi_rs6_avant.jpg	mapped_batch07_source_and_visual_review
 Car	BMW	320i	3	C010,C038,C066	assets/portfolio/bmw_3series.jpg	mapped_rights_and_identity_revalidation_pending
 Car	BMW	M3	1	C100	catalogue_acquisition/batch04/images/bmw_m3.jpg	mapped_rights_and_identity_revalidation_pending
-Car	BMW	M4	1	C093		missing_model_reference
-Car	BMW	X5	1	C109		missing_model_reference
-Car	BYD	Atto 3	1	C114		missing_model_reference
+Car	BMW	M4	1	C093	catalogue_acquisition/batch07/images/bmw_m4.jpg	mapped_batch07_source_and_visual_review
+Car	BMW	X5	1	C109	catalogue_acquisition/batch07/images/bmw_x5.jpg	mapped_batch07_source_and_visual_review
+Car	BYD	Atto 3	1	C114	catalogue_acquisition/batch07/images/byd_atto_3.jpg	mapped_batch07_source_and_visual_review
 Car	Chery	Tiggo 4	3	C018,C046,C074	catalogue_acquisition/batch02/images/chery_tiggo4.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Ford	EcoSport	3	C030,C058,C086	catalogue_acquisition/batch02/images/ford_ecosport.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Ford	Mustang GT	1	C096	catalogue_acquisition/batch04/images/ford_mustang_gt.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Ford	Ranger	1	C002	assets/ford_ranger.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Haval	Jolion	3	C017,C045,C073	catalogue_acquisition/batch06/images/haval_jolion.jpg	mapped_batch06_source_and_visual_review
 Car	Honda	Civic	3	C009,C037,C065	assets/portfolio/honda_civic.jpg	mapped_rights_and_identity_revalidation_pending
-Car	Honda	Civic Type R	1	C104		missing_model_reference
+Car	Honda	Civic Type R	1	C104	catalogue_acquisition/batch07/images/honda_civic_type_r.jpg	mapped_batch07_source_and_visual_review
 Car	Hyundai	Creta	3	C025,C053,C081	catalogue_acquisition/batch06/images/hyundai_creta.jpg	mapped_batch06_source_and_visual_review
-Car	Hyundai	Grand i10	3	C027,C055,C083		missing_model_reference
+Car	Hyundai	Grand i10	3	C027,C055,C083	catalogue_acquisition/batch07/images/hyundai_grand_i10.jpg	mapped_batch07_source_and_visual_review
 Car	Hyundai	i20	1	C003	assets/hyundai_i20.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Hyundai	Staria	3	C011,C039,C067	assets/portfolio/hyundai_staria.jpg	mapped_rights_and_identity_revalidation_pending
-Car	Hyundai	Tucson	1	C121		missing_model_reference
+Car	Hyundai	Tucson	1	C121	catalogue_acquisition/batch07/images/hyundai_tucson.jpg	mapped_batch07_source_and_visual_review
 Car	Isuzu	D-Max	3	C014,C042,C070	catalogue_acquisition/batch01/images/isuzu_dmax.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Jeep	Wrangler	3	C019,C047,C075	catalogue_acquisition/batch06/images/jeep_wrangler.jpg	mapped_batch06_source_and_visual_review
 Car	Kia	Picanto	4	C005,C033,C061,C089	assets/portfolio/kia_picanto.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Land Rover	Defender	1	C106	catalogue_acquisition/batch04/images/land_rover_defender.jpg	mapped_rights_and_identity_revalidation_pending
-Car	Land Rover	Range Rover Sport	1	C105		missing_model_reference
-Car	Lexus	RX	1	C108		missing_model_reference
+Car	Land Rover	Range Rover Sport	1	C105	catalogue_acquisition/batch07/images/land_rover_range_rover_sport.jpg	mapped_batch07_source_and_visual_review
+Car	Lexus	RX	1	C108	catalogue_acquisition/batch07/images/lexus_rx.jpg	mapped_batch07_source_and_visual_review
 Car	Mazda	CX-5	3	C015,C043,C071	catalogue_acquisition/batch06/images/mazda_cx_5.jpg	mapped_batch06_source_and_visual_review
 Car	Mazda	Mazda3	3	C026,C054,C082	catalogue_acquisition/batch06/images/mazda_mazda3.jpg	mapped_batch06_source_and_visual_review
-Car	Mercedes-AMG	A 45	1	C099		missing_model_reference
+Car	Mercedes-AMG	A 45	1	C099	catalogue_acquisition/batch07/images/mercedes_amg_a_45.jpg	mapped_batch07_source_and_visual_review
 Car	Mercedes-Benz	C-Class	3	C023,C051,C079	catalogue_acquisition/batch06/images/mercedes_benz_c_class.jpg	mapped_batch06_source_and_visual_review
-Car	Mercedes-Benz	G-Class	1	C092		missing_model_reference
-Car	Mercedes-Benz	GLC	1	C110		missing_model_reference
-Car	MINI	Cooper	1	C115		missing_model_reference
-Car	Mitsubishi	Triton	1	C119		missing_model_reference
+Car	Mercedes-Benz	G-Class	1	C092	catalogue_acquisition/batch07/images/mercedes_benz_g_class.jpg	mapped_batch07_source_and_visual_review
+Car	Mercedes-Benz	GLC	1	C110	catalogue_acquisition/batch07/images/mercedes_benz_glc.jpg	mapped_batch07_source_and_visual_review
+Car	MINI	Cooper	1	C115	catalogue_acquisition/batch07/images/mini_cooper.jpg	mapped_batch07_source_and_visual_review
+Car	Mitsubishi	Triton	1	C119	catalogue_acquisition/batch07/images/mitsubishi_triton.jpg	mapped_batch07_source_and_visual_review
 Car	Nissan	Almera	3	C021,C049,C077	catalogue_acquisition/batch02/images/nissan_almera.jpg	mapped_rights_and_identity_revalidation_pending
-Car	Nissan	GT-R	1	C098		missing_model_reference
+Car	Nissan	GT-R	1	C098	catalogue_acquisition/batch07/images/nissan_gt_r.jpg	mapped_batch07_source_and_visual_review
 Car	Nissan	Magnite	3	C028,C056,C084	catalogue_acquisition/batch06/images/nissan_magnite.jpg	mapped_batch06_source_and_visual_review
 Car	Nissan	Navara	3	C013,C041,C069	catalogue_acquisition/batch06/images/nissan_navara.jpg	mapped_batch06_source_and_visual_review
-Car	Nissan	Qashqai	1	C118		missing_model_reference
-Car	Opel	Corsa	1	C117		missing_model_reference
-Car	Porsche	911	1	C095		missing_model_reference
+Car	Nissan	Qashqai	1	C118	catalogue_acquisition/batch07/images/nissan_qashqai.jpg	mapped_batch07_source_and_visual_review
+Car	Opel	Corsa	1	C117	catalogue_acquisition/batch07/images/opel_corsa.jpg	mapped_batch07_source_and_visual_review
+Car	Porsche	911	1	C095	catalogue_acquisition/batch07/images/porsche_911.jpg	mapped_batch07_source_and_visual_review
 Car	Renault	Kiger	3	C016,C044,C072	catalogue_acquisition/batch06/images/renault_kiger.jpg	mapped_batch06_source_and_visual_review
-Car	Renault	Kwid	1	C116		missing_model_reference
+Car	Renault	Kwid	1	C116	catalogue_acquisition/batch07/images/renault_kwid.jpg	mapped_batch07_source_and_visual_review
 Car	Suzuki	Jimny	3	C024,C052,C080	catalogue_acquisition/batch02/images/suzuki_jimny.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Suzuki	Swift	4	C004,C032,C060,C088	assets/portfolio/suzuki_swift.jpg	mapped_rights_and_identity_revalidation_pending
-Car	Tesla	Model 3	1	C113		missing_model_reference
+Car	Tesla	Model 3	1	C113	catalogue_acquisition/batch07/images/tesla_model_3.jpg	mapped_batch07_source_and_visual_review
 Car	Toyota	Corolla	1	C001	assets/toyota_corolla.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Toyota	Corolla Cross	3	C008,C036,C064	assets/portfolio/toyota_corolla_cross.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Toyota	Fortuner	3	C007,C035,C063	assets/portfolio/toyota_fortuner.jpg	mapped_rights_and_identity_revalidation_pending
-Car	Toyota	GR Supra	1	C097		missing_model_reference
-Car	Toyota	GR Yaris	1	C102		missing_model_reference
+Car	Toyota	GR Supra	1	C097	catalogue_acquisition/batch07/images/toyota_gr_supra.jpg	mapped_batch07_source_and_visual_review
+Car	Toyota	GR Yaris	1	C102	catalogue_acquisition/batch07/images/toyota_gr_yaris.jpg	mapped_batch07_source_and_visual_review
 Car	Toyota	Hilux	4	C006,C034,C062,C090	assets/portfolio/toyota_hilux.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Toyota	Land Cruiser Prado	1	C107	catalogue_acquisition/batch05/images/toyota_land_cruiser_prado.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Toyota	Quantum	1	C120		missing_model_reference
@@ -57,9 +57,9 @@ Car	Toyota	Starlet	3	C022,C050,C078	catalogue_acquisition/batch06/images/toyota_
 Car	Toyota	Urban Cruiser	3	C029,C057,C085	catalogue_acquisition/batch06/images/toyota_urban_cruiser.jpg	mapped_batch06_source_and_visual_review
 Car	Volkswagen	Caddy	3	C020,C048,C076	catalogue_acquisition/batch06/images/volkswagen_caddy.jpg	mapped_batch06_source_and_visual_review
 Car	Volkswagen	Golf GTI	1	C091	catalogue_acquisition/batch01/images/volkswagen_golf_gti.jpg	mapped_rights_and_identity_revalidation_pending
-Car	Volkswagen	Golf R	1	C103		missing_model_reference
+Car	Volkswagen	Golf R	1	C103	catalogue_acquisition/batch07/images/volkswagen_golf_r.jpg	mapped_batch07_source_and_visual_review
 Car	Volkswagen	Polo	3	C012,C040,C068	catalogue_acquisition/batch01/images/volkswagen_polo.jpg	mapped_rights_and_identity_revalidation_pending
-Car	Volkswagen	T-Cross	3	C031,C059,C087		missing_model_reference
+Car	Volkswagen	T-Cross	3	C031,C059,C087	catalogue_acquisition/batch07/images/volkswagen_t_cross.jpg	mapped_batch07_source_and_visual_review
 Car	Volvo	XC60	1	C112	catalogue_acquisition/batch04/images/volvo_xc60.jpg	mapped_rights_and_identity_revalidation_pending
 Motorcycle	BMW	G 310 R	1	M006	catalogue_acquisition/batch06/images/bmw_g_310_r.jpg	mapped_batch06_source_and_visual_review
 Motorcycle	Honda	CB500F	1	M001	assets/portfolio/honda_cb500.jpg	mapped_rights_and_identity_revalidation_pending

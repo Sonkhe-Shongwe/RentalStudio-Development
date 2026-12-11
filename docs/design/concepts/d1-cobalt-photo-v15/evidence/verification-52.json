@@ -1,0 +1,330 @@
+{
+  "source": "31029c61ec03fccfb982b20629c99bf816bbf6bb",
+  "run": 48836412558,
+  "job": 150164279870,
+  "artifact": 16550054213,
+  "artifact_digest": "sha256:9966c602d821cf50eb6c5a82e1b6a68e3a7c2b7021b91d9b7ad1bffa5c28a106",
+  "scope": "Actual CI job logs; artifact metadata only, no independent archive extraction or visual inspection of new screenshots.",
+  "photo": {
+    "source": "31029c61ec03fccfb982b20629c99bf816bbf6bb",
+    "scenarios": [
+      {
+        "name": "gallery",
+        "width": 1500,
+        "sha256": "5085e24cf7a4b41aa8af75e694162ba0f2f887e205eed026c6aaf1391ff4305f"
+      },
+      {
+        "name": "C017-reference",
+        "width": 1500,
+        "sha256": "40246bff52cdc99011c92809c03c3bb2e218319b8d0a52d9cc70ba18c00818c0"
+      },
+      {
+        "name": "M004-reference",
+        "width": 1500,
+        "sha256": "50e5e4ab875bceb2feff4fb7ef03dcf3f4e5799c94b27c14ae3d5db5c9d44b65"
+      },
+      {
+        "name": "gallery",
+        "width": 1280,
+        "sha256": "69ff2a7e3a32847874953bfab91d463b47cd13cc9d8084d43019f3cc69a0e7db"
+      },
+      {
+        "name": "C017-reference",
+        "width": 1280,
+        "sha256": "7b7ec79b6f62b594527488a9f201a599eb5237683bbdf1cd5697b5e8efcb7d7d"
+      },
+      {
+        "name": "M004-reference",
+        "width": 1280,
+        "sha256": "a3c7a646a6d04666325ced64ace4608676f52b919e150e8bb4ce66616ec811f2"
+      },
+      {
+        "name": "gallery",
+        "width": 1024,
+        "sha256": "fdbe6986a08921443c3fde14624b60ae17265c84a36ac156b939fba8d0830efb"
+      },
+      {
+        "name": "C017-reference",
+        "width": 1024,
+        "sha256": "063c60da8ea4eb8feee43b5a9a55f7051bc9730f6826ea0a4f2bef81ea2d0274"
+      },
+      {
+        "name": "M004-reference",
+        "width": 1024,
+        "sha256": "2e1787687b5dab376b4f7a728cf5f3fb2128c3b696190ad60f328917dd3d033e"
+      }
+    ],
+    "checks": [
+      {
+        "width": 1500,
+        "id": "C017",
+        "model": "Haval Jolion"
+      },
+      {
+        "width": 1500,
+        "id": "C015",
+        "model": "Mazda CX-5"
+      },
+      {
+        "width": 1500,
+        "id": "C025",
+        "model": "Hyundai Creta"
+      },
+      {
+        "width": 1500,
+        "id": "C013",
+        "model": "Nissan Navara"
+      },
+      {
+        "width": 1500,
+        "id": "C019",
+        "model": "Jeep Wrangler"
+      },
+      {
+        "width": 1500,
+        "id": "C016",
+        "model": "Renault Kiger"
+      },
+      {
+        "width": 1500,
+        "id": "C026",
+        "model": "Mazda Mazda3"
+      },
+      {
+        "width": 1500,
+        "id": "C023",
+        "model": "Mercedes-Benz C-Class"
+      },
+      {
+        "width": 1500,
+        "id": "C028",
+        "model": "Nissan Magnite"
+      },
+      {
+        "width": 1500,
+        "id": "C022",
+        "model": "Toyota Starlet"
+      },
+      {
+        "width": 1500,
+        "id": "C029",
+        "model": "Toyota Urban Cruiser"
+      },
+      {
+        "width": 1500,
+        "id": "C020",
+        "model": "Volkswagen Caddy"
+      },
+      {
+        "width": 1500,
+        "id": "M006",
+        "model": "BMW G 310 R"
+      },
+      {
+        "width": 1500,
+        "id": "M007",
+        "model": "Honda CBR500R"
+      },
+      {
+        "width": 1500,
+        "id": "M004",
+        "model": "Kawasaki Ninja 400"
+      },
+      {
+        "width": 1500,
+        "id": "M005",
+        "model": "Suzuki V-Strom 650"
+      },
+      {
+        "width": 1500,
+        "id": "M008",
+        "model": "Yamaha Tenere 700"
+      },
+      {
+        "width": 1280,
+        "id": "C017",
+        "model": "Haval Jolion"
+      },
+      {
+        "width": 1280,
+        "id": "C015",
+        "model": "Mazda CX-5"
+      },
+      {
+        "width": 1280,
+        "id": "C025",
+        "model": "Hyundai Creta"
+      },
+      {
+        "width": 1280,
+        "id": "C013",
+        "model": "Nissan Navara"
+      },
+      {
+        "width": 1280,
+        "id": "C019",
+        "model": "Jeep Wrangler"
+      },
+      {
+        "width": 1280,
+        "id": "C016",
+        "model": "Renault Kiger"
+      },
+      {
+        "width": 1280,
+        "id": "C026",
+        "model": "Mazda Mazda3"
+      },
+      {
+        "width": 1280,
+        "id": "C023",
+        "model": "Mercedes-Benz C-Class"
+      },
+      {
+        "width": 1280,
+        "id": "C028",
+        "model": "Nissan Magnite"
+      },
+      {
+        "width": 1280,
+        "id": "C022",
+        "model": "Toyota Starlet"
+      },
+      {
+        "width": 1280,
+        "id": "C029",
+        "model": "Toyota Urban Cruiser"
+      },
+      {
+        "width": 1280,
+        "id": "C020",
+        "model": "Volkswagen Caddy"
+      },
+      {
+        "width": 1280,
+        "id": "M006",
+        "model": "BMW G 310 R"
+      },
+      {
+        "width": 1280,
+        "id": "M007",
+        "model": "Honda CBR500R"
+      },
+      {
+        "width": 1280,
+        "id": "M004",
+        "model": "Kawasaki Ninja 400"
+      },
+      {
+        "width": 1280,
+        "id": "M005",
+        "model": "Suzuki V-Strom 650"
+      },
+      {
+        "width": 1280,
+        "id": "M008",
+        "model": "Yamaha Tenere 700"
+      },
+      {
+        "width": 1024,
+        "id": "C017",
+        "model": "Haval Jolion"
+      },
+      {
+        "width": 1024,
+        "id": "C015",
+        "model": "Mazda CX-5"
+      },
+      {
+        "width": 1024,
+        "id": "C025",
+        "model": "Hyundai Creta"
+      },
+      {
+        "width": 1024,
+        "id": "C013",
+        "model": "Nissan Navara"
+      },
+      {
+        "width": 1024,
+        "id": "C019",
+        "model": "Jeep Wrangler"
+      },
+      {
+        "width": 1024,
+        "id": "C016",
+        "model": "Renault Kiger"
+      },
+      {
+        "width": 1024,
+        "id": "C026",
+        "model": "Mazda Mazda3"
+      },
+      {
+        "width": 1024,
+        "id": "C023",
+        "model": "Mercedes-Benz C-Class"
+      },
+      {
+        "width": 1024,
+        "id": "C028",
+        "model": "Nissan Magnite"
+      },
+      {
+        "width": 1024,
+        "id": "C022",
+        "model": "Toyota Starlet"
+      },
+      {
+        "width": 1024,
+        "id": "C029",
+        "model": "Toyota Urban Cruiser"
+      },
+      {
+        "width": 1024,
+        "id": "C020",
+        "model": "Volkswagen Caddy"
+      },
+      {
+        "width": 1024,
+        "id": "M006",
+        "model": "BMW G 310 R"
+      },
+      {
+        "width": 1024,
+        "id": "M007",
+        "model": "Honda CBR500R"
+      },
+      {
+        "width": 1024,
+        "id": "M004",
+        "model": "Kawasaki Ninja 400"
+      },
+      {
+        "width": 1024,
+        "id": "M005",
+        "model": "Suzuki V-Strom 650"
+      },
+      {
+        "width": 1024,
+        "id": "M008",
+        "model": "Yamaha Tenere 700"
+      }
+    ],
+    "prototype_sha256": "6cc5120fe272a9d2638c57438e3f2d1ff1af1dbc79957a18a0a0f512c4999b74",
+    "browser": "158.0.8127.88"
+  },
+  "quality": {
+    "browser": "158.0.8127.88",
+    "html_sha256": "511df03a536ab2c32827d8701fe4bbea310dd92e9639ce6290000f176840062b",
+    "text_views": 48,
+    "text_ranges": 1216,
+    "clipped_ranges": 159,
+    "minimum_text": 5.664,
+    "focus_samples": 39,
+    "minimum_focus": 3.923,
+    "boundary_samples": 18,
+    "minimum_boundary": 3.45,
+    "all_art_sha256": "b3d7f08cba74c0424a477e43ea865aaa5d0c709841af4ae6f3089c9a270b7124"
+  }
+}

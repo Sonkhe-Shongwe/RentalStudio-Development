@@ -13,7 +13,7 @@
 - [v1.3 full catalogue candidate](docs/design/concepts/d1-cobalt-catalogue-v13/README.md): 84 browser captures verified, 24 new captures reviewed; [72/100 rubric review](docs/design/concepts/d1-cobalt-catalogue-v13/DESIGN_REVIEW.md), targeted focus fix verified, 87 captures.
 - [v1.4 studio artwork candidate](docs/design/concepts/d1-cobalt-studio-v14/README.md): ten original body styles, 111 total CI captures verified, [80/100 original-art review](docs/design/concepts/d1-cobalt-studio-v14/DESIGN_REVIEW.md); exact corrected rendered-quality audit passed locally, automatic repeat pending.
 - [Batch 06 acquisition](catalogue_acquisition/batch06/README.md): 17 actual photographs committed, 42 additional records; [v1.5 photo catalogue](docs/design/concepts/d1-cobalt-photo-v15/README.md) source integrated, CI pending.
-- Next: [owner image coverage clarification](docs/design/VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md) requires model-matched images for all 131 records / 70 families; 25 families / 29 records missing; 102/131 mapped; earlier reference source checks pending. Prior original-art 80/100 rating historical; D1-02/03 and D1-04 remain open. Reconcile pending automatic audit.
+- Historical checkpoint 51: [owner image coverage clarification](docs/design/VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md) requires model-matched images for all 131 records / 70 families; 25 families / 29 records missing; 102/131 mapped; earlier reference source checks pending. Prior original-art 80/100 rating historical; D1-02/03 and D1-04 remain open. Reconcile pending automatic audit.
 - [Owner preferences](docs/design/OWNER_CREATIVE_DIRECTION_2026-12-11.md) and [approved brief](docs/design/MASTER_DESIGN_BRIEF.md) govern current design; R0 target, fictional data, native Qt stack and separate owner gates remain binding.
 
 ## Recovery and evidence
@@ -23,3 +23,7 @@
 [Source migration](docs/engineering/SOURCE_MIGRATION.md) · [Baseline reconciliation](docs/engineering/RECONCILIATION_ACCEPTANCE.md) · [Technical debt](docs/engineering/TECHNICAL_DEBT_REGISTER.md) · [Original brand artwork](docs/design/brand/references/rent_in_motion_precision_in_every_mile.png) · [Recovery test](docs/engineering/RECOVERY_TEST_EVIDENCE.md)
 
 Historical documents are evidence, not current instructions. No need to re-read the entire archive on each continuation.
+
+## Latest checkpoint 52
+- [v1.5 actual CI evidence](docs/design/concepts/d1-cobalt-photo-v15/evidence/verification-52.json): 51 model-reference checks and nine new captures; corrected v1.4 quality audit passed.
+- [Batch 07](catalogue_acquisition/batch07/README.md) and [v1.6 photo catalogue](docs/design/concepts/d1-cobalt-photo-v16/README.md): 24 reviewed references mapped, 130/131 records and 69/70 families; Toyota Quantum C120 remains missing. Browser CI pending. D1 gates and weighted progress unchanged.

@@ -1,0 +1,3 @@
+# Cobalt v1.6 | Photo catalogue
+
+Extends v1.5 with 24 visually reviewed Batch 07 model references and in-dialog attribution; 130/131 records and 69/70 families mapped. Toyota Quantum C120 remains a labeled generic fallback; GR Yaris open bonnet is a visual quality caveat. Earlier 28 source references still need independent identity/licence revalidation. Build verifies file SHA256, JPEG decoding, exact name mapping, no remapping of prior records and expected inventory. Browser test exercises all 131 IDs and all 24 new model references at 1500/1280/1024 widths; CI pending. Provisional browser design, not native implementation or design acceptance.
