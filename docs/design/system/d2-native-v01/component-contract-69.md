@@ -1,0 +1,5 @@
+# Compact native presentation corrections | checkpoint 69
+
+Checkpoint 69: visually reviewed 16 compact captures across Linux and Windows from checkpoint 67. Corrected Lab header context and hid global New rental, condensed lifecycle navigation, unified ZAR formatting, reset workspace scroll on navigation and replaced generic dialog header/close styling with Cobalt controls. Added isolation and keyboard-close tests. New native CI pending; no production or acceptance changes.
+
+Evidence: [checkpoint 67 recovered runs and artifact hashes](verification-67.json). Both native jobs passed 6/6; 132 captures per OS. Checkpoint 68 Linux native job 150282058292 completed successfully; Windows job 150282058047 still in progress at observation. New native source not compiled locally (Qt unavailable). Existing Escape coverage preserved; existing receipt now verifies initial Close focus and keyboard activation. Scroll reset, compact Lab and Cobalt dialog need rendered review. Actual larger Windows viewport, OS scaling and physical performance gates remain unresolved. No final brand, D2 or production acceptance inferred.

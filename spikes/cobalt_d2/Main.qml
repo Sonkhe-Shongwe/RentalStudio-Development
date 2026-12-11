@@ -60,6 +60,7 @@ ApplicationWindow {
  onFilteredCarsChanged: reconcileSelection()
  Component.onCompleted: reconcileSelection()
  function navigate(target) { workspace=target; if(target==="Booking") discardQuote() }
+ onWorkspaceChanged: if(scroll.contentItem) scroll.contentItem.contentY=0
  function money(rate) { return "R" + Number(rate).toLocaleString(Qt.locale("en_ZA"),"f",2) }
  RowLayout {
   anchors.fill: parent; spacing: 0
@@ -72,14 +73,15 @@ ApplicationWindow {
      Layout.fillWidth: true; spacing: Theme.s1
      Label { text: "COBALT / NATIVE COMPONENT LAB"; color: Theme.accent; font.pixelSize: Theme.captionSize; font.weight: Font.DemiBold }
      Label { text: win.workspace; color: Theme.ink; font.pixelSize: win.width<=1060 ? 28 : Theme.titleSize; font.weight: Font.DemiBold }
-     Label { text: "Selected design direction · Fictional catalogue"; color: Theme.muted; font.pixelSize: Theme.smallSize }
+     Label { text: win.workspace==="SQLite Lab" ? "Separate fictional Lab · Read-only specimens" : "Selected design direction · Fictional catalogue"; color: Theme.muted; font.pixelSize: Theme.smallSize }
     }
     Item { Layout.fillWidth: true }
-    RimButton { text: "New rental"; Layout.preferredWidth: 144; Layout.alignment: Qt.AlignTop; enabled: win.currentCar!==null && win.currentCar.state==="Available"; onClicked: win.navigate("Booking") }
+    RimButton { objectName: "newRentalGlobal"; text: "New rental"; visible: win.workspace!=="SQLite Lab"; Layout.preferredWidth: 144; Layout.alignment: Qt.AlignTop; enabled: win.currentCar!==null && win.currentCar.state==="Available"; onClicked: win.navigate("Booking") }
    }
    ScrollView {
-    id: scroll
+    id: scroll; objectName: "workspaceScroll"
     Layout.fillWidth: true; Layout.fillHeight: true; clip: true
+    ScrollBar.vertical.policy: ScrollBar.AsNeeded
     contentWidth: availableWidth
     ColumnLayout {
      width: scroll.availableWidth; spacing: Theme.s3

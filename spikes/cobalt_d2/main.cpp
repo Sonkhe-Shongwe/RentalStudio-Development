@@ -264,7 +264,9 @@ int main(int argc, char **argv) {
  if(!click(item("existingReceipt")))return fail(112);
  if(!check(modal->property("visible").toBool()&&modal->property("message").toString().contains("R001")&&modal->property("message").toString().contains("C002")&&modal->property("message").toString().contains("Booked contract total:")&&modal->property("message").toString().contains("No new rental"),"existing receipt uses pinned contract"))return fail(113);
  if(!capture("existing-contract-receipt"))return fail(114);
- QTest::keyClick(window,Qt::Key_Escape);QTest::qWait(120);
+ auto *dialogClose=window->findChild<QQuickItem*>("detailClose");
+ if(!check(dialogClose&&dialogClose->hasActiveFocus(),"dialog initial close focus"))return fail(117);
+ QTest::keyClick(window,Qt::Key_Space);QTest::qWait(120);
  if(!check(!modal->property("visible").toBool()&&item("existingReceipt")->hasActiveFocus(),"receipt focus return"))return fail(115);
  if(!click(item("returnReview"))||!check(modal->property("visible").toBool()&&modal->property("message").toString().contains("No record changed"),"return review no write"))return fail(82);
  if(!capture("return-review"))return fail(83);
@@ -284,6 +286,7 @@ int main(int argc, char **argv) {
  if(!check(!item("deleteReview")->isEnabled(),"delete requires archive"))return fail(92);
  qInfo()<<"D2_STAGE overview and rental register passed";
  if(!click(item("navSQLite Lab")))return fail(100);
+ if(!check(!item("newRentalGlobal")->isVisible(),"global rental action hidden in isolated lab"))return fail(116);
  auto *lab=item("labStates");
  if(!check(lab&&lab->property("stage").toString()=="READY"&&lab->property("availableCount").toInt()==1&&lab->property("activeCount").toInt()==0,"lab initial specimen"))return fail(101);
  if(!capture("lab-ready"))return fail(102);

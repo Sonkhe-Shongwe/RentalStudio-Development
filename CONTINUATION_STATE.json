@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D2-native-receipt-feedback-68",
-  "status": "D2_receipt_feedback_source_CI_pending",
-  "last_verified_parent": "1d9aee134c53c5dfb8593db50201c9b3727b7a98",
+  "checkpoint": "D2-native-compact-dialog-corrections-69",
+  "status": "D2_compact_dialog_source_CI_pending",
+  "last_verified_parent": "bbb66ac92003b7225c274a151b817dde14879cd4",
   "next_task": {
     "id": "D2-01",
-    "action": "Recover checkpoint 67/68 CI and actual captures, correct failures; verify rendered state coverage and contrast, native viewport evidence and D2-01/02/03 before explicit D2-04.",
+    "action": "Recover checkpoint 68/69 CI and captures; verify corrected compact Lab, receipt, dialog keyboard/scroll behavior and D2 rendered contrast; resolve Windows viewport evidence and reconcile D2-01/02/03 before owner D2-04.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
     "engineering": "R0 reconciliation accepted; 12 technical findings remain recorded, no unverified fixes credited. Native D2 laboratory compiled and passed targeted interactions.",
-    "aesthetic": "Native workspace and receipt/feedback source; rendered review pending.",
+    "aesthetic": "Checkpoint 67 compact visual sample reviewed; checkpoint 69 corrective source pending rendered review.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 68: added read-only existing-contract receipt from pinned rental register, distinct from unissued booking preview; reusable semantic notice tones, stale warning and labelled loading/success specimens. Added native receipt ID, disclosure, capture and focus-return checks. Source token contrast passed 10/10 named pairs; rendered review and native CI pending. No production writes or acceptance changes. Checkpoint 67 Linux CI success; Windows build success, tests in progress at observation.",
+    "verification": "Checkpoint 69: visually reviewed 16 compact captures across Linux and Windows from checkpoint 67. Corrected Lab header context and hid global New rental, condensed lifecycle navigation, unified ZAR formatting, reset workspace scroll on navigation and replaced generic dialog header/close styling with Cobalt controls. Added isolation and keyboard-close tests. New native CI pending; no production or acceptance changes. Checkpoint 67 12/12 native tests passed, 264 captures and both ZIP digests verified; checkpoint 68 Linux native passed, Windows pending at cutoff.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -259,7 +259,9 @@
     "docs/design/system/d2-native-v01/component-contract-66.md",
     "docs/design/system/d2-native-v01/component-contract-67.md",
     "spikes/cobalt_d2/RimLabSpecimens.qml",
-    "docs/design/system/d2-native-v01/component-contract-68.md"
+    "docs/design/system/d2-native-v01/component-contract-68.md",
+    "docs/design/system/d2-native-v01/verification-67.json",
+    "docs/design/system/d2-native-v01/component-contract-69.md"
   ],
   "blockers": [
     "Native booking/Lab state specimens pending new automatic CI; complete D2 criteria and owner approval outstanding.",
@@ -789,7 +791,9 @@
       "spikes/cobalt_d2/RimRentalRegister.qml",
       "docs/design/system/d2-native-v01/component-contract-67.md",
       "spikes/cobalt_d2/RimLabSpecimens.qml",
-      "docs/design/system/d2-native-v01/component-contract-68.md"
+      "docs/design/system/d2-native-v01/component-contract-68.md",
+      "docs/design/system/d2-native-v01/verification-67.json",
+      "docs/design/system/d2-native-v01/component-contract-69.md"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -946,9 +950,9 @@
   },
   "d2_system": {
     "path": "docs/design/system/d2-native-v01/README.md",
-    "status": "checkpoint 68 source increment; checkpoint 67 Linux CI passed, Windows pending at cutoff",
-    "evidence": "docs/design/system/d2-native-v01/verification-66.json",
-    "current_contract": "docs/design/system/d2-native-v01/component-contract-68.md",
+    "status": "checkpoint 69 corrective source; checkpoint 67 native passed, checkpoint 68 Linux passed at cutoff",
+    "evidence": "docs/design/system/d2-native-v01/verification-67.json",
+    "current_contract": "docs/design/system/d2-native-v01/component-contract-69.md",
     "selected_baseline": "87403d18ac71851f84a8140ed96f93105d884815"
   }
 }

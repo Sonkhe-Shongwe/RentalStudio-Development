@@ -1,0 +1,61 @@
+{
+  "source": "1d9aee134c53c5dfb8593db50201c9b3727b7a98",
+  "run": 48868681757,
+  "linux": {
+    "job": 150278917031,
+    "tests": "6/6",
+    "seconds": 67.3,
+    "artifact": 16567136282,
+    "zip_sha256": "ee1a6045414ab89489d900be696646e86940dc0d5b9c57f44c3f995bd9de9bf5",
+    "captures": 132,
+    "actual_dimensions": [
+      [
+        1500,
+        860
+      ],
+      [
+        1280,
+        720
+      ],
+      [
+        1024,
+        660
+      ]
+    ]
+  },
+  "windows": {
+    "job": 150278916582,
+    "tests": "6/6",
+    "seconds": 75.73,
+    "artifact": 16565952474,
+    "zip_sha256": "5d665f731ecfc8177c46bf4372706a5bb56513153afa8d33a547c37ba642a538",
+    "captures": 132,
+    "actual_dimensions": [
+      [
+        1028,
+        749
+      ],
+      [
+        1028,
+        720
+      ],
+      [
+        1024,
+        660
+      ]
+    ]
+  },
+  "independent_zip_hash_match": true,
+  "visual_review": {
+    "count": 16,
+    "scope": "8 selected 1024x660 normal-motion images per OS: confirm-review, lab-active, lab-ready, lab-retired, lab-unavailable, overview, rentals-active, stale-quote",
+    "findings": [
+      "Lab action row extends below visible fold, especially Windows; scroll access not independently verified",
+      "Generic dialog header and Close differ from Cobalt actions",
+      "Global New rental visible in isolated Lab",
+      "Lab amounts inconsistent with en_ZA main format",
+      "Overview and rental specimen values visible; no rendered contrast or full-screen acceptance claim"
+    ]
+  },
+  "limitations": "Larger Windows viewport requests clamped; temporary CI artifacts, no permanent image archive. No physical timing or formal acceptance credit."
+}

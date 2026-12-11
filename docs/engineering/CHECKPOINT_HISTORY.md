@@ -150,3 +150,7 @@ Checkpoint 67: recovered checkpoint 65 baseline regression run 48866553508; Wind
 ## Checkpoint 68 | Native receipt and feedback
 
 Checkpoint 68: added read-only existing-contract receipt from pinned rental register, distinct from unissued booking preview; reusable semantic notice tones, stale warning and labelled loading/success specimens. Added native receipt ID, disclosure, capture and focus-return checks. Source token contrast passed 10/10 named pairs; rendered review and native CI pending. No production writes or acceptance changes.
+
+## Checkpoint 69 | Compact Lab and native dialogue corrections
+
+Checkpoint 69: visually reviewed 16 compact captures across Linux and Windows from checkpoint 67. Corrected Lab header context and hid global New rental, condensed lifecycle navigation, unified ZAR formatting, reset workspace scroll on navigation and replaced generic dialog header/close styling with Cobalt controls. Added isolation and keyboard-close tests. New native CI pending; no production or acceptance changes.

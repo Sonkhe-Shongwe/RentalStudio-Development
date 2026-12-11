@@ -21,23 +21,19 @@ ColumnLayout {
  readonly property int activeCount: unavailable ? -1 : snapshot.active
  readonly property int historyCount: unavailable ? -1 : snapshot.history
  readonly property real bookedValue: unavailable ? -1 : snapshot.booked
- spacing: Theme.s3
- RimNotice { Layout.fillWidth: true; message: "SQLITE LAB · Design specimens only. These snapshots describe the separate fictional sample database, not the main fleet. No database is connected to this component." }
+ spacing: Theme.s2
+ RimNotice { Layout.fillWidth: true; message: "ISOLATED LAB · Fictional snapshots only. No database connected; no main-fleet changes." }
  RimPanel {
   Layout.fillWidth: true; implicitHeight: navigation.implicitHeight+24
   ColumnLayout {
    id: navigation; anchors.fill: parent; anchors.margins: Theme.s3; spacing: Theme.s2
-   Label { text: "Lifecycle state specimens"; font.pixelSize: Theme.headingSize; font.weight: Font.DemiBold; color: Theme.ink }
+   Label { text: "Lifecycle · "+root.snapshot.step+" · "+root.stage; font.pixelSize: Theme.headingSize; font.weight: Font.DemiBold; color: Theme.ink; Layout.fillWidth: true; wrapMode: Text.Wrap }
    RowLayout {
     Layout.fillWidth: true
     RimSelect { objectName: "labSpecimenSelect"; purpose: "Choose visual specimen"; Layout.fillWidth: true; model: root.specimens.map(s=>s.stage); currentIndex: root.specimenIndex; onActivated: index=>root.specimenIndex=index }
     RimButton { objectName: "labPrevious"; text: "Previous"; variant: "secondary"; enabled: root.specimenIndex>0; onClicked: root.specimenIndex-- }
     RimButton { objectName: "labNext"; text: "Next specimen"; variant: "secondary"; enabled: root.specimenIndex<5; onClicked: root.specimenIndex++ }
-   }
-   RowLayout {
-    Layout.fillWidth: true
-    Label { text: root.snapshot.step+" · "+root.stage; font.weight: Font.DemiBold; color: Theme.accent; Layout.fillWidth: true }
-    RimButton { objectName: "labUnavailable"; text: root.unavailable?"Restore specimen":"Inspect unavailable"; variant: "secondary"; onClicked: root.unavailable=!root.unavailable }
+    RimButton { objectName: "labUnavailable"; text: root.unavailable?"Restore":"Unavailable"; Accessible.name: root.unavailable?"Restore specimen":"Inspect unavailable"; variant: "secondary"; onClicked: root.unavailable=!root.unavailable }
    }
   }
  }
@@ -45,7 +41,7 @@ ColumnLayout {
   visible: !root.unavailable; Layout.fillWidth: true; spacing: Theme.s2
   RimMetric { Layout.fillWidth: true; Layout.minimumWidth: 0; label: "Sample fleet"; value: "1"; detail: root.availableCount+" available" }
   RimMetric { Layout.fillWidth: true; Layout.minimumWidth: 0; label: "Active"; value: String(root.activeCount); detail: root.historyCount+" history" }
-  RimMetric { Layout.fillWidth: true; Layout.minimumWidth: 0; label: "Active booked value"; value: "R"+root.bookedValue.toFixed(2); detail: "Not revenue" }
+  RimMetric { Layout.fillWidth: true; Layout.minimumWidth: 0; label: "Active booked value"; value: "R"+Number(root.bookedValue).toLocaleString(Qt.locale("en_ZA"),"f",2); detail: "Not revenue" }
  }
  RimNotice { objectName: "labUnavailableNotice"; visible: root.unavailable; Layout.fillWidth: true; error: true; message: "Read unavailable. Counts and record details hidden. The real isolated Lab provides Retry Fleet, Rentals and Overview reads." }
  RimPanel {
@@ -55,7 +51,7 @@ ColumnLayout {
    Label { text: "C001 · Toyota Corolla"; font.pixelSize: Theme.headingSize; font.weight: Font.DemiBold; color: Theme.ink; Layout.fillWidth: true }
    Label { text: root.stage==="RETIRED"?"Retired · Archived history retained":root.availableCount?"Available":"Unavailable"; color: Theme.muted; font.pixelSize: Theme.bodySize }
    Label { text: "Rental ID: "+root.snapshot.contract; color: Theme.ink; font.pixelSize: Theme.bodySize }
-   Label { text: root.stage==="READY"?"Quote not yet previewed":"Sample quote R1350.00 · Not payment"; color: Theme.muted; font.pixelSize: Theme.bodySize }
+   Label { text: root.stage==="READY"?"Quote not yet previewed":"Sample quote R"+Number(1350).toLocaleString(Qt.locale("en_ZA"),"f",2)+" · Not payment"; color: Theme.muted; font.pixelSize: Theme.bodySize }
    RimNotice { Layout.fillWidth: true; message: root.stage==="RETIRED"?"Complete specimen · archived history retained":"Eligible action in real Lab: "+root.snapshot.action+" (disabled in design specimen)" }
    Flow {
     Layout.fillWidth: true; spacing: Theme.s2
