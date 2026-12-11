@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-flagship-v04-render-26",
-  "status": "D1_flagship_v04_wide_browser_render_verified_cross_workspace_propagation_pending",
-  "last_verified_parent": "ad73d8f47e68e308c983c7576146fe0db87f1a8f",
+  "checkpoint": "D1-workspaces-v05-source-27",
+  "status": "D1_cross_workspace_v05_source_published_browser_evidence_pending",
+  "last_verified_parent": "c460ac348c98a0b97db2f1e4f254e3fb41412620",
   "next_task": {
     "id": "D1-03",
-    "action": "Propagate reviewed v0.4 refinements and original assets to the existing compact/minimum overview and mandatory fleet/rental/booking variants; render and correct actual outputs, finish remaining state/keyboard/contrast and native feasibility annotations, then score all directions against the approved rubric. Do not request final selection until D1-02/03 complete.",
+    "action": "Inspect automatic v0.5 36-frame render and contact sheets; correct actual viewport/asset/visual findings and archive evidence; complete state/contrast/keyboard/native feasibility and rubric before D1-02/03 acceptance.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,7 +28,7 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "Three original-asset v0.4 flagship overview concepts browser-rendered, inspected and corrected; historical 54 Figma frames and v0.3 source/previews preserved. Cross-workspace/adaptive fidelity and full rubric remain open.",
+    "aesthetic": "Three original-asset v0.4 flagship overview concepts browser-rendered, inspected and corrected; historical 54 Figma frames and v0.3 source/previews preserved. Cross-workspace/adaptive fidelity and full rubric remain open. Additive v0.5 cross-workspace source specifies 36 static designs; browser evidence pending.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
     "verification": "Automatic run 48792444074, job 150008788518, source ad73d8f47e68e308c983c7576146fe0db87f1a8f: completed success; Chrome 158.0.8127.88; three 1500x860 PNGs and one 1500x2636 composite; exact board, 194 unique text elements across the three frames, zero viewport overflow, zero glyph-bounds overlaps; three 1050x602 JPEG previews inspected and archived. Full PNG hashes in evidence/report.json, temporary full-resolution artifact 16524938761. Local smoke only; no new native acceptance.",
     "release": "not_accepted"
@@ -103,10 +103,14 @@
     "docs/design/concepts/d1-flagship-v04/rebuild.mjs",
     "docs/design/concepts/d1-flagship-v04/render.py",
     "docs/design/concepts/d1-flagship-v04/flagships.svg",
-    "docs/design/concepts/d1-flagship-v04/evidence/report.json"
+    "docs/design/concepts/d1-flagship-v04/evidence/report.json",
+    "docs/design/concepts/d1-workspaces-v05/README.md",
+    "docs/design/concepts/d1-workspaces-v05/generate.py",
+    "docs/design/concepts/d1-workspaces-v05/render.py",
+    ".github/workflows/design-workspaces.yml"
   ],
   "blockers": [
-    "No current blocker to automated browser rendering: R0 public hosted route verified. Cross-workspace propagation, compact/minimum layout, accessibility/state evidence, full rubric and owner gate remain incomplete. Native verification runs not evaluated for new acceptance."
+    "Direct container Git clone failed DNS; GitHub connector and automatic free rendering route available. v0.5 visual result and review, contrast, rubric and acceptance pending."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -517,7 +521,8 @@
       }
     ],
     "flagship_archive": "docs/design/concepts/d1-flagship-v04/README.md",
-    "flagship_board": "docs/design/concepts/d1-flagship-v04/flagships.svg"
+    "flagship_board": "docs/design/concepts/d1-flagship-v04/flagships.svg",
+    "cross_workspace_archive": "docs/design/concepts/d1-workspaces-v05/README.md"
   },
   "brand": {
     "working_codename": "Rental Studio",
@@ -602,7 +607,11 @@
       "docs/design/concepts/d1-flagship-v04/README.md",
       "docs/design/concepts/d1-flagship-v04/flagships.svg",
       "docs/design/concepts/d1-flagship-v04/render.py",
-      "docs/design/concepts/d1-flagship-v04/evidence/report.json"
+      "docs/design/concepts/d1-flagship-v04/evidence/report.json",
+      "docs/design/concepts/d1-workspaces-v05/README.md",
+      "docs/design/concepts/d1-workspaces-v05/generate.py",
+      "docs/design/concepts/d1-workspaces-v05/render.py",
+      ".github/workflows/design-workspaces.yml"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

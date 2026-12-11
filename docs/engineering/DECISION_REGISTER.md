@@ -23,3 +23,5 @@
 | DEC-019 | Use verified existing Figma authoring for higher-polish D1 exploration, retaining SVG v0.1 and R0 boundary | Owner requested access check and exceptional aesthetic quality; no final selection or paid plan approval |
 
 | DEC-020 | Avoid routine owner file transfers; concentrate refinement on three flagship screens, automate original asset handling with repository-native SVG where Figma transfer blocked | Owner preference and autonomous engineering workflow adjustment; no final design/brand selection, no scope/weight or spending change |
+
+D1 v0.5: additive HTML/CSS static designs using original assets; preserve existing Figma and Qt production stack. No scope or owner-gate change.

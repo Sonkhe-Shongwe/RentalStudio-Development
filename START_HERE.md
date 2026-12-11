@@ -21,3 +21,5 @@ Automatic original-asset browser rendering is configured; inspect actual workflo
 Current flagship: [v0.4 corrections](docs/design/concepts/d1-flagship-v04/README.md); v0.3 automatic visual review succeeded and durable previews are archived. Review v0.4 before D1 acceptance.
 
 Current evidence: [v0.4 rendered flagship review](docs/design/concepts/d1-flagship-v04/README.md#post-fix-render-and-review-checkpoint-26), [verification report](docs/design/concepts/d1-flagship-v04/evidence/report.json). Successful wide browser correction; propagate to existing compact and mandatory workspaces before D1-02/03 acceptance.
+
+Current [v0.5 cross-workspace studies](docs/design/concepts/d1-workspaces-v05/README.md): 36 frame specifications; automatic render and review pending.
