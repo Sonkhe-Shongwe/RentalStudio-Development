@@ -4,6 +4,8 @@
 
 ## Current handoff
 
+- Portfolio-first: non-commercial fictional demonstration; proportionate security and verification only. Focus on actual imagery and working application; see updated AGENTS/RAPID.
+
 - Live state: [CONTINUATION_STATE.json](CONTINUATION_STATE.json). Verify actual main HEAD and read [AGENTS.md](AGENTS.md) and [RAPID v1.0](docs/engineering/RAPID_DIRECTIVE.md). Use the state active_context to retrieve only relevant evidence.
 - Accepted development **17/100**, D1 **2/10** under provisional plan v0.1. No earned-point delta. [Progress](docs/engineering/DEVELOPMENT_PROGRESS.md), [QA](docs/qa/ACCEPTANCE_REGISTER.md).
 - Current candidate: [Quiet Luxury v1.1](docs/design/concepts/d1-cobalt-experience-v11/README.md), [browser report](docs/design/concepts/d1-cobalt-experience-v11/evidence/report.json). 3 viewport sequences and 21 captures verified. Browser-only design; original native baseline unchanged. Original brand retained, new emblem provisional. Photo rights and final approvals open.

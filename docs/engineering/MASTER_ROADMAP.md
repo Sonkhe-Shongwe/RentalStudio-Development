@@ -56,3 +56,7 @@ CI 48830874035/job 150144643682 succeeded: 111 captures across all four suites; 
 
 ## Checkpoint 48 | Owner imagery clarification
 Owner: "every vehicle should have an image i dont know if i said this". [Requirement addendum](../design/VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md) records working interpretation: model-matched images across 131 records/70 families, shared model reference allowed for fictional units; generic category art is not sufficient. [Coverage inventory](../design/VEHICLE_IMAGE_COVERAGE.tsv) records 60 mapped records/28 families; 71 records/42 families missing, rights and identity revalidation pending. Original artwork and brief retained. Prior 80/100 rating historical under earlier scope, D1-02/03 pending. No weights, points, native changes or spending.
+
+
+## Checkpoint 49 | Portfolio-first proportional engineering
+Owner clarified that this is not a commercial app and security should not dominate. AGENTS.md and RAPID now specify portfolio/demo-first implementation, basic existing safeguards, straightforward imagery provenance, focused regression checks, no speculative enterprise controls or repeated security audits. No mandatory acceptance or authority boundary silently waived. Next priority full model-matched imagery and functional native application within phase gates; no earned-point delta.

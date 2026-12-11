@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-owner-image-coverage-48",
-  "status": "D1_owner_image_coverage_requirement_recorded",
-  "last_verified_parent": "bf8d6a2e93fb9c32f72596b9f29c1cea4c06d306",
+  "checkpoint": "portfolio-first-proportional-engineering-49",
+  "status": "D1_image_coverage_portfolio_first",
+  "last_verified_parent": "46423973cead606b2cd46fe11219f6bf75360f91",
   "next_task": {
     "id": "D1-02",
-    "action": "Source and validate make/model-matched images for missing 42 families; revalidate existing 28 mapped references and licensing, preserve originals, achieve 131/131 records and 70/70 families in a reproducible offline catalogue. Reconcile pending v1.4 automatic quality audit; rerate D1 against clarified image requirement before owner selection.",
+    "action": "Batch acquire model-matched images for the 42 missing families, use straightforward source/creator/license and model checks for all references, integrate offline catalogue, run focused verification and reconcile pending quality audit; proceed to D1 acceptance/owner selection when requirements met. No speculative security work or repeated unchanged audits.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -170,7 +170,7 @@
     "docs/design/VEHICLE_IMAGE_COVERAGE.tsv"
   ],
   "blockers": [
-    "D1-02/03 pending: owner clarified image coverage; 42 model families / 71 records missing mapped references, all image rights/identity need validation. v1.4 original-art-only score does not meet revised coverage requirement. Automatic quality audit still to reconcile.",
+    "D1-02/03 pending: owner clarified image coverage; 42 model families / 71 records missing mapped references, straightforward model/source/license checks remain. v1.4 original-art-only score does not meet revised coverage requirement. Automatic quality audit still to reconcile.",
     "Native OS scaling, assistive technology and hardware performance unmeasured; no release acceptance."
   ],
   "updated": "2026-12-11",
@@ -795,5 +795,13 @@
     "missing_families": 42,
     "rights": "pending independent verification",
     "target": "131/131 model-matched records, 70/70 families; generic fallback not sufficient"
+  },
+  "portfolio_engineering": {
+    "purpose": "local fictional portfolio/demo, not commercial production",
+    "owner_clarification": "2026-12-11",
+    "priority": "visual quality, complete imagery, fluidity, functional workflows",
+    "security": "proportionate basic safeguards; no speculative enterprise security or compliance work",
+    "reference": "AGENTS.md",
+    "weights_unchanged": true
   }
 }
