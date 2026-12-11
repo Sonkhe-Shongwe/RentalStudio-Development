@@ -1,14 +1,14 @@
 # Upstream baseline audit | 2026-12-11
 
-Pinned upstream main: 5a40c597096024e15041d9354e65f659da012eea. Tree: fe64e3c481d41e5db0393c635289e90362fe82db. This is a preliminary source audit, not exhaustive review or new runtime certification.
+Pinned upstream main: 5a40c597096024e15041d9354e65f659da012eea. Tree: fe64e3c481d41e5db0393c635289e90362fe82db. Original source audit and subsequent evidence. R0 accepted at inventory scope; not exhaustive review or new runtime certification.
 
 - Original Qt Widgets target VehicleRentalSystem_A3 remains separate. Primary Qt Quick target rental_studio_qtquick_spike, rooted at spikes/qtquick_p2. C++17, Qt 6 (CI 6.8.3), QML, CMake/CTest, Qt Test, Windows MSVC/Linux GCC; supporting PowerShell and Python utilities.
 - Default demo: embedded 131 fictional fleet records (121 cars, 10 motorcycles), temporary files; gallery/table, search/filter/sort, inspector, photo staging/replacement, add/remove fleet, booking quote/confirmation, active/returned/archived register, lookup, due/overdue, return, archiving and explicit archived deletion. Actual booked value is not payments. No future reservations, extensions or payment processing established.
 - Persistent fictional demo: fixed data root, QLockFile, strict fixture checks, synthetic contact only; fleet administration and photo changes restricted.
 - Core: abstract Vehicle, Car, Motorcycle, Rental, RentalSystem; typed services and controllers, QAbstractListModel, injected date/storage, QSaveFile atomic ledger writes and rollback, occupancy rebuilt from active records. Main storage is text, NOT SQLite.
 - SQLite Lab: opt-in separate temporary database, integer cents, transaction rollback, foreign keys, unique active contract per vehicle, ID counters, retirement, integrity checks and snapshot projections. No real customer schema or primary storage integration.
-- UI evidence: 1500x860 Windows captures of Overview, Vehicles, Rentals, SQLite Lab inspected; 1280x720 screenshots exist. Current teal/light workspace and dark sidebar, small secondary typography, mixed photo composition, inconsistent controls, large sidebar clock, lab-like developer surface. Existing focus, accessibility and reduced-motion foundations must survive.
-- Risks: main.cpp ~9236 lines and Main.qml ~4913 lines at baseline; silent skipping of malformed legacy rows, fallback actual return date, potential reuse of highest deleted IDs, floating money, separate storage modes, no published release or clean offline acceptance. Confirm details and reachable paths in R0, not assumptions.
+- UI evidence: Both 1500x860 and 1280x720 Windows captures of Overview, Vehicles, Rentals, SQLite Lab inspected (R0-04). Current teal/light workspace and dark sidebar, small secondary typography, mixed photo composition, inconsistent controls, large sidebar clock, lab-like developer surface. Existing focus, accessibility and reduced-motion foundations must survive.
+- Risks: main.cpp ~9236 lines and Main.qml ~4913 lines at baseline; silent skipping of malformed legacy rows, fallback actual return date, potential reuse of highest deleted IDs, floating money, separate storage modes, no published release or clean offline acceptance. Details mapped in R0-03; runtime reproduction and fixes remain pending.
 
 Evidence:
 - https://github.com/Sonkhe-Shongwe/VehicleRentalSystem/tree/5a40c597096024e15041d9354e65f659da012eea
@@ -24,3 +24,6 @@ See [TECHNICAL_DEBT_REGISTER.md](TECHNICAL_DEBT_REGISTER.md) and [baseline test 
 
 ## R0-04 visual/asset audit
 See [visual baseline audit](../design/VISUAL_BASELINE_AUDIT.md): eight actual screenshots, current native motion and accessibility primitives, 29 credited photos, 60/131 records mapped, 28/70 model families mapped; eight open design findings. No external license or native performance acceptance.
+
+## R0-05 consolidated acceptance
+[RECONCILIATION_ACCEPTANCE.md](RECONCILIATION_ACCEPTANCE.md) is the current baseline acceptance and D0 handoff; 208/208 source parity reconfirmed. All 12 technical and 8 visual obligations remain open.

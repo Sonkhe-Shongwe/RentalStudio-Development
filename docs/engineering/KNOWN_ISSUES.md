@@ -1,13 +1,15 @@
-# Open issues
+# Open issues | R0 accepted
 
-M0: RESOLVED by owner-local Git merge and verified remote file parity. Destination native CI run 48740332013 passed; logs verified.
+M0: RESOLVED by owner-local Git merge and verified remote file parity. Destination CI 48740332013 passed; logs verified.
 
-R0: Full line-by-line code and asset/license review, compact screenshot review, direct runtime profiling and complete reachable-mode reconciliation remain pending.
+R0: ACCEPTED for inventory and reconciliation scope. All 208 source files unchanged; capability, architecture, test, wide/compact visual and local asset inventories complete at audit scope. Not an exhaustive correctness proof.
 
-Release: Existing upstream CI passed but clean offline Windows machine verification and published release are absent.
+Open technical obligations: TD-01–TD-12 in [TECHNICAL_DEBT_REGISTER.md](TECHNICAL_DEBT_REGISTER.md). Prioritize persistent write/reopen consistency, malformed data handling, migration preflight and exact cents. No new runtime reproductions or fixes.
 
-R0-02 completed; R0-03 investigates persistent ledger reopen limits, legacy source-adjacent storage, exact money/ID behavior, text validation and conditional launch modes. See CAPABILITY_REGISTER.md. These are source findings or hypotheses, not newly reproduced bugs.
+Open visual obligations: VD-01–VD-08 in [visual baseline](../design/VISUAL_BASELINE_AUDIT.md). Photo coverage 60/131; external license and asset hash checks, full interaction states and runtime profiling remain outstanding.
 
-R0-03 map completed: TD-01 through TD-12 in TECHNICAL_DEBT_REGISTER.md remain open. Prioritize write/reopen consistency, malformed data handling, migration preflight and exact cents. No new runtime reproductions. R0-04 next.
+Release: independent clean offline Windows acceptance and published release absent. No showcase publication authorized.
 
-R0-04 completed: VD-01 through VD-08 remain open in docs/design/VISUAL_BASELINE_AUDIT.md. Photo mapping coverage 60/131; release license and hash checks, full interaction states, runtime profiling and final owner visual acceptance pending.
+Next: D0-01 design research, unblocked. D0-02 requires explicit owner approval of brief and evaluation criteria. Final design, expanded product scope and provisional progress weights remain unapproved.
+
+Current consolidation and obligation routing: [RECONCILIATION_ACCEPTANCE.md](RECONCILIATION_ACCEPTANCE.md).

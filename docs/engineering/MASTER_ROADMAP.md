@@ -3,8 +3,8 @@
 | Gate | Objective | Acceptance |
 |---|---|---|
 | M0 (accepted) | Import source/history | Upstream pinned commit reachable; original paths/modes/blob SHAs match; no unauthorized changes |
-| R0 (next) | Full reconciliation | Complete capability, code, risk, test and asset inventory; known/unknown recorded |
-| D0 | Identity and design research | Owner-reviewed design brief and evaluation criteria |
+| R0 (accepted) | Full reconciliation | Complete capability, code, risk, test and asset inventory; known/unknown recorded |
+| D0 (next) | Identity and design research | Owner-reviewed design brief and evaluation criteria |
 | D1 | Three high-fidelity directions | Coherent core screens and interaction paths; explicit owner selection |
 | D2 | Design system and motion prototypes | Approved tokens/components, keyboard/reduced motion and native feasibility |
 | E0 | Engineering foundation | Gradual modularization, regression parity, measured performance baseline |
@@ -17,8 +17,10 @@
 Order is preliminary. M0/R0 are authorized first; design selection and feature scope remain owner decisions. Keep separate evidence for functional, engineering, aesthetics, fluidity, verification and release; do not invent percentages.
 
 ## Transparent progress
-See [weighted progress register](DEVELOPMENT_PROGRESS.md) and [machine-readable checks](DEVELOPMENT_PROGRESS.json) for provisional 100-point plan v0.1 and acceptance criteria. No silent weight changes. R0-01 through R0-04 accepted; R0-05 remains pending. See [capability register](CAPABILITY_REGISTER.md).
+See [weighted progress register](DEVELOPMENT_PROGRESS.md) and [machine-readable checks](DEVELOPMENT_PROGRESS.json) for provisional 100-point plan v0.1 and acceptance criteria. No silent weight changes. R0-01 through R0-05 accepted; D0-01 research next. See [capability register](CAPABILITY_REGISTER.md).
 
 Technical obligations tracked in [technical debt register](TECHNICAL_DEBT_REGISTER.md); fixes are not yet accepted.
 
 Visual audit and open design obligations: [visual baseline](../design/VISUAL_BASELINE_AUDIT.md).
+
+[Consolidated reconciliation and handoff](RECONCILIATION_ACCEPTANCE.md). D0-02 requires owner approval; all future scope and visual gates unchanged.

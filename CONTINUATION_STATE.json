@@ -10,24 +10,25 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "R0-visual-06",
-  "status": "ready_for_R0_reconciliation",
-  "last_verified_parent": "c95700d5dc3a253fd27c84f93a2507b343010cb7",
+  "checkpoint": "R0-accepted-07",
+  "status": "ready_for_D0_design_research",
+  "last_verified_parent": "41010719e567f9dbd04b5f0f085ae2bbd0acc3d4",
   "next_task": {
-    "id": "R0-05",
-    "action": "Consolidate verified baseline, full capability and risk inventories, visual audit, acceptance obligations and remaining unknowns; reconcile progress, documentation and approval boundaries; close R0 only on verified evidence.",
+    "id": "D0-01",
+    "action": "Research representative premium desktop and automotive design and interaction patterns; publish sourced comparative research and draft evaluation input. No final brand or design selection.",
     "owner_action_required": false
   },
   "subsequent_task": {
-    "id": "D0",
-    "action": "Owner-reviewed premium design brief and evaluation criteria"
+    "id": "D0-02",
+    "action": "Obtain explicit owner approval of design brief, identity goals and measurable visual evaluation criteria.",
+    "owner_action_required": true
   },
   "progress": {
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
-    "engineering": "capability and architecture/technical debt maps accepted; 12 open findings; no fixes credited",
-    "aesthetic": "8 baseline screenshots audited; 8 open visual findings; target direction unapproved",
+    "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
+    "aesthetic": "baseline visual audit accepted; 8 visual findings open; design direction unapproved",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
     "verification": "destination baseline CI passed; logs verified",
     "release": "not_accepted"
@@ -55,7 +56,9 @@
     "docs/engineering/CAPABILITY_REGISTER.md",
     "docs/engineering/TECHNICAL_DEBT_REGISTER.md",
     "docs/qa/BASELINE_TEST_INVENTORY.md",
-    "docs/design/VISUAL_BASELINE_AUDIT.md"
+    "docs/design/VISUAL_BASELINE_AUDIT.md",
+    "docs/engineering/RECONCILIATION_ACCEPTANCE.md",
+    "docs/engineering/KNOWN_ISSUES.md"
   ],
   "blockers": [],
   "updated": "2026-12-11",
@@ -77,20 +80,23 @@
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
-    "earned_points": 9,
+    "earned_points": 10,
     "total_points": 100,
-    "overall_percent": 9,
-    "current_phase": "R0",
-    "phase_earned": 4,
+    "overall_percent": 10,
+    "current_phase": "D0",
+    "phase_earned": 0,
     "phase_total": 5,
-    "phase_percent": 80,
+    "phase_percent": 0,
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
     "overall_percentage_points": 1,
+    "completed_phase": "R0",
+    "completed_phase_previous_percent": 80,
+    "completed_phase_percent": 100,
     "phase_percentage_points": 20,
     "accepted_checks": [
-      "R0-04"
+      "R0-05"
     ]
   }
 }

@@ -159,4 +159,4 @@ External component actions and bound properties also provide reachability; e.g. 
 
 ## Acceptance
 
-R0-02 is satisfied at the feature/mode inventory level: all named primary targets and reachable operator modes distinguished; public vs test-only switches catalogued; main workspace functionality and original Widgets differences mapped to source and regression families; unknowns explicitly carried forward. R0-03 remains the deeper architecture/defect/test map, R0-04 visual/asset audit, R0-05 final consolidated baseline. No design or functional implementation credit awarded; no new application test executed.
+R0-02 is satisfied at the feature/mode inventory level: all named primary targets and reachable operator modes distinguished; public vs test-only switches catalogued; main workspace functionality and original Widgets differences mapped to source and regression families; unknowns explicitly carried forward. R0-03, R0-04 and R0-05 subsequently accepted for audit scope; see RECONCILIATION_ACCEPTANCE.md for current handoff. No design or functional implementation credit awarded; no new application test executed.
