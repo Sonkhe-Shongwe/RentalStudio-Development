@@ -1,3 +1,3 @@
-# Batch 08 | Final reference alternatives
+# Batch 08
 
-Four pinned Commons candidates; staging only, never auto-commit. Quantum Ses'fikile source explicitly identifies Toyota Quantum (Martinvl, CC BY-SA 4.0); Red GR Yaris source explicitly identifies model (MrWalkr, CC BY-SA 4.0). Direct local DNS failed; normal automatic public-repository CI reuses Batch 06 engine. Review actual bytes, framing, creator and licence before mapping. Existing Batch 07 assets retained. No native changes, no acceptance credit. Candidate source pages: https://commons.wikimedia.org/wiki/File:SouthAfricanMinibus.jpg and https://commons.wikimedia.org/wiki/File:Red_GR_Yaris.jpg; other candidates require actual metadata and visual review.
+Four actual photos acquired and independently SHA256 checked, all visually reviewed. Selected Quantum Ses'fikile and black closed-bonnet GR Yaris, both CC BY-SA 4.0. Quantum public commercial livery and registration visible; reference only, not fictional unit data. Earlier photos preserved. v1.7 browser CI pending.

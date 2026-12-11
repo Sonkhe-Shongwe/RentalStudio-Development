@@ -71,3 +71,6 @@ Checkpoint 52: v1.5 browser run 48836412558/job 150164279870 success; 9 new capt
 
 ## Checkpoint 53 | v1.6 verified; final imagery acquisition
 Checkpoint 53: v1.6 browser CI run 48838359078/job 150171173682 succeeded; actual log records 72 reference interactions, all 131 IDs at three widths, nine capture hashes and HTML hash b730799bad8d7f3b67cbee7be9ebce6ec03aa667a62aab03d02a95de7b8f14ee. Artifact 16552164013 metadata only, not independently extracted/visually reviewed. Four Batch 08 candidates pinned for Toyota Quantum C120 and GR Yaris C102; direct local DNS blocked, existing read-only staging engine reused. Source mappings remain 130/131 records and 69/70 families until actual image review/integration; 28 historical references still require revalidation. No native change or accepted-point delta.
+
+## Checkpoint 54 | Complete model mapping
+Checkpoint 54: Batch 08 run 48839495116/job 150175265251 succeeded; four JPEGs visually inspected and independently SHA256 checked. Quantum C120 and closed-bonnet GR Yaris C102 committed and integrated in v1.7 source, 131/131 records and 70/70 model families. New browser proof, actual gallery review and historical 28 reference checks pending. No native or acceptance-point delta.

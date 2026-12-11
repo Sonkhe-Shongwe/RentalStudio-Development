@@ -49,10 +49,10 @@ Car	Toyota	Corolla	1	C001	assets/toyota_corolla.jpg	mapped_rights_and_identity_r
 Car	Toyota	Corolla Cross	3	C008,C036,C064	assets/portfolio/toyota_corolla_cross.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Toyota	Fortuner	3	C007,C035,C063	assets/portfolio/toyota_fortuner.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Toyota	GR Supra	1	C097	catalogue_acquisition/batch07/images/toyota_gr_supra.jpg	mapped_batch07_source_and_visual_review
-Car	Toyota	GR Yaris	1	C102	catalogue_acquisition/batch07/images/toyota_gr_yaris.jpg	mapped_batch07_source_and_visual_review
+Car	Toyota	GR Yaris	1	C102	catalogue_acquisition/batch08/images/toyota_gr_yaris_front.jpg	mapped_batch08_source_and_visual_review
 Car	Toyota	Hilux	4	C006,C034,C062,C090	assets/portfolio/toyota_hilux.jpg	mapped_rights_and_identity_revalidation_pending
 Car	Toyota	Land Cruiser Prado	1	C107	catalogue_acquisition/batch05/images/toyota_land_cruiser_prado.jpg	mapped_rights_and_identity_revalidation_pending
-Car	Toyota	Quantum	1	C120		missing_model_reference
+Car	Toyota	Quantum	1	C120	catalogue_acquisition/batch08/images/toyota_quantum_sesfikile.jpg	mapped_batch08_source_and_visual_review
 Car	Toyota	Starlet	3	C022,C050,C078	catalogue_acquisition/batch06/images/toyota_starlet.jpg	mapped_batch06_source_and_visual_review
 Car	Toyota	Urban Cruiser	3	C029,C057,C085	catalogue_acquisition/batch06/images/toyota_urban_cruiser.jpg	mapped_batch06_source_and_visual_review
 Car	Volkswagen	Caddy	3	C020,C048,C076	catalogue_acquisition/batch06/images/volkswagen_caddy.jpg	mapped_batch06_source_and_visual_review

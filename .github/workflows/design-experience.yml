@@ -11,6 +11,8 @@ on:
       - 'catalogue_acquisition/batch06/images/**'
       - 'docs/design/concepts/d1-cobalt-photo-v16/**'
       - 'catalogue_acquisition/batch07/images/**'
+      - 'docs/design/concepts/d1-cobalt-photo-v17/**'
+      - 'catalogue_acquisition/batch08/images/**'
       - '.github/workflows/design-experience.yml'
 permissions:
   contents: read
@@ -52,6 +54,10 @@ jobs:
           VISUAL_OUT: ${{ runner.temp }}/rentinmotion-experience
       - name: Exercise Batch 07 catalogue references
         run: python docs/design/concepts/d1-cobalt-photo-v16/test_photo.py
+        env:
+          VISUAL_OUT: ${{ runner.temp }}/rentinmotion-experience
+      - name: Exercise complete model-matched catalogue
+        run: python docs/design/concepts/d1-cobalt-photo-v17/test_photo.py
         env:
           VISUAL_OUT: ${{ runner.temp }}/rentinmotion-experience
       - uses: actions/upload-artifact@v4
