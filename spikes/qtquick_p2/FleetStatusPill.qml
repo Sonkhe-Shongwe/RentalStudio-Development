@@ -12,8 +12,8 @@ Rectangle {
     Layout.preferredWidth: implicitWidth
     Layout.preferredHeight: implicitHeight
     radius: 9
-    color: available ? tokens.mint : "#EAF1FF"
-    border.color: available ? "#C3E8DC" : "#D7E5FC"
+    color: available ? tokens.cobaltSuccessSoft : tokens.cobaltSelection
+    border.color: available ? "#C3E8DC" : tokens.cobaltBorder
     border.width: 1
     Accessible.role: Accessible.StaticText
     Accessible.name: statusText + " vehicle"
@@ -21,7 +21,7 @@ Rectangle {
         id: statusLabel
         anchors.centerIn: parent
         text: pill.statusText
-        color: pill.available ? tokens.teal : tokens.rented
+        color: pill.available ? tokens.cobaltSuccess : tokens.cobaltAccent
         font.pixelSize: 11
         font.weight: Font.DemiBold
     }

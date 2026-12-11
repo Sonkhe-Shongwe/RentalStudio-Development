@@ -4,9 +4,9 @@
   "as_of": "2026-12-11",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 42,
-  "overall_percent": 42,
-  "source_revision": "b1f5860114fd89e95e81984520d669f29f7dfe6e",
+  "earned_points": 46,
+  "overall_percent": 46,
+  "source_revision": "dde1530de61a60c5a9d7b265059b140002f8919f",
   "phases": [
     {
       "id": "BOOT",
@@ -226,22 +226,22 @@
           "id": "E1-01",
           "weight": 4,
           "criterion": "Approved native shell/navigation and adaptive layout implemented and accepted",
-          "status": "pending",
-          "evidence": "Checkpoint 79 Linux full native pass and genuine 1500x860 screenshot reviewed; Windows CTest complete, diagnostic pending. Minimum/compact and final shell acceptance open."
+          "status": "accepted",
+          "evidence": "Checkpoint 80 dde1530de61a60c5a9d7b265059b140002f8919f, run 48890548490: exact 150/150 tests per OS; verified 40 PNGs and reviewed real wide/compact/minimum and collapsed shell captures. Cobalt graphite/navigation/motion/booking focus and adaptive shell verified; E1_VERIFICATION_80.json. E4 physical/final acceptance separate."
         },
         {
           "id": "E1-02",
           "weight": 4,
           "criterion": "Overview redesign accepted against approved visual and behavior criteria",
           "status": "pending",
-          "evidence": "Checkpoint 80 native Overview source restyled with Cobalt tokens, photo contain/matte, responsive grids, preserved authoritative bindings and actions; CI and visual review pending."
+          "evidence": "Checkpoint 80 full native and visual core Overview evidence at both target sizes and actual 1024x660. Checkpoint 81 corrects unavailable-snapshot wording and multiple-overdue count; new verification pending; E1_VERIFICATION_80.json."
         },
         {
           "id": "E1-03",
           "weight": 4,
           "criterion": "Fleet gallery/table/inspector redesign accepted",
           "status": "pending",
-          "evidence": null
+          "evidence": "Checkpoint 81 source: Cobalt gallery/table focus, matte contain and semantic status, responsive toolbar and compact inspector scroll/focus reveal. Actual native and visual verification pending."
         },
         {
           "id": "E1-04",

@@ -4290,7 +4290,7 @@ int runNativeUiSmoke(
                !photoCredit->property("text").toString().startsWith("PHOTO CREDIT") ||
                !photoCredit->property("text").toString().contains("CC0 1.0") ||
                photoCredit->property("font").value<QFont>().pixelSize()<11 ||
-               hero->property("color").value<QColor>()!=QColor("#072A28") ||
+               hero->property("color").value<QColor>()!=QColor("#262D38") ||
                heroName->property("text").toString()!=fleet.selectedName() ||
                !heroIdentity->property("text").toString().contains("C001") ||
                !heroIdentity->property("text").toString().contains("Available") ||
@@ -4367,6 +4367,14 @@ int runNativeUiSmoke(
                     shot.save(QStringLiteral("pa-fleet-003-%1-%2.png")
                                   .arg(state,size),"PNG");
             };
+            auto *cobaltCardPhoto=get("vehicleCardPhoto");
+            auto *cobaltInspectorPhoto=get("fleetInspectorPhoto");
+            if(!cobaltCardPhoto || !cobaltInspectorPhoto ||
+               cobaltCardPhoto->property("fillMode").toInt()!=1 ||
+               cobaltInspectorPhoto->property("fillMode").toInt()!=1) {
+                qCritical()<<"E1 Fleet reference containment failed";
+                app.exit(1100);return;
+            }
             if(!capture("gallery")) {
                 qCritical()<<"PA Fleet 003 gallery screenshot failed";
                 app.exit(1066);return;
@@ -4395,6 +4403,27 @@ int runNativeUiSmoke(
                finalFleet!=initialFleet || finalRentals!=initialRentals) {
                 qCritical()<<"PA Fleet 003 visual switch changed protected fixtures";
                 app.exit(1069);return;
+            }
+            window->setProperty("gallery",true);
+            window->resize(1024,660);
+            QTest::qWait(250);
+            if(window->size()==QSize(1024,660)) {
+                auto *scroll=get("fleetInspectorScroll");
+                if(!scroll || !scroll->property("scrollEnabled").toBool()) {
+                    qCritical()<<"E1 compact inspector scroll not enabled";
+                    app.exit(1101);return;
+                }
+                bookButton->forceActiveFocus(Qt::TabFocusReason);
+                QTest::qWait(100);
+                const QRectF viewport=scroll->mapRectToScene(QRectF(0,0,scroll->width(),scroll->height()));
+                const QRectF action=bookButton->mapRectToScene(QRectF(0,0,bookButton->width(),bookButton->height()));
+                if(!bookButton->hasActiveFocus() || !viewport.contains(action) ||
+                   !window->grabWindow().save(QStringLiteral("e1-fleet-minimum-%1.png").arg(compact?"compact":"wide"),"PNG")) {
+                    qCritical()<<"E1 compact inspector focus reveal failed"<<viewport<<action;
+                    app.exit(1102);return;
+                }
+            } else {
+                qInfo()<<"E1 Fleet minimum viewport unavailable; actual"<<window->size();
             }
             qInfo()<<"Precision Automotive Light real Fleet PASS"
                    <<(compact?"1280x720":"1500x860")

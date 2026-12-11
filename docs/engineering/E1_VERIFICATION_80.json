@@ -1,0 +1,22 @@
+{
+  "source": "dde1530de61a60c5a9d7b265059b140002f8919f",
+  "run": 48890548490,
+  "windows": {
+    "job": 150355627615,
+    "tests": 150,
+    "seconds": 218.39,
+    "artifact": 16578980932,
+    "sha256": "7a653d7d6fc9d2e93f2825acc02eca5f5ff25534c956c88d5bfbbe855d5eeec8",
+    "png_count": 20
+  },
+  "linux": {
+    "job": 150355627949,
+    "tests": 150,
+    "seconds": 205.21,
+    "artifact": 16578051175,
+    "sha256": "53eca5178536755fb470af63040c6107b86dec4a7354b2256488a2906162ab15",
+    "png_count": 20
+  },
+  "verification": "Exact 150 names and tests per OS; Windows diagnostic, 54-frame walkthrough and relocated application passed. Both ZIPs downloaded, hashes matched, all 40 PNG headers inspected and target sizes verified. Visually reviewed Windows/Linux catalogue Overview 1500x860 and 1280x720, minimum Overview 1024x660 (5-record fixture), and collapsed Fleet shell 1500x860. Windows full size screenshot individually inspected. Shell branding/navigation/actions and selected/focus treatment consistent with approved D2 graphite/cobalt tokens, supported by passing native keyboard, motion and booking checks. Overview matches 131/130/1/R1400.00 facts and model reference disclosure; narrow stack shown. Found misleading unavailable-snapshot accessible label and empty-copy/multiple-overdue wording, corrected in checkpoint 81 source, verification pending.",
+  "acceptance": "E1-01 engineering acceptance only, +4. E1-02 remains pending corrected state verification; E1-03 source initiated. E4 physical DPI, frame pacing, assistive tech, final fidelity/owner acceptance separate. Hosted grabWindow sizes not physical display proof."
+}

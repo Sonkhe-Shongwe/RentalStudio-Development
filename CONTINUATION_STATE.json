@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E1-cobalt-overview-source-80",
-  "status": "E1_shell_and_overview_native_verification_pending",
-  "last_verified_parent": "b1f5860114fd89e95e81984520d669f29f7dfe6e",
+  "checkpoint": "E1-cobalt-fleet-source-81",
+  "status": "E1_01_accepted_overview_state_and_fleet_source_CI_pending",
+  "last_verified_parent": "dde1530de61a60c5a9d7b265059b140002f8919f",
   "next_task": {
-    "id": "E1-01",
-    "action": "Recover checkpoint 79 Windows and checkpoint 80 native CI, inspect wide/compact/minimum Overview and shell images, correct regressions, reconcile E1-01/02 against approved reference. Continue Fleet when verified. E0-03 physical evidence remains deferred to E4.",
+    "id": "E1-02/E1-03",
+    "action": "Recover checkpoint 81 native CI and actual Fleet gallery/table/selected/minimum captures, correct failures, verify Overview unavailable/overdue states and Fleet adaptive scrolling/keyboard/provenance against Cobalt; then continue Rentals and booking. Physical E0-03 retained for E4.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -27,10 +27,10 @@
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
-    "engineering": "Checkpoint 80: checkpoint 78 exact 150-name inventory and 150/150 CTests per OS, immutable photo parity, 240/240 hosted diagnostics and Windows walkthrough/relocation passed. Verified diagnostic ZIP and recalculated quantiles; CPU differs from checkpoint 77, no causal/physical claim. Checkpoint 79 Linux full native pass and genuine 1500x860 screenshot reviewed (artifact 16577150181, SHA b978bace0d71511b4d41e73650b4fda31ab79d773e9437285b22c8b94bea52a2); Windows CTest step completed and diagnostic running. Overview first source increment: white priority panel, blue actions, model-reference matte/contain, semantic tokens, adaptive two-column metrics and stacked narrow panels, unavailable-value disclosure; preserved existing icon assets, C++ data/actions and test inventory. New CI pending; no E1 credit.",
+    "engineering": "Checkpoint 81: checkpoint 80 exact 150/150 native CTests each OS, Windows diagnostic/walkthrough/relocation passed; verified both screenshot ZIP SHA-256, 40 actual PNG sizes, reviewed eight wide/compact/minimum/expanded/collapsed shell/Overview captures. E1-01 engineering accepted +4 on verified native shell and adaptive layout. Overview core visual/data verified, but corrected unavailable/multiple-overdue wording pending new CI; E1-02 stays open. Fleet actual source increment: cobalt filters/selection/focus/booking, matte contain photos, semantic status chips, compact toolbar and independent inspector scroll/focus reveal below 700px; unchanged domain services, identity, provenance and test inventory. New native regression and screenshots pending. E0-03 physical remains deferred.",
     "aesthetic": "D2 design and motion system explicitly approved; production E1 and final visual acceptance remain pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 80: checkpoint 78 exact 150-name inventory and 150/150 CTests per OS, immutable photo parity, 240/240 hosted diagnostics and Windows walkthrough/relocation passed. Verified diagnostic ZIP and recalculated quantiles; CPU differs from checkpoint 77, no causal/physical claim. Checkpoint 79 Linux full native pass and genuine 1500x860 screenshot reviewed (artifact 16577150181, SHA b978bace0d71511b4d41e73650b4fda31ab79d773e9437285b22c8b94bea52a2); Windows CTest step completed and diagnostic running. Overview first source increment: white priority panel, blue actions, model-reference matte/contain, semantic tokens, adaptive two-column metrics and stacked narrow panels, unavailable-value disclosure; preserved existing icon assets, C++ data/actions and test inventory. New CI pending; no E1 credit.",
+    "verification": "Checkpoint 81: checkpoint 80 exact 150/150 native CTests each OS, Windows diagnostic/walkthrough/relocation passed; verified both screenshot ZIP SHA-256, 40 actual PNG sizes, reviewed eight wide/compact/minimum/expanded/collapsed shell/Overview captures. E1-01 engineering accepted +4 on verified native shell and adaptive layout. Overview core visual/data verified, but corrected unavailable/multiple-overdue wording pending new CI; E1-02 stays open. Fleet actual source increment: cobalt filters/selection/focus/booking, matte contain photos, semantic status chips, compact toolbar and independent inspector scroll/focus reveal below 700px; unchanged domain services, identity, provenance and test inventory. New native regression and screenshots pending. E0-03 physical remains deferred.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -305,11 +305,14 @@
     "spikes/qtquick_p2/OverviewMetricCard.qml",
     "spikes/qtquick_p2/OverviewAvailabilityPanel.qml",
     "spikes/qtquick_p2/EditorialVehiclePreview.qml",
-    ".github/workflows/native.yml"
+    ".github/workflows/native.yml",
+    "docs/engineering/E1_VERIFICATION_80.json",
+    "spikes/qtquick_p2/FocusFrame.qml",
+    "spikes/qtquick_p2/FleetStatusPill.qml"
   ],
   "blockers": [
-    "E0-03 physical measurements retained for E4; no credit or waiver.",
-    "E1-01/02 full native regression and visual acceptance pending."
+    "E0-03 physical requirements deferred to E4, unearned; physical display DPI, presentation, assistive technology and final product/brand separate.",
+    "Checkpoint 81 Overview corrected state and Fleet source pending native compile, regressions and visual review."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -322,27 +325,29 @@
     "showcase_unchanged": true
   },
   "destination_ci": {
-    "source": "0e5ed119c4c1244aabaef1a480a2be9d36eabe94",
-    "run_id": 48887921762,
+    "source": "dde1530de61a60c5a9d7b265059b140002f8919f",
+    "run_id": 48890548490,
     "status_at_checkpoint": "completed_success",
     "logs_verified": true,
-    "evidence": "150/150 per OS; 240/240 runtime trials; screenshot/walkthrough/relocation pass. Checkpoint 79 Linux pass, Windows CTest complete, diagnostic running."
+    "evidence": "150/150 exact tests per OS; 40 PNGs recovered; Windows diagnostic/walkthrough/relocation pass; E1_VERIFICATION_80.json"
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
-    "earned_points": 42,
+    "earned_points": 46,
     "total_points": 100,
-    "overall_percent": 42,
+    "overall_percent": 46,
     "current_phase": "E1",
-    "phase_earned": 0,
+    "phase_earned": 4,
     "phase_total": 18,
-    "phase_percent": 0,
+    "phase_percent": 22.22222222222222,
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 0,
-    "phase_percentage_points": 0,
-    "accepted_checks": []
+    "overall_percentage_points": 4,
+    "phase_percentage_points": 22.22222222222222,
+    "accepted_checks": [
+      "E1-01"
+    ]
   },
   "approval_gate": "D1/D2 consumed; DEC-027 explicit E0-03 physical verification sequencing to E4 and E1 implementation approval consumed. No requirements waived or points awarded. Final brand/product, scope, data policy, spending, manual CI and release separate.",
   "design_brief_approval": {
@@ -834,7 +839,10 @@
       "docs/engineering/E0_VERIFICATION_78.json",
       "spikes/qtquick_p2/OverviewMetricCard.qml",
       "spikes/qtquick_p2/OverviewAvailabilityPanel.qml",
-      "spikes/qtquick_p2/EditorialVehiclePreview.qml"
+      "spikes/qtquick_p2/EditorialVehiclePreview.qml",
+      "docs/engineering/E1_VERIFICATION_80.json",
+      "spikes/qtquick_p2/FocusFrame.qml",
+      "spikes/qtquick_p2/FleetStatusPill.qml"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
