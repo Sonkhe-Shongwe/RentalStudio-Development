@@ -194,3 +194,5 @@ D1 v1.0 source checkpoint: 17/100 overall, D1 2/10, delta 0.
 D1 v1.0 verified framing and original-reference dialog: 17/100 overall, D1 2/10, delta 0. Preliminary design score 69/100 is independent of accepted points.
 
 D1 v1.1 source checkpoint: 17/100 overall, D1 2/10, delta 0; no rubric update before actual review.
+
+D1 v1.1 verified owner-requested shell treatment: 17/100 overall, D1 2/10, delta 0. 21 captures verified. Prior preliminary score 69/100 not updated.

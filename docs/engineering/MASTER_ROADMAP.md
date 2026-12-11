@@ -74,3 +74,5 @@ D1 v1.0: targeted source-photo framing and reference viewer, no native changes o
 D1 v1.0 browser verified; preliminary qualitative candidate review 69/100 below 80. Rights/state/accessibility/native feasibility package and formal owner gate remain open.
 
 D1 v1.1: owner-requested shell/branding/background refinement; unchanged acceptance scope.
+
+D1 v1.1 requested shell refinement verified in browser; final rubric and owner approval still open.
