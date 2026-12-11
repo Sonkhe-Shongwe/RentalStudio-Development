@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'docs/design/concepts/d1-cobalt-experience-v09/**'
+      - 'docs/design/concepts/d1-cobalt-experience-v10/**'
       - '.github/workflows/design-experience.yml'
 permissions:
   contents: read
@@ -18,15 +18,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install playwright==1.55.0
+      - run: python -m pip install playwright==1.55.0 Pillow==11.3.0
       - name: Build and exercise offline experience
-        run: python docs/design/concepts/d1-cobalt-experience-v09/test_experience.py
+        run: python docs/design/concepts/d1-cobalt-experience-v10/test_experience.py
         env:
           VISUAL_OUT: ${{ runner.temp }}/rentinmotion-experience
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cobalt-editorial-experience
+          name: cobalt-framed-experience
           path: ${{ runner.temp }}/rentinmotion-experience
           retention-days: 1
           if-no-files-found: warn

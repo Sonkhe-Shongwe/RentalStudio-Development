@@ -90,3 +90,5 @@ D1 v0.8 initial quote punctuation test failed; corrected run 48805269345 succeed
 D1 v0.9 source: full v0.8 interaction regression plus arrow/Home/End selection, sorting and live resize; actual verification pending.
 
 D1 v0.9 run 48808858363 succeeded; 15 screenshots and HTML hashes locally verified. Native, full accessibility and formal D1 acceptance remain open.
+
+D1 v1.0: source-photo crop provenance and modal/focus regression checks pending actual run; no rights or native acceptance.

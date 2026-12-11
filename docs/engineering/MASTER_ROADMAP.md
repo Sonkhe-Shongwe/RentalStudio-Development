@@ -68,3 +68,5 @@ D1 v0.8 browser prototype: all three interaction sequences succeeded, creative r
 D1 v0.9 focused editorial polish and keyboard/resize regression pending; no scope change.
 
 D1 v0.9 verified: three browser interaction sequences passed, including keyboard/sort/resize; owner creative review and formal rubric pending.
+
+D1 v1.0: targeted source-photo framing and reference viewer, no native changes or new acceptance.

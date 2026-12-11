@@ -39,3 +39,5 @@ Current [Cobalt v0.8 verified interactive experience](docs/design/concepts/d1-co
 Current [Cobalt editorial v0.9 refinement](docs/design/concepts/d1-cobalt-experience-v09/README.md): focused photographic, brand and interaction improvement; automatic verification pending.
 
 Current [Cobalt v0.9 verified editorial experience](docs/design/concepts/d1-cobalt-experience-v09/README.md#actual-browser-verification-checkpoint-36): all three viewport sequences passed; creative review and D1 closure remain open.
+
+Current [Cobalt v1.0 framed experience](docs/design/concepts/d1-cobalt-experience-v10/README.md): six source crops and accessible original reference viewer; automatic validation pending.
