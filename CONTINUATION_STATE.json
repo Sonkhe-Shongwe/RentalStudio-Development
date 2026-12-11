@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-figma-rentals-v02-20",
-  "status": "D1_figma_core_workspaces_expanded_refinement_pending",
-  "last_verified_parent": "b72620d590a134df52444d3f1ba0d2ad76bcab6a",
+  "checkpoint": "D1-figma-adaptive-lab-v02-21",
+  "status": "D1_figma_core_slots_present_refinement_pending",
+  "last_verified_parent": "214db18df752ba66be9c58d57448921bac6d18e5",
   "next_task": {
-    "id": "D1-02",
-    "action": "Complete remaining compact overview, returned/archived inspector and isolated SQLite Lab design/flow across all directions; consolidate D1-03 minimum-window feasibility, focus/empty/error and receipt states, contrast/keyboard review. Resolve R0 photo/brand asset transfer and rubric before D1-04 owner selection.",
+    "id": "D1-03",
+    "action": "Resolve R0 existing photo and logo transfer (owner-assisted staging if needed), refine visual craftsmanship; deliver minimum-width fleet/rental and representative focus/no-result/unavailable/failed-write/confirmation variants, Lab later stages and error presentation; inspect contrast and keyboard paths, review scored design rubric against D1-02/03 requirements. Do not claim D1-02 acceptance or enter D1-04 owner selection until gates met.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "30 editable Figma v0.2 application frames/boards: 3 overview, 12 fleet, 15 rental/booking/return/outcome boards. Historical 21 SVGs retained; asset fidelity and remaining coverage pending.",
+    "aesthetic": "42 editable Figma v0.2 application frames/boards: 30 previous plus 6 overview compact/minimum, 3 Lab READY and 3 inspector comparison boards. All 21 core slots represented; actual photo/logo, quality and remaining states pending.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "15 new native-size static Figma PNG screenshots visually inspected and archived, 1,235 created node IDs; no runtime or native verification.",
+    "verification": "12 new Figma screenshots visually inspected at indicated dimensions and archived; 1,011 created node IDs; overview-only 1024x660 feasibility, no native/OS scaling run.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -79,7 +79,11 @@
     "docs/design/concepts/d1-figma-fleet-v02/NODE_MANIFEST.json",
     "docs/design/concepts/d1-figma-rentals-v02/README.md",
     "docs/design/concepts/d1-figma-rentals-v02/reconstruct.js",
-    "docs/design/concepts/d1-figma-rentals-v02/NODE_MANIFEST.json"
+    "docs/design/concepts/d1-figma-rentals-v02/NODE_MANIFEST.json",
+    "docs/design/concepts/d1-figma-adaptive-lab-v02/README.md",
+    "docs/design/concepts/d1-figma-adaptive-lab-v02/LAB_INTERACTION_CONTRACT.md",
+    "docs/design/concepts/d1-figma-adaptive-lab-v02/reconstruct.js",
+    "docs/design/concepts/d1-figma-adaptive-lab-v02/NODE_MANIFEST.json"
   ],
   "blockers": [
     "R0 photo transfer into Figma not verified: repository JPEGs exist, container raw GitHub DNS failed; exact source/slot manifest preserved. Other D1 work can continue."
@@ -126,7 +130,7 @@
   },
   "design_workspace": {
     "url": "https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78",
-    "status": "30 editable Figma application frames/boards across overview, fleet and rental workspaces, actual PNG evidence archived; 39 fleet photo slots still pending. No paid AI use.",
+    "status": "42 editable Figma application frames/boards, including all 21 core slots; screenshots archived. Lab READY frames and five-step contract; 39 fleet photo slots pending. No paid AI use.",
     "proof_node": "4:2",
     "proof_children": [
       "4:3",
@@ -293,6 +297,69 @@
         "node_id": "12:1152",
         "git_blob": "34487d3d99140a883bf07d558ddaa88c5d668286"
       }
+    ],
+    "adaptive_lab_archive": "docs/design/concepts/d1-figma-adaptive-lab-v02/README.md",
+    "adaptive_lab_nodes": [
+      {
+        "key": "obsidian-overview-1280",
+        "node_id": "14:2",
+        "git_blob": "8c44bbcbb9e7f2ad22e27d7466660e9593448803"
+      },
+      {
+        "key": "precision-overview-1280",
+        "node_id": "14:98",
+        "git_blob": "b42477f6fdb920b2492aecc9b95d413f05afbba7"
+      },
+      {
+        "key": "atelier-overview-1280",
+        "node_id": "14:158",
+        "git_blob": "329c8096dc8b92792040141484a2f33f66a5e5a8"
+      },
+      {
+        "key": "obsidian-overview-1024",
+        "node_id": "14:254",
+        "git_blob": "f6ee196b2c49cab62bcd2e90700fe2097a55e955"
+      },
+      {
+        "key": "precision-overview-1024",
+        "node_id": "14:350",
+        "git_blob": "5c46dd33aaac334c2493415ada0a440ee137ee54"
+      },
+      {
+        "key": "atelier-overview-1024",
+        "node_id": "14:410",
+        "git_blob": "115835628e69479ef60077e361166ef119175f33"
+      },
+      {
+        "key": "obsidian-lab-1500",
+        "node_id": "14:506",
+        "git_blob": "8d05db6b69be44982bbc94b0b91f5b4067a838b7"
+      },
+      {
+        "key": "precision-lab-1500",
+        "node_id": "14:609",
+        "git_blob": "164f8817308ed280b18ef92efb9fa0cff1d4e9c0"
+      },
+      {
+        "key": "atelier-lab-1500",
+        "node_id": "14:684",
+        "git_blob": "3f1cea5dd1365db95c56cd5d4ed24e30b2c0f102"
+      },
+      {
+        "key": "obsidian-inspector-states-1500",
+        "node_id": "14:788",
+        "git_blob": "3af6cfb4fd04c0a6fae7adfba75e6d342c5ccf6c"
+      },
+      {
+        "key": "precision-inspector-states-1500",
+        "node_id": "14:872",
+        "git_blob": "704387d1838aba9142071e1b06249c920cbf068e"
+      },
+      {
+        "key": "atelier-inspector-states-1500",
+        "node_id": "14:928",
+        "git_blob": "293bcdd02df164514838c0ed8c0312191ea75a32"
+      }
     ]
   },
   "brand": {
@@ -362,7 +429,10 @@
       "docs/design/concepts/d1-figma-fleet-v02/PHOTO_TRANSFER.json",
       "docs/design/concepts/d1-figma-fleet-v02/reconstruct.js",
       "docs/design/concepts/d1-figma-rentals-v02/README.md",
-      "docs/design/concepts/d1-figma-rentals-v02/reconstruct.js"
+      "docs/design/concepts/d1-figma-rentals-v02/reconstruct.js",
+      "docs/design/concepts/d1-figma-adaptive-lab-v02/README.md",
+      "docs/design/concepts/d1-figma-adaptive-lab-v02/LAB_INTERACTION_CONTRACT.md",
+      "docs/design/concepts/d1-figma-adaptive-lab-v02/reconstruct.js"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

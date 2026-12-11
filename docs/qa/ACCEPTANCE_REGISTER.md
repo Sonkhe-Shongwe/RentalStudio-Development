@@ -57,3 +57,6 @@ Three editable 1500x860 frames produced and visually reviewed; corrected clippin
 
 ## D1 rental and booking v0.2 static review
 15 frames visually inspected at their design dimensions; no clipping observed in review. Fixture IDs, amount definitions, return and archive/delete locks and booking outcome distinctions maintained. [Evidence](../design/concepts/d1-figma-rentals-v02/README.md). No actual transactions or runtime acceptance. Further coverage, asset fidelity and formal rubric pending.
+
+## D1 adaptive/Lab v0.2 static review
+12 screenshots visually inspected at actual dimensions, no obvious clipping observed. Overview minimum-window only, initial isolated Lab and inspector state comparison. No runtime, scaling, contrast or formal acceptance. [Evidence](../design/concepts/d1-figma-adaptive-lab-v02/README.md).

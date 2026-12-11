@@ -42,3 +42,5 @@ D1 v0.2: [Figma overview refinement and actual PNG archive](../design/concepts/d
 D1 v0.2: [fleet gallery and table](../design/concepts/d1-figma-fleet-v02/README.md) added. Next rentals and booking, remaining photo/brand/state/compact/Lab/rubric work before D1-04.
 
 D1 v0.2: [rentals and booking](../design/concepts/d1-figma-rentals-v02/README.md) expanded by 15 frames/boards. Remaining compact overview, Lab, state variants, imagery, contrast/keyboard and rubric before D1-04.
+
+D1 v0.2: [compact/minimum overview, isolated Lab and inspector states](../design/concepts/d1-figma-adaptive-lab-v02/README.md). All 21 core slots now represented; photo/brand fidelity, remaining states, minimum workspace layouts, accessibility and rubric still open.
