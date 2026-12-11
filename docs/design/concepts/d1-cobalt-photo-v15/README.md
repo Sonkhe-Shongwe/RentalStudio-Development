@@ -1,0 +1,3 @@
+# Cobalt v1.5 | Photo catalogue
+
+Extends v1.4 with 17 reviewed Batch 06 references, 102/131 records and 45/70 model families mapped. Remaining 29 records / 25 families show clearly marked generic temporary fallbacks. Existing 28 mapped references preserved, independent revalidation outstanding. All new photos and credits committed with exact artifact bytes; selected reference dialog displays creator, source and licence. No native changes, no final selection. Run `python test_photo.py` for all 131 catalogue IDs and 17 new gallery/inspector/reference interactions at three widths. Source added; automatic CI pending. Prior historical variants remain unchanged.

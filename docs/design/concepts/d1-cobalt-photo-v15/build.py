@@ -1,0 +1,38 @@
+"""Integrate reviewed Batch 06 photographs without rewriting historical prototypes."""
+from pathlib import Path
+import importlib.util, json, re, hashlib, base64, io
+from PIL import Image
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[3]
+spec=importlib.util.spec_from_file_location('v14',HERE.parent/'d1-cobalt-studio-v14'/'build.py')
+base=importlib.util.module_from_spec(spec);spec.loader.exec_module(base)
+out=base.out
+page=base.path.read_text(encoding='utf-8')
+def read_var(name):
+    return json.loads(re.search(r'^const '+name+r'=(.*?);$',page,re.M).group(1))
+vehicles=read_var('vehicles');photos=read_var('photos');originals=read_var('originals')
+manifest=json.loads((ROOT/'catalogue_acquisition/batch06/source_manifest.json').read_text())
+credits={}
+for rec in manifest['images']:
+    rel=rec['local_file'];raw=(ROOT/rel).read_bytes()
+    assert hashlib.sha256(raw).hexdigest()==rec['sha256'],rel
+    matched=[v for v in vehicles if v['name']==rec['make']+' '+rec['model']]
+    assert matched and all(not v['asset'] for v in matched),rel
+    for v in matched:v['asset']=rel
+    with Image.open(io.BytesIO(raw)) as im:
+        im=im.convert('RGB');im.thumbnail((640,480));buf=io.BytesIO();im.save(buf,'JPEG',quality=86,optimize=True)
+    photos[rel]='data:image/jpeg;base64,'+base64.b64encode(buf.getvalue()).decode()
+    originals[rel]='data:image/jpeg;base64,'+base64.b64encode(raw).decode()
+    credits[rel]={k:rec[k] for k in ('creator','source_page','licence','licence_url','modification')}
+assert len(vehicles)==131 and sum(bool(v['asset']) for v in vehicles)==102
+assert len(photos)==len(originals)==45
+for name,value in [('vehicles',vehicles),('photos',photos),('originals',originals)]:
+    page,n=re.subn(r'^const '+name+r'=.*?;$',lambda _: 'const '+name+'='+json.dumps(value,separators=(',',':'))+';',page,flags=re.M)
+    assert n==1,name
+marker='\nrender();\n</script>'
+assert page.count(marker)==1
+page=page.replace(marker,'\nconst batch06Credits='+json.dumps(credits,separators=(',',':'))+';\n'+(HERE/'credits.js').read_text()+marker)
+page=page.replace('60 mapped references / 71 fallback records','102 mapped records / 29 fallback records').replace('COBALT / v1.3 CATALOGUE','COBALT / v1.5 PHOTO CATALOGUE')
+path=out/'RENTinMOTION_Cobalt_Photo_Catalogue_v15.html'
+path.write_text(page,encoding='utf-8')
+(out/'photo-v15-assets.json').write_text(json.dumps({'records':131,'mapped_records':102,'unique_references':45,'fallback_records':29,'new_records':42,'new_references':17,'prototype_sha256':hashlib.sha256(path.read_bytes()).hexdigest()},indent=2)+'\n')

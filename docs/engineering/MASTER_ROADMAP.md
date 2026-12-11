@@ -60,3 +60,7 @@ Owner: "every vehicle should have an image i dont know if i said this". [Require
 
 ## Checkpoint 49 | Portfolio-first proportional engineering
 Owner clarified that this is not a commercial app and security should not dominate. AGENTS.md and RAPID now specify portfolio/demo-first implementation, basic existing safeguards, straightforward imagery provenance, focused regression checks, no speculative enterprise controls or repeated security audits. No mandatory acceptance or authority boundary silently waived. Next priority full model-matched imagery and functional native application within phase gates; no earned-point delta.
+
+
+## Checkpoint 51 | Batch 06 photos integrated into source
+Run 48835593368/job 150161350182 success: 17 of 19 photographs downloaded; artifact 16551971530 independently CRC/SHA256 verified, 17 file hashes and Git blob IDs match, actual contact sheet visually reviewed. 42 newly mapped records; 102/131 records and 45/70 families, 29 records/25 families missing. All remaining motorcycle families acquired. Grand i10 and T-Cross need alternatives. v1.5 prototype source embeds files and credits with focused browser tests pending CI. Historical mappings and native code unchanged; no acceptance-point delta.

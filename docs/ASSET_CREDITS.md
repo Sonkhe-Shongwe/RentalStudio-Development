@@ -38,3 +38,26 @@ Rental Studio includes 29 vehicle reference photos listed as CC0 on Wikimedia Co
 
 - The locally bundled Lucide SVG variants retain the [ISC and Feather MIT notices](../spikes/qtquick_p2/assets/r2_icons/LICENSE-LUCIDE.txt). The app uses fixed colour variants of the original paths.
 - The default build uses the system font. The optional Inter build uses the pinned source described in [Inter provenance](../spikes/qtquick_p2/assets/r2_fonts/SOURCE.md) under the [SIL Open Font License](../spikes/qtquick_p2/assets/r2_fonts/INTER_OFL.txt).
+
+## Batch 06 | Additional model references
+17 images resized/re-encoded; retain original image licence, including CC BY-SA for adapted images. These are model references, not photographs of individual fictional units. Full metadata: [manifest](../catalogue_acquisition/batch06/source_manifest.json).
+
+| Image | Creator | Source | Licence |
+|---|---|---|---|
+| [Haval Jolion](../catalogue_acquisition/batch06/images/haval_jolion.jpg) | Throwawayacc222 | [Commons](https://commons.wikimedia.org/wiki/File:2025_Haval_Jolion_white_front.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| [Mazda CX-5](../catalogue_acquisition/batch06/images/mazda_cx_5.jpg) | Tokumeigakarinoaoshima | [Commons](https://commons.wikimedia.org/wiki/File:Mazda_CX-5_G_2WD_(5AA-KMYSDP)_front.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| [Hyundai Creta](../catalogue_acquisition/batch06/images/hyundai_creta.jpg) | Throwawayacc222 | [Commons](https://commons.wikimedia.org/wiki/File:Hyundai_Creta_orange.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| [Nissan Navara](../catalogue_acquisition/batch06/images/nissan_navara.jpg) | Ethan Llamas | [Commons](https://commons.wikimedia.org/wiki/File:Nissan_Navara_(D23)_2.5_VE_Calibre_4x2_2024_(1).jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Jeep Wrangler](../catalogue_acquisition/batch06/images/jeep_wrangler.jpg) | Corvettec6r | [Commons](https://commons.wikimedia.org/wiki/File:Jeep_Wrangler_2.0_4xe_front.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Renault Kiger](../catalogue_acquisition/batch06/images/renault_kiger.jpg) | Dairokkan9 | [Commons](https://commons.wikimedia.org/wiki/File:Renault_Kiger_front_20230602.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Mazda Mazda3](../catalogue_acquisition/batch06/images/mazda_mazda3.jpg) | Sebsoare2511 | [Commons](https://commons.wikimedia.org/wiki/File:2014-2018_Mazda3_Sedan_(Front).jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| [Mercedes-Benz C-Class](../catalogue_acquisition/batch06/images/mercedes_benz_c_class.jpg) | Tokumeigakarinoaoshima | [Commons](https://commons.wikimedia.org/wiki/File:Mercedes-Benz_C_200_4MATIC_AVANTGARDE_(W206)_front.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Nissan Magnite](../catalogue_acquisition/batch06/images/nissan_magnite.jpg) | Hindi DriveSpark | [Commons](https://commons.wikimedia.org/wiki/File:2020_Nissan_Magnite_front_view_(India)_01.png) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| [Toyota Starlet](../catalogue_acquisition/batch06/images/toyota_starlet.jpg) | Charles | [Commons](https://commons.wikimedia.org/wiki/File:Toyota_Starlet_1.5_XR_Auto_(2022).jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [Toyota Urban Cruiser](../catalogue_acquisition/batch06/images/toyota_urban_cruiser.jpg) | DriveSpark | [Commons](https://commons.wikimedia.org/wiki/File:2022_Toyota_Urban_Cruiser_Hyryder_V_Hybrid_(India)_front_view.jpg) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
+| [Volkswagen Caddy](../catalogue_acquisition/batch06/images/volkswagen_caddy.jpg) | Trop86 | [Commons](https://commons.wikimedia.org/wiki/File:VW_Caddy_124824.jpg) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| [BMW G 310 R](../catalogue_acquisition/batch06/images/bmw_g_310_r.jpg) | Erluw | [Commons](https://commons.wikimedia.org/wiki/File:BMW_G_310_R.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Honda CBR500R](../catalogue_acquisition/batch06/images/honda_cbr500r.jpg) | Chanokchon | [Commons](https://commons.wikimedia.org/wiki/File:2023_Honda_CBR500R.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Kawasaki Ninja 400](../catalogue_acquisition/batch06/images/kawasaki_ninja_400.jpg) | Rikita | [Commons](https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_400.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [Suzuki V-Strom 650](../catalogue_acquisition/batch06/images/suzuki_v_strom_650.jpg) | Ibanix | [Commons](https://commons.wikimedia.org/wiki/File:Suzuki_vstrom_dl650_motorcycle.jpg) | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| [Yamaha Tenere 700](../catalogue_acquisition/batch06/images/yamaha_tenere_700.jpg) | Happypap55 | [Commons](https://commons.wikimedia.org/wiki/File:Tenere_700.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |

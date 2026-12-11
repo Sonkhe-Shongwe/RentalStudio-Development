@@ -68,3 +68,7 @@ Owner clarified that this is not a commercial app and security should not domina
 
 ## Checkpoint 50 | Batch 06 acquisition staging
 Pinned 19 real Commons file candidates covering 48 missing records; local DNS and direct web download failed, automatic read-only hosted staging workflow added. No actual file or map changes yet. Prior quality run 48833080068 and native 48833080261 concluded success; job logs not yet inspected. Next verify actual image bytes, contact sheet and provenance, commit reviewed batch, integrate updated catalogue. No weighted change or native source changes.
+
+
+## Checkpoint 51 | Batch 06 photos integrated into source
+Run 48835593368/job 150161350182 success: 17 of 19 photographs downloaded; artifact 16551971530 independently CRC/SHA256 verified, 17 file hashes and Git blob IDs match, actual contact sheet visually reviewed. 42 newly mapped records; 102/131 records and 45/70 families, 29 records/25 families missing. All remaining motorcycle families acquired. Grand i10 and T-Cross need alternatives. v1.5 prototype source embeds files and credits with focused browser tests pending CI. Historical mappings and native code unchanged; no acceptance-point delta.

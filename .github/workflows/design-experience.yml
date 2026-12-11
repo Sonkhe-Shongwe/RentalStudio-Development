@@ -7,6 +7,8 @@ on:
       - 'docs/design/concepts/d1-cobalt-closure-v12/**'
       - 'docs/design/concepts/d1-cobalt-catalogue-v13/**'
       - 'docs/design/concepts/d1-cobalt-studio-v14/**'
+      - 'docs/design/concepts/d1-cobalt-photo-v15/**'
+      - 'catalogue_acquisition/batch06/images/**'
       - '.github/workflows/design-experience.yml'
 permissions:
   contents: read
@@ -40,6 +42,10 @@ jobs:
           VISUAL_OUT: ${{ runner.temp }}/rentinmotion-experience
       - name: Audit rendered text and keyboard focus
         run: python docs/design/concepts/d1-cobalt-studio-v14/quality_audit.py
+        env:
+          VISUAL_OUT: ${{ runner.temp }}/rentinmotion-experience
+      - name: Exercise additional vehicle photo references
+        run: python docs/design/concepts/d1-cobalt-photo-v15/test_photo.py
         env:
           VISUAL_OUT: ${{ runner.temp }}/rentinmotion-experience
       - uses: actions/upload-artifact@v4
