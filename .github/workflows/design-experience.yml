@@ -5,6 +5,7 @@ on:
     paths:
       - 'docs/design/concepts/d1-cobalt-experience-v11/**'
       - 'docs/design/concepts/d1-cobalt-closure-v12/**'
+      - 'docs/design/concepts/d1-cobalt-catalogue-v13/**'
       - '.github/workflows/design-experience.yml'
 permissions:
   contents: read
@@ -26,6 +27,10 @@ jobs:
           VISUAL_OUT: ${{ runner.temp }}/rentinmotion-experience
       - name: Exercise D1 closure states
         run: python docs/design/concepts/d1-cobalt-closure-v12/test_closure.py
+        env:
+          VISUAL_OUT: ${{ runner.temp }}/rentinmotion-experience
+      - name: Exercise full catalogue and original-only variant
+        run: python docs/design/concepts/d1-cobalt-catalogue-v13/test_catalogue.py
         env:
           VISUAL_OUT: ${{ runner.temp }}/rentinmotion-experience
       - uses: actions/upload-artifact@v4

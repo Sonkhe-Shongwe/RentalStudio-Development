@@ -140,3 +140,7 @@ Checkpoint 41: audit and continuity consolidation, zero earned delta. Browser v1
 
 ## Checkpoint 43 | Source-parity correction
 Initial v1.2 browser run 48816523510/job 150093589158 passed 36 new captures at three viewports; v1.1 regression 21 captures passed. Actual log report [archived](../design/concepts/d1-cobalt-closure-v12/evidence/initial-report.json). Native RentalListModel::filtered and FleetAddController source review found and corrected History (exclude active), ID-only search, maximum rate and category-specific specification bounds. Added isolated hypothetical archived R002 exact DELETE confirmation, separated dialog illustration preview from fleet-wide display. JS syntax, 14 eligibility and 11 filter/search checks pass; corrected browser execution pending. No point delta, native or showcase changes.
+
+
+## Checkpoint 44
+Corrected v1.2 run 48817017028/job 150095314421 passed 39+21 captures; independent ZIP CRC, 60 PNG and two HTML hashes verified. Eight actual frames reviewed; six-record limitation, repetitive silhouettes and small compact labels noted. [v1.3 catalogue candidate](../design/concepts/d1-cobalt-catalogue-v13/README.md) adds full fixture, original-only mode, focus loop and category art; source syntax parsed, browser pending. No native changes or acceptance delta.

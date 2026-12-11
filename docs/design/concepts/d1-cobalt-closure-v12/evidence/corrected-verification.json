@@ -1,0 +1,25 @@
+{
+  "source": "c5815e21a4eb62141e24b50ea7d2e82d3301f98d",
+  "run": 48817017028,
+  "job": 150095314421,
+  "browser": "158.0.8127.88",
+  "closure_captures": 39,
+  "baseline_captures": 21,
+  "artifact": 16539771131,
+  "zip_sha256": "804dd7590bd14ba28a79018f47d33f1f8be3ae972705f44af37b68857a144b0a",
+  "closure_html_sha256": "b36750fd4587cb5469564eabca8680651777651e2867e3d9ffc6db17eb6948ca",
+  "baseline_html_sha256": "6cc695cf96555f609c6fea2e3a7191d4016e9d120794c405c23e41f527460ec2",
+  "crc": "pass",
+  "png_hashes_verified": 60,
+  "html_hashes_verified": 2,
+  "visual_sample": [
+    "overview-1500",
+    "closure-illustrations-1500",
+    "closure-register-1500",
+    "closure-return-review-1024",
+    "closure-hypothetical-archive-delete-1024",
+    "closure-lab-finished-1024",
+    "closure-failed-write-1024",
+    "closure-receipt-design-1024"
+  ]
+}
