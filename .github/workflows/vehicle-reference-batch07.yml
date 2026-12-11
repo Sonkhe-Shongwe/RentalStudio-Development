@@ -1,0 +1,47 @@
+name: Portfolio vehicle reference acquisition batch 07
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/vehicle-reference-batch07.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests==2.32.5 Pillow==11.3.0
+      - name: Stage pinned candidates using the existing acquisition engine
+        env:
+          ACQUISITION_OUT: ${{ runner.temp }}/vehicle-references-batch07
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          base = Path('catalogue_acquisition/batch06/acquire.py')
+          work = Path(os.environ['RUNNER_TEMP']) / 'batch07-engine'
+          work.mkdir()
+          candidates = json.loads(r'''[{"make":"Audi","model":"RS6 Avant","file":"2023 Audi RS6 Avant in Nardo Grey (Front).jpg","slug":"audi_rs6_avant"},{"make":"BMW","model":"M4","file":"BMW M4 (United States) front view.jpg","slug":"bmw_m4"},{"make":"BMW","model":"X5","file":"2019 BMW X5 xDrive30d M Sport Automatic 3.0 Front.jpg","slug":"bmw_x5"},{"make":"BYD","model":"Atto 3","file":"BYD Atto 3 front-left.jpg","slug":"byd_atto_3"},{"make":"Honda","model":"Civic Type R","file":"Honda CIVIC TYPE R (6BA-FL5) front.jpg","slug":"honda_civic_type_r"},{"make":"Hyundai","model":"Grand i10","file":"Hyundai Grand i10 front.jpg","slug":"hyundai_grand_i10"},{"make":"Hyundai","model":"Tucson","file":"Hyundai Tucson facelift (front).jpg","slug":"hyundai_tucson"},{"make":"Land Rover","model":"Range Rover Sport","file":"2021 Land Rover Range Rover Sport SVR 5.0 Front.jpg","slug":"land_rover_range_rover_sport"},{"make":"Lexus","model":"RX","file":"2024 Lexus RX 350h Premier AWD in Sonic Copper, front left.jpg","slug":"lexus_rx"},{"make":"Mercedes-AMG","model":"A 45","file":"2020 Mercedes-AMG A 45 S 4MATIC+ Automatic 2.0 Front.jpg","slug":"mercedes_amg_a_45"},{"make":"Mercedes-Benz","model":"G-Class","file":"Mercedes-Benz G500 (W463) front.jpg","slug":"mercedes_benz_g_class"},{"make":"Mercedes-Benz","model":"GLC","file":"2023 Mercedes-Benz GLC, front 11.11.23.jpg","slug":"mercedes_benz_glc"},{"make":"MINI","model":"Cooper","file":"2006 Mini Cooper, front left, 08-24-2024.jpg","slug":"mini_cooper"},{"make":"Mitsubishi","model":"Triton","file":"Mitsubishi TRITON GSR (3DF-LC2T) front.jpg","slug":"mitsubishi_triton"},{"make":"Nissan","model":"GT-R","file":"Nissan GT-R (4BA-R35) front.jpg","slug":"nissan_gt_r"},{"make":"Nissan","model":"Qashqai","file":"Nissan Qashqai, 2021, in Nissan Global HQ Gallery, front.jpg","slug":"nissan_qashqai"},{"make":"Opel","model":"Corsa","file":"Opel Corsa front.jpg","slug":"opel_corsa"},{"make":"Porsche","model":"911","file":"Porsche 911 - Front View.jpg","slug":"porsche_911"},{"make":"Renault","model":"Kwid","file":"Renault Kwid (front).jpg","slug":"renault_kwid"},{"make":"Tesla","model":"Model 3","file":"2023 Tesla Model 3 RWD front.jpg","slug":"tesla_model_3"},{"make":"Toyota","model":"GR Supra","file":"Toyota GR Supra RZ (3BA-DB42-ZRRW) front.jpg","slug":"toyota_gr_supra"},{"make":"Toyota","model":"GR Yaris","file":"Toyota GR YARIS RZ (4BA-GXPA16-AGFGZ) front.jpg","slug":"toyota_gr_yaris"},{"make":"Toyota","model":"Quantum","file":"Minibuses, Cape Town (P1050792).jpg","slug":"toyota_quantum"},{"make":"Volkswagen","model":"Golf R","file":"2022 Volkswagen Golf R in Pure White, front left, 2025-04-24.jpg","slug":"volkswagen_golf_r"},{"make":"Volkswagen","model":"T-Cross","file":"Volkswagen T-Cross (2023) 1X7A2499.jpg","slug":"volkswagen_t_cross"}]''')
+          assert len(candidates) == len({c['slug'] for c in candidates}) == 25
+          coverage = Path('docs/design/VEHICLE_IMAGE_COVERAGE.tsv').read_text().splitlines()
+          missing = [line.split('\t') for line in coverage if line.endswith('missing_model_reference')]
+          assert {(r[1],r[2]) for r in missing} == {(c['make'],c['model']) for c in candidates}
+          assert sum(int(r[3]) for r in missing) == 29
+          (work/'candidates.json').write_text(json.dumps(candidates,indent=2))
+          (work/'acquire.py').write_text(base.read_text().replace('catalogue_acquisition/batch06/images/','catalogue_acquisition/batch07/images/'))
+          PY
+          python "$RUNNER_TEMP/batch07-engine/acquire.py"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: batch07-vehicle-references
+          path: ${{ runner.temp }}/vehicle-references-batch07
+          retention-days: 2
+          if-no-files-found: warn
