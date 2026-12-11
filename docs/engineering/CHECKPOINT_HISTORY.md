@@ -158,3 +158,7 @@ Checkpoint 69: visually reviewed 16 compact captures across Linux and Windows fr
 ## Checkpoint 70 | Keyboard focus reveal and rendered contrast samples
 
 Checkpoint 70: recovered checkpoint 68 native 6/6 per OS and 276 screenshots; both ZIP digests matched. Reviewed seven compact frames per OS; confirmed existing-contract receipt and stale-quote warning. Sampled actual rendered foreground/background pixels for warning, returned and overdue treatments (6/6 pairs >=4.5:1). Added workspace focus reveal for keyboard navigation and a native geometry/capture regression for the lower gallery card. New source CI pending; no production or acceptance changes.
+
+## Checkpoint 71 | D2 engineering criterion closure and owner boundary
+
+Checkpoint 71: latest native run 48870992787 passed 6/6 per OS; 288 PNGs, both ZIP hashes and 26 selected captures reviewed. Baseline run 48870992687 passed on both OS. Reconciled D2 reusable component and interactive prototype criteria, +5 accepted points; D2-01 and D2-04 remain owner/viewport gates. Overall 30/100, D2 5/10. [System review](../design/system/d2-native-v01/D2_SYSTEM_REVIEW.md) · [Evidence](../design/system/d2-native-v01/verification-70.json). No production change or approval inferred.

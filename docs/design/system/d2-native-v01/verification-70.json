@@ -1,0 +1,85 @@
+{
+  "source": "07902366d2f8d62b8e55ab197a064637d717a514",
+  "run": 48870992787,
+  "command": "cmake -S spikes/cobalt_d2 -B build-d2 -DCMAKE_BUILD_TYPE=Release; cmake --build build-d2 --config Release; ctest --test-dir build-d2 -C Release --output-on-failure -V",
+  "qt": "6.8.3",
+  "linux": {
+    "os": "ubuntu-24.04",
+    "job": 150287114686,
+    "tests": "6/6",
+    "seconds": 70.32,
+    "artifact": 16567618791,
+    "zip_sha256": "56b036575db6dcbc4aa90c4d1dd79d13fbe8eb0d94b859f625a0d5c191b041a7",
+    "captures": 144,
+    "png_sizes": {
+      "1500x860": 48,
+      "1280x720": 48,
+      "1024x660": 48
+    }
+  },
+  "windows": {
+    "os": "windows-2022",
+    "job": 150287115194,
+    "tests": "6/6",
+    "seconds": 78.84,
+    "artifact": 16568280077,
+    "zip_sha256": "1b4648e54f1ff5cde503bcb898e26f7427a71f0d60648c0b5b6679e5b0529b8a",
+    "captures": 144,
+    "png_sizes": {
+      "1028x749": 48,
+      "1028x720": 48,
+      "1024x660": 48
+    }
+  },
+  "baseline": {
+    "source": "07902366d2f8d62b8e55ab197a064637d717a514",
+    "run": 48870992687,
+    "windows_job": 150287114875,
+    "linux_job": 150287115270,
+    "tests_per_os": 150,
+    "job_conclusions": "success on both; screenshot verification passed both; relocated Windows verification passed"
+  },
+  "recovery": {
+    "zip_hashes_match": true,
+    "png_count": 288,
+    "all_png_dimensions_read": true,
+    "visual_sample": 26,
+    "compact_stages": [
+      "startup",
+      "keyboard-reveal",
+      "overview",
+      "rentals-active",
+      "existing-contract-receipt",
+      "confirm-review",
+      "lab-ready",
+      "lab-active",
+      "lab-unavailable",
+      "stale-quote"
+    ],
+    "wide_linux_stages": [
+      "startup",
+      "overview",
+      "rentals-active",
+      "confirm-review",
+      "lab-ready",
+      "keyboard-reveal"
+    ],
+    "review_sheets_sha256": {
+      "linux_compact": "282f275dcd2fab8c15c29c50da243a8a8bc5b737b1cb3154833bf6e9c3550169",
+      "windows_compact": "593721b0acac603b5413c1d67e709efe8ce0e26c4ee42c8bf5dd49e48e313388",
+      "linux_wide": "185a03ad04feaf3aac812f32d313f4e1e91bce195dd3d249c9af89b0d1eb2173"
+    },
+    "sheet_archive": "Derived review sheets provided in chat; original CI artifacts temporary, not permanent Git PNG assets."
+  },
+  "findings": [
+    "Compact Lab action row visible and global New rental absent.",
+    "Existing-contract receipt and confirmation show revised Cobalt close action and no-write disclaimers.",
+    "Lower focused gallery card visible; entire workspace scrolls, so inspector can move out of view.",
+    "Wide Linux specimens fit requested logical window; some content deliberately requires vertical scroll. Native laboratory is not final visual fidelity to D1 browser design."
+  ],
+  "limitations": [
+    "Windows larger requests clamped; exact 1500x860 and 1280x720 Windows not demonstrated.",
+    "OS scaling 100/125/150%, actual screen-reader, complete keyboard paths, full rendered contrast and physical timing not certified.",
+    "No new production writes or final brand, release, or D2-04 approval."
+  ]
+}

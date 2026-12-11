@@ -1,6 +1,6 @@
 # Development progress | plan v0.1 (provisional)
 
-**25/100 accepted points (25%).** D1 complete (10/10); active D2 0/10. This is upgrade-roadmap progress, not original application's feature completeness or test pass rate. No change in criteria, weights or earned points in checkpoint 64. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
+**30/100 accepted points (30%).** D1 complete (10/10); active D2 5/10. Checkpoint 71 earns 5 points for D2-02/03 engineering criteria; D2-01 and D2-04 pending explicit owner approval and remaining viewport evidence. This is upgrade-roadmap progress, not original application's feature completeness or test pass rate. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -9,14 +9,14 @@
 | R0 | Comprehensive reconciliation | 5 | 5 | 100.0% |
 | D0 | Identity and design research | 5 | 5 | 100.0% |
 | D1 | High-fidelity concepts | 10 | 10 | 100.0% |
-| D2 | Design system and motion | 10 | 0 | 0.0% |
+| D2 | Design system and motion | 10 | 5 | 50.0% |
 | E0 | Engineering foundation | 10 | 0 | 0.0% |
 | E1 | Core workspace redesign | 18 | 0 | 0.0% |
 | E2 | Unified SQLite persistence | 12 | 0 | 0.0% |
 | E3 | Expanded operations (provisional) | 12 | 0 | 0.0% |
 | E4 | Visual refinement and performance | 10 | 0 | 0.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 25 | 25.0% |
+| Total | | 100 | 30 | 30.0% |
 
 ## Rules
 
@@ -69,10 +69,10 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
-| D2-01 | 3 | Approved theme, typography, spacing, icon and semantic token system | pending | Checkpoint 65 native fleet tests passed; baseline 150/150 per OS verified. Checkpoint 66 overview/rental and checkpoint 67 booking/Lab source increment; new runtime pending. See docs/design/system/d2-native-v01/component-contract-67.md. |
-| D2-02 | 3 | Reusable components and states specified with accessibility | pending | Checkpoint 65 native fleet tests passed; baseline 150/150 per OS verified. Checkpoint 66 overview/rental and checkpoint 67 booking/Lab source increment; new runtime pending. See docs/design/system/d2-native-v01/component-contract-67.md. |
-| D2-03 | 2 | Interactive prototype of navigation, panels, booking and motion | pending | Checkpoint 65 native fleet tests passed; baseline 150/150 per OS verified. Checkpoint 66 overview/rental and checkpoint 67 booking/Lab source increment; new runtime pending. See docs/design/system/d2-native-v01/component-contract-67.md. |
-| D2-04 | 2 | Native feasibility and owner approval of design/motion system | pending | Native feasibility demonstrated by successful Qt 6.8.3 build and tests; larger Windows sizes clamped, full quality/coverage and explicit owner approval pending. See docs/design/system/d2-native-v01/verification-64.json and docs/design/system/d2-native-v01/README.md. |
+| D2-01 | 3 | Approved theme, typography, spacing, icon and semantic token system | pending | Candidate token/type/icon system consolidated in docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md and Theme.qml; source contrast and targeted rendered contrast verified. Explicit owner approval pending. |
+| D2-02 | 3 | Reusable components and states specified with accessibility | accepted | Checkpoint 71 engineering acceptance of specified reusable component/state contract with accessibility: docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md; verified native source 07902366d2f8d62b8e55ab197a064637d717a514, run 48870992787 6/6 per OS, 288 captures and 26 reviewed frames; browser evidence and targeted rendered contrast. Production integration, full keyboard/assistive technology, scaling and complete rendered accessibility remain separate. |
+| D2-03 | 2 | Interactive prototype of navigation, panels, booking and motion | accepted | Checkpoint 71 engineering acceptance of interactive prototype at 07902366d2f8d62b8e55ab197a064637d717a514: native run 48870992787 6/6 per OS; navigation, gallery/table, panels, quote/confirmation/stale/cancel, keyboard focus reveal, dialogue return, sidebar reversal and reduced motion verified. Browser v0.1/v0.2 interaction evidence retained. Actual writes, physical timing and final design approval not inferred. docs/design/system/d2-native-v01/verification-70.json. |
+| D2-04 | 2 | Native feasibility and owner approval of design/motion system | pending | Native feasibility verified at 07902366d2f8d62b8e55ab197a064637d717a514, run 48870992787 passed both OS. Exact minimum Windows and all Linux sizes; larger Windows requests clamped, owner approval and resolution of that evidence required. See docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md. |
 
 ### E0 | Engineering foundation
 

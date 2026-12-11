@@ -18,7 +18,7 @@ M0, R0 and D0 are accepted. Cobalt v1.8 direction explicitly accepted; final bra
 
 ## Active delivery path: D2
 
-All D1 checks accepted. D2-01/02/03/04 pending formal acceptance under unchanged plan v0.1.
+All D1 checks accepted. D2-02/03 engineering accepted; D2-01 and D2-04 pending owner approval and viewport resolution under unchanged plan v0.1.
 
 | Check | Points | Current action |
 |---|---:|---|
@@ -27,4 +27,4 @@ All D1 checks accepted. D2-01/02/03/04 pending formal acceptance under unchanged
 | D2-03 | 2 | Reconcile interactive navigation/panel/booking/motion coverage against approved brief; add missing specimens, not broad design exploration. |
 | D2-04 | 2 | Native feasibility and explicit owner approval of system/motion; Windows full viewport evidence and remaining limitations disclosed. |
 
-Native laboratory passed 12/12 CTests, original suite passed 150/150 per OS; [actual evidence](../design/system/d2-native-v01/verification-64.json). This is not E1 native integration. D2 remains 0/10 and overall 25/100 until formal criteria are met. E0–REL remain pending. [Progress](DEVELOPMENT_PROGRESS.md) · [history](CHECKPOINT_HISTORY.md) · [current state](../../CONTINUATION_STATE.json). 
+Native laboratory passed 12/12 CTests, original suite passed 150/150 per OS; [actual evidence](../design/system/d2-native-v01/verification-70.json). D2 5/10, overall 30/100; [owner review package](../design/system/d2-native-v01/D2_SYSTEM_REVIEW.md). This is not E1 native integration. E0–REL remain pending. [Progress](DEVELOPMENT_PROGRESS.md) · [history](CHECKPOINT_HISTORY.md) · [current state](../../CONTINUATION_STATE.json).

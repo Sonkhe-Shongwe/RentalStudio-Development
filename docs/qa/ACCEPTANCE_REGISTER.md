@@ -8,10 +8,10 @@ The [weighted register](../engineering/DEVELOPMENT_PROGRESS.json) defines unchan
 | R0 | Accepted mapping, baseline and visual audit; [reconciliation](../engineering/RECONCILIATION_ACCEPTANCE.md). |
 | D0 | Accepted master design brief v0.1; [brief](../design/MASTER_DESIGN_BRIEF.md). |
 | D1 | Accepted 10/10: concept review 80/100 and owner explicitly selected Cobalt v1.8; [review](../design/concepts/d1-cobalt-photo-v18/DESIGN_REVIEW.md), [decisions](../engineering/DECISION_REGISTER.md). |
-| QA-DEST | Latest baseline run 48856842467: 150/150 CTests per OS. |
-| D2 native | Run 48856842348: 6/6 per OS; exact 131/70 catalogue verification; 48 PNG captures per OS, ZIP and manifest verification. [Evidence](../design/system/d2-native-v01/verification-64.json). |
-| D2-01/02/03 | Pending formal criterion reconciliation. See [system guide](../design/system/d2-native-v01/README.md). |
-| D2-04 | Owner-only approval, pending. |
+| QA-DEST | Latest baseline run 48870992687: both jobs passed, 150/150 per OS; screenshot and relocated Windows checks passed. |
+| D2 native | Run 48870992787: 6/6 per OS; 131/70 verified catalogue, 288 PNGs and ZIP digests checked. [Evidence](../design/system/d2-native-v01/verification-70.json). |
+| D2-01/02/03 | D2-02 and D2-03 engineering accepted (+5); D2-01 explicit token approval pending. [System review](../design/system/d2-native-v01/D2_SYSTEM_REVIEW.md). |
+| D2-04 | Native feasibility verified; owner approval and larger Windows viewport evidence resolution pending. |
 | VIS-TARGET | Direction selected; production fidelity/final 90/100 target pending. |
 | MOTION | Native reversal and reduced-motion cases pass. Physical frame timing/latency not measured. |
 | ACCESS | Source contrast and targeted keyboard states verified; full scaling, assistive technology, essential-path and rendered accessibility pending. |

@@ -10,27 +10,27 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D2-native-focus-reveal-70",
-  "status": "D2_focus_reveal_source_CI_pending",
-  "last_verified_parent": "2acf834ed9d73ba4b5c9ecb0c1124a2bd369a9ad",
+  "checkpoint": "D2-system-review-owner-boundary-71",
+  "status": "D2_component_prototype_accepted_owner_token_and_viewport_gate_pending",
+  "last_verified_parent": "07902366d2f8d62b8e55ab197a064637d717a514",
   "next_task": {
-    "id": "D2-01",
-    "action": "Recover checkpoint 69/70 native results and actual captures; correct failures; confirm focus visibility, compact Lab and dialog, consolidate D2 criteria and present explicit owner review when evidence is sufficient.",
-    "owner_action_required": false
+    "id": "D2-01/D2-04",
+    "action": "Present D2_SYSTEM_REVIEW.md for explicit owner token/system review. Resolve wide Windows evidence with suitable native display or explicit owner-authorized transfer of remaining viewport verification to E0/E4 without lowering requirements. No production redesign until D2 gate closed.",
+    "owner_action_required": true
   },
   "subsequent_task": {
-    "id": "D2-04",
-    "action": "Present complete D2 system and native feasibility evidence for explicit owner approval; final brand and product acceptance separate.",
-    "owner_action_required": true
+    "id": "E0",
+    "action": "After D2 closure only, reconcile E0 engineering foundations and representative hardware measurement plan.",
+    "owner_action_required": false
   },
   "progress": {
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
     "engineering": "R0 reconciliation accepted; 12 technical findings remain recorded, no unverified fixes credited. Native D2 laboratory compiled and passed targeted interactions.",
-    "aesthetic": "Checkpoint 68 compact samples and feedback contrast verified; checkpoint 69/70 corrections require review.",
+    "aesthetic": "D2 native candidate reviewed at exact Linux wide and compact Windows/Linux; D2 owner review pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 70: recovered checkpoint 68 native 6/6 per OS and 276 screenshots; both ZIP digests matched. Reviewed seven compact frames per OS; confirmed existing-contract receipt and stale-quote warning. Sampled actual rendered foreground/background pixels for warning, returned and overdue treatments (6/6 pairs >=4.5:1). Added workspace focus reveal for keyboard navigation and a native geometry/capture regression for the lower gallery card. New source CI pending; no production or acceptance changes. Checkpoint 69 Linux build/test steps passed; Windows pending at observation.",
+    "verification": "Checkpoint 71 verified checkpoint 70 native 6/6 per OS, 288 PNGs, both archive hashes, 26 visual samples, baseline 150/150 per OS; D2-02/03 accepted at specification/prototype scope, +5 points; D2-01 and D2-04 pending explicit approval and resolution of Windows wide viewport.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -263,7 +263,9 @@
     "docs/design/system/d2-native-v01/verification-67.json",
     "docs/design/system/d2-native-v01/component-contract-69.md",
     "docs/design/system/d2-native-v01/verification-68.json",
-    "docs/design/system/d2-native-v01/component-contract-70.md"
+    "docs/design/system/d2-native-v01/component-contract-70.md",
+    "docs/design/system/d2-native-v01/verification-70.json",
+    "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md"
   ],
   "blockers": [
     "Native booking/Lab state specimens pending new automatic CI; complete D2 criteria and owner approval outstanding.",
@@ -773,31 +775,11 @@
       "CONTINUATION_STATE.json"
     ],
     "current_task": [
+      "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md",
+      "docs/design/system/d2-native-v01/verification-70.json",
       "docs/design/MASTER_DESIGN_BRIEF.md",
-      "docs/design/VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md",
-      "docs/design/concepts/d1-cobalt-photo-v18/DESIGN_REVIEW.md",
-      "docs/design/system/d2-cobalt-v02/README.md",
-      "docs/design/system/d2-native-v01/README.md",
-      "docs/design/system/d2-native-v01/verification-64.json",
-      "spikes/cobalt_d2/CMakeLists.txt",
-      "spikes/cobalt_d2/Main.qml",
-      "spikes/cobalt_d2/Theme.qml",
-      "spikes/cobalt_d2/main.cpp",
-      ".github/workflows/d2-native.yml",
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
-      "docs/qa/ACCEPTANCE_REGISTER.md",
-      "spikes/cobalt_d2/RimRegisterHeader.qml",
-      "spikes/cobalt_d2/RimRegisterRow.qml",
-      "docs/design/system/d2-native-v01/verification-66.json",
-      "spikes/cobalt_d2/RimOverview.qml",
-      "spikes/cobalt_d2/RimRentalRegister.qml",
-      "docs/design/system/d2-native-v01/component-contract-67.md",
-      "spikes/cobalt_d2/RimLabSpecimens.qml",
-      "docs/design/system/d2-native-v01/component-contract-68.md",
-      "docs/design/system/d2-native-v01/verification-67.json",
-      "docs/design/system/d2-native-v01/component-contract-69.md",
-      "docs/design/system/d2-native-v01/verification-68.json",
-      "docs/design/system/d2-native-v01/component-contract-70.md"
+      "docs/qa/ACCEPTANCE_REGISTER.md"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -954,9 +936,9 @@
   },
   "d2_system": {
     "path": "docs/design/system/d2-native-v01/README.md",
-    "status": "checkpoint 70 source; checkpoint 68 verified, checkpoint 69 Linux test step passed",
-    "evidence": "docs/design/system/d2-native-v01/verification-68.json",
-    "current_contract": "docs/design/system/d2-native-v01/component-contract-70.md",
+    "status": "D2-02/03 accepted; D2-01 and D2-04 pending owner approval and Windows viewport resolution",
+    "evidence": "docs/design/system/d2-native-v01/verification-70.json",
+    "current_contract": "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md",
     "selected_baseline": "87403d18ac71851f84a8140ed96f93105d884815"
   }
 }
