@@ -27,3 +27,5 @@
 D1 v0.5: additive HTML/CSS static designs using original assets; preserve existing Figma and Qt production stack. No scope or owner-gate change.
 
 D1 v0.6 review decision: use full-image contain, compact horizontal gallery cards, explicit selected rental and existing Lab/return states; no approval boundary changes.
+
+Owner creative preference (2026-12-11): expanded sidebar, luxury automotive, prominent black and white plus undecided commercial accent. [Discussion and proposal](../design/OWNER_CREATIVE_DIRECTION_2026-12-11.md). Not final direction, theme or brand approval; no acceptance changes.

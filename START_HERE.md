@@ -25,3 +25,5 @@ Current evidence: [v0.4 rendered flagship review](docs/design/concepts/d1-flagsh
 Current [v0.5 cross-workspace studies](docs/design/concepts/d1-workspaces-v05/README.md): 36 frame specifications; automatic render and review pending.
 
 Current [v0.6 correction](docs/design/concepts/d1-workspaces-v06/README.md): v0.5 successful render and visual findings archived; 42 refined frame specifications pending automatic review.
+
+Current creative discussion: [owner preferences and monochrome proposal](docs/design/OWNER_CREATIVE_DIRECTION_2026-12-11.md); final selection and D1 acceptance remain open.

@@ -1,0 +1,18 @@
+# RENTinMOTION | Owner creative direction discussion
+Date: 2026-12-11. Baseline: e775b123992481484edab610387959176567159c. Status: owner preferences recorded; creative direction, accent, logo and final D1 selection not approved.
+
+## Owner input
+- Expanded sidebar.
+- Luxury automotive personality.
+- Black and white should be prominent, with a commercially appropriate third colour. Exact theme remains undecided; additional colours may be considered.
+- Continue collaborative refinement. This is not approval of a particular existing concept, final brand, a new scope or a waiver of accepted gates.
+
+## Proposed engineering/design interpretation
+Evolve Atelier's expanded shell into a monochrome-first direction with a carbon-black sidebar (#101114), white panels (#FFFFFF), porcelain workspace (#F5F5F5), graphite secondary text (#535861) and a restrained accent. Approximate visual balance 65% light surfaces, 30% dark, 5% accent; not an acceptance metric. Compare one identical overview with Racing Green #176348, Cobalt #174DAB and Oxblood #9B283D. Cobalt is the initial proposed commercial accent, not approved. Use separate semantic status colours and labels; no status solely by colour. Proposed accent is applied to primary action, selection/focus, small operational emphasis, not broad page backgrounds. Original approved comparison data, brand asset, native Qt stack and photographic disclosure remain unchanged. No new assets or final logo modifications.
+
+Expanded sidebar should be readable with text and icons, narrow at the minimum viewport when necessary, without losing access. Main workspace should use restrained typography, aligned amounts, deliberate whitespace, purposeful photo framing and sparse borders, not a consumer sales site. A static style sample is not implementation evidence.
+
+## Prior visual verification reconciliation
+v0.6 run 48799859619, job 150034682017, source e775b123992481484edab610387959176567159c: completed failure; 42 frames rendered, six gallery failures across all three directions at 1500 and 1280 widths (clipped second row). Minimum 1024 galleries did not trigger the new checks. No weighted change. Preserve all earlier concepts and evidence. Correct gallery sizing and re-evaluate the selected candidate after collaborative review; D1-02/03 and D1-04 remain separate and open. Owner has not approved changing the rubric or coverage.
+
+Next: obtain feedback on accent and luxury monochrome composition, refine one focused candidate with the original assets, and finish the required acceptance work without additional broad exploration. No owner-local file transfer needed.
