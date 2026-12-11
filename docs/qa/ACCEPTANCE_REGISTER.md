@@ -54,3 +54,6 @@ Three editable 1500x860 frames produced and visually reviewed; corrected clippin
 
 ## D1 fleet v0.2 static review
 12 Figma screenshots inspected and corrected, including immutable rental-history guard on C001. Actual final PNGs, node manifest and source archived. [Evidence](../design/concepts/d1-figma-fleet-v02/README.md). Pending authentic photo transfer, full state/width and accessibility/interaction verification; no new native or acceptance credit.
+
+## D1 rental and booking v0.2 static review
+15 frames visually inspected at their design dimensions; no clipping observed in review. Fixture IDs, amount definitions, return and archive/delete locks and booking outcome distinctions maintained. [Evidence](../design/concepts/d1-figma-rentals-v02/README.md). No actual transactions or runtime acceptance. Further coverage, asset fidelity and formal rubric pending.

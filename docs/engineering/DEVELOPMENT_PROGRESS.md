@@ -160,3 +160,5 @@ Checkpoint D1-figma-authoring-verified-17: editable Figma write and independent 
 Checkpoint D1-figma-overviews-v02-18: three editable Figma overview designs v0.2 created, corrected and actual 1500x860 PNG bytes archived with source. No new accepted points; 17% overall, D1 20%. Premium imagery and complete D1-02/03 coverage remain open. [Evidence](../design/concepts/d1-figma-v02/README.md).
 
 Checkpoint D1-figma-fleet-v02-19: 12 editable fleet Figma frames, wide/compact gallery and selected/unselected table across three directions; corrected C001 history lock and label clipping, 12 actual PNGs archived. Photo transfer remains open. No new acceptance points; 17% overall and 20% D1. [Evidence](../design/concepts/d1-figma-fleet-v02/README.md).
+
+Checkpoint D1-figma-rentals-v02-20: 15 additional editable Figma frames/boards (wide/compact register, booking, return review, three-state outcome boards); 15 actual PNGs archived. No new weighted acceptance points: 17% overall, D1 20%. [Evidence](../design/concepts/d1-figma-rentals-v02/README.md).

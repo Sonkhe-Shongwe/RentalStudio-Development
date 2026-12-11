@@ -1,0 +1,31 @@
+# D1 v0.2 | Rental register, return and booking
+
+Provisional static editable design, parent b72620d590a134df52444d3f1ba0d2ad76bcab6a. No owner direction or final brand selection. No real transaction, native functionality or payment is represented as executed.
+
+| Direction | Screen | Size | Editable Figma | Screenshot | Git blob |
+|---|---|---|---|---|---|
+| Obsidian | register | 1500×860 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-2) | [PNG](obsidian-register-1500.png) | `8e7ae1538ef12a7831803779e3e804a180c88b57` |
+| Precision | register | 1500×860 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-102) | [PNG](precision-register-1500.png) | `119ea5966cc3692ff4cc930ce0085d623649af30` |
+| Atelier | register | 1500×860 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-174) | [PNG](atelier-register-1500.png) | `a2492393bc8bb98cd40bb9a94629340b2d76bb48` |
+| Obsidian | register | 1280×720 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-275) | [PNG](obsidian-register-1280.png) | `9f4450fa94818fe9d956de6e3d7ceb61ee30dc92` |
+| Precision | register | 1280×720 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-375) | [PNG](precision-register-1280.png) | `a479eca77a3c99a45fb1a0024c1a7f73f90f75ef` |
+| Atelier | register | 1280×720 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-447) | [PNG](atelier-register-1280.png) | `0f644f800fdf0a83cdab16f1026f9c470f13b686` |
+| Obsidian | booking | 1500×860 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-547) | [PNG](obsidian-booking-1500.png) | `b7e103bc139f2ec7f5e4937190a710883636b17f` |
+| Precision | booking | 1500×860 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-637) | [PNG](precision-booking-1500.png) | `6700f34ec72c9e14c638ad9582e544a4e6992ae5` |
+| Atelier | booking | 1500×860 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-699) | [PNG](atelier-booking-1500.png) | `60db7742d6b512f3ec321d4ce5a73a8b544a349b` |
+| Obsidian | return-review | 1500×860 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-790) | [PNG](obsidian-return-review-1500.png) | `37dde57f2dccfcf5ccdb1cd3d4a9430f774aca46` |
+| Precision | return-review | 1500×860 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-873) | [PNG](precision-return-review-1500.png) | `62e234e43fb26452b7e1a2949f802e9c28a2b439` |
+| Atelier | return-review | 1500×860 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-928) | [PNG](atelier-return-review-1500.png) | `28c9275d3947f71da7fb2e6c54c7570fb90c6c29` |
+| Obsidian | booking-states | 1500×860 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-1012) | [PNG](obsidian-booking-states-1500.png) | `3f3b3718fecdac9cedc892e6480581a4063be7ab` |
+| Precision | booking-states | 1500×860 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-1096) | [PNG](precision-booking-states-1500.png) | `4d980b99cd1566afdafc8b3b22525e5a5424e9df` |
+| Atelier | booking-states | 1500×860 | [Figma](https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78?node-id=12-1152) | [PNG](atelier-booking-states-1500.png) | `34487d3d99140a883bf07d558ddaa88c5d668286` |
+
+15 new editable frames, 1,235 created node IDs. Six rental register frames at 1500×860 and 1280×720, three booking reviews, three return confirmations and three comparison boards each containing three distinct booking outcomes. All 15 screenshots captured at their actual design dimensions, visually inspected and archived directly as PNG bytes; no clipping observed in this inspection. Earlier three overview and twelve fleet frames remain. Outcome boards are static comparison boards rather than implemented full-screen state transitions.
+
+Fixture source: `demo/rentals.txt` and `portfolio/vehicles.txt` at pinned parent. R001/C002 Ford Ranger, Demo Customer A, 28–30 October 2026, two days R700/day, booked value R1,400, 14 days overdue on fixed 13 November comparison date. R002/C001 Toyota Corolla, 20–22 October, returned 22 October, R900, not archived. New quote is a hypothetical C001 rental, Demo Customer C, fictional 0000000000, two days at R450/day, expected return 15 November 2026. Not a real rental ID or committed record. All amounts are booked values, not payments, revenue or late fees.
+
+Domain evidence: `rentalsystem.cpp` createRental validates session day, duration 1–365, available vehicle and quote; completeRental validates dates/active rental and rolls back on write failure; archiveRental requires returned and not archived; deleteArchivedRental requires archived. `spikes/qtquick_p2/Main.qml` contains quote refresh, reviewed return, receipt and stale quote guards. The design's start date is read-only in intent; confirmation must revalidate and only verified persistence can yield a success receipt. Return review illustrates consequences before commit; stale selection invalidates confirmation. Active R001 archive/delete locked. Returned/archived inspector and confirmation/error variants remain to be designed. Do not infer a new fee or payment workflow.
+
+Recovery: [executed creation script](reconstruct.js) and [node manifest](NODE_MANIFEST.json) are archived. Script creates fresh editable nodes; do not blindly replay on existing workspace. Source is a Figma Plugin API script, not a native Figma file export. Existing palette, typography and repository Lucide artwork reused. No new imagery or paid AI use. Generic library search found no matching rental workbench/booking view; current concept primitives reused. No real data, no application source change, no CI or native execution. Visual QA is limited to static review.
+
+Remaining: original reference photos and logo transfer, compact overview refinements, returned/archived/unselected inspector states, standalone error/receipt states if required, focus and no-result states, isolated SQLite Lab five-step flow, 1024×660 feasibility, contrast/keyboard annotations and formal rubric. D1-02/03 remain pending, D1-04 owner approval gate remains separate. 17/100 overall and 2/10 D1; no added acceptance credit.

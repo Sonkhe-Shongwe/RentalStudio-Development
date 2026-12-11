@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-figma-fleet-v02-19",
-  "status": "D1_figma_fleet_and_overviews_reviewed_refinement_pending",
-  "last_verified_parent": "73320e9b81a67dd93d7244ddd549ddfb38a1ee2d",
+  "checkpoint": "D1-figma-rentals-v02-20",
+  "status": "D1_figma_core_workspaces_expanded_refinement_pending",
+  "last_verified_parent": "b72620d590a134df52444d3f1ba0d2ad76bcab6a",
   "next_task": {
     "id": "D1-02",
-    "action": "Deliver Figma rental register/return inspector and booking quote screens in all three directions. Continue R0 image transfer, provisional brand fidelity, compact/state/Lab coverage and rubric under D1-03. Use photo transfer manifest if owner-assisted staging becomes available. Preserve all prior assets; D1-04 remains owner gate.",
+    "action": "Complete remaining compact overview, returned/archived inspector and isolated SQLite Lab design/flow across all directions; consolidate D1-03 minimum-window feasibility, focus/empty/error and receipt states, contrast/keyboard review. Resolve R0 photo/brand asset transfer and rubric before D1-04 owner selection.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,9 +28,9 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "15 editable Figma v0.2 overview/fleet frames, 12 new fleet screens reviewed; historical 21 SVG frames retained. Photography, brand and full coverage pending.",
+    "aesthetic": "30 editable Figma v0.2 application frames/boards: 3 overview, 12 fleet, 15 rental/booking/return/outcome boards. Historical 21 SVGs retained; asset fidelity and remaining coverage pending.",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
-    "verification": "All 12 new fleet frames inspected and corrected; actual final PNGs archived; 1,673 created IDs and 39 mutated IDs on live correction; no new native tests.",
+    "verification": "15 new native-size static Figma PNG screenshots visually inspected and archived, 1,235 created node IDs; no runtime or native verification.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -76,7 +76,10 @@
     "docs/design/concepts/d1-figma-fleet-v02/README.md",
     "docs/design/concepts/d1-figma-fleet-v02/PHOTO_TRANSFER.json",
     "docs/design/concepts/d1-figma-fleet-v02/reconstruct.js",
-    "docs/design/concepts/d1-figma-fleet-v02/NODE_MANIFEST.json"
+    "docs/design/concepts/d1-figma-fleet-v02/NODE_MANIFEST.json",
+    "docs/design/concepts/d1-figma-rentals-v02/README.md",
+    "docs/design/concepts/d1-figma-rentals-v02/reconstruct.js",
+    "docs/design/concepts/d1-figma-rentals-v02/NODE_MANIFEST.json"
   ],
   "blockers": [
     "R0 photo transfer into Figma not verified: repository JPEGs exist, container raw GitHub DNS failed; exact source/slot manifest preserved. Other D1 work can continue."
@@ -123,7 +126,7 @@
   },
   "design_workspace": {
     "url": "https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78",
-    "status": "Editable Figma v0.2: three overview plus twelve fleet frames; actual screenshots archived; six mapped photo sources, 39 pending slot transfers. No paid AI use.",
+    "status": "30 editable Figma application frames/boards across overview, fleet and rental workspaces, actual PNG evidence archived; 39 fleet photo slots still pending. No paid AI use.",
     "proof_node": "4:2",
     "proof_children": [
       "4:3",
@@ -212,7 +215,85 @@
         "git_blob": "58bb116c05981344d93bd4312d168088339692cf"
       }
     ],
-    "photo_transfer_manifest": "docs/design/concepts/d1-figma-fleet-v02/PHOTO_TRANSFER.json"
+    "photo_transfer_manifest": "docs/design/concepts/d1-figma-fleet-v02/PHOTO_TRANSFER.json",
+    "rental_archive": "docs/design/concepts/d1-figma-rentals-v02/README.md",
+    "rental_nodes": [
+      {
+        "key": "obsidian-register-1500",
+        "node_id": "12:2",
+        "git_blob": "8e7ae1538ef12a7831803779e3e804a180c88b57"
+      },
+      {
+        "key": "precision-register-1500",
+        "node_id": "12:102",
+        "git_blob": "119ea5966cc3692ff4cc930ce0085d623649af30"
+      },
+      {
+        "key": "atelier-register-1500",
+        "node_id": "12:174",
+        "git_blob": "a2492393bc8bb98cd40bb9a94629340b2d76bb48"
+      },
+      {
+        "key": "obsidian-register-1280",
+        "node_id": "12:275",
+        "git_blob": "9f4450fa94818fe9d956de6e3d7ceb61ee30dc92"
+      },
+      {
+        "key": "precision-register-1280",
+        "node_id": "12:375",
+        "git_blob": "a479eca77a3c99a45fb1a0024c1a7f73f90f75ef"
+      },
+      {
+        "key": "atelier-register-1280",
+        "node_id": "12:447",
+        "git_blob": "0f644f800fdf0a83cdab16f1026f9c470f13b686"
+      },
+      {
+        "key": "obsidian-booking-1500",
+        "node_id": "12:547",
+        "git_blob": "b7e103bc139f2ec7f5e4937190a710883636b17f"
+      },
+      {
+        "key": "precision-booking-1500",
+        "node_id": "12:637",
+        "git_blob": "6700f34ec72c9e14c638ad9582e544a4e6992ae5"
+      },
+      {
+        "key": "atelier-booking-1500",
+        "node_id": "12:699",
+        "git_blob": "60db7742d6b512f3ec321d4ce5a73a8b544a349b"
+      },
+      {
+        "key": "obsidian-return-review-1500",
+        "node_id": "12:790",
+        "git_blob": "37dde57f2dccfcf5ccdb1cd3d4a9430f774aca46"
+      },
+      {
+        "key": "precision-return-review-1500",
+        "node_id": "12:873",
+        "git_blob": "62e234e43fb26452b7e1a2949f802e9c28a2b439"
+      },
+      {
+        "key": "atelier-return-review-1500",
+        "node_id": "12:928",
+        "git_blob": "28c9275d3947f71da7fb2e6c54c7570fb90c6c29"
+      },
+      {
+        "key": "obsidian-booking-states-1500",
+        "node_id": "12:1012",
+        "git_blob": "3f3b3718fecdac9cedc892e6480581a4063be7ab"
+      },
+      {
+        "key": "precision-booking-states-1500",
+        "node_id": "12:1096",
+        "git_blob": "4d980b99cd1566afdafc8b3b22525e5a5424e9df"
+      },
+      {
+        "key": "atelier-booking-states-1500",
+        "node_id": "12:1152",
+        "git_blob": "34487d3d99140a883bf07d558ddaa88c5d668286"
+      }
+    ]
   },
   "brand": {
     "working_codename": "Rental Studio",
@@ -279,7 +360,9 @@
       "docs/design/concepts/d1-figma-v02/reconstruct.js",
       "docs/design/concepts/d1-figma-fleet-v02/README.md",
       "docs/design/concepts/d1-figma-fleet-v02/PHOTO_TRANSFER.json",
-      "docs/design/concepts/d1-figma-fleet-v02/reconstruct.js"
+      "docs/design/concepts/d1-figma-fleet-v02/reconstruct.js",
+      "docs/design/concepts/d1-figma-rentals-v02/README.md",
+      "docs/design/concepts/d1-figma-rentals-v02/reconstruct.js"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
