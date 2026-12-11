@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "D1-brand-input-11",
+  "checkpoint": "D1-brand-continuity-12",
   "status": "ready_for_D1_concept_exploration",
-  "last_verified_parent": "abcf3fff332d23cf64f84c681f84e9271d5f19fa",
+  "last_verified_parent": "79f3228aa70661ff44aa02f6fdf18b8875ff5a7e",
   "next_task": {
     "id": "D1-01",
-    "action": "Develop three distinct high-fidelity concepts using common fictional baseline, provisional brand wordmarks and documented tradeoffs. Final brand and visual direction require owner approval.",
+    "action": "Continue three distinct overview concepts using the provisional RENTinMOTION identity, with car silhouette and three forward-leaning motion stripes. Preserve generated brand reference; verify editable Figma authoring or use a documented free alternative. Final identity and visual direction remain owner gates.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -28,7 +28,7 @@
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "imported baseline regression passed; expanded scope pending",
     "engineering": "R0 baseline reconciliation accepted; 12 technical findings open; no fixes credited",
-    "aesthetic": "approved brief; marketable naming requirement recorded; Figma file created, concepts not yet authored; brand unselected",
+    "aesthetic": "Approved design brief; leading RENTinMOTION identity and generated logo reference documented; exact PNG archival pending; no accepted D1 concepts",
     "fluidity": "motion policy and durations mapped; native performance unmeasured",
     "verification": "destination baseline CI passed; logs verified",
     "release": "not_accepted"
@@ -61,7 +61,8 @@
     "docs/engineering/KNOWN_ISSUES.md",
     "docs/design/COMPARATIVE_DESIGN_RESEARCH.md",
     "docs/design/MASTER_DESIGN_BRIEF.md",
-    "docs/design/BRAND_EXPLORATION.md"
+    "docs/design/BRAND_EXPLORATION.md",
+    "docs/engineering/CONTINUATION_HEALTH_AUDIT.md"
   ],
   "blockers": [],
   "updated": "2026-12-11",
@@ -112,6 +113,25 @@
     "working_codename": "Rental Studio",
     "final_name": null,
     "owner_requirement": "distinctive marketable product identity, not Rental Studio or generic",
-    "status": "shortlist pending owner selection and clearance"
-  }
+    "status": "Leading candidate and requested logo exploration recorded; final identity approval and trademark/domain clearance pending.",
+    "leading_candidate": "RENTinMOTION",
+    "tagline_candidate": "Precision in every mile.",
+    "wordmark": "RENT and MOTION uppercase, in lowercase",
+    "owner_preference": "Owner proposed RENTinMOTION and said they liked the identity; requested a car next to the three lines. Generated concept received; no explicit final brand or revised-logo approval.",
+    "asset": {
+      "filename": "rent_in_motion_precision_in_every_mile.png",
+      "intended_repository_path": "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png",
+      "sha256": "df379a908349b7c3be9b096b7360cf6757c701bc272081b3135e5eb74b53603e",
+      "bytes": 1556775,
+      "width": 1448,
+      "height": 1086,
+      "format": "PNG",
+      "status": "Exact generated source verified in current chat runtime; binary not yet committed. Owner-local upload and hash verification required for repository-only recovery.",
+      "generation_id": "9d160301-a035-41b7-80d4-1c00e7ecba22"
+    }
+  },
+  "open_continuity_items": [
+    "Archive the exact generated PNG at the intended repository path and verify SHA-256; current chat runtime copy is not a repository backup.",
+    "Run independent repository-only recovery in a fresh chat; do not count current same-chat audit as independent recovery."
+  ]
 }
