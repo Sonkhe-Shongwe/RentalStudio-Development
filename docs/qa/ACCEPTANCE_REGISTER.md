@@ -1,12 +1,12 @@
-# Acceptance register | initial checkpoint
+# Acceptance register | M0 accepted
 
 | ID | Gate | Evidence / current status |
 |---|---|---|
-| BOOT-01 | Destination continuity bootstrap | Documentation committed; verify HEAD and required files |
-| M0-01 | Pinned upstream main ancestry | BLOCKED pending local Git import |
-| M0-02 | Original paths/modes/blob SHA parity | NOT RUN |
+| BOOT-01 | Destination continuity bootstrap | PASS: all 11 bootstrap documents matched at migration |
+| M0-01 | Pinned upstream main ancestry | PASS: pinned upstream is direct merge parent |
+| M0-02 | Original paths/modes/blob SHA parity | PASS: 208/208 upstream files, 11/11 bootstrap files, zero mismatches or unexpected entries |
 | QA-BASE | Historical upstream CI | Verified run 43417462156: Windows MSVC and Linux GCC 150/150 CTests each, 8 screenshots each, 8 relocated Windows checks |
-| QA-DEST | Destination native build and regression | NOT RUN |
+| QA-DEST | Destination native build and regression | Run [48740332013](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/actions/runs/48740332013): in_progress; logs not reviewed, no acceptance credit |
 | VIS-BASE | Baseline wide screenshots | Four upstream Windows screenshots reviewed; compact screen visual audit pending |
 | VIS-TARGET | Approved design fidelity | NOT STARTED; no approved reference |
 | MOTION | Native response and frame timing | NOT MEASURED |
@@ -15,3 +15,6 @@
 | REL | Clean offline Windows distribution | NOT ACCEPTED; no release |
 
 Evidence must contain source revision, environment, command, outcome and limitations. 150 tests per OS are one suite, not 300 distinct tests. Historical logs are not destination acceptance. For every failed test, record reproducible steps and exact error. No source changes in bootstrap.
+
+## Migration evidence
+Migration merge d5ea4073a0ed9483f918617b7055642f7c7a57ff: direct parents 521eae01e1b1fe0cebe4f7b92c71bfde26a92bbe (bootstrap) and 5a40c597096024e15041d9354e65f659da012eea (upstream). Complete non-truncated recursive tree comparison: 208/208 upstream entries and 11/11 bootstrap entries match path, mode, type and blob SHA; 219 total, no unexpected paths. Showcase main unchanged. Owner PowerShell push succeeded.

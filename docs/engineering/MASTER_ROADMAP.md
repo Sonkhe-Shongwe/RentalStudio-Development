@@ -2,8 +2,8 @@
 
 | Gate | Objective | Acceptance |
 |---|---|---|
-| M0 | Import source/history | Upstream pinned commit reachable; original paths/modes/blob SHAs match; no unauthorized changes |
-| R0 | Full reconciliation | Complete capability, code, risk, test and asset inventory; known/unknown recorded |
+| M0 (accepted) | Import source/history | Upstream pinned commit reachable; original paths/modes/blob SHAs match; no unauthorized changes |
+| R0 (next) | Full reconciliation | Complete capability, code, risk, test and asset inventory; known/unknown recorded |
 | D0 | Identity and design research | Owner-reviewed design brief and evaluation criteria |
 | D1 | Three high-fidelity directions | Coherent core screens and interaction paths; explicit owner selection |
 | D2 | Design system and motion prototypes | Approved tokens/components, keyboard/reduced motion and native feasibility |

@@ -10,26 +10,26 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "bootstrap-01",
-  "status": "blocked_on_history_preserving_source_import",
-  "last_verified_parent": "8e3746229c724fcb989071afc41fe3df2b9f42ab",
+  "checkpoint": "M0-accepted-02",
+  "status": "ready_for_R0_reconciliation",
+  "last_verified_parent": "d5ea4073a0ed9483f918617b7055642f7c7a57ff",
   "next_task": {
-    "id": "M0",
-    "action": "Owner-local Git import using docs/engineering/SOURCE_MIGRATION.md; verify upstream ancestry and tree parity before further source changes",
-    "owner_action_required": true
+    "id": "R0",
+    "action": "Complete source, feature, reachable-mode, test and asset reconciliation; inspect destination CI result and compact screenshots; record remaining runtime and design uncertainties",
+    "owner_action_required": false
   },
   "subsequent_task": {
-    "id": "R0",
-    "action": "Full source reconciliation and evidence inventory; then owner-approved design exploration"
+    "id": "D0",
+    "action": "Owner-reviewed premium design brief and evaluation criteria"
   },
   "progress": {
     "bootstrap": "documentation_initialized",
-    "source_import": "not_started",
+    "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "upstream_evidence_only",
-    "engineering": "not_assessed_in_destination",
+    "engineering": "source_imported; R0 pending",
     "aesthetic": "baseline_screens_reviewed; target_unapproved",
     "fluidity": "unmeasured",
-    "verification": "upstream_CI_verified; destination_not_run",
+    "verification": "upstream_CI_verified; destination_CI_in_progress",
     "release": "not_accepted"
   },
   "constraints": {
@@ -37,7 +37,8 @@
     "additional_cost": "R0 target",
     "showcase_mutation": false,
     "ci_dispatch": "requires approval",
-    "design_direction": "not yet selected"
+    "design_direction": "not yet selected",
+    "ci_automatic": "standard free hosted runners enabled; monitor quotas/storage"
   },
   "references": [
     "START_HERE.md",
@@ -50,9 +51,21 @@
     "docs/qa/ACCEPTANCE_REGISTER.md",
     "docs/engineering/DECISION_REGISTER.md"
   ],
-  "blockers": [
-    "Direct cross-repository Git ref creation rejected HTTP 422: Object does not exist.",
-    "Runtime Git network access unavailable (DNS resolution failure)."
-  ],
-  "updated": "2026-12-11"
+  "blockers": [],
+  "updated": "2026-12-11",
+  "migration_evidence": {
+    "merge": "d5ea4073a0ed9483f918617b7055642f7c7a57ff",
+    "source_entries": 208,
+    "bootstrap_entries": 11,
+    "merged_entries": 219,
+    "mismatches": 0,
+    "unexpected_paths": 0,
+    "showcase_unchanged": true
+  },
+  "destination_ci": {
+    "run_id": 48740332013,
+    "source": "d5ea4073a0ed9483f918617b7055642f7c7a57ff",
+    "status_at_checkpoint": "in_progress",
+    "logs_verified": false
+  }
 }
