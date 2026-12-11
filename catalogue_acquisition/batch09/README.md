@@ -1,3 +1,3 @@
-# Batch 09 | Final legacy correction
+# Batch 09 | Reference reconciliation complete
 
-The actual v1.7 gallery and historical contact sheet exposed the CB500F mismatch. Two exact model candidates are pinned; review staged bytes before replacement. Check 28 mapped legacy file hashes, source/creator/license and descriptions using existing public metadata; retain original images. No manual CI dispatch, no catalogue mutation until reviewed.
+28/28 legacy source/creator/CC0 licence results and exact embedded image hashes matched. 27 retained historical families pass visual family-level review; Honda CB500F was a classic CB500. Both new JPEGs independently hash checked and reviewed; modern 2021 CB500F selected, misleading 2017 filename rejected (classic CB500 Four). Existing files preserved. New source and credits integrated in v1.8, browser proof pending.

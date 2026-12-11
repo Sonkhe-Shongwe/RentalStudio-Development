@@ -1,0 +1,48 @@
+{
+  "run": 48847126293,
+  "job": 150202469451,
+  "artifact": 16556606528,
+  "images": [
+    {
+      "make": "Honda",
+      "model": "CB500F",
+      "file": "2021 Honda CB500F.jpg",
+      "slug": "honda_cb500f_2021",
+      "source_title": "File:2021 Honda CB500F.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:2021_Honda_CB500F.jpg",
+      "creator": "Chanokchon",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/2021_Honda_CB500F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "c693006c628a3a17a1a39112f95a324134c27e66a0edd0ea86fe008d80f2cff2",
+      "source_sha256": "914cabd1aeb5a8d8c9fdf02441e089803db5c06b43350fd078734b71c597a925",
+      "local_file": "catalogue_acquisition/batch09/images/honda_cb500f_2021.jpg",
+      "width": 830,
+      "height": 680,
+      "modification": "Oriented, resized, re-encoded as JPEG; retained original image license. Model reference, not individual unit photo.",
+      "review": "Verified correct modern CB500F, dominant subject; other motorcycles in background."
+    }
+  ],
+  "withheld": [
+    {
+      "make": "Honda",
+      "model": "CB500F",
+      "file": "Honda CB500F@Motodays 2017.jpg",
+      "slug": "honda_cb500f_2017",
+      "source_title": "File:Honda CB500F@Motodays 2017.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Honda_CB500F@Motodays_2017.jpg",
+      "creator": "Nicholas Gemini",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Honda_CB500F%40Motodays_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha256": "51a4be2d9faea6a2f5ee79d367914b12ce99bfd08ff0b894d25b9111beaaafa7",
+      "source_sha256": "f3abd265fa56ba2128f6cb5e96d3ce03ae743157363a2512a76cd90e97e2bb48",
+      "local_file": "catalogue_acquisition/batch09/images/honda_cb500f_2017.jpg",
+      "width": 510,
+      "height": 680,
+      "modification": "Oriented, resized, re-encoded as JPEG; retained original image license. Model reference, not individual unit photo.",
+      "review": "Rejected: classic CB500 Four, despite filename."
+    }
+  ],
+  "verification": "Both actual JPEG hashes and ZIP digest/CRC independently verified; both visually inspected."
+}
