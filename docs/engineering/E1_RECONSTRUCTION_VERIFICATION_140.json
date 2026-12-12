@@ -1,0 +1,42 @@
+{
+  "checkpoint": 140,
+  "source": "f50ebcf550ea1df7a04c0bb4f35953f1814de20f",
+  "run_id": 49008161882,
+  "status": "completed_failure",
+  "jobs": [
+    {
+      "id": 150740597033,
+      "os": "Linux",
+      "passed": 153,
+      "failed": 1,
+      "seconds": 231.28
+    },
+    {
+      "id": 150740597364,
+      "os": "Windows",
+      "passed": 153,
+      "failed": 1,
+      "seconds": 274.85
+    }
+  ],
+  "failed_test": "rental_studio_fleet_photo_compact",
+  "failure_step": "Run native CTests",
+  "diagnostic": "Fleet Gallery photo crop area too small or unreadable",
+  "root_cause": {
+    "classification": "source-supported diagnosis, pending native confirmation",
+    "prior_compact_media_preferred_height": 116,
+    "new_footer_reservation": 21,
+    "nominal_remaining_photo_height": 95,
+    "existing_minimum": 108
+  },
+  "correction": "Increase compact media preferred height to 133, minimum stage 129, retain 21 footer and original 108 assertion, recover space with 6px card margins and 3px spacing, compact card 224 within unchanged 232 cell. Move fallback identity clear of footer; add failure diagnostics. Booking/operations draft remains separate.",
+  "draft": {
+    "branch": "draft/e1-booking-141",
+    "sha": "04ac109ce48d1394b6f5053cbcec83359c770f20"
+  },
+  "limitations": [
+    "Exact measured failing photo height not printed by previous test",
+    "Corrected native build/render not yet verified",
+    "No new acceptance"
+  ]
+}

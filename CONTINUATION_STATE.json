@@ -4,22 +4,22 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e1-visual-reconstruction-fleet-inspector-140",
-  "last_verified_parent": "7be2aa45afdbf83a1dde46fb724dd7419f10f038",
+  "checkpoint": "e1-fleet-compact-media-regression-correction-142",
+  "last_verified_parent": "f50ebcf550ea1df7a04c0bb4f35953f1814de20f",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E1-03",
-    "action": "Verify 140 native builds/tests and review actual selected/unselected Fleet screenshots and caption containment; correct regressions, capture primary SQLite Rentals command lane and reconstruct booking/dialogs.",
+    "action": "Reconcile automatic CI for 142. Verify compact photo geometry and native Fleet captures. If green, integrate independently saved booking/operations draft (04ac109ce48d1394b6f5053cbcec83359c770f20) onto current main preserving the Fleet correction and live records, then verify native CI.",
     "owner_action_required": false
   },
   "subsequent_task": {
     "id": "E1-04",
-    "action": "Reconstruct booking and operational dialog presentation; validate integrated primary SQLite screenshots and owner visual review.",
+    "action": "Integrate and verify booking/operations draft, primary SQLite workspace captures and owner visual review.",
     "owner_action_required": false
   },
   "blockers": [
-    "Visual acceptance remains reopened; 139 native regression passed and reviewed Overview improved. 140 Fleet source changes require native verification. Primary SQLite Rentals toolbar capture still outstanding.",
-    "Physical E0-03/E4-01/E4-02 deferred, not waived; final brand/product/release approvals separate."
+    "140 failed same compact Fleet photo test on both OS; targeted source correction at 142 needs native verification. Saved booking/operations draft remains separate until Fleet verified.",
+    "Physical and final visual/brand/product/release gates remain."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
@@ -27,7 +27,7 @@
     "phase_percentage_points": 0,
     "accepted_checks": []
   },
-  "latest_application_evidence": "docs/engineering/E1_RECONSTRUCTION_VERIFICATION_139.json",
+  "latest_application_evidence": "docs/engineering/E1_RECONSTRUCTION_VERIFICATION_140.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
     "decision_id": "DEC-030",
@@ -60,7 +60,8 @@
       "spikes/qtquick_p2/EditorialVehiclePreview.qml",
       "spikes/qtquick_p2/native_ui_smoke.cpp",
       "docs/engineering/E1_RECONSTRUCTION_VERIFICATION_138.json",
-      "docs/engineering/E1_RECONSTRUCTION_VERIFICATION_139.json"
+      "docs/engineering/E1_RECONSTRUCTION_VERIFICATION_139.json",
+      "docs/engineering/E1_RECONSTRUCTION_VERIFICATION_140.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

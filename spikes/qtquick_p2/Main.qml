@@ -2170,7 +2170,7 @@ ApplicationWindow {
                                     required property bool retired
                                      required property bool maintenance
                                     width: galleryView.cellWidth - 12
-                                    height: window.height < 800 ? 219 : 257
+                                    height: window.height < 800 ? 224 : 257
                                     activeFocusOnTab: false
                                     Accessible.role: Accessible.ListItem
                                     Accessible.name: (fleet.selectedId === vehicleId ? "Selected vehicle " : "Vehicle ")
@@ -2193,11 +2193,14 @@ ApplicationWindow {
                                         selected: fleet.selectedId === vehicleCard.vehicleId
                                     }
                                     contentItem: ColumnLayout {
-                                        spacing: 5
-                                        anchors.margins: 10
+                                        spacing: window.height < 800 ? 3 : 5
+                                        anchors.margins: window.height < 800 ? 6 : 10
                                         Rectangle {
                                             Layout.fillWidth: true
-                                            Layout.preferredHeight: window.height < 800 ? 116 : 154
+                                            // Reserve a 21px disclosure footer independently of the photo.
+                                            // Compact photo height must remain >=108px.
+                                            Layout.minimumHeight: 129
+                                            Layout.preferredHeight: window.height < 800 ? 133 : 154
                                             color: cardPhoto.visible ? designTokens.cobaltMatte : designTokens.canvas
                                             radius: 10
                                             clip: true
@@ -2233,7 +2236,7 @@ ApplicationWindow {
                                                 // Reserve space for the textual motorcycle identity.
                                                 // The vector remains make-neutral, never a stock photo.
                                                 anchors.verticalCenterOffset:
-                                                    vehicleCard.vehicleType === "Motorcycle" ? -10 : 0
+                                                    vehicleCard.vehicleType === "Motorcycle" ? -22 : -10
                                                 visible: !cardPhoto.visible
                                                 vehicleType: vehicleCard.vehicleType
                                                 width: 164
@@ -2243,7 +2246,7 @@ ApplicationWindow {
                                                 objectName: "fleetGalleryFallbackModelLabel"
                                                 anchors.bottom: parent.bottom
                                                 anchors.horizontalCenter: parent.horizontalCenter
-                                                anchors.bottomMargin: 4
+                                                anchors.bottomMargin: 25
                                                 visible: !cardPhoto.visible &&
                                                     vehicleCard.vehicleType === "Motorcycle"
                                                 text: vehicleCard.displayName

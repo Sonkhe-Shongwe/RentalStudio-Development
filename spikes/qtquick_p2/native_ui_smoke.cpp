@@ -592,7 +592,9 @@ int runNativeUiSmoke(
                                     "vehicleCardPhoto");
             if(!galleryPhoto || galleryPhoto->height()<108 ||
                galleryPhoto->property("status").toInt()!=1) {
-                qCritical()<<"Fleet Gallery photo crop area too small or unreadable";
+                qCritical()<<"Fleet Gallery photo crop area too small or unreadable"
+                           <<"height"<<(galleryPhoto?galleryPhoto->height():-1)
+                           <<"status"<<(galleryPhoto?galleryPhoto->property("status").toInt():-1);
                 app.exit(724);return;
             }
             auto *galleryMedia=find(find,window->contentItem(),
