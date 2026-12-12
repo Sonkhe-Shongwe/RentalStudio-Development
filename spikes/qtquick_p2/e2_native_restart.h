@@ -270,18 +270,31 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
         const QImage original=photos.imageFor("C003");
         const QImage corolla=photos.imageFor("C001");
         const auto priorCredit=photos.attributionFor("C003");
+        const auto referenceDetails=photos.photoDetails("C003");
+        const auto customDetails=photos.photoDetails("C122");
+        const auto missingDetails=photos.photoDetails("C99999999");
+        if(!check(referenceDetails.value("available").toBool()&&
+                  !referenceDetails.value("custom").toBool()&&
+                  referenceDetails.value("credit").toMap()==priorCredit&&
+                  customDetails.value("available").toBool()&&customDetails.value("custom").toBool()&&
+                  customDetails.value("credit").toMap().value("kind").toString()=="custom"&&
+                  !missingDetails.value("available").toBool()&&!missingDetails.value("custom").toBool()&&
+                  missingDetails.value("credit").toMap().isEmpty(),
+                  "E4 consolidated photo details for reference, custom and absent identity"))return 841;
         if(!check(!original.isNull()&&!corolla.isNull()&&original!=corolla&&
                   !priorCredit.isEmpty()&&!photos.hasCustomPhoto("C003")&&
                   press("fleetEditButton")&&field("fleetEditBrand",QString("Fictional"))&&
                   field("fleetEditModel",QString("Unmapped Test"))&&press("fleetEditSave")&&
                   fleet.selectedName()=="Fictional Unmapped Test"&&!photos.hasPhoto("C003")&&
-                  photos.imageFor("C003").isNull()&&photos.attributionFor("C003").isEmpty(),
+                  photos.imageFor("C003").isNull()&&photos.attributionFor("C003").isEmpty()&&
+                  !photos.photoDetails("C003").value("available").toBool(),
                   "E3 unknown model never inherits former reference"))return 841;
         if(!check(press("fleetEditButton")&&field("fleetEditBrand",QString("Toyota"))&&
                   field("fleetEditModel",QString("Corolla"))&&press("fleetEditSave")&&
                   fleet.selectedName()=="Toyota Corolla"&&photos.hasPhoto("C003")&&
                   photos.imageFor("C003")==corolla&&photos.attributionFor("C003")==photos.attributionFor("C001")&&
-                  photos.attributionFor("C003")!=priorCredit,
+                  photos.attributionFor("C003")!=priorCredit&&
+                  photos.photoDetails("C003").value("credit").toMap()==photos.attributionFor("C001"),
                   "E3 edited known model receives correct reference pixels and credit"))return 842;
         workspace(0);
         if(!check(metric("overviewValueCard","R 1400.00"),"returned overview"))return 834;

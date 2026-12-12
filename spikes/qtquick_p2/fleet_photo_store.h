@@ -31,6 +31,8 @@ public:
     Q_INVOKABLE bool chooseFile(const QUrl &file);
     Q_INVOKABLE void discardStaged();
     Q_INVOKABLE bool hasPhoto(const QString &vehicleId) const;
+    // One live resolution for inspector availability, exact credit and restore action.
+    Q_INVOKABLE QVariantMap photoDetails(const QString &vehicleId) const;
     // Actual chosen resource provenance; empty for missing or unsafe media.
     Q_INVOKABLE QVariantMap attributionFor(const QString &vehicleId) const;
     // The QML replacement path must be explicit, fictional-only and report
@@ -55,7 +57,6 @@ signals:
     void changed();
 private:
     QString imagePath(const QString &vehicleId) const;
-    QString seededResource(const QString &vehicleId) const;
     bool hasLiveVehicle(const QString &vehicleId) const;
     QPair<QString,QString> identityFor(const QString &id) const;
     QString m_root;

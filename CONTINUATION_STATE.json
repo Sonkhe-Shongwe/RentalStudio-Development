@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "documentation-health-and-e4-reconciliation-127",
-  "last_verified_parent": "761b1fa006f36159aa1e0f9e9d6e8ff67bb32a85",
+  "checkpoint": "e4-inspector-photo-resolution-128",
+  "last_verified_parent": "4fa1d05dd3963c4a9ede7ff03afa05ae50eb6936",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E4-01",
-    "action": "Continue from verified checkpoint 126. Investigate inspector responsiveness and avoid redundant image identity/read work; compare focused diagnostics without controlled A/B claims. Execute representative physical Windows latency/presentation protocol when available; E0-03 and E4-01 remain separate unearned checks. Continue authorised unblocked E4 work while physical evidence is unavailable.",
+    "action": "Reconcile automatic runs for checkpoints 127 and 128; verify consolidated inspector photo metadata, live identity changes and native regression. Compare hosted inspector diagnostics without controlled A/B or physical claims; proceed with remaining authorised E4 responsiveness/accessibility work while physical evidence is unavailable.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "Representative physical Windows hardware/input-to-visible and actual presentation measurement unavailable from hosted CI; E0-03 and E4-01 unearned. Inspector hosted p95 state observation 117.45 ms merits focused investigation; no physical threshold verdict.",
+    "Representative physical Windows hardware/input-to-visible and actual presentation measurement unavailable from hosted CI; E0-03 and E4-01 unearned. Checkpoint 128 inspector photo resolution source change awaits native compilation and hosted diagnostic; checkpoint 127 run 48991882973 in progress at preflight.",
     "Final visual, brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -55,7 +55,8 @@
       "spikes/qtquick_p2/fleet_photo_store.cpp",
       "spikes/qtquick_p2/fleet_presentation.h",
       "spikes/qtquick_p2/e2_native_restart.h",
-      "tools/run_e0_baseline.py"
+      "tools/run_e0_baseline.py",
+      "spikes/qtquick_p2/fleet_photo_store.h"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

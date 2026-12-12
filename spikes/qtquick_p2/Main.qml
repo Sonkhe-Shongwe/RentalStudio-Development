@@ -2663,11 +2663,11 @@ ApplicationWindow {
                                     objectName: "fleetInspectorPhoto"
                                     anchors.fill: parent
                                     anchors.topMargin: 43
-                                    readonly property bool photoAvailable:
-
-                                        fleetPhotos.revision >= 0 &&
-
-                                        fleetPhotos.hasPhoto(fleet.selectedId)
+                                    // Resolve availability, credit and restore state together.
+                                    readonly property var photoDetails:
+                                        fleetPhotos.revision >= 0 && fleet.selectedId !== ""
+                                            ? fleetPhotos.photoDetails(fleet.selectedId) : ({})
+                                    readonly property bool photoAvailable: photoDetails.available === true
 
                                     source: photoAvailable
 
@@ -2799,8 +2799,7 @@ ApplicationWindow {
                                     z: 2
                                     height: window.height < 800 ? 27 : 32
                                     visible: (!persistentFictionalDemo || primarySqliteWorkspace) && fleet.selectedId !== "" &&
-                                             fleetPhotos.revision >= 0 &&
-                                             fleetPhotos.hasCustomPhoto(fleet.selectedId)
+                                             inspectorPhoto.photoDetails.custom === true
                                     activeFocusOnTab: true
                                     Accessible.name: "Restore the original vehicle image"
                                     onClicked: {
@@ -2815,9 +2814,7 @@ ApplicationWindow {
                             Label {
                                 objectName: "fleetInspectorPhotoCredit"
                                 visible: fleet.selectedId !== "" && inspectorPhoto.visible
-                                readonly property var record:
-                                    fleetPhotos.revision >= 0 && fleet.selectedId !== ""
-                                        ? fleetPhotos.attributionFor(fleet.selectedId) : ({})
+                                readonly property var record: inspectorPhoto.photoDetails.credit || ({})
                                 text: record.kind === "custom"
                                     ? "CUSTOM PHOTO · Source unverified"
                                     : record.creator

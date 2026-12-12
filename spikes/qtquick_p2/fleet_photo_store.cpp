@@ -188,44 +188,56 @@ bool FleetPhotoStore::hasLiveVehicle(const QString &id) const {
     return !identity.first.trimmed().isEmpty() &&
            !identity.second.trimmed().isEmpty();
 }
-QString FleetPhotoStore::seededResource(const QString &id) const {
-    const auto identity=identityFor(id);
-    if(identity.first.trimmed().isEmpty()||identity.second.trimmed().isEmpty())return {};
-    return seed(id,identity,m_portfolioShowcase);
-}
 QString FleetPhotoStore::imagePath(const QString &id) const {
     return QDir(m_root).filePath(QStringLiteral("fleet_images/%1.png").arg(id));
 }
-QVariantMap FleetPhotoStore::attributionFor(const QString &id) const {
-    if(!hasLiveVehicle(id))return {};
-    const QString sidecar=imagePath(id);
-    if(QFileInfo::exists(sidecar)) {
-        if(!safeSidecar(m_root,sidecar))return {};
-        return {{"creator",QStringLiteral("Operator-selected fictional image")},
-                {"licence",QStringLiteral("Not verified")},
-                {"sourcePage",QString{}},{"licencePage",QString{}},
-                {"kind",QStringLiteral("custom")}};
+QVariantMap FleetPhotoStore::photoDetails(const QString &id) const {
+    const auto identity=identityFor(id);
+    bool available=false;
+    bool custom=false;
+    QVariantMap credit;
+    if(!identity.first.trimmed().isEmpty() && !identity.second.trimmed().isEmpty()) {
+        const QString sidecar=imagePath(id);
+        const QFileInfo info(sidecar);
+        if(info.exists()) {
+            // An unreadable ordinary override can still be restored; never
+            // substitute a default photo for an existing invalid override.
+            custom=safeSidecarFolder(m_root) && info.isFile() && !info.isSymLink();
+            available=custom && safeSidecar(m_root,sidecar);
+            if(available)
+                credit={{"creator",QStringLiteral("Operator-selected fictional image")},
+                        {"licence",QStringLiteral("Not verified")},
+                        {"sourcePage",QString{}},{"licencePage",QString{}},
+                        {"kind",QStringLiteral("custom")}};
+        } else {
+            const QString resource=seed(id,identity,m_portfolioShowcase);
+            available=!resource.isEmpty() && QImageReader(resource).canRead();
+            if(available)credit=photoAttribution(resource,m_portfolioShowcase);
+        }
     }
-    const QString resource=seededResource(id);
-    if(resource.isEmpty() || !QImageReader(resource).canRead())return {};
-    return photoAttribution(resource,m_portfolioShowcase);
+    return {{"available",available},{"custom",custom},{"credit",credit}};
+}
+QVariantMap FleetPhotoStore::attributionFor(const QString &id) const {
+    return photoDetails(id).value("credit").toMap();
 }
 bool FleetPhotoStore::hasPhoto(const QString &id) const {
-    if(!hasLiveVehicle(id))return false;
+    const auto identity=identityFor(id);
+    if(identity.first.trimmed().isEmpty()||identity.second.trimmed().isEmpty())return false;
     const QString file=imagePath(id);
     if(QFileInfo::exists(file)) {
         // Refuse tampered sidecars before Qt allocates decoded pixels.
         return safeSidecar(m_root,file);
     }
-    const auto resource=seededResource(id);
+    const auto resource=seed(id,identity,m_portfolioShowcase);
     return !resource.isEmpty() && QImageReader(resource).canRead();
 }
 QImage FleetPhotoStore::imageFor(const QString &id,const QSize &requested) const {
-    if(!hasLiveVehicle(id))return {};
+    const auto identity=identityFor(id);
+    if(identity.first.trimmed().isEmpty()||identity.second.trimmed().isEmpty())return {};
     const QString file=imagePath(id);
     const bool local=QFileInfo::exists(file);
     if(local && !safeSidecar(m_root,file))return {};
-    const QString origin=local?file:seededResource(id);
+    const QString origin=local?file:seed(id,identity,m_portfolioShowcase);
     if(origin.isEmpty())return {};
     QImage image;
     if(local) {
