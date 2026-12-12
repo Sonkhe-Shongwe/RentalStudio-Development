@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-fleet-accepted-v2-candidate-107",
-  "last_verified_parent": "3e3a09a7fafefa69ca92c75f9915d41ea7642a9a",
+  "checkpoint": "e3-reservation-commands-108",
+  "last_verified_parent": "f1e1b1d8c6b987cbb8d6b5ce66250d2cc75f0513",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-02",
-    "action": "Reconcile native CI for candidate v2 migration. Implement transactional reservation create/cancel/convert, overlap and future-booking guards, semantic snapshots and v2 recovery fingerprint, then guarded primary activation and real Cobalt controls per E3_RESERVATION_CONTRACT.md.",
+    "action": "Reconcile CI 107/108. Fix actual failures and verify v2 migration/commands/recovery. Implement typed application reservation seam and primary activation under verified preupgrade backup, plus Cobalt profile/reservation controls; no E3-02 acceptance until full native journey.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,16 +18,14 @@
     "owner_action_required": false
   },
   "blockers": [
-    "E3-02 v2 schema and generated profiles candidate migration implemented, CI pending; reservation operations, v2 recovery verification and primary activation not yet implemented. Live application remains v1.",
+    "E3-02 SQL v2 reservation create/cancel/convert, half-open conflict/retirement guards, coherent snapshots and backup fingerprint implemented; migration and command tests pending. Primary application remains v1; typed UI, safe activation and native operator test outstanding.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
-    "overall_percentage_points": 3,
-    "phase_percentage_points": 25,
-    "accepted_checks": [
-      "E3-01"
-    ]
+    "overall_percentage_points": 0,
+    "phase_percentage_points": 0,
+    "accepted_checks": []
   },
   "latest_application_evidence": "docs/engineering/E3_VERIFICATION_106.json",
   "approval_reference": {

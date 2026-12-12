@@ -11,6 +11,7 @@
 #include <QSet>
 #include <QSqlDatabase>
 #include <QSqlQuery>
+#include <QSqlError>
 #include <QString>
 #include <QUuid>
 #include <QVariant>
@@ -46,9 +47,18 @@ struct RentalRow {
 };
 // Fleet occupancy must be built from one consistent SQLite read transaction,
 // not vehicle rows and rental rows observed across separate commits.
+struct ReservationRow {
+    qint64 id=0;
+    int profileId=0;
+    QString vehicleId,status,rentalId;
+    QDate start,end;
+    qint64 dailyCents=0,totalCents=0;
+};
+struct ReservationResult {Status status=Status::Invalid;qint64 id=0;};
 struct FleetRows {
     QList<VehicleRow> vehicles;
     QList<RentalRow> rentals;
+    QList<ReservationRow> reservations;
 };
 class Repository final {
     friend class e2::SeedWorkspace;
@@ -129,6 +139,27 @@ class Repository final {
         if(!q.prepare(statement))return {};
         for(const auto &value:values)q.addBindValue(value);
         return q.exec()&&q.next()?q.value(0):QVariant();
+    }
+    // A failed query is not evidence of zero conflicts.
+    bool noRows(const QString &statement,const QVariantList &values) const {
+        const auto value=one(statement,values);
+        return value.isValid()&&value.toLongLong()==0;
+    }
+    bool noReservationReferences(const QString &id,bool unresolvedOnly) const {
+        if(!m_allowV2)return true;
+        const int version=schemaVersion();
+        if(version==1)return true;
+        if(version!=2)return false;
+        return unresolvedOnly?noRows("SELECT count(*) FROM reservations WHERE vehicle_id=? AND status='RESERVED'",{id}):
+            noRows("SELECT count(*) FROM reservations WHERE vehicle_id=?",{id});
+    }
+    bool noReservationOverlap(const QString &id,const QDate &start,const QDate &end,qint64 except=0) const {
+        if(!m_allowV2)return true;
+        const int version=schemaVersion();
+        if(version==1)return true;
+        if(version!=2)return false;
+        return noRows("SELECT count(*) FROM reservations WHERE vehicle_id=? AND status='RESERVED' AND id<>?"
+            " AND start_date<? AND end_date>?",{id,except,end.toString(Qt::ISODate),start.toString(Qt::ISODate)});
     }
     bool begin() { return sql("BEGIN IMMEDIATE"); }
     void rollback() { sql("ROLLBACK"); }
@@ -307,6 +338,108 @@ public:
         if(rows.size()!=8)return {};
         return rows;
     }
+    std::optional<QList<ReservationRow>> reservationRows() const {
+        if(!live||!m_allowV2||schemaVersion()!=2)return {};
+        QSqlQuery q(db);
+        if(!q.exec("SELECT id,profile_id,vehicle_id,status,rental_id,start_date,end_date,daily_cents,total_cents"
+                   " FROM reservations ORDER BY id"))return {};
+        QList<ReservationRow> rows;
+        qint64 last=0;
+        while(q.next()){
+            ReservationRow r{q.value(0).toLongLong(),q.value(1).toInt(),
+                q.value(2).toString(),q.value(3).toString(),q.value(4).toString(),
+                QDate::fromString(q.value(5).toString(),Qt::ISODate),
+                QDate::fromString(q.value(6).toString(),Qt::ISODate),
+                q.value(7).toLongLong(),q.value(8).toLongLong()};
+            const auto days=r.start.daysTo(r.end);
+            if(r.id<=last||r.profileId<1||r.profileId>8||r.vehicleId.isEmpty()||
+               !r.start.isValid()||!r.end.isValid()||days<1||days>365||
+               r.start.toString(Qt::ISODate)!=q.value(5).toString()||
+               r.end.toString(Qt::ISODate)!=q.value(6).toString()||
+               r.dailyCents<=0||r.dailyCents>std::numeric_limits<qint64>::max()/days||
+               r.totalCents!=r.dailyCents*days||
+               (r.status!="RESERVED"&&r.status!="CANCELLED"&&r.status!="CONVERTED")||
+               (r.status=="CONVERTED")!=!r.rentalId.isEmpty())return {};
+            last=r.id;rows.append(r);
+        }
+        if(q.lastError().isValid())return {};
+        return rows;
+    }
+    std::optional<Quote> reservationQuote(const QString &id,int profile,const QDate &start,
+                                           const QDate &end,const QDate &today)const {
+        const auto days=start.daysTo(end);
+        if(!live||!m_allowV2||schemaVersion()!=2||profile<1||profile>8||
+           !today.isValid()||!start.isValid()||!end.isValid()||start<today||
+           days<1||days>365||!noReservationOverlap(id,start,end))return {};
+        // Future non-overlapping reservations are allowed, but overdue
+        // active rentals must be actually returned before new commitments.
+        if(!noRows("SELECT count(*) FROM rentals WHERE vehicle_id=? AND status='ACTIVE'"
+            " AND (expected_date<=? OR (start_date<? AND expected_date>?))",
+            {id,today.toString(Qt::ISODate),end.toString(Qt::ISODate),start.toString(Qt::ISODate)}))return {};
+        QSqlQuery q(db);
+        if(!q.prepare("SELECT id,rate_cents FROM vehicles WHERE id=? AND state='ACTIVE'"))return {};
+        q.addBindValue(id);
+        if(!q.exec()||!q.next())return {};
+        const qint64 rate=q.value(1).toLongLong();
+        if(rate<=0||rate>std::numeric_limits<qint64>::max()/days)return {};
+        return Quote{q.value(0).toString(),start,int(days),rate,rate*days};
+    }
+    ReservationResult reserve(int profile,const Quote &review,const QDate &today) {
+        if(!live||!m_allowV2||schemaVersion()!=2||profile<1||profile>8||
+           review.days<1||review.days>365||!review.date.isValid()||!today.isValid()||review.date<today)
+            return {Status::Invalid,0};
+        if(!begin())return {Status::Failed,0};
+        const auto end=review.date.addDays(review.days);
+        const auto fresh=reservationQuote(review.vehicleId,profile,review.date,end,today);
+        if(!fresh){rollback();return {Status::Unavailable,0};}
+        if(fresh->dailyCents!=review.dailyCents||fresh->totalCents!=review.totalCents){
+            rollback();return {Status::Stale,0};
+        }
+        const auto max=one("SELECT coalesce(max(id),0) FROM reservations");
+        if(!max.isValid()||max.toLongLong()==std::numeric_limits<qint64>::max()){
+            rollback();return {Status::Failed,0};
+        }
+        const qint64 id=max.toLongLong()+1;
+        if(!run("INSERT INTO reservations VALUES(?,?,?,?,?,?,?,'RESERVED',NULL)",
+                {id,profile,fresh->vehicleId,review.date.toString(Qt::ISODate),
+                 end.toString(Qt::ISODate),fresh->dailyCents,fresh->totalCents})){
+            rollback();return {Status::Failed,0};
+        }
+        return commit()?ReservationResult{Status::Ok,id}:ReservationResult{Status::Failed,0};
+    }
+    Status cancelReservation(qint64 id) {
+        if(!live||!m_allowV2||schemaVersion()!=2||id<=0)return Status::Invalid;
+        if(!begin())return Status::Failed;
+        if(one("SELECT status FROM reservations WHERE id=?",{id}).toString()!="RESERVED"){
+            rollback();return Status::Unavailable;
+        }
+        if(!run("UPDATE reservations SET status='CANCELLED' WHERE id=?",{id})){
+            rollback();return Status::Failed;
+        }
+        return commit()?Status::Ok:Status::Failed;
+    }
+    Booking convertReservation(qint64 id,const QDate &today) {
+        if(!live||!m_allowV2||schemaVersion()!=2||id<=0||!today.isValid())return {Status::Invalid,{}};
+        if(!begin())return {Status::Failed,{}};
+        const auto rows=reservationRows();
+        if(!rows){rollback();return {Status::Failed,{}};}
+        for(const auto &r:*rows)if(r.id==id){
+            if(r.status!="RESERVED"||r.start!=today||state(r.vehicleId)!="ACTIVE"||
+               !noRows("SELECT count(*) FROM rentals WHERE vehicle_id=? AND status='ACTIVE'",{r.vehicleId})||
+               !noReservationOverlap(r.vehicleId,r.start,r.end,id)){
+                rollback();return {Status::Unavailable,{}};
+            }
+            const auto issued=issue("R");
+            if(!issued||!run("INSERT INTO rentals VALUES(?,?,?,?,NULL,?,?,?,'ACTIVE')",
+               {*issued,r.vehicleId,r.start.toString(Qt::ISODate),r.end.toString(Qt::ISODate),
+                int(r.start.daysTo(r.end)),r.dailyCents,r.totalCents})||
+               !run("UPDATE reservations SET status='CONVERTED',rental_id=? WHERE id=?",{*issued,id})){
+                rollback();return {Status::Failed,{}};
+            }
+            return commit()?Booking{Status::Ok,*issued}:Booking{Status::Failed,{}};
+        }
+        rollback();return {Status::Unavailable,{}};
+    }
     bool createNew() {
         if(live||!db.isOpen()||one("PRAGMA user_version").toInt()!=0||
            one("SELECT count(*) FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").toInt()!=0)return false;
@@ -363,6 +496,7 @@ public:
     }
     std::optional<Quote> quote(const QString &id,int days,const QDate &date)const{
         if(!live||days<1||days>365||!date.isValid()||!date.addDays(days).isValid())return {};
+        if(!noReservationOverlap(id,date,date.addDays(days)))return {};
         QSqlQuery q(db);
         q.prepare("SELECT id,rate_cents FROM vehicles v WHERE id=? AND state='ACTIVE'"
                   " AND NOT EXISTS(SELECT 1 FROM rentals r WHERE r.vehicle_id=v.id"
@@ -426,7 +560,8 @@ public:
         if(!live)return Status::Invalid;
         if(!begin())return Status::Failed;
         if(!one("SELECT id FROM vehicles WHERE id=?",{id}).isValid() ||
-           one("SELECT 1 FROM rentals WHERE vehicle_id=? COLLATE NOCASE",{id}).isValid()) {
+           one("SELECT 1 FROM rentals WHERE vehicle_id=? COLLATE NOCASE",{id}).isValid() ||
+           !noReservationReferences(id,false)) {
             rollback();return Status::Unavailable;
         }
         if(!run("DELETE FROM vehicles WHERE id=?",{id})){rollback();return Status::Failed;}
@@ -435,7 +570,7 @@ public:
     Status retire(const QString &id) {
         if(!live)return Status::Invalid;
         if(!begin())return Status::Failed;
-        if(one("SELECT state FROM vehicles WHERE id=?",{id}).toString()!="ACTIVE"||
+        if(!noReservationReferences(id,true)||one("SELECT state FROM vehicles WHERE id=?",{id}).toString()!="ACTIVE"||
            one("SELECT 1 FROM rentals WHERE vehicle_id=? AND status='ACTIVE'",{id}).isValid()){
             rollback();return Status::Unavailable;
         }
@@ -471,6 +606,8 @@ public:
         if(one("SELECT 1 FROM rentals WHERE vehicle_id=? AND status='ACTIVE'",{reviewed.id}).isValid()){
             rollback();return Status::Unavailable;
         }
+        if((reviewed.brand!=brand.trimmed()||reviewed.model!=model.trimmed()||reviewed.spec!=spec)&&
+           !noReservationReferences(reviewed.id,true)){rollback();return Status::Unavailable;}
         if(!run("UPDATE vehicles SET brand=?,model=?,spec=?,rate_cents=? WHERE id=?",
                 {brand.trimmed(),model.trimmed(),spec,rateCents,reviewed.id})){
             rollback();return Status::Failed;
@@ -596,11 +733,40 @@ public:
             }
             if(r.status=="ACTIVE")occupied.insert(id);
         }
+        QList<ReservationRow> reservations;
+        if(m_allowV2&&schemaVersion()==2) {
+            const auto source=reservationRows();
+            if(!source||!fictionalProfiles()){transaction.exec("ROLLBACK");return {};}
+            reservations=*source;
+            QHash<QString,RentalRow> rentalById;
+            for(const auto &r:*rentals)rentalById.insert(r.id,r);
+            for(qsizetype i=0;i<reservations.size();++i){
+                const auto &r=reservations[i];
+                bool valid=vehicleIds.contains(r.vehicleId.toUpper());
+                if(r.status=="CONVERTED"){
+                    const auto linked=rentalById.value(r.rentalId);
+                    valid=valid&&linked.vehicleId==r.vehicleId&&linked.start==r.start&&
+                        linked.expected==r.end&&linked.dailyCents==r.dailyCents&&linked.totalCents==r.totalCents;
+                }
+                if(r.status=="RESERVED"){
+                    valid=valid&&activeVehicles.contains(r.vehicleId.toUpper());
+                    for(qsizetype k=0;k<i;++k){
+                        const auto &other=reservations[k];
+                        if(other.status=="RESERVED"&&other.vehicleId==r.vehicleId&&other.start<r.end&&r.start<other.end)
+                            valid=false;
+                    }
+                    for(const auto &contract:*rentals)
+                        if(contract.status=="ACTIVE"&&contract.vehicleId==r.vehicleId&&contract.start<r.end&&r.start<contract.expected)
+                            valid=false;
+                }
+                if(!valid){transaction.exec("ROLLBACK");return {};}
+            }
+        }
         if(!transaction.exec("COMMIT")) {
             transaction.exec("ROLLBACK");
             return {};
         }
-        return FleetRows{std::move(*vehicles),std::move(*rentals)};
+        return FleetRows{std::move(*vehicles),std::move(*rentals),std::move(reservations)};
     }
     void failNextCommitForTest(){rejectNext=true;}
 };

@@ -41,6 +41,7 @@ public:
                 if(r.status=="ACTIVE")return {FleetWriteError::VehicleInUse,{}};
                 history=true;
             }
+            for(const auto &r:rows->reservations)if(r.vehicleId==v.id)history=true;
             if(history)return {FleetWriteError::VehicleReferencedByRental,{}};
             if(v.state!="ACTIVE")return {FleetWriteError::VehicleInUse,{}};
             return m_repo.removeUnreferenced(v.id)==p7fiction::Status::Ok
@@ -85,6 +86,7 @@ public:
                 return {RentalQuoteError::InvalidPrice,{}};
             if(!date.isValid()||!date.addDays(days).isValid())
                 return {RentalQuoteError::InvalidDate,{}};
+            if(!m_repo.quote(row.id,days,date))return {RentalQuoteError::VehicleUnavailable,{}};
             RentalQuotePreview quote;
             quote.vehicleId=row.id;quote.vehicleName=row.displayName();
             quote.startDate=date;quote.expectedReturnDate=date.addDays(days);

@@ -20,6 +20,16 @@ class WorkspaceRecovery final {
         out<<qint64(rows->rentals.size());
         for(const auto &r:rows->rentals)
             out<<r.id<<r.vehicleId<<r.status<<r.start<<r.expected<<r.actual<<r.days<<r.dailyCents<<r.totalCents;
+        out<<repo.schemaVersion();
+        if(repo.schemaVersion()==2){
+            const auto profiles=repo.fictionalProfiles();
+            if(!profiles)return {};
+            out<<qint64(profiles->size());
+            for(const auto &profile:*profiles)out<<profile.first<<profile.second;
+            out<<qint64(rows->reservations.size());
+            for(const auto &r:rows->reservations)
+                out<<r.id<<r.profileId<<r.vehicleId<<r.status<<r.rentalId<<r.start<<r.end<<r.dailyCents<<r.totalCents;
+        }
         if(out.status()!=QDataStream::Ok)return {};
         return QCryptographicHash::hash(bytes,QCryptographicHash::Sha256);
     }
@@ -67,7 +77,7 @@ class WorkspaceRecovery final {
         QTemporaryDir stage(QDir(parent).filePath(".e2-recovery-XXXXXX"));
         if(!stage.isValid())return fail("Cannot stage recovery snapshot.");
         {
-            p7fiction::Repository original(source);
+            p7fiction::Repository original(source,true);
             const auto expected=fingerprint(original);
             const auto rows=original.fleetRows();
             if(!expected||!rows)return fail("Source database verification failed.");
@@ -81,7 +91,7 @@ class WorkspaceRecovery final {
             marker.close();
             if(!copyMedia(source,stage.path(),*rows))return fail("Media snapshot verification failed.");
             {
-                p7fiction::Repository candidate(stage.path());
+                p7fiction::Repository candidate(stage.path(),true);
                 if(fingerprint(candidate)!=expected)
                     return fail("Snapshot record or counter reconciliation failed.");
             }

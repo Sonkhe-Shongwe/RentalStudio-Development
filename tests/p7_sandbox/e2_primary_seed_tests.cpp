@@ -97,6 +97,63 @@ bool schemaEvolution(){
                  read(dbFile)==before&&!e2::WorkspaceRecovery::prepareUpgradeCandidate(root.path(),&reason),
                  "original v1 retained and duplicate candidate refused");
 }
+bool reservationCommands(){
+    QTemporaryDir root;
+    if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path()),"reservation seed"))return false;
+    const auto path=e2::SeedWorkspace::location(root.path());
+    const QDate today(2026,12,12),next=today.addDays(3),end=next.addDays(2);
+    using p7fiction::Status;
+    {
+        Repository db(path,true);
+        if(!check(db.ready()&&db.upgradeToV2(),"upgrade disposable workspace"))return false;
+        if(!check(!db.reservationQuote("C002",1,next,end,today)&&
+                  !db.reservationQuote("C003",9,next,end,today)&&
+                  !db.reservationQuote("C003",1,today.addDays(-1),next,today)&&
+                  !db.reservationQuote("C003",1,next,next,today),"overdue, invalid profile and date guards"))return false;
+        const auto first=db.reservationQuote("C003",1,next,end,today);
+        if(!check(first&&first->totalCents==80000,"exact future quote"))return false;
+        db.failNextCommitForTest();
+        if(!check(db.reserve(1,*first,today).status==Status::Failed&&db.reservationRows()->isEmpty(),
+                  "reservation rollback"))return false;
+        const auto saved=db.reserve(1,*first,today);
+        if(!check(saved.status==Status::Ok&&saved.id==1&&
+                  !db.reservationQuote("C003",2,next.addDays(1),end.addDays(1),today)&&
+                  db.reservationQuote("C003",2,end,end.addDays(1),today)&&
+                  !db.quote("C003",4,today)&&db.quote("C003",3,today)&&
+                  db.retire("C003")==Status::Unavailable&&db.removeUnreferenced("C003")==Status::Unavailable&&
+                  db.convertReservation(1,today).status==Status::Unavailable,
+                  "overlap, adjacent boundary, direct booking, lifecycle and conversion date guards"))return false;
+        auto fleet=db.fleetRows();
+        if(!check(fleet&&fleet->reservations.size()==1,"coherent reservation snapshot"))return false;
+        for(const auto &v:fleet->vehicles)if(v.id=="C003"){
+            if(!check(db.editVehicle(v,"Fictional","Wrong",4,50000)==Status::Unavailable&&
+                      db.editVehicle(v,v.brand,v.model,v.spec,50000)==Status::Ok,"identity guard and rate edit"))return false;
+        }
+        const auto second=db.reservationQuote("C003",2,end,end.addDays(1),today);
+        if(!check(second&&second->totalCents==50000&&db.reserve(2,*second,today).id==2&&
+                  db.cancelReservation(2)==Status::Ok&&db.cancelReservation(2)==Status::Unavailable&&
+                  db.reservationQuote("C003",2,end,end.addDays(1),today),
+                  "cancel retains history and releases interval"))return false;
+        db.failNextCommitForTest();
+        if(!check(db.convertReservation(1,next).status==Status::Failed&&db.next("R")==3&&
+                  db.reservationRows()->first().status=="RESERVED","conversion rollback"))return false;
+        const auto rental=db.convertReservation(1,next);
+        if(!check(rental.status==Status::Ok&&rental.id=="R003"&&db.rental(rental.id)->totalCents==80000&&
+                  db.convertReservation(1,next).status==Status::Unavailable&&db.next("R")==4&&
+                  db.fleetRows()->reservations.first().status=="CONVERTED",
+                  "atomic conversion preserves reserved amount"))return false;
+    }
+    QString reason;
+    if(!check(e2::WorkspaceRecovery::backup(root.path(),&reason)&&
+              e2::WorkspaceRecovery::restoreCandidate(root.path(),&reason),"v2 backup restore"))return false;
+    Repository reopened(e2::WorkspaceRecovery::restoreLocation(root.path()),true);
+    const auto snapshot=reopened.fleetRows();
+    return check(reopened.ready()&&snapshot&&snapshot->reservations.size()==2&&
+                 snapshot->reservations.first().rentalId=="R003"&&
+                 snapshot->reservations.first().totalCents==80000&&
+                 snapshot->reservations.last().status=="CANCELLED"&&reopened.next("R")==4,
+                 "v2 independent restore retains profile links and reservation history");
+}
 bool fleetLifecycle(){
     QTemporaryDir root;
     if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path()),"E3 seed"))return false;
@@ -255,7 +312,7 @@ int main(int argc,char **argv){
     const auto args=app.arguments();
     if(args.size()!=2)return 2;
     const auto mode=args[1];
-    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()):false;
+    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()&&reservationCommands()):false;
     if(ok)qInfo()<<"E2 PRIMARY SEED PASS"<<mode;
     return ok?0:1;
 }
