@@ -1,6 +1,6 @@
-# E3 | Expanded operations proposal v0.1 (owner decision required)
+# E3 | Expanded operations proposal v0.1 (original owner decision request)
 
-Status: PROPOSED only. No feature or data-policy expansion authorized by E2 acceptance. [Product charter](../product/MASTER_SPECIFICATION.md) owns proposed scope; [roadmap](MASTER_ROADMAP.md) requires separate approval. Retain Cobalt, C++17, Qt Quick/QML, CMake, local SQLite, R0 and existing reset/demo regression paths. This is a noncommercial fictional portfolio application, not an enterprise system.
+Historical proposal status: PROPOSED only at submission. The owner subsequently adopted this bounded proposal under DEC-028 in the [decision register](DECISION_REGISTER.md); current acceptance is owned by the [progress register](DEVELOPMENT_PROGRESS.json). Original requirements and suggested approval wording below are retained. No feature or data-policy expansion authorized by E2 acceptance. [Product charter](../product/MASTER_SPECIFICATION.md) owns proposed scope; [roadmap](MASTER_ROADMAP.md) requires separate approval. Retain Cobalt, C++17, Qt Quick/QML, CMake, local SQLite, R0 and existing reset/demo regression paths. This is a noncommercial fictional portfolio application, not an enterprise system.
 
 ## Recommended delivery
 

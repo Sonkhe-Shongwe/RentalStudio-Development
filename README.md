@@ -26,6 +26,6 @@ Rental Studio uses C++17 and Qt Quick.
 2. Set the duration to three days and choose **Preview quote**. Enter **Demo Customer** and **0000000000**, then choose **Confirm booking**.
 3. In **Rentals**, select the new contract and choose **Return selected rental**, then **Confirm return**. The contract appears in **History** and the Corolla is available again.
 
-The demo starts with sample records and resets when you close the app. The [architecture guide](docs/ARCHITECTURE.md#local-data) covers how records are stored and how to open the SQLite Lab.
+The baseline reset demo starts with sample records and resets when you close the app. The development application also offers an explicitly selected persistent fictional SQLite workspace via `--persistent-sqlite-demo`. The [architecture guide](docs/ARCHITECTURE.md#local-data) describes the separate modes, recovery and expanded operations. See [current development handoff](START_HERE.md) for verified status; this is not a final release claim.
 
 [Asset credits](docs/ASSET_CREDITS.md)

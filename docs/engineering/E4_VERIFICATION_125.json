@@ -1,0 +1,114 @@
+{
+  "checkpoint": 125,
+  "source": "2f43aaba50c033d70d5483834b79b8d87352a07d",
+  "run_id": 48988275874,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact CTests each OS",
+  "jobs": [
+    {
+      "id": 150676695933,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 243.78,
+      "native_restart_seconds": 26.58,
+      "commands_seconds": 0.47
+    },
+    {
+      "id": 150676695581,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 276.8,
+      "native_restart_seconds": 30.22,
+      "commands_seconds": 2.98
+    }
+  ],
+  "artifact": {
+    "id": 16623235655,
+    "bytes": 9750,
+    "sha256": "229a24131b886c87e1ea542b70cb66aa2ab0a708e8529907cd880d6a2517c62f",
+    "checksum_verified": true,
+    "archive_storage": "Temporary CI artifact; archive not committed"
+  },
+  "diagnostic": {
+    "operations": 240,
+    "failures": 0,
+    "trials_per_operation": 30,
+    "raw_quantiles_independently_recomputed": true,
+    "environment": {
+      "cpu": "AMD EPYC 9V74",
+      "cores": 2,
+      "logical_processors": 4,
+      "ram_bytes": 17174360064,
+      "gpu": "Microsoft Hyper-V Video",
+      "reported_gpu_refresh_hz": 1,
+      "qt_reported_refresh_hz": 64,
+      "qt_quick_backend": "software",
+      "reduced_motion": true,
+      "window": [
+        1500,
+        860
+      ],
+      "device_pixel_ratio": 1,
+      "fixture_vehicles": 131
+    },
+    "operation_p95_ms": {
+      "keyboard_workspace": {
+        "command_ms": 1.6241,
+        "state_observed_ms": 1.656,
+        "action_to_first_observed_qt_swap_ms": 13.5955
+      },
+      "keyboard_sidebar": {
+        "command_ms": 0.5943,
+        "state_observed_ms": 0.5975,
+        "action_to_first_observed_qt_swap_ms": 13.213
+      },
+      "controller_filter": {
+        "command_ms": 0.7694,
+        "state_observed_ms": 28.4174,
+        "action_to_first_observed_qt_swap_ms": 32.8939
+      },
+      "controller_inspector": {
+        "command_ms": 26.6451,
+        "state_observed_ms": 84.5442,
+        "action_to_first_observed_qt_swap_ms": 36.499
+      },
+      "programmatic_gallery_scroll": {
+        "command_ms": 0.6486,
+        "state_observed_ms": 0.6889,
+        "action_to_first_observed_qt_swap_ms": 10.504
+      },
+      "controller_quote_valid": {
+        "command_ms": 0.438,
+        "state_observed_ms": 1.567,
+        "action_to_first_observed_qt_swap_ms": null
+      },
+      "controller_booking_rejected": {
+        "command_ms": 0.1617,
+        "state_observed_ms": 0.7216,
+        "action_to_first_observed_qt_swap_ms": null
+      },
+      "controller_booking_commit": {
+        "command_ms": 297.8596,
+        "state_observed_ms": 307.4714,
+        "action_to_first_observed_qt_swap_ms": null
+      }
+    },
+    "startup_observed_qt_swap_ms": [
+      261.3645,
+      255.85699999999997
+    ]
+  },
+  "accepted_checks": [],
+  "accepted_delta": 0,
+  "limitations": [
+    "Hosted virtualized software renderer; not physical presentation or input-to-visible measurement.",
+    "Different CPU between checkpoints; no controlled attribution of speedup.",
+    "Primary SQLite native tests use isolated marker-constrained roots; runtime diagnostic uses temporary legacy portfolio. No E0-03 or E4 points."
+  ],
+  "verified_scope": "Native tests and additive action-to-first-observed-Qt-swap diagnostic completed."
+}

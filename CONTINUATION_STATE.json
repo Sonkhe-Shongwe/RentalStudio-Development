@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e4-incremental-fleet-refresh-126",
-  "last_verified_parent": "2f43aaba50c033d70d5483834b79b8d87352a07d",
+  "checkpoint": "documentation-health-and-e4-reconciliation-127",
+  "last_verified_parent": "761b1fa006f36159aa1e0f9e9d6e8ff67bb32a85",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E4-01",
-    "action": "Reconcile checkpoint 125 and 126 automatic CI, including hosted runtime diagnostic. Verify incremental Fleet updates, structural reset and failed-snapshot regression; compare diagnostics with checkpoint 78/124 and investigate remaining latency. Retain representative physical requirements.",
+    "action": "Continue from verified checkpoint 126. Investigate inspector responsiveness and avoid redundant image identity/read work; compare focused diagnostics without controlled A/B claims. Execute representative physical Windows latency/presentation protocol when available; E0-03 and E4-01 remain separate unearned checks. Continue authorised unblocked E4 work while physical evidence is unavailable.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,8 +18,8 @@
     "owner_action_required": false
   },
   "blockers": [
-    "Checkpoint 125 native jobs still building at observation. Checkpoint 126 replaces unnecessary same-identity Fleet model resets with changed-row notifications and adds focused actual SQLite maintenance regression. New CI and measured benefit pending; physical acceptance unavailable from hosted CI.",
-    "E0-03 transferred physical obligations remain unearned. Final visual, brand/product/release approvals separate."
+    "Representative physical Windows hardware/input-to-visible and actual presentation measurement unavailable from hosted CI; E0-03 and E4-01 unearned. Inspector hosted p95 state observation 117.45 ms merits focused investigation; no physical threshold verdict.",
+    "Final visual, brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
@@ -27,7 +27,7 @@
     "phase_percentage_points": 0,
     "accepted_checks": []
   },
-  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_124.json",
+  "latest_application_evidence": "docs/engineering/E4_VERIFICATION_126.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
     "decision_id": "DEC-027",
@@ -46,16 +46,16 @@
       "docs/engineering/E0_RUNTIME_PROBE.md",
       "docs/design/MASTER_DESIGN_BRIEF.md",
       "docs/engineering/E0_VERIFICATION_78.json",
+      "docs/engineering/E4_DIAGNOSTIC_124.json",
+      "docs/engineering/E4_VERIFICATION_125.json",
+      "docs/engineering/E4_VERIFICATION_126.json",
       "spikes/qtquick_p2/runtime_probe.cpp",
-      "spikes/qtquick_p2/runtime_probe.h",
       "spikes/qtquick_p2/motion_policy.cpp",
-      "spikes/qtquick_p2/motion_policy.h",
       "spikes/qtquick_p2/Main.qml",
-      "tools/run_e0_baseline.py",
-      "docs/engineering/E3_VERIFICATION_124.json",
+      "spikes/qtquick_p2/fleet_photo_store.cpp",
       "spikes/qtquick_p2/fleet_presentation.h",
       "spikes/qtquick_p2/e2_native_restart.h",
-      "docs/engineering/E4_DIAGNOSTIC_124.json"
+      "tools/run_e0_baseline.py"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -77,7 +77,7 @@
   "documentation": {
     "map": "docs/engineering/DOCUMENTATION_MAP.md",
     "validator": "docs/engineering/validate_documentation.py",
-    "latest_audit": "docs/engineering/DOCUMENT_AUDIT_92.md"
+    "latest_audit": "docs/engineering/DOCUMENT_AUDIT_127.md"
   },
   "open_continuity_items": [
     "CI artifact bytes are temporary; reproducible source and exact hashes archived, do not claim permanent PNG storage."

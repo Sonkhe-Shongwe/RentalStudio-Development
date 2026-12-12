@@ -27,7 +27,15 @@ cmake --build --preset rental-studio-local-all --config Debug
 ctest --preset rental-studio-local-all -C Debug
 ```
 
-The test suite covers quote calculation, booking conflicts, stale quotes, cancellations, returns, archive, fleet changes, failed writes, saving records across restarts, keyboard navigation and the SQLite Lab's constraints and rollback.
+The test suite covers quote calculation, booking conflicts, stale quotes, cancellations, returns, archive, fleet changes, failed writes, saving records across restarts, keyboard navigation and the SQLite Lab's constraints and rollback. The primary SQLite regression also covers guarded v1/v2/v3 activation, backup/recovery, fleet editing and retirement, fictional reservations/conversion, extensions, inspected checkout/return, maintenance, filtered exact-cent reports, actual CSV chooser/export, overwrite refusal, preferences and independent restarts. Current native results are owned by the evidence linked from continuation state, not the historical table above.
+
+For focused primary-workspace regression after building:
+
+```sh
+ctest --preset rental-studio-local-all -C Debug -R "rental_studio_e2_primary_(native_restart|commands)"
+```
+
+For hosted or owner-local performance diagnostics, follow the [runtime probe protocol](engineering/E0_RUNTIME_PROBE.md). Hosted software rendering and marker-constrained test workspaces do not certify physical display performance, ordinary app-local installation or final owner acceptance.
 
 ## Screenshots
 

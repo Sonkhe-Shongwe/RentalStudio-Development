@@ -8,6 +8,8 @@ Rental Studio began as a university project using Qt Widgets. The current deskto
 | Fleet and rental services | [Application layer](../src/application) |
 | Rental rules and local storage | [rentalsystem.cpp](../rentalsystem.cpp) |
 | SQLite transactions and constraints | [sqlite_repository.h](../src/application/p7_sandbox/sqlite_repository.h) |
+| Primary repository adapter | [sqlite_application_repository.h](../src/application/e2/sqlite_application_repository.h) |
+| Reporting and workspace preferences | [operations_report.h](../src/application/e2/operations_report.h) · [report_controller.h](../spikes/qtquick_p2/report_controller.h) |
 
 ## Booking and return
 
@@ -17,9 +19,19 @@ The app shows a booking confirmation after the save succeeds. A return releases 
 
 ## Local data
 
-The standard demo writes records to a temporary local folder using `QSaveFile`. Launch with `--persistent-fictional-demo` to keep a separate set of sample records between sessions. The standard quote uses decimal rates. Booked value is the contract amount. Rental Studio does not collect payments.
+There are distinct fictional operating modes. Launch each flag separately; the normal reset demo remains available.
 
-Launch with `--p7-fictional-sql-lab` and select **SQLite Lab** in the sidebar to try the separate test workflow. The lab starts with sample records in its own temporary database. It stores amounts in integer cents and enforces foreign keys and one active contract per vehicle.
+| Launch argument | Storage and purpose |
+| --- | --- |
+| None | Reset-on-exit legacy demonstration using temporary text records and QSaveFile. |
+| `--persistent-fictional-demo` | Separate persistent legacy sample records. |
+| `--persistent-sqlite-demo` | Explicit primary SQLite workspace under Qt's AppLocalDataLocation, with backup-first v1/v2/v3 activation, exact integer cents, and the shared Cobalt interface. |
+| `--p7-fictional-sql-lab` | Separate temporary SQLite Lab, selected from the sidebar; not the primary workspace. |
+| `--persistent-sqlite-backup` / `--persistent-sqlite-restore-candidate` | Separate recovery commands; do not activate a new schema or silently replace the live ledger. |
+
+The primary workspace is fictional only. Its verified expanded operations include fleet editing/retirement, generated customer profiles, reservations, extensions, checkout/return inspections, maintenance, filtered operations reports, explicit new local CSV export and independently saved report/Fleet preferences. Booked commitments are not payments or revenue. The legacy demo retains its original decimal-rate behavior; the SQLite ledger stores authoritative monetary amounts in integer cents. The primary workspace has no real customer import or cloud dependency.
+
+Detailed contracts: [primary persistence](engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md), [approved expanded operations](engineering/E3_EXPANDED_OPERATIONS_PROPOSAL.md), [reservations](engineering/E3_RESERVATION_CONTRACT.md), [extensions and maintenance](engineering/E3_OPERATIONS_CONTRACT.md), [reports and preferences](engineering/E3_REPORTING_CONTRACT.md). See [continuation state](../CONTINUATION_STATE.json) for current verification and remaining acceptance gates.
 
 ## Interface
 
