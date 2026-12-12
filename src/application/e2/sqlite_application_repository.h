@@ -69,7 +69,7 @@ public:
         const auto canonical=id.trimmed().toUpper();
         return lifecycleResult(retired?m_repo.retire(canonical):m_repo.reactivate(canonical));
     }
-    bool supportsReservations() const override {return m_repo.ready()&&m_repo.schemaVersion()==2;}
+    bool supportsReservations() const override {return m_repo.ready()&&m_repo.schemaVersion()>=2;}
     std::optional<QList<FictionalProfile>> profiles()const override {
         const auto rows=m_repo.fictionalProfiles();
         if(!rows)return {};

@@ -1,0 +1,42 @@
+{
+  "checkpoint": 112,
+  "source": "1e34c7e30f95bdd4d78633587b3a300db6ee9741",
+  "run_id": 48962096473,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact names",
+  "jobs": [
+    {
+      "id": 150593421805,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 228.78,
+      "native_restart_seconds": 13.52,
+      "commands_seconds": 0.17
+    },
+    {
+      "id": 150593422073,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 246.58,
+      "native_restart_seconds": 14.8,
+      "commands_seconds": 1.12
+    }
+  ],
+  "accepted_checks": [
+    "E3-02"
+  ],
+  "accepted_delta": 3,
+  "criteria": [
+    "Verified shared explicit primary startup through the operator flag in marker-constrained native processes; retained backup-first v2 activation and native recovery.",
+    "Actual fictional profile selection, reservation creation, overlapping/direct booking refusal, cancellation, conversion, duplicate refusal, independent restart and exact cents; both-platform full regression."
+  ],
+  "limitations": [
+    "Normal app-local storage path and unattended event loop are not independently tested by marker-constrained CI; shared startup composition verified.",
+    "Hosted native verification is not physical visual/performance acceptance."
+  ]
+}

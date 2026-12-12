@@ -21,7 +21,7 @@ class WorkspaceRecovery final {
         for(const auto &r:rows->rentals)
             out<<r.id<<r.vehicleId<<r.status<<r.start<<r.expected<<r.actual<<r.days<<r.dailyCents<<r.totalCents;
         out<<repo.schemaVersion();
-        if(repo.schemaVersion()==2){
+        if(repo.schemaVersion()>=2){
             const auto profiles=repo.fictionalProfiles();
             if(!profiles)return {};
             out<<qint64(profiles->size());
@@ -29,6 +29,11 @@ class WorkspaceRecovery final {
             out<<qint64(rows->reservations.size());
             for(const auto &r:rows->reservations)
                 out<<r.id<<r.profileId<<r.vehicleId<<r.status<<r.rentalId<<r.start<<r.end<<r.dailyCents<<r.totalCents;
+        }
+        if(repo.schemaVersion()==3){
+            out<<qint64(rows->extensions.size());
+            for(const auto &e:rows->extensions)
+                out<<e.rentalId<<e.previousEnd<<e.newEnd<<e.previousTotalCents<<e.dailyCents<<e.additionalCents;
         }
         if(out.status()!=QDataStream::Ok)return {};
         return QCryptographicHash::hash(bytes,QCryptographicHash::Sha256);
@@ -77,7 +82,7 @@ class WorkspaceRecovery final {
         QTemporaryDir stage(QDir(parent).filePath(".e2-recovery-XXXXXX"));
         if(!stage.isValid())return fail("Cannot stage recovery snapshot.");
         {
-            p7fiction::Repository original(source,true);
+            p7fiction::Repository original(source,true,true);
             const auto expected=fingerprint(original);
             const auto rows=original.fleetRows();
             if(!expected||!rows)return fail("Source database verification failed.");
@@ -91,7 +96,7 @@ class WorkspaceRecovery final {
             marker.close();
             if(!copyMedia(source,stage.path(),*rows))return fail("Media snapshot verification failed.");
             {
-                p7fiction::Repository candidate(stage.path(),true);
+                p7fiction::Repository candidate(stage.path(),true,true);
                 if(fingerprint(candidate)!=expected)
                     return fail("Snapshot record or counter reconciliation failed.");
             }
@@ -117,6 +122,19 @@ public:
         p7fiction::Repository candidate(upgradeCandidateLocation(parent),true);
         if(!candidate.ready()||!candidate.upgradeToV2()||!candidate.integrity()){
             if(reason)*reason="Candidate upgrade refused; active v1 retained.";
+            return false;
+        }
+        return true;
+    }
+    // Independent v2 copy for additive v3 engineering; active v2 is never switched.
+    static QString operationsCandidateLocation(const QString &parent){
+        return QDir(parent).filePath("e3-v3-candidate");
+    }
+    static bool prepareOperationsCandidate(const QString &parent,QString *reason=nullptr){
+        if(!publish(parent,"e2-fictional-v1","e3-v3-candidate",reason,false))return false;
+        p7fiction::Repository candidate(operationsCandidateLocation(parent),true,true);
+        if(!candidate.ready()||!candidate.upgradeToV3()||!fingerprint(candidate)){
+            if(reason)*reason="Operations candidate upgrade refused; active v2 retained.";
             return false;
         }
         return true;

@@ -201,6 +201,70 @@ bool reservationCommands(){
                  snapshot->reservations.last().status=="CANCELLED"&&reopened.next("R")==4,
                  "v2 independent restore retains profile links and reservation history");
 }
+bool extensionCommands(){
+    QTemporaryDir root;
+    const QDate today(2026,12,12);
+    if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path())&&
+              e2::WorkspaceRecovery::activateV2(root.path()),"operations v2 seed"))return false;
+    const auto path=e2::SeedWorkspace::location(root.path());
+    {
+        Repository v2(path,true);
+        const auto quote=v2.reservationQuote("C003",1,today,today.addDays(2),today);
+        const auto future=v2.reservationQuote("C003",2,today.addDays(4),today.addDays(6),today);
+        if(!check(quote&&future&&v2.reserve(1,*quote,today).id==1&&
+                  v2.reserve(2,*future,today).id==2&&v2.convertReservation(1,today).id=="R003"&&
+                  !v2.upgradeToV3(),"converted booking and future boundary retained in v2"))return false;
+        Repository candidate(path,true,true);
+        candidate.failNextCommitForTest();
+        if(!check(!candidate.upgradeToV3()&&candidate.schemaVersion()==2&&candidate.integrity()&&
+                  !candidate.extensionRows(),"v3 DDL and version rollback"))return false;
+    }
+    const auto bytes=read(QDir(path).filePath("fictional.sqlite"));
+    if(!check(e2::WorkspaceRecovery::prepareOperationsCandidate(root.path())&&
+              !e2::WorkspaceRecovery::prepareOperationsCandidate(root.path())&&
+              read(QDir(path).filePath("fictional.sqlite"))==bytes,
+              "independent operations candidate; original v2 unchanged"))return false;
+    const auto dest=e2::WorkspaceRecovery::operationsCandidateLocation(root.path());
+    {
+        Repository strict(dest,true);
+        Repository db(dest,true,true);
+        Repository competing(dest,true,true);
+        if(!check(!strict.ready()&&db.ready()&&db.schemaVersion()==3&&db.extensionRows()->isEmpty()&&
+                  db.fleetRows()->reservations.size()==2,"strict v2 refusal and retained v3 records"))return false;
+        const auto a=db.extensionQuote("R003",today.addDays(3),today);
+        const auto b=competing.extensionQuote("R003",today.addDays(4),today);
+        if(!check(a&&b&&a->previousTotalCents==80000&&a->additionalCents==40000&&
+                  !db.extensionQuote("R003",today.addDays(5),today)&&
+                  !db.extensionQuote("R002",today.addDays(3),today)&&
+                  !db.extensionQuote("R001",today.addDays(3),today)&&
+                  !db.extensionQuote("R003",today.addDays(2),today),
+                  "exact booked rate; reservation, returned, overdue and nonextension guards"))return false;
+        db.failNextCommitForTest();
+        if(!check(db.extendRental(*a,today)==Status::Failed&&db.extensionRows()->isEmpty()&&
+                  db.rental("R003")->totalCents==80000,"extension audit and contract rollback"))return false;
+        if(!check(db.extendRental(*a,today)==Status::Ok&&
+                  competing.extendRental(*b,today)==Status::Stale&&
+                  db.extendRental(*a,today)==Status::Unavailable,"stale/duplicate extension reviews refused"))return false;
+        const auto second=db.extensionQuote("R003",today.addDays(4),today);
+        if(!check(second&&second->previousTotalCents==120000&&second->additionalCents==40000&&
+                  db.extendRental(*second,today)==Status::Ok&&db.rental("R003")->totalCents==160000,
+                  "adjacent reservation boundary and cumulative exact cents"))return false;
+        const auto snapshot=db.fleetRows();
+        if(!check(snapshot&&snapshot->extensions.size()==2&&
+                  snapshot->extensions.first().previousTotalCents==80000&&
+                  snapshot->reservations.first().totalCents==80000&&
+                  snapshot->reservations.first().end==today.addDays(2)&&
+                  db.next("R")==4,"converted reservation retains original charge and dates"))return false;
+        if(!check(db.returnRental("R003",today,today)==Status::Ok&&db.archive("R003")==Status::Ok&&
+                  !db.extensionQuote("R003",today.addDays(5),today),"returned/archived extension refusal"))return false;
+    }
+    Repository reopened(dest,true,true);
+    const auto rows=reopened.fleetRows();
+    return check(reopened.ready()&&rows&&rows->extensions.size()==2&&
+                 reopened.rental("R003")->status=="ARCHIVED"&&reopened.rental("R003")->totalCents==160000&&
+                 read(QDir(path).filePath("fictional.sqlite"))==bytes,
+                 "independent v3 restart retains extension history and untouched v2");
+}
 bool fleetLifecycle(){
     QTemporaryDir root;
     if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path()),"E3 seed"))return false;
@@ -359,7 +423,7 @@ int main(int argc,char **argv){
     const auto args=app.arguments();
     if(args.size()!=2)return 2;
     const auto mode=args[1];
-    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()&&reservationCommands()&&guardedActivation()):false;
+    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()&&reservationCommands()&&guardedActivation()&&extensionCommands()):false;
     if(ok)qInfo()<<"E2 PRIMARY SEED PASS"<<mode;
     return ok?0:1;
 }

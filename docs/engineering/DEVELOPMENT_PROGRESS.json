@@ -4,8 +4,8 @@
   "as_of": "2026-12-12",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 75,
-  "overall_percent": 75,
+  "earned_points": 78,
+  "overall_percent": 78,
   "source_revision": "3e3a09a7fafefa69ca92c75f9915d41ea7642a9a",
   "phases": [
     {
@@ -308,8 +308,8 @@
           "id": "E3-02",
           "weight": 3,
           "criterion": "Approved customer and reservation scope implemented and accepted",
-          "status": "pending",
-          "evidence": null
+          "status": "accepted",
+          "evidence": "Checkpoint 112 source 1e34c7e30f95bdd4d78633587b3a300db6ee9741, run 48962096473, exact 154/154 on each OS; native restart 13.52s Linux / 14.80s Windows. Shared explicit operator startup, guarded v2 migration, generated profiles, actual QML reservation lifecycle, overlap/direct booking and duplicate refusal, exact cents, independent restart and recovery. E3_VERIFICATION_112.json. Normal app-local path not independently exercised by marker-constrained CI."
         },
         {
           "id": "E3-03",
