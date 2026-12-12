@@ -921,7 +921,7 @@ ApplicationWindow {
         enabled: !bookingDialog.visible &&
                  !returnConfirmation.visible && !archiveConfirmation.visible &&
                  !archivedDeleteDialog.visible && !contractDetailsDialog.visible &&
-                 !fleetAddDialog.visible && !fleetRemoveDialog.visible
+                 !fleetAddDialog.visible && !fleetRemoveDialog.visible && !fleetEditDialog.visible
         onActivated: {
             window.workspace = 1
             Qt.callLater(function() {
@@ -937,7 +937,7 @@ ApplicationWindow {
                  !bookingDialog.visible &&
                  !returnConfirmation.visible && !archiveConfirmation.visible &&
                  !archivedDeleteDialog.visible &&
-                 !fleetAddDialog.visible && !fleetRemoveDialog.visible
+                 !fleetAddDialog.visible && !fleetRemoveDialog.visible && !fleetEditDialog.visible
         onActivated: {
             if (window.workspace === 1) fleet.clearSelection()
             else if (window.workspace === 2) rentalsModel.clearSelection()
@@ -1368,6 +1368,7 @@ ApplicationWindow {
                             total: fleet.totalCount
                             available: fleet.availableCount
                             rented: fleet.rentedCount
+                            retired: fleet.retiredCount
                             carCount: fleet.carCount
                             motorcycleCount: fleet.motorcycleCount
                             dueToday: rentalsModel.dueTodayCount
@@ -1778,7 +1779,7 @@ ApplicationWindow {
                                         border.color: fleetStatusCombo.activeFocus ? designTokens.cobaltAccent : "#788492"
                                         border.width: fleetStatusCombo.activeFocus ? 3 : 1
                                     }
-                                    model: ["All", "Available", "Rented"]
+                                    model: primarySqliteWorkspace ? ["All", "Available", "Rented", "Retired"] : ["All", "Available", "Rented"]
                                     // Only LEFT/RIGHT when the native popup is closed:
                                     // Up/Down, Enter and popup selection stay native.
                                     Keys.priority: Keys.BeforeItem
@@ -2026,7 +2027,7 @@ ApplicationWindow {
                                     : "Fleet snapshot: " + fleet.carCount + " cars · " +
                                       fleet.motorcycleCount + " motorcycles · " +
                                       fleet.rentedCount + " of " + fleet.totalCount +
-                                      " currently rented"
+                                      " currently rented" + (fleet.retiredCount > 0 ? " · " + fleet.retiredCount + " retired" : "")
                                 Accessible.name: text
                                 Accessible.description: "Current rental occupancy, not historical fleet utilisation or collected revenue"
                             }
@@ -2126,12 +2127,13 @@ ApplicationWindow {
                                     required property double dailyRate
                                     required property string dailyRateText
                                     required property bool available
+                                    required property bool retired
                                     width: galleryView.cellWidth - 12
                                     height: window.height < 800 ? 219 : 257
                                     activeFocusOnTab: false
                                     Accessible.role: Accessible.ListItem
                                     Accessible.name: displayName + ", " + vehicleId
-                                                    + (available ? ", available" : ", rented")
+                                                    + (retired ? ", retired" : available ? ", available" : ", rented")
                                     hoverEnabled: true
                                     onClicked: {
                                         galleryView.currentIndex = index
@@ -2279,6 +2281,7 @@ ApplicationWindow {
                                             FleetStatusPill {
                                                 objectName: "fleetCardStatusPill"
                                                 available: vehicleCard.available
+                                                retired: vehicleCard.retired
                                             }
                                         }
                                     }
@@ -2396,6 +2399,7 @@ ApplicationWindow {
                                     required property double dailyRate
                                     required property string dailyRateText
                                     required property bool available
+                                    required property bool retired
                                     width: tableView.width
                                     height: 60
                                     leftPadding: 12
@@ -2453,6 +2457,7 @@ ApplicationWindow {
                                         FleetStatusPill {
                                             objectName: "fleetTableStatusPill"
                                             available: vehicleRow.available
+                                            retired: vehicleRow.retired
                                             Layout.preferredWidth: 80
                                         }
                                     }
@@ -2479,7 +2484,7 @@ ApplicationWindow {
                             anchors.fill: parent
                             clip: true
                             readonly property int inset: window.height < 800 ? 14 : 18
-                            readonly property bool scrollEnabled: window.height < 700
+                            readonly property bool scrollEnabled: primarySqliteWorkspace || window.height < 700
                             contentWidth: width
                             contentHeight: scrollEnabled ? Math.max(height, fleetInspectorContent.implicitHeight + 2 * inset) : height
                             boundsBehavior: Flickable.StopAtBounds
@@ -2586,7 +2591,7 @@ ApplicationWindow {
                                 Accessible.role: Accessible.Grouping
                                 Accessible.name: "Selected " + fleet.selectedName +
                                                  ", " + fleet.selectedId + ", " +
-                                                 (fleet.selectedAvailable ? "available" : "rented")
+                                                 (fleet.selectedRetired ? "retired" : fleet.selectedAvailable ? "available" : "rented")
                                 Rectangle {
                                     anchors.fill: parent
                                     anchors.topMargin: 43
@@ -2615,7 +2620,7 @@ ApplicationWindow {
                                         objectName: "fleetSelectedHeroIdentity"
                                         width: parent.width
                                         text: fleet.selectedId + " · " + fleet.selectedType +
-                                              " · " + (fleet.selectedAvailable ? "Available" : "Rented")
+                                              " · " + (fleet.selectedRetired ? "Retired" : fleet.selectedAvailable ? "Available" : "Rented")
                                         color: designTokens.shellMuted
                                         font.pixelSize: window.height < 800 ? 11 : 12
                                         elide: Text.ElideRight
@@ -2970,6 +2975,7 @@ ApplicationWindow {
                                     FleetStatusPill {
                                         objectName: "fleetInspectorStatusPill"
                                         available: fleet.selectedAvailable
+                                        retired: fleet.selectedRetired
                                     }
                                 }
                             }
@@ -2984,7 +2990,7 @@ ApplicationWindow {
                                 visible: fleet.selectedId !== "" || window.height < 800
                                 text: fleet.selectedId === ""
                                       ? "Select a vehicle to inspect its details and availability."
-                                      : fleet.selectedAvailable
+                                      : fleet.selectedRetired ? "Retired. Reactivate before booking." : fleet.selectedAvailable
                                         ? "Available to book."
                                         : "Already rented. Return the active rental before booking this vehicle again."
                                 color: designTokens.cobaltMuted; Layout.fillWidth: true; wrapMode: Text.WordWrap
@@ -3019,8 +3025,29 @@ ApplicationWindow {
                                     ? "Select an available Fleet vehicle first"
                                     : fleet.selectedAvailable
                                       ? "Opens the guided rental quote for " + fleet.selectedId
-                                      : "This vehicle is currently rented"
+                                      : fleet.selectedRetired ? "This vehicle is retired" : "This vehicle is currently rented"
                                 onClicked: window.bookSelectedFleetVehicle()
+                            }
+                            Button {
+                                id: fleetEditButton
+                                objectName: "fleetEditButton"
+                                visible: primarySqliteWorkspace && fleet.selectedId !== ""
+                                enabled: fleet.snapshotAvailable && (fleet.selectedAvailable || fleet.selectedRetired)
+                                Layout.fillWidth: true
+                                Layout.minimumHeight: 44
+                                text: "Edit vehicle / lifecycle"
+                                Accessible.name: text
+                                onClicked: {
+                                    const review = fleet.beginEdit(fleet.selectedId)
+                                    if (review.id) {
+                                        fleetEditDialog.review = review
+                                        fleetEditDialog.open()
+                                    }
+                                }
+                            }
+                            DomainMessage {
+                                visible: primarySqliteWorkspace && fleet.editMessage !== ""
+                                text: fleet.editMessage
                             }
                             DangerButton {
                                 id: removeSelectedFleetButton
@@ -3072,6 +3099,104 @@ ApplicationWindow {
                         anchors.centerIn: parent
                         command: fleetAdmin
                         focusReturn: fleetAddButton
+                    }
+                    Dialog {
+                        id: fleetEditDialog
+                        objectName: "fleetEditDialog"
+                        anchors.centerIn: parent
+                        modal: true
+                        focus: true
+                        title: "Edit vehicle"
+                        width: Math.min(560, parent ? parent.width - 64 : 520)
+                        property var review: ({})
+                        property bool confirmLifecycle: false
+                        onOpened: {
+                            confirmLifecycle = false
+                            editBrand.text = review.brand
+                            editModel.text = review.model
+                            editRate.text = review.rate
+                            editSpec.value = review.spec
+                            editBrand.forceActiveFocus(Qt.TabFocusReason)
+                        }
+                        onClosed: {
+                            fleet.cancelEdit()
+                            Qt.callLater(function() {
+                                if(fleetEditButton.visible && fleetEditButton.enabled)
+                                    fleetEditButton.forceActiveFocus(Qt.TabFocusReason)
+                                else fleetAddButton.forceActiveFocus(Qt.TabFocusReason)
+                            })
+                        }
+                        contentItem: ColumnLayout {
+                            spacing: 9
+                            Label {
+                                Layout.fillWidth: true
+                                wrapMode: Text.WordWrap
+                                text: (fleetEditDialog.review.id || "") + " · " +
+                                      (fleetEditDialog.review.kind || "") + " · " +
+                                      (fleetEditDialog.review.retired ? "Retired" : "Available")
+                                font.weight: Font.DemiBold
+                                color: designTokens.cobaltInk
+                            }
+                            Label {
+                                Layout.fillWidth: true
+                                wrapMode: Text.WordWrap
+                                text: "Changes apply to future rentals. Existing booked amounts and vehicle ID are retained."
+                                color: designTokens.cobaltMuted
+                            }
+                            AccessibleTextField { id: editBrand; objectName: "fleetEditBrand"; fieldPurpose: "Vehicle brand"; Layout.fillWidth: true }
+                            AccessibleTextField { id: editModel; objectName: "fleetEditModel"; fieldPurpose: "Vehicle model"; Layout.fillWidth: true }
+                            AccessibleTextField { id: editRate; objectName: "fleetEditRate"; fieldPurpose: "Daily rental rate in rand"; Layout.fillWidth: true }
+                            RowLayout {
+                                Label { text: fleetEditDialog.review.kind === "Motorcycle" ? "Engine capacity (cc)" : "Doors" }
+                                SpinBox {
+                                    id: editSpec
+                                    objectName: "fleetEditSpec"
+                                    from: fleetEditDialog.review.kind === "Motorcycle" ? 50 : 2
+                                    to: fleetEditDialog.review.kind === "Motorcycle" ? 3000 : 8
+                                    editable: true
+                                    Accessible.name: "Vehicle specification"
+                                }
+                            }
+                            DomainMessage { Layout.fillWidth: true; text: fleet.editMessage }
+                            RowLayout {
+                                Layout.fillWidth: true
+                                Button { text: "Cancel"; onClicked: fleetEditDialog.close() }
+                                Item { Layout.fillWidth: true }
+                                Button {
+                                    objectName: "fleetEditSave"
+                                    text: "Save changes"
+                                    enabled: fleet.snapshotAvailable && !fleetEditDialog.confirmLifecycle
+                                    onClicked: {
+                                        if(fleet.saveEdit(editBrand.text, editModel.text, editRate.text, editSpec.value))
+                                            fleetEditDialog.close()
+                                    }
+                                }
+                            }
+                            Rectangle { Layout.fillWidth: true; height: 1; color: designTokens.cobaltBorder }
+                            Label {
+                                Layout.fillWidth: true
+                                wrapMode: Text.WordWrap
+                                text: fleetEditDialog.confirmLifecycle
+                                    ? "Confirm status change? Unsaved edits will not be applied."
+                                    : "Retirement preserves history and prevents new bookings."
+                                color: designTokens.cobaltMuted
+                            }
+                            Button {
+                                objectName: "fleetLifecycleAction"
+                                Layout.fillWidth: true
+                                enabled: fleet.snapshotAvailable
+                                text: (fleetEditDialog.confirmLifecycle ? "Confirm " : "") +
+                                    (fleetEditDialog.review.retired ? "reactivation" : "retirement")
+                                onClicked: {
+                                    if(!fleetEditDialog.confirmLifecycle) {
+                                        fleetEditDialog.confirmLifecycle = true
+                                        return
+                                    }
+                                    if(fleet.applyRetirement(!fleetEditDialog.review.retired))
+                                        fleetEditDialog.close()
+                                }
+                            }
+                        }
                     }
                     FleetRemoveDialog {
                         id: fleetRemoveDialog

@@ -5,6 +5,9 @@
 #include <QSortFilterProxyModel>
 #include <QVariantList>
 #include <QVariantMap>
+#include <QRegularExpression>
+#include <functional>
+#include <utility>
 #include "src/application/fleet_read_service.h"
 #include "src/application/e2/application_repository.h"
 
@@ -15,7 +18,7 @@ class FleetModel final : public QAbstractListModel {
 public:
     enum Role {
         VehicleId = Qt::UserRole + 1,
-        DisplayName, VehicleType, DailyRate, Available, Details, DailyRateText, DailyCents
+        DisplayName, VehicleType, DailyRate, Available, Details, DailyRateText, DailyCents, Retired
     };
     explicit FleetModel(const FleetReadService &readService, QObject *parent = nullptr)
         : QAbstractListModel(parent), m_readService(readService),
@@ -54,6 +57,9 @@ public:
         }
         return rows;
     }
+    int retiredCount() const {
+        int count=0; for(const auto &v:m_vehicles)count+=v.retired;return count;
+    }
     int availableCount() const {
         int count = 0;
         for (const auto &v : m_vehicles) count += v.available;
@@ -81,6 +87,7 @@ public:
         case DailyRateText: return v.dailyCents>0?formatBookingCents(v.dailyCents):QString::number(v.legacyDailyRate,'f',2);
         case DailyCents: return v.dailyCents;
         case Available: return v.available;
+        case Retired: return v.retired;
         case Details: return v.details;
         default: return {};
         }
@@ -88,7 +95,7 @@ public:
     QHash<int, QByteArray> roleNames() const override {
         return {{VehicleId,"vehicleId"},{DisplayName,"displayName"},
                 {VehicleType,"vehicleType"},{DailyRate,"dailyRate"},
-                {Available,"available"},{Details,"details"},{DailyRateText,"dailyRateText"},{DailyCents,"dailyCents"}};
+                {Available,"available"},{Details,"details"},{DailyRateText,"dailyRateText"},{DailyCents,"dailyCents"},{Retired,"retired"}};
     }
 private:
     const FleetReadService &m_readService;
@@ -125,11 +132,13 @@ protected:
         const QString id = idx.data(FleetModel::VehicleId).toString();
         const QString name = idx.data(FleetModel::DisplayName).toString();
         const bool available = idx.data(FleetModel::Available).toBool();
+        const bool retired=idx.data(FleetModel::Retired).toBool();
         const bool queryMatch = id.contains(m_query, Qt::CaseInsensitive) ||
                                 name.contains(m_query, Qt::CaseInsensitive);
         const bool statusMatch = m_status == "All" ||
                                  (m_status == "Available" && available) ||
-                                 (m_status == "Rented" && !available);
+                                 (m_status == "Rented" && !available && !retired) ||
+                                 (m_status == "Retired" && retired);
         return queryMatch && statusMatch;
     }
     bool lessThan(const QModelIndex &lhs, const QModelIndex &rhs) const override {
@@ -162,6 +171,9 @@ class FleetController final : public QObject {
     Q_PROPERTY(QString selectedDetails READ selectedDetails NOTIFY selectionChanged)
     Q_PROPERTY(QString selectedRate READ selectedRate NOTIFY selectionChanged)
     Q_PROPERTY(bool selectedAvailable READ selectedAvailable NOTIFY selectionChanged)
+    Q_PROPERTY(bool selectedRetired READ selectedRetired NOTIFY selectionChanged)
+    Q_PROPERTY(int retiredCount READ retiredCount NOTIFY fleetChanged)
+    Q_PROPERTY(QString editMessage READ editMessage NOTIFY editMessageChanged)
     Q_PROPERTY(bool snapshotAvailable READ snapshotAvailable NOTIFY fleetChanged)
     Q_PROPERTY(int totalCount READ totalCount NOTIFY fleetChanged)
     Q_PROPERTY(int availableCount READ availableCount NOTIFY fleetChanged)
@@ -178,7 +190,7 @@ public:
         m_proxy.sort(0);
     }
     explicit FleetController(ApplicationRepository &repository,QObject *parent=nullptr)
-        : QObject(parent),m_readService(repository),m_source(m_readService,this),m_proxy(this) {
+        : QObject(parent),m_readService(repository),m_source(m_readService,this),m_proxy(this),m_repository(&repository) {
         m_proxy.setSourceModel(&m_source); m_proxy.sort(0);
     }
     bool snapshotAvailable() const {return m_source.snapshotAvailable();}
@@ -194,7 +206,8 @@ public:
         emit queryChanged();
     }
     void setStatus(const QString &status) {
-        if (status != "All" && status != "Available" && status != "Rented") return;
+        if (status != "All" && status != "Available" && status != "Rented" &&
+            !(m_repository && status=="Retired")) return;
         if (status == m_status) return;
         m_status = status;
         m_proxy.setStatus(status);
@@ -244,7 +257,47 @@ public:
     }
     int carCount() const { return m_source.countType(QStringLiteral("Car")); }
     int motorcycleCount() const { return m_source.countType(QStringLiteral("Motorcycle")); }
-    int rentedCount() const { return totalCount() - availableCount(); }
+    bool selectedRetired() const {const auto *v=selectedVehicle();return v&&v->retired;}
+    int retiredCount() const {return m_source.retiredCount();}
+    int rentedCount() const { return totalCount() - availableCount() - retiredCount(); }
+    QString editMessage() const {return m_editMessage;}
+    void setCustomPhotoGuard(std::function<bool(const QString&)> guard) {m_customPhoto=std::move(guard);}
+    Q_INVOKABLE QVariantMap beginEdit(const QString &id) {
+        m_review.reset();setEditMessage({});
+        if(!m_repository)return {};
+        auto v=m_readService.vehicleById(id);
+        if(!v||(!v->available&&!v->retired)) {setEditMessage("Vehicle is unavailable for editing.");return {};}
+        m_review=v;
+        return {{"id",v->id},{"brand",v->brand},{"model",v->model},{"kind",v->type},
+                {"spec",v->specification},{"rate",formatBookingCents(v->dailyCents)},{"retired",v->retired}};
+    }
+    Q_INVOKABLE bool saveEdit(const QString &brand,const QString &model,const QString &rate,int spec) {
+        if(!m_repository||!m_review||!snapshotAvailable())return setEditMessage("Refresh and review the vehicle again.");
+        const auto text=rate.trimmed();
+        static const QRegularExpression decimal(QStringLiteral("^[0-9]{1,7}(?:[.][0-9]{1,2})?$"));
+        if(!decimal.match(text).hasMatch())return setEditMessage("Enter a positive rate with no more than two decimal places.");
+        const auto parts=text.split(QLatin1Char('.'));
+        const qint64 cents=parts.value(0).toLongLong()*100+
+            (parts.size()==2?parts[1].leftJustified(2,QLatin1Char('0')).toInt():0);
+        const auto &v=*m_review;
+        if((v.brand.trimmed().compare(brand.trimmed(),Qt::CaseInsensitive)!=0||
+            v.model.trimmed().compare(model.trimmed(),Qt::CaseInsensitive)!=0)&&
+            m_customPhoto&&m_customPhoto(v.id))
+            return setEditMessage("Restore the reference photo or remove the custom photo before changing make or model.");
+        const auto result=m_repository->editVehicle({v,brand,model,spec,cents});
+        return finishLifecycle(result,"Vehicle changes saved.");
+    }
+    Q_INVOKABLE bool applyRetirement(bool retired) {
+        if(!m_repository||!m_review||!snapshotAvailable()||retired==m_review->retired)
+            return setEditMessage("Review the current vehicle status again.");
+        const auto fresh=m_readService.vehicleById(m_review->id);
+        if(!fresh||fresh->retired!=m_review->retired||(!fresh->available&&!fresh->retired))
+            return setEditMessage("Vehicle status changed. Review again.");
+        return finishLifecycle(m_repository->setRetired(m_review->id,retired),
+                               retired?"Vehicle retired. History retained.":"Vehicle returned to service.");
+    }
+    Q_INVOKABLE void cancelEdit() {m_review.reset();}
+
 
     // An application command, NOT a QML Button, should call this after a
     // successful domain commit. Refresh both Fleet and Rentals in the same
@@ -294,7 +347,20 @@ signals:
     void sortByChanged();
     void selectionChanged();
     void fleetChanged();
+    void editMessageChanged();
 private:
+    bool setEditMessage(const QString &message) {m_editMessage=message;emit editMessageChanged();return false;}
+    bool finishLifecycle(FleetLifecycleResult result,const QString &success) {
+        switch(result) {
+        case FleetLifecycleResult::Saved: {
+            m_review.reset();refreshAfterCommit();setEditMessage(success);return true;
+        }
+        case FleetLifecycleResult::Invalid:return setEditMessage("Check the make, model, rate and specifications.");
+        case FleetLifecycleResult::Unavailable:return setEditMessage("Vehicle has an active rental or its state has changed.");
+        case FleetLifecycleResult::Stale:return setEditMessage("Vehicle changed since review. Close and reopen the editor.");
+        default:return setEditMessage("Vehicle not saved. No change confirmed.");
+        }
+    }
     // Clearing a now-invisible ID prevents the Inspector from describing a
     // vehicle that no longer exists in the user's filtered Fleet view.
     void clearHiddenSelection() {
@@ -312,6 +378,10 @@ private:
     QString m_status = "All";
     QString m_sort = "Name";
     QString m_selectedId;
+    ApplicationRepository *m_repository=nullptr;
+    std::optional<FleetVehicleSummary> m_review;
+    std::function<bool(const QString&)> m_customPhoto;
+    QString m_editMessage;
 };
 
 #endif

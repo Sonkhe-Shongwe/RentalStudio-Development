@@ -168,6 +168,18 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                   archive.canArchiveSelected()&&press("rentalArchiveButton")&&press("rentalArchiveConfirm")&&
                   !deletion.canDeleteSelected()&&!remove.canRemoveVehicle("C122"),
                   "real QML return/archive and history guard"))return 834;
+        workspace(1);
+        fleet.selectById("C122");
+        if(!check(press("fleetEditButton")&&field("fleetEditModel",QString("Wrong model"))&&
+                  press("fleetEditSave")&&control("fleetEditSave")&&fleet.editMessage().contains("custom photo")&&
+                  field("fleetEditModel",QString("Restart Test"))&&field("fleetEditRate",QString("125.678"))&&
+                  press("fleetEditSave")&&control("fleetEditSave")&&fleet.selectedRate()=="123.45"&&
+                  field("fleetEditRate",QString("125.67"))&&press("fleetEditSave")&&
+                  fleet.selectedRate()=="125.67"&&photos.hasCustomPhoto("C122"),
+                  "E3 actual QML photo identity guard, decimal refusal and edit"))return 838;
+        if(!check(press("fleetEditButton")&&press("fleetLifecycleAction")&&press("fleetLifecycleAction")&&
+                  fleet.selectedRetired()&&fleet.retiredCount()==1&&fleet.rentedCount()==1&&fleet.availableCount()==130&&
+                  !booking.preview("C122",1),"E3 actual QML retirement and occupancy"))return 839;
         workspace(0);
         if(!check(metric("overviewValueCard","R 1400.00"),"returned overview"))return 834;
     } else if(stage=="verify") {
@@ -176,6 +188,17 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                   rentals.amountText("R003",false)=="370.35"&&
                   photos.hasCustomPhoto("C122")&&!deletion.canDeleteSelected()&&
                   metric("overviewValueCard","R 1400.00"),"independent final restart"))return 835;
+        workspace(1);
+        fleet.setStatus("Retired");fleet.selectById("C122");
+        if(!check(fleet.selectedRetired()&&fleet.selectedRate()=="125.67"&&fleet.selectedVisibleIndex()==0&&
+                  fleet.retiredCount()==1&&fleet.rentedCount()==1&&
+                  press("fleetEditButton")&&press("fleetLifecycleAction")&&press("fleetLifecycleAction")&&
+                  fleet.retiredCount()==0&&fleet.availableCount()==131&&fleet.rentedCount()==1,
+                  "E3 independent restart, retired filter and actual QML reactivation"))return 840;
+        fleet.setStatus("All");fleet.selectById("C122");
+        if(!check(fleet.selectedAvailable()&&fleet.selectedRate()=="125.67"&&photos.hasCustomPhoto("C122")&&
+                  rentals.amountText("R003",false)=="370.35","E3 reactivated rate, immutable history and photo"))return 840;
+        workspace(0);
         // Genuine SQLite lock, confined to the disposable native test root.
         const QString conn="e2-native-read-lock";
         bool refused=false;
