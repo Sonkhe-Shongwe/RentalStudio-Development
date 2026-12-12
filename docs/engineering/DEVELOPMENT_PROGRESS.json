@@ -4,9 +4,9 @@
   "as_of": "2026-12-12",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 63,
-  "overall_percent": 63,
-  "source_revision": "6b67af6a16c3deb98085d37c66444377c7afdcca",
+  "earned_points": 66,
+  "overall_percent": 66,
+  "source_revision": "ade460fe0121d90e5ccf7cb0ca156c13f3241229",
   "phases": [
     {
       "id": "BOOT",
@@ -275,21 +275,21 @@
           "weight": 3,
           "criterion": "Exact money, IDs, transactional booking and history rules verified",
           "status": "pending",
-          "evidence": "Checkpoint 90 native 153/153 per OS; seed command lifecycle, exact cents, removal/rollback/history and restart passed. Actual shared controller and exact-money UI parity still pending. E2_VERIFICATION_90.json."
+          "evidence": "Checkpoint 98 run 48952149742: 153/153 per OS, actual shared SQL commands and exact-cent model aggregation passed. Full primary UI eligibility and decimal input evidence pending after checkpoint 99 child guard failure. E2_VERIFICATION_98.json."
         },
         {
           "id": "E2-03",
           "weight": 3,
           "criterion": "Safe migration/recovery with preserved records verified",
-          "status": "pending",
-          "evidence": "Checkpoint 90 actual bundled 131 vehicles/2 contracts imported/reconciled and reopened; malformed and duplicate destination refused. Interrupted staging and primary backup/restore still pending. E2_VERIFICATION_90.json."
+          "status": "accepted",
+          "evidence": "Checkpoint 98 ade460fe0121d90e5ccf7cb0ca156c13f3241229, run 48952149742, 153/153 each OS. Verified 131-vehicle/2-contract seed, exact reconciliation, source hashes, malformed/duplicate/orphan/money refusal, interrupted publication, duplicate destinations, verified backup and independent restore with unchanged source bytes and counters. E2_VERIFICATION_98.json. Native photo recovery remains E2-04."
         },
         {
           "id": "E2-04",
           "weight": 3,
           "criterion": "Primary UI and persistent lifecycle integrated and regression-tested",
           "status": "pending",
-          "evidence": "Existing primary UI remains on text storage; explicit SQLite mode and integrated restart parity pending."
+          "evidence": "Primary SQLite mode implemented at 97, recovery at 98; checkpoint 99 passed existing 153 tests each OS, new native restart failed at initial child guard. Checkpoint 100 correction pending CI."
         }
       ]
     },

@@ -22,16 +22,18 @@
 #include "src/application/e2/workspace_recovery.h"
 
 namespace e2 {
-inline QString nativeTestRoot() {
-    const QDir root(QDir::currentPath());
+inline QString nativeTestRoot(const QString &path=QDir::currentPath()) {
+    const QDir root(path);
     const QFileInfo info(root.absolutePath()), marker(root.filePath("e2-native.marker"));
     const QFileInfo temp(QDir::tempPath());
     QFile file(marker.filePath());
     if(!info.isDir()||info.isSymLink()||
        !info.fileName().startsWith("rental-studio-e2-native-")||
-       QFileInfo(info.absolutePath()).dir().canonicalPath()!=temp.canonicalFilePath()||
+       info.dir().canonicalPath()!=temp.canonicalFilePath()||
        !marker.isFile()||marker.isSymLink()||!file.open(QIODevice::ReadOnly)||
-       file.readAll()!="E2 NATIVE FICTIONAL TEST ONLY\n")return {};
+       file.readAll()!="E2 NATIVE FICTIONAL TEST ONLY\n") {
+        qCritical()<<"E2 root refused: expected marked direct child of temporary directory";return {};
+    }
     return root.absolutePath();
 }
 inline int nativeRestartParent() {
@@ -42,6 +44,7 @@ inline int nativeRestartParent() {
     if(!marker.open(QIODevice::WriteOnly|QIODevice::NewOnly)||
        marker.write(token)!=token.size()||!marker.flush())return 821;
     marker.close();
+    if(nativeTestRoot(root.path()).isEmpty())return 825;
     for(const QString &stage:{QString("seed"),QString("finish"),QString("verify")}) {
         QProcess child;
         child.setProgram(QCoreApplication::applicationFilePath());
@@ -52,6 +55,7 @@ inline int nativeRestartParent() {
            child.exitStatus()!=QProcess::NormalExit||child.exitCode()!=0) {
             if(child.state()!=QProcess::NotRunning){child.kill();child.waitForFinished(3000);}
             qCritical()<<"E2 native stage failed"<<stage<<child.exitCode()
+                       <<child.exitStatus()<<child.errorString()
                        <<child.readAllStandardError()<<child.readAllStandardOutput();
             return 822;
         }
@@ -89,7 +93,9 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
     const auto metric=[&](const char *name,const QString &value) {
         QTest::qWait(100);
         auto *item=window.findChild<QObject*>(QString::fromLatin1(name));
-        return item&&item->property("value").toString()==value;
+        const QString actual=item?item->property("value").toString():QStringLiteral("<missing>");
+        if(actual!=value)qCritical()<<"E2 bound metric mismatch"<<name<<actual<<value;
+        return actual==value;
     };
     QTest::qWait(350);
     auto *mode=window.findChild<QObject*>("sessionModeNotice");

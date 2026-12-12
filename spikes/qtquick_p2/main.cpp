@@ -92,7 +92,9 @@ int main(int argc, char *argv[]) {
         if(parser.isSet("e2-native-child-"+stage))e2Stage=stage;
     const bool e2Child=!e2Stage.isEmpty();
     const QString e2Root=e2Child?e2::nativeTestRoot():QString{};
-    if(e2Child&&(e2Root.isEmpty()||parser.optionNames().size()!=1))return 819;
+    if(e2Child&&(e2Root.isEmpty()||parser.optionNames().size()!=1)) {
+        qCritical()<<"E2 child refused: root valid"<<!e2Root.isEmpty()<<"option count"<<parser.optionNames().size();return 819;
+    }
     const bool runtimeProbe = parser.isSet("e0-runtime-probe");
     const bool startupProbe = parser.isSet("e0-startup-probe");
     if ((runtimeProbe || startupProbe) && parser.optionNames().size()!=1) {

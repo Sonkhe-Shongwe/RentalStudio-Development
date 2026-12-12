@@ -1,0 +1,73 @@
+{
+  "checkpoint": 98,
+  "source": "ade460fe0121d90e5ccf7cb0ca156c13f3241229",
+  "run_id": 48952149742,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "command": "ctest --test-dir build/ci -C Release --output-on-failure",
+  "inventory": "150 baseline + 3 E2 cases, exactly 153",
+  "jobs": [
+    {
+      "id": 150561660549,
+      "os": "Linux",
+      "passed": 153,
+      "failed": 0,
+      "seconds": 213.44,
+      "e2": {
+        "seed": 0.03,
+        "refusal": 0.01,
+        "commands": 0.05
+      }
+    },
+    {
+      "id": 150561660885,
+      "os": "Windows",
+      "passed": 153,
+      "failed": 0,
+      "seconds": 241.6,
+      "e2": {
+        "seed": 0.16,
+        "refusal": 0.02,
+        "commands": 0.61
+      }
+    }
+  ],
+  "fixture_blobs": {
+    "portfolio/vehicles.txt": "d788028c0b762e3316416677b7cc221c688b7b4c",
+    "demo/rentals.txt": "334f6ca3c0f50b0c42644c433ed8a889f02a0bab"
+  },
+  "verified_scope": "Fixed 131-vehicle/2-contract seed, exact cents/counters, malformed/duplicate/orphan/money/date/occupancy refusal, interrupted seed publication, unchanged original resources, duplicate destination refusal, committed lifecycle/rollback, VACUUM INTO snapshot, interrupted backup publication, independent restore candidate with exact records/counters and original database bytes unchanged.",
+  "subsequent_regression": {
+    "checkpoint": 99,
+    "source": "39accd417fa07412ee1a319f89d421e60392ddaa",
+    "run_id": 48952437113,
+    "jobs": [
+      {
+        "id": 150562599454,
+        "os": "Linux",
+        "passed": 153,
+        "failed": 1
+      },
+      {
+        "id": 150562599577,
+        "os": "Windows",
+        "passed": 153,
+        "failed": 1
+      }
+    ],
+    "failed_test": "rental_studio_e2_primary_native_restart",
+    "linux_evidence": "seed child exited 51 (819 modulo 256) before workspace open; path guard compares grandparent instead of parent.",
+    "resolution": "Checkpoint 100 corrects guard and adds diagnostics; native results pending."
+  },
+  "limitations": [
+    "Primary UI restart and native photo recovery not yet passed.",
+    "Separate candidate, no active switch.",
+    "Full operator click-path and E4/release acceptance pending."
+  ],
+  "accepted_delta": 3,
+  "accepted_checks": [
+    "E2-03"
+  ]
+}
