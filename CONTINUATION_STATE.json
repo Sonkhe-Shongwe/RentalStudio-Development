@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-reporting-ui-119",
-  "last_verified_parent": "4d4e569377a6485a79379ba68d71bf2a32eca541",
+  "checkpoint": "e3-reporting-build-fix-120",
+  "last_verified_parent": "5cd381c4da118a8de12f2f8217bbedd2b4838866",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-04",
-    "action": "Reconcile checkpoint 119 automatic native CI. Fix concrete failures and verify report filters, summaries, explicit chooser export and independent workspace preference restart. Native test calls reviewed CSV controller with an isolated destination, not OS chooser interaction; complete that proof before E3-04 acceptance.",
+    "action": "Reconcile checkpoint 120 native CI after the missing report message member fix. Reconcile any remaining checkpoint 119 Windows evidence; fix concrete failures, then verify actual chooser export, report filters/summaries and independent preference restart before E3-04 acceptance.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "Checkpoint 118 native CI passed; checkpoint 119 connects Cobalt reports, explicit CSV chooser and saved preferences; new CI and chooser interaction proof pending. E3-04 unearned.",
+    "Checkpoint 119 Linux compilation failed because ReportController omitted m_message. Checkpoint 120 adds the missing declaration. Windows result from 119 was still in progress at reconciliation; new native CI and chooser proof pending. E3-04 unearned.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -55,7 +55,8 @@
       "spikes/qtquick_p2/operations_controller.h",
       "docs/engineering/E3_VERIFICATION_118.json",
       "spikes/qtquick_p2/report_controller.h",
-      "spikes/qtquick_p2/CMakeLists.txt"
+      "spikes/qtquick_p2/CMakeLists.txt",
+      "docs/engineering/E3_VERIFICATION_119_FAILURE.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

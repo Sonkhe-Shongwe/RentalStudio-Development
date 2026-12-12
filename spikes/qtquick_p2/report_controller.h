@@ -1,5 +1,6 @@
 #pragma once
 #include <QObject>
+#include <QString>
 #include <QVariantList>
 #include <QVariantMap>
 #include <QUrl>
@@ -80,4 +81,5 @@ private:
     bool m_supported=false;
     std::optional<e2::WorkspacePreferences> m_prefs;
     std::optional<e2::OperationsReport> m_report;
+    QString m_message;
 };

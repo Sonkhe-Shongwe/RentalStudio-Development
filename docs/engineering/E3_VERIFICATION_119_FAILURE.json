@@ -1,0 +1,36 @@
+{
+  "checkpoint": 119,
+  "source": "5cd381c4da118a8de12f2f8217bbedd2b4838866",
+  "run_id": 48973497547,
+  "event": "push",
+  "observed": "2026-12-12",
+  "status": "linux_failed_windows_in_progress_at_reconciliation",
+  "jobs": [
+    {
+      "id": 150629464682,
+      "os": "Linux",
+      "status": "completed",
+      "conclusion": "failure",
+      "step": "Configure and build on Linux",
+      "diagnostic": "report_controller.h:31,52,77: error: 'm_message' was not declared in this scope",
+      "failed_objects": [
+        "mocs_compilation.cpp.o",
+        "main.cpp.o"
+      ],
+      "native_tests": "not reached"
+    },
+    {
+      "id": 150629465050,
+      "os": "Windows",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ],
+  "root_cause": "ReportController message(), invalidate(), and notify() referenced an undeclared QString member.",
+  "corrective_checkpoint": 120,
+  "accepted_checks": [],
+  "accepted_delta": 0,
+  "limitations": [
+    "Windows result not final at time of observation. No successful checkpoint 119 native tests claimed."
+  ]
+}
