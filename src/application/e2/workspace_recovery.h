@@ -121,6 +121,67 @@ public:
         }
         return true;
     }
+    // Caller holds the existing primary workspace lock. Retain an independent
+    // v1 snapshot (including media) before a single transactional upgrade.
+    static QString preUpgradeLocation(const QString &parent){
+        return QDir(parent).filePath("e3-preupgrade-v1");
+    }
+    static bool activateV2(const QString &parent,QString *reason=nullptr,bool interruptForTest=false){
+        const auto fail=[&](const QString &message){if(reason)*reason=message;return false;};
+        if(reason)reason->clear();
+        const auto path=SeedWorkspace::location(parent);
+        const QFileInfo parentInfo(parent),source(path),file(QDir(path).filePath("fictional.sqlite"));
+        if(!parentInfo.isDir()||parentInfo.isSymLink()||!source.isDir()||source.isSymLink()||
+           !file.isFile()||file.isSymLink())return fail("Unsafe or missing primary workspace.");
+        p7fiction::Repository active(path,true);
+        const auto before=fingerprint(active);
+        if(!before)return fail("Primary workspace could not be verified.");
+        if(active.schemaVersion()==2)return true;
+        if(active.schemaVersion()!=1)return fail("Unsupported schema.");
+        QFileInfo backup(preUpgradeLocation(parent));
+        if(!backup.exists()&&!backup.isSymLink()){
+            if(!publish(parent,"e2-fictional-v1","e3-preupgrade-v1",reason,false))return false;
+        }
+        backup.refresh(); // Publication may have changed cached existence/type flags.
+        // An interrupted upgrade may retry only with a matching intact backup.
+        // Never overwrite a conflicting or unsafe backup.
+        const QFileInfo backupDb(QDir(backup.filePath()).filePath("fictional.sqlite"));
+        if(!backup.isDir()||backup.isSymLink()||!backupDb.isFile()||backupDb.isSymLink())
+            return fail("Pre-upgrade backup unavailable or unsafe.");
+        {
+            p7fiction::Repository saved(backup.filePath());
+            if(fingerprint(saved)!=before)return fail("Pre-upgrade backup differs from the current v1 records.");
+        }
+        const auto rows=active.fleetRows();
+        if(!rows)return fail("Cannot verify pre-upgrade media.");
+        QTemporaryDir verification(QDir(parent).filePath(".e3-media-check-XXXXXX"));
+        if(!verification.isValid()||!copyMedia(path,verification.path(),*rows))
+            return fail("Cannot verify pre-upgrade media.");
+        const auto mediaNames=[](const QString &root)->std::optional<QStringList>{
+            const QFileInfo dir(QDir(root).filePath("fleet_images"));
+            if(dir.isSymLink()||(dir.exists()&&!dir.isDir()))return {};
+            if(!dir.exists())return QStringList{};
+            return QDir(dir.filePath()).entryList(QDir::AllEntries|QDir::NoDotAndDotDot|QDir::Hidden|QDir::System,QDir::Name);
+        };
+        const auto originals=mediaNames(verification.path()),copies=mediaNames(backup.filePath());
+        if(!originals||!copies||*originals!=*copies)return fail("Pre-upgrade backup media inventory differs.");
+        for(const auto &name:*originals){
+            QFile a(QDir(verification.path()).filePath("fleet_images/"+name));
+            QFile b(QDir(backup.filePath()).filePath("fleet_images/"+name));
+            const QFileInfo info(b.fileName());
+            if(!info.isFile()||info.isSymLink()||info.size()>8*1024*1024||
+               !a.open(QIODevice::ReadOnly)||!b.open(QIODevice::ReadOnly)||
+               a.readAll()!=b.readAll()||a.error()!=QFile::NoError||b.error()!=QFile::NoError)
+                return fail("Pre-upgrade backup image differs.");
+        }
+        if(interruptForTest)return fail("Test interruption after backup, before upgrade.");
+        if(fingerprint(active)!=before||!active.upgradeToV2())return fail("Upgrade refused; v1 retained.");
+        // SQL migration is additive and atomic; independently verify reopened records.
+        p7fiction::Repository reopened(path,true);
+        if(!fingerprint(reopened)||reopened.schemaVersion()!=2||!reopened.fictionalProfiles())
+            return fail("Upgraded workspace unavailable; independent v1 backup retained.");
+        return true;
+    }
     static QString backupLocation(const QString &parent){return QDir(parent).filePath("e2-fictional-backup-v1");}
     static QString restoreLocation(const QString &parent){return QDir(parent).filePath("e2-fictional-restore-v1");}
     static bool backup(const QString &parent,QString *reason=nullptr,bool interruptForTest=false) {

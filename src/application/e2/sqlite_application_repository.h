@@ -69,6 +69,52 @@ public:
         const auto canonical=id.trimmed().toUpper();
         return lifecycleResult(retired?m_repo.retire(canonical):m_repo.reactivate(canonical));
     }
+    bool supportsReservations() const override {return m_repo.ready()&&m_repo.schemaVersion()==2;}
+    std::optional<QList<FictionalProfile>> profiles()const override {
+        const auto rows=m_repo.fictionalProfiles();
+        if(!rows)return {};
+        QList<FictionalProfile> out;
+        for(const auto &r:*rows)out.append({r.first,r.second});
+        return out;
+    }
+    std::optional<QList<ReservationSummary>> reservations()const override {
+        if(!supportsReservations())return {};
+        const auto rows=m_repo.fleetRows();
+        if(!rows)return {};
+        QList<ReservationSummary> out;
+        for(const auto &r:rows->reservations)out.append({r.id,r.profileId,r.vehicleId,r.status,
+            r.rentalId,r.start,r.end,r.dailyCents,r.totalCents});
+        return out;
+    }
+    std::optional<ReservationReview> previewReservation(int profile,const QString &id,
+        const QDate &start,const QDate &end)const override {
+        const auto rows=fleet();
+        if(!rows)return {};
+        const auto quote=m_repo.reservationQuote(id.trimmed().toUpper(),profile,start,end,today());
+        if(!quote)return {};
+        for(const auto &v:*rows)if(v.id==quote->vehicleId)
+            return ReservationReview{profile,v.id,v.displayName(),start,end,quote->dailyCents,quote->totalCents};
+        return {};
+    }
+    ReservationCommandResult confirmReservation(const ReservationReview &review)override {
+        if(!supportsReservations())return {};
+        const auto fresh=previewReservation(review.profileId,review.vehicleId,review.start,review.end);
+        if(!fresh)return {FleetLifecycleResult::Unavailable,0,{}};
+        if(fresh->vehicleName!=review.vehicleName||fresh->dailyCents!=review.dailyCents||
+           fresh->totalCents!=review.totalCents)return {FleetLifecycleResult::Stale,0,{}};
+        const auto saved=m_repo.reserve(review.profileId,
+            {fresh->vehicleId,review.start,int(review.start.daysTo(review.end)),review.dailyCents,review.totalCents},today());
+        return {lifecycleResult(saved.status),saved.id,{}};
+    }
+    ReservationCommandResult cancelReservation(qint64 id)override {
+        if(!supportsReservations())return {};
+        return {lifecycleResult(m_repo.cancelReservation(id)),id,{}};
+    }
+    ReservationCommandResult convertReservation(qint64 id)override {
+        if(!supportsReservations())return {};
+        const auto booked=m_repo.convertReservation(id,today());
+        return {lifecycleResult(booked.status),id,booked.id};
+    }
     bool completeRental(const QString &id,const QDate &date) override {
         return m_repo.returnRental(id,date,today())==p7fiction::Status::Ok;
     }

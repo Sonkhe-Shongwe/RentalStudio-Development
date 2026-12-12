@@ -19,6 +19,12 @@ bool FleetRemoveController::hasRentalHistory(const QString &id) const {
         auto rows=m_repository->rentals();
         if(!rows)return true;
         for(const auto &row:*rows)if(row.vehicleId.compare(id.trimmed(),Qt::CaseInsensitive)==0)return true;
+        if(m_repository->supportsReservations()){
+            const auto reservations=m_repository->reservations();
+            if(!reservations)return true;
+            for(const auto &row:*reservations)
+                if(row.vehicleId.compare(id.trimmed(),Qt::CaseInsensitive)==0)return true;
+        }
         return false;
     }
     return m_system->hasRentalHistoryForVehicle(id);

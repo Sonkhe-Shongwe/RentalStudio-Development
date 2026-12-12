@@ -13,6 +13,26 @@ struct FleetEditRequest {
     int specification=0;
     qint64 dailyCents=0;
 };
+struct FictionalProfile {int id=0;QString name;};
+struct ReservationSummary {
+    qint64 id=0;
+    int profileId=0;
+    QString vehicleId,status,rentalId;
+    QDate start,end;
+    qint64 dailyCents=0,totalCents=0;
+};
+struct ReservationReview {
+    int profileId=0;
+    QString vehicleId,vehicleName;
+    QDate start,end;
+    qint64 dailyCents=0,totalCents=0;
+};
+struct ReservationCommandResult {
+    FleetLifecycleResult status=FleetLifecycleResult::Unsupported;
+    qint64 id=0;
+    QString rentalId;
+    bool ok()const{return status==FleetLifecycleResult::Saved;}
+};
 class ApplicationRepository {
 public:
     virtual ~ApplicationRepository() = default;
@@ -26,6 +46,14 @@ public:
     // E3 operations are opt-in in the primary SQLite adapter only.
     virtual FleetLifecycleResult editVehicle(const FleetEditRequest &) {return FleetLifecycleResult::Unsupported;}
     virtual FleetLifecycleResult setRetired(const QString &,bool) {return FleetLifecycleResult::Unsupported;}
+    virtual bool supportsReservations() const {return false;}
+    virtual std::optional<QList<FictionalProfile>> profiles() const {return {};}
+    virtual std::optional<QList<ReservationSummary>> reservations() const {return {};}
+    virtual std::optional<ReservationReview> previewReservation(
+        int,const QString &,const QDate &,const QDate &)const {return {};}
+    virtual ReservationCommandResult confirmReservation(const ReservationReview &) {return {};}
+    virtual ReservationCommandResult cancelReservation(qint64) {return {};}
+    virtual ReservationCommandResult convertReservation(qint64) {return {};}
     virtual bool completeRental(const QString &, const QDate &) = 0;
     virtual bool archiveRental(const QString &) = 0;
 };

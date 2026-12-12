@@ -97,6 +97,46 @@ bool schemaEvolution(){
                  read(dbFile)==before&&!e2::WorkspaceRecovery::prepareUpgradeCandidate(root.path(),&reason),
                  "original v1 retained and duplicate candidate refused");
 }
+bool guardedActivation(){
+    QTemporaryDir root;
+    if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path()),"activation seed"))return false;
+    const auto path=e2::SeedWorkspace::location(root.path());
+    const auto file=QDir(path).filePath("fictional.sqlite");
+    const auto original=read(file);
+    QString reason;
+    if(!check(!e2::WorkspaceRecovery::activateV2(root.path(),&reason,true)&&
+              read(file)==original,"interruption after backup keeps original v1"))return false;
+    const auto backup=e2::WorkspaceRecovery::preUpgradeLocation(root.path());
+    {
+        Repository saved(backup);
+        if(!check(saved.ready()&&saved.schemaVersion()==1&&saved.next("R")==3,
+                  "independent preupgrade backup"))return false;
+    }
+    const auto backupBytes=read(QDir(backup).filePath("fictional.sqlite"));
+    if(!check(e2::WorkspaceRecovery::activateV2(root.path(),&reason)&&
+              e2::WorkspaceRecovery::activateV2(root.path(),&reason)&&
+              read(QDir(backup).filePath("fictional.sqlite"))==backupBytes,
+              "retry and idempotent activation without backup overwrite"))return false;
+    Repository upgraded(path,true);
+    e2::SqliteApplicationRepository adapter(upgraded,[]{return QDate(2026,12,12);});
+    const auto today=adapter.today(),end=today.addDays(2);
+    const auto profiles=adapter.profiles();
+    const auto quote=adapter.previewReservation(1,"c003",today,end);
+    if(!check(adapter.supportsReservations()&&profiles&&profiles->size()==8&&quote&&
+              quote->vehicleName=="Hyundai i20"&&quote->totalCents==80000,
+              "typed fictional profile and exact reviewed quote"))return false;
+    auto stale=*quote;stale.totalCents=79999;
+    if(!check(adapter.confirmReservation(stale).status==FleetLifecycleResult::Stale&&
+              adapter.confirmReservation(*quote).ok()&&
+              adapter.confirmReservation(*quote).status==FleetLifecycleResult::Unavailable&&
+              adapter.preview("C003",2,today).error==RentalQuoteError::VehicleUnavailable,
+              "typed stale and duplicate review and direct booking conflict"))return false;
+    const auto result=adapter.convertReservation(1);
+    const auto rows=adapter.reservations();
+    return check(result.ok()&&result.rentalId=="R003"&&rows&&rows->size()==1&&
+                 rows->first().rentalId=="R003"&&rows->first().totalCents==80000&&
+                 upgraded.next("R")==4,"typed conversion and coherent reservation snapshot");
+}
 bool reservationCommands(){
     QTemporaryDir root;
     if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path()),"reservation seed"))return false;
@@ -312,7 +352,7 @@ int main(int argc,char **argv){
     const auto args=app.arguments();
     if(args.size()!=2)return 2;
     const auto mode=args[1];
-    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()&&reservationCommands()):false;
+    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()&&reservationCommands()&&guardedActivation()):false;
     if(ok)qInfo()<<"E2 PRIMARY SEED PASS"<<mode;
     return ok?0:1;
 }

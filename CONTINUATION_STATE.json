@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-reservation-commands-108",
-  "last_verified_parent": "f1e1b1d8c6b987cbb8d6b5ce66250d2cc75f0513",
+  "checkpoint": "e3-reservation-seam-activation-109",
+  "last_verified_parent": "53b761794e9d5f0eac4d2534d151d906422871ce",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-02",
-    "action": "Reconcile CI 107/108. Fix actual failures and verify v2 migration/commands/recovery. Implement typed application reservation seam and primary activation under verified preupgrade backup, plus Cobalt profile/reservation controls; no E3-02 acceptance until full native journey.",
+    "action": "Reconcile 107–109 native CI, repair actual failures. Bind typed reservation commands to primary Cobalt controls, enable guarded v2 startup only after successful migration/command verification, extend native restart and actual profile/reservation operation test. E3-02 acceptance pending.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "E3-02 SQL v2 reservation create/cancel/convert, half-open conflict/retirement guards, coherent snapshots and backup fingerprint implemented; migration and command tests pending. Primary application remains v1; typed UI, safe activation and native operator test outstanding.",
+    "Typed reservation application boundary and guarded activation helper implemented/test source, not wired to live startup; all 107–109 native results required. Cobalt customer/reservation controls, concurrency proof, and real restart journey outstanding.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -53,7 +53,8 @@
       "tests/p7_sandbox/e2_primary_seed_tests.cpp",
       "spikes/qtquick_p2/main.cpp",
       "spikes/qtquick_p2/Main.qml",
-      "spikes/qtquick_p2/e2_native_restart.h"
+      "spikes/qtquick_p2/e2_native_restart.h",
+      "spikes/qtquick_p2/fleet_remove_controller.cpp"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
