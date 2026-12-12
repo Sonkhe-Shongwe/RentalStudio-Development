@@ -43,6 +43,9 @@ def summarize(data, mode):
             "command_ms": stats([row["command_ms"] for row in rows]),
             "state_observed_ms": stats([row["state_observed_ms"] for row in rows]),
             "state_to_next_qt_swap_ms": stats([row["state_to_next_qt_swap_ms"] for row in rows]),
+            # Optional for historical schema-1 reports; null stays missing.
+            "action_to_first_observed_qt_swap_ms": stats([
+                row.get("action_to_first_observed_qt_swap_ms") for row in rows]),
             "qt_swap_intervals_ms": stats(intervals),
             "qt_intervals_over_25_ms": sum(v > 25 for v in intervals),
             "qt_intervals_over_50_ms": sum(v > 50 for v in intervals),

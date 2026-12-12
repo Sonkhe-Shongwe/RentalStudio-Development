@@ -4,8 +4,8 @@
   "as_of": "2026-12-12",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 81,
-  "overall_percent": 81,
+  "earned_points": 84,
+  "overall_percent": 84,
   "source_revision": "a007e7c1473a94eb32c26e1ba033ef3eb118c569",
   "phases": [
     {
@@ -322,8 +322,8 @@
           "id": "E3-04",
           "weight": 3,
           "criterion": "Approved reporting/export/settings scope implemented and accepted",
-          "status": "pending",
-          "evidence": null
+          "status": "accepted",
+          "evidence": "Checkpoint 124 source 28922eb8c00921c3cf733e28f65bd485bec6699e, run 48986279345, exact 154/154 each OS; native restart 26.41s Linux / 30.69s Windows. Exact-cent summaries, status/date filters, real Qt Quick chooser acceptance, selected local destination, exact reviewed CSV, unchanged ledger, refusal of overwrite, actual preference Save and Close click, persisted report/Fleet settings and independent restart. E3_VERIFICATION_124.json. Hosted marked fictional roots, not physical performance acceptance."
         }
       ]
     },

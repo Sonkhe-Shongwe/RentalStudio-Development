@@ -132,6 +132,16 @@ int runRuntimeProbe(QQuickWindow &window, const QElapsedTimer &startup,
         const auto next=render && ok ? awaitSwap(stateTime,350)
                                      : QJsonValue(QJsonValue::Null);
         QTest::qWait(settleMs);
+        // Preserve the legacy state-to-next-swap measure, but also retain the
+        // first observed swap after action dispatch. A frame emitted while
+        // action() or waitState() runs must not disappear from the diagnostic.
+        // Neither signal metric proves meaningful displayed feedback.
+        QJsonValue actionSwap(QJsonValue::Null);
+        if(render && ok) {
+            const auto swaps=snapshot();
+            const auto it=std::upper_bound(swaps.begin(),swaps.end(),t);
+            if(it!=swaps.end()) actionSwap=QJsonValue(ms(*it-t));
+        }
         QJsonArray intervals;
         if(render) {
             const auto swaps=snapshot();
@@ -146,6 +156,7 @@ int runRuntimeProbe(QQuickWindow &window, const QElapsedTimer &startup,
         trials.append(QJsonObject{{"operation",kind},{"trial",trial},{"ok",ok},
             {"command_ms",ms(returned-t)},{"state_observed_ms",ms(stateTime-t)},
             {"state_to_next_qt_swap_ms",next},
+            {"action_to_first_observed_qt_swap_ms",actionSwap},
             {"qt_swap_intervals_ms",intervals}});
         if(!ok) ++failures;
     };

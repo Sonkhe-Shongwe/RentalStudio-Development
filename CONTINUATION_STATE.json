@@ -4,34 +4,36 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-reporting-preference-click-124",
-  "last_verified_parent": "f9a4377520cbe410e289ac0638040a079642ff24",
+  "checkpoint": "e3-accepted-e4-timing-probe-125",
+  "last_verified_parent": "28922eb8c00921c3cf733e28f65bd485bec6699e",
   "updated": "2026-12-12",
   "next_task": {
-    "id": "E3-04",
-    "action": "Reconcile checkpoint 124 native CI. Confirm real report preference Save click, persisted dataset/status/Fleet view, report close and independent restart on both OS after already demonstrated chooser CSV parity. If all 154 tests each OS pass accept E3-04 (+3) and begin E4-01; use precise diagnostics for remaining failures.",
+    "id": "E4-01",
+    "action": "Reconcile checkpoint 125 automatic native CI and hosted runtime probe. Compare the current diagnostic to checkpoint 78 without claiming controlled A/B or physical acceptance. Investigate concrete motion/latency regressions, preserve existing thresholds and prepare representative physical input/presentation measurements under DEC-026/027.",
     "owner_action_required": false
   },
   "subsequent_task": {
-    "id": "E4-01",
-    "action": "After E3-04 acceptance, execute approved native motion/latency/frame pacing and physical verification requirements, preserving E0-03 and separate final visual/owner acceptance gates.",
+    "id": "E4-02",
+    "action": "Verify accessibility, actual scaling, reduced motion and required state paths, preserving outstanding physical E0-03 and separate final visual/owner acceptance gates.",
     "owner_action_required": false
   },
   "blockers": [
-    "Checkpoint 123 Windows 154/154; Linux 153/154. Both verified real chooser export, exact CSV, unchanged ledger and overwrite refusal. Linux preference action left previous controller message and Gallery unchanged, suggesting no clicked activation. Checkpoint 124 targets actual visible report controls with pointer input and verifies clicked, saved message, view and closure; CI pending.",
-    "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
+    "E3-04 accepted on checkpoint 124 both-OS native success. E4 timing probe addition awaiting automatic CI; physical presentation and representative hardware measurements are not available from hosted CI.",
+    "E0-03 transferred physical obligations remain unearned. Final visual, brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
-    "overall_percentage_points": 0,
-    "phase_percentage_points": 0,
-    "accepted_checks": []
+    "overall_percentage_points": 3,
+    "phase_percentage_points": 25,
+    "accepted_checks": [
+      "E3-04"
+    ]
   },
-  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_120.json",
+  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_124.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
-    "decision_id": "DEC-028",
-    "contract": "docs/engineering/E3_EXPANDED_OPERATIONS_PROPOSAL.md"
+    "decision_id": "DEC-027",
+    "contract": "docs/engineering/E0_FOUNDATION.md"
   },
   "governance": "AGENTS.md",
   "execution_directive": "docs/engineering/RAPID_DIRECTIVE.md",
@@ -42,23 +44,17 @@
       "docs/engineering/RAPID_DIRECTIVE.md"
     ],
     "current_task": [
-      "docs/engineering/E3_EXPANDED_OPERATIONS_PROPOSAL.md",
-      "docs/engineering/E3_REPORTING_CONTRACT.md",
-      "src/application/e2/operations_report.h",
-      "src/application/p7_sandbox/sqlite_repository.h",
-      "src/application/e2/sqlite_application_repository.h",
-      "tests/p7_sandbox/e2_primary_seed_tests.cpp",
-      "spikes/qtquick_p2/main.cpp",
+      "docs/engineering/E0_FOUNDATION.md",
+      "docs/engineering/E0_RUNTIME_PROBE.md",
+      "docs/design/MASTER_DESIGN_BRIEF.md",
+      "docs/engineering/E0_VERIFICATION_78.json",
+      "spikes/qtquick_p2/runtime_probe.cpp",
+      "spikes/qtquick_p2/runtime_probe.h",
+      "spikes/qtquick_p2/motion_policy.cpp",
+      "spikes/qtquick_p2/motion_policy.h",
       "spikes/qtquick_p2/Main.qml",
-      "spikes/qtquick_p2/e2_native_restart.h",
-      "spikes/qtquick_p2/fleet_presentation.h",
-      "spikes/qtquick_p2/operations_controller.h",
-      "spikes/qtquick_p2/report_controller.h",
-      "spikes/qtquick_p2/CMakeLists.txt",
-      "docs/engineering/E3_VERIFICATION_120.json",
-      "docs/engineering/E3_VERIFICATION_121_FAILURE.json",
-      "docs/engineering/E3_VERIFICATION_122_PARTIAL.json",
-      "docs/engineering/E3_VERIFICATION_123_PARTIAL.json"
+      "tools/run_e0_baseline.py",
+      "docs/engineering/E3_VERIFICATION_124.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

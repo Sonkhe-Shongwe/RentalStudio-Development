@@ -1,0 +1,41 @@
+{
+  "checkpoint": 124,
+  "source": "28922eb8c00921c3cf733e28f65bd485bec6699e",
+  "run_id": 48986279345,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "command": "Standard automatic native workflow; exact accepted CTest inventory, native CTests, hosted diagnostic, screenshots, Windows walkthrough and relocation",
+  "inventory": "154 exact names",
+  "jobs": [
+    {
+      "id": 150670384997,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 239.45,
+      "native_restart_seconds": 26.41,
+      "commands_seconds": 0.38
+    },
+    {
+      "id": 150670385244,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 279.37,
+      "native_restart_seconds": 30.69,
+      "commands_seconds": 3.12
+    }
+  ],
+  "verified_scope": [
+    "Exact-cent report aggregates and source-record reconciliation, inclusive date/status filters, deterministic filtered fictional CSV, actual production Qt Quick chooser and destination, exact reviewed CSV bytes, unchanged database, existing-file refusal, actual preference Save and Close clicks, saved dataset/status/Fleet view and independent restart."
+  ],
+  "accepted_checks": [
+    "E3-04"
+  ],
+  "accepted_delta": 3,
+  "limitations": [
+    "Hosted marked fictional roots; not representative physical performance, final visual, brand, product or release acceptance."
+  ]
+}

@@ -4,7 +4,7 @@
 
 Plan: 0.1-provisional. As of: 2026-12-12.
 
-**81/100 accepted points (81%).** [Authoritative JSON](DEVELOPMENT_PROGRESS.json) · [Current execution state](../../CONTINUATION_STATE.json).
+**84/100 accepted points (84%).** [Authoritative JSON](DEVELOPMENT_PROGRESS.json) · [Current execution state](../../CONTINUATION_STATE.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -17,10 +17,10 @@ Plan: 0.1-provisional. As of: 2026-12-12.
 | E0 | Engineering foundation | 10 | 7 | 70.0% |
 | E1 | Core workspace redesign | 18 | 18 | 100.0% |
 | E2 | Unified SQLite persistence | 12 | 12 | 100.0% |
-| E3 | Expanded operations (provisional) | 12 | 9 | 75.0% |
+| E3 | Expanded operations (provisional) | 12 | 12 | 100.0% |
 | E4 | Visual refinement and performance | 10 | 0 | 0.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 81 | 81.0% |
+| Total | | 100 | 84 | 84.0% |
 
 ## Rules
 
@@ -113,7 +113,7 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 | E3-01 | 3 | Approved persistent fleet management scope implemented and accepted | accepted | Checkpoints 104–106 passed 154/154 on each OS; final source 3e3a09a7fafefa69ca92c75f9915d41ea7642a9a, run 48957882984, native restart 10.16s Linux / 12.02s Windows. Reviewed exact-cent edits, active rental guard, retirement/reactivation, rollback, immutable history, distinct occupancy, unknown/known reference identity and custom image guard, reopen and restored pixels/credits. E3_VERIFICATION_106.json. Future reservation conflict guards to be implemented with E3-02 before enabling v2 operations. |
 | E3-02 | 3 | Approved customer and reservation scope implemented and accepted | accepted | Checkpoint 112 source 1e34c7e30f95bdd4d78633587b3a300db6ee9741, run 48962096473, exact 154/154 on each OS; native restart 13.52s Linux / 14.80s Windows. Shared explicit operator startup, guarded v2 migration, generated profiles, actual QML reservation lifecycle, overlap/direct booking and duplicate refusal, exact cents, independent restart and recovery. E3_VERIFICATION_112.json. Normal app-local path not independently exercised by marker-constrained CI. |
 | E3-03 | 3 | Approved rental extension/inspection and maintenance scope implemented and accepted | accepted | Checkpoint 117 source a007e7c1473a94eb32c26e1ba033ef3eb118c569, run 48970073754, exact 154/154 on both OS; native seven-process restart 25.01s Linux / 27.37s Windows. Used v2 migration and fresh v1/v2/v3 primary startup, explicit checkout/return, extensions at original rate, maintenance lifecycle and conflicts, exact record/backup/media parity, independent restart and recovery. E3_VERIFICATION_117.json. Hosted marked roots, not physical acceptance. |
-| E3-04 | 3 | Approved reporting/export/settings scope implemented and accepted | pending | Pending |
+| E3-04 | 3 | Approved reporting/export/settings scope implemented and accepted | accepted | Checkpoint 124 source 28922eb8c00921c3cf733e28f65bd485bec6699e, run 48986279345, exact 154/154 each OS; native restart 26.41s Linux / 30.69s Windows. Exact-cent summaries, status/date filters, real Qt Quick chooser acceptance, selected local destination, exact reviewed CSV, unchanged ledger, refusal of overwrite, actual preference Save and Close click, persisted report/Fleet settings and independent restart. E3_VERIFICATION_124.json. Hosted marked fictional roots, not physical performance acceptance. |
 
 ### E4 | Visual refinement and performance
 
