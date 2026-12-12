@@ -242,3 +242,7 @@ Checkpoint 90: explicit owner adoption of checkpoint 89 bounded E2 contract; sch
 ## Checkpoint 91 | Documentation health consolidation and migration handoff
 
 Checkpoint 90 exact source 6b67af6, run 48945338851: 153/153 CTests on each OS, original 150 plus all three E2 cases. Bundled seed, exact cents, refusal, transactional lifecycle and reopen passed; primary UI cutover, controller parity, backup/restore and interrupted-stage evidence remain pending. Accepted points unchanged at 63/100, E2 3/12. Historical state preserved exactly; current state compacted, full Markdown link audit and live recovery checks recorded in [audit](DOCUMENT_AUDIT_91.md). No app/source/assets, workflow, weights, scope or showcase changes.
+
+## Checkpoint 92 | Single-owner documentation architecture
+
+Owner requested elimination of overlapping live responsibilities. State schema v3 points to progress, decisions and native evidence rather than reproducing their facts; static navigation/roadmap/QA pages no longer carry current totals or CI counts. Readable progress is deterministic generated output. Prior checkpoint 91 state preserved exactly. No source, assets, workflows, criteria, weights, grants or showcase changes; accepted development remains 63/100. [Audit](DOCUMENT_AUDIT_92.md).

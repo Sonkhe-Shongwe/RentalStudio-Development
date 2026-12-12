@@ -1,6 +1,10 @@
-# Development progress | plan v0.1 (provisional)
+# Development progress | generated report
 
-**63/100 accepted points (63%).** E1 18/18; E0 7/10; E2 3/12 (25%). Checkpoint 90 verified 153/153 on each OS; checkpoint 91 is documentation-only, +0. [Evidence](E2_VERIFICATION_90.json) · [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
+<!-- GENERATED: DEVELOPMENT_PROGRESS.json; python docs/engineering/validate_documentation.py --write-progress -->
+
+Plan: 0.1-provisional. As of: 2026-12-12.
+
+**63/100 accepted points (63%).** [Authoritative JSON](DEVELOPMENT_PROGRESS.json) · [Current execution state](../../CONTINUATION_STATE.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -20,7 +24,7 @@
 
 ## Rules
 
-Overall = sum of weights of accepted checks / total weights × 100. Phase = accepted check weights / phase weight × 100. No credit for pending, blocked, partially implemented or unverified checks. Revoked acceptance reduces progress. A check is credited only after its full criterion and evidence are recorded. Test pass rate and source migration parity are separate from overall product development. Changes to weights/scope require owner approval, versioned before/after totals and preserved history. No arbitrary percentage estimates. Update JSON, readable report and continuation state together at each checkpoint; report delta, current phase, blockers, evidence and next action. Design/visual gates require actual approved references and appropriate owner signoff; no inferred acceptance from CI screenshots. Additional scope in E3 is provisional.
+Overall = sum of weights of accepted checks / total weights × 100. Phase = accepted check weights / phase weight × 100. No credit for pending, blocked, partially implemented or unverified checks. Revoked acceptance reduces progress. A check is credited only after its full criterion and evidence are recorded. Test pass rate and source migration parity are separate from overall product development. Changes to weights/scope require owner approval, versioned before/after totals and preserved history. No arbitrary percentage estimates. Update the authoritative JSON only when its facts change; regenerate the Markdown report. Read the current phase, delta, blockers and next action from continuation state; do not copy totals into it. Design/visual gates require actual approved references and appropriate owner signoff; no inferred acceptance from CI screenshots. Additional scope in E3 is provisional.
 
 ## Check inventory
 
@@ -128,6 +132,3 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 | REL-02 | 1 | Release notes, showcase media and documentation verified | pending | Pending |
 | REL-03 | 1 | Owner authorizes publication; curated release verified | pending | Pending |
 
-## Current evidence
-
-12/12 native D2 tests, 300/300 baseline executions. [Verification](../design/system/d2-native-v01/verification-64.json). Checkpoint 65 fleet and baseline tests passed on both OS; checkpoint 66/67 native state specimens under verification. All D2 checks remain pending; no accepted-point delta. [History](CHECKPOINT_HISTORY.md) · [Audit](DOCUMENT_AUDIT_64.md) · [Live state](../../CONTINUATION_STATE.json).

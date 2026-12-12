@@ -1,22 +1,22 @@
-# RENTinMOTION | Current continuation
+# RENTinMOTION | Start here
 
-Development: Sonkhe-Shongwe/RentalStudio-Development, main. Showcase: Sonkhe-Shongwe/VehicleRentalSystem, unchanged. Fictional portfolio application; R0 additional cost. Working brand provisional.
+## Recovery order
 
-## Live handoff
+1. Verify live main HEAD.
+2. Read [current execution state](CONTINUATION_STATE.json), [engineering authority](AGENTS.md) and [RAPID](docs/engineering/RAPID_DIRECTIVE.md).
+3. Follow the state's active_context and approval reference; reconcile newer automatic CI and interrupted work before modifying anything.
 
-- Read [state](CONTINUATION_STATE.json), [authority](AGENTS.md) and [RAPID](docs/engineering/RAPID_DIRECTIVE.md) at verified HEAD; use active_context for the current task.
-- **63/100 accepted development.** E0 7/10 (E0-03 at E4); E1 18/18 engineering accepted; E2 3/12 (25%). DEC-007 bounded SQLite approval consumed; no new owner approval required within that scope.
-- Checkpoint 90 exact source 6b67af6, run 48945338851: 153/153 CTests on each OS, original 150 plus all three E2 cases. Bundled seed, exact cents, refusal, transactional lifecycle and reopen passed; primary UI cutover, controller parity, backup/restore and interrupted-stage evidence remain pending. [Evidence](docs/engineering/E2_VERIFICATION_90.json).
-- Next: E2-02 shared repository and exact-money controller integration. E2-03 recovery and E2-04 persistent UI remain open. No new points at documentation checkpoint 91.
+## Authoritative sources
 
-## Navigation
-
-| Purpose | Source |
+| Need | Source |
 |---|---|
-| Current state and task | [State](CONTINUATION_STATE.json) |
-| Governance | [AGENTS](AGENTS.md), [RAPID](docs/engineering/RAPID_DIRECTIVE.md) |
-| Approved scope | [Product](docs/product/MASTER_SPECIFICATION.md), [E2 contract](docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md), [design brief](docs/design/MASTER_DESIGN_BRIEF.md), [imagery](docs/design/VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md) |
-| Acceptance | [Weighted JSON](docs/engineering/DEVELOPMENT_PROGRESS.json), [readable mirror](docs/engineering/DEVELOPMENT_PROGRESS.md), [QA](docs/qa/ACCEPTANCE_REGISTER.md), [decisions](docs/engineering/DECISION_REGISTER.md) |
-| Recovery | [Launcher](docs/engineering/MASTER_CONTINUATION_PROMPT.md), [documentation map](docs/engineering/DOCUMENTATION_MAP.md), [history](docs/engineering/CHECKPOINT_HISTORY.md), [audit](docs/engineering/DOCUMENT_AUDIT_91.md) |
+| Current checkpoint, next task, blockers | [Continuation state](CONTINUATION_STATE.json) |
+| Accepted progress and check criteria | [Progress register](docs/engineering/DEVELOPMENT_PROGRESS.json) · [Generated readable report](docs/engineering/DEVELOPMENT_PROGRESS.md) |
+| Owner decisions | [Decision register](docs/engineering/DECISION_REGISTER.md) |
+| Requirements | [Product charter](docs/product/MASTER_SPECIFICATION.md) |
+| Phase order | [Roadmap](docs/engineering/MASTER_ROADMAP.md) |
+| Verification discipline | [QA register](docs/qa/ACCEPTANCE_REGISTER.md) |
+| Documentation ownership | [Documentation map](docs/engineering/DOCUMENTATION_MAP.md) |
+| History and launch prompt | [History](docs/engineering/CHECKPOINT_HISTORY.md) · [Master continuation](docs/engineering/MASTER_CONTINUATION_PROMPT.md) |
 
-Historical state and full reference inventory are archived, not mandatory startup reading. Final brand, E3 scope, physical performance, final product and release remain separate.
+This is a navigation page, not another status register. Current percentages, CI results, approval grants and phase status are read from their owners. Historical evidence is retrieved only when relevant.

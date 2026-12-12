@@ -1,18 +1,11 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "project": "Rental Studio",
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "upstream_baseline": {
-    "commit": "5a40c597096024e15041d9354e65f659da012eea",
-    "tree": "fe64e3c481d41e5db0393c635289e90362fe82db",
-    "date": "2026-11-13",
-    "ci_run": 43417462156
-  },
-  "checkpoint": "documentation-health-migration-ready-91",
-  "status": "E2_01_accepted_checkpoint_90_native_verified_documentation_handoff",
-  "last_verified_parent": "6b67af6a16c3deb98085d37c66444377c7afdcca",
+  "checkpoint": "documentation-single-authority-92",
+  "last_verified_parent": "83037f9709dea6660df429a4a934c0485deb84a0",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E2-02",
@@ -24,85 +17,24 @@
     "action": "Complete staged migration and recovery/backup/restore checks, then E2-04 actual persistent UI restart parity.",
     "owner_action_required": false
   },
-  "progress": {
-    "bootstrap": "documentation_initialized",
-    "source_import": "accepted_verified_remote_parity_and_ancestry",
-    "functional": "E1 engineering accepted. E2 seed and transactional commands verified in native test executable; actual app still uses text storage.",
-    "engineering": "E2-01 approved; checkpoint 90 passed 153/153 CTests per OS, including 3 E2 cases. No primary controller or UI integration yet.",
-    "verification": "docs/engineering/E2_VERIFICATION_90.json",
-    "aesthetic": "D1/D2 approved and E1 engineering accepted; final aesthetic/physical/assistive and product acceptance separate.",
-    "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "release": "not_accepted"
-  },
-  "constraints": {
-    "public_data": "fictional_only",
-    "additional_cost": "R0 target",
-    "showcase_mutation": false,
-    "ci_dispatch": "requires approval",
-    "design_direction": "Cobalt Quiet Luxury v1.8 selected; D2 design/motion accepted with larger Windows proof transferred to E0/E4; final brand and product separate",
-    "ci_automatic": "standard free hosted runners enabled; monitor quotas/storage"
-  },
   "blockers": [
     "E2-02 actual shared service/controller parity and canonical cents; E2-03 interrupted staging and backup/restore; E2-04 explicit persistent mode and integrated restart/imagery/regression.",
     "E0-03 physical requirements retained for E4, unearned."
   ],
-  "destination_ci": {
-    "source": "6b67af6a16c3deb98085d37c66444377c7afdcca",
-    "run_id": 48945338851,
-    "status_at_checkpoint": "completed_success",
-    "logs_verified": true,
-    "evidence": "docs/engineering/E2_VERIFICATION_90.json"
-  },
-  "weighted_progress": {
-    "plan_version": "0.1-provisional",
-    "earned_points": 63,
-    "total_points": 100,
-    "overall_percent": 63,
-    "current_phase": "E2",
-    "phase_earned": 3,
-    "phase_total": 12,
-    "phase_percent": 25,
-    "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
-  },
+  "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
     "overall_percentage_points": 0,
     "phase_percentage_points": 0,
     "accepted_checks": []
   },
-  "approval_gate": "DEC-007 primary SQLite bounded implementation authorized by explicit owner approval at checkpoint 89, recorded and consumed at checkpoint 90. No E3, data-policy expansion, final product/brand, spending, manual CI or release approval.",
-  "execution_directive": {
-    "name": "RAPID",
-    "version": "1.0",
-    "status": "adopted",
-    "path": "docs/engineering/RAPID_DIRECTIVE.md",
-    "launcher": "docs/engineering/MASTER_CONTINUATION_PROMPT.md",
-    "authority": "Owner requested PilotODIN-style concise outcome-first continuation; existing project-specific gates retained."
+  "latest_application_evidence": "docs/engineering/E2_VERIFICATION_90.json",
+  "approval_reference": {
+    "path": "docs/engineering/DECISION_REGISTER.md",
+    "decision_id": "DEC-007",
+    "contract": "docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md"
   },
-  "owner_workflow_preference": "Avoid routine owner downloads/uploads or moving files between systems. Automate asset handling where possible; reserve owner involvement for consequential approvals and unavoidable blockers.",
-  "design_direction_approval": {
-    "selected": "Cobalt Quiet Luxury v1.8",
-    "approved_revision": "87403d18ac71851f84a8140ed96f93105d884815",
-    "record": "docs/engineering/DECISION_REGISTER.md"
-  },
-  "brand": {
-    "leading_candidate": "RENTinMOTION",
-    "final_name": null,
-    "status": "Leading candidate and requested logo exploration recorded; final identity approval and trademark/domain clearance pending.",
-    "asset": "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png"
-  },
-  "d2_system": {
-    "status": "D2 fully accepted, larger Windows proof transferred to E0/E4",
-    "current_contract": "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md",
-    "approval_record": "docs/design/system/d2-native-v01/D2_APPROVAL.md"
-  },
-  "image_coverage_summary": "131 fictional fleet records and 70 model-reference hashes previously verified; preserve imagery and provenance. Full prior state archived.",
-  "open_continuity_items": [
-    "CI artifact bytes are temporary; reproducible source and exact hashes archived, do not claim permanent PNG storage."
-  ],
-  "governance_advisories": [
-    "Audited main unprotected and audited HEAD unsigned; no configuration changes authorized or made.",
-    "Weighted plan v0.1 remains provisional."
-  ],
+  "governance": "AGENTS.md",
+  "execution_directive": "docs/engineering/RAPID_DIRECTIVE.md",
   "active_context": {
     "entry": [
       "START_HERE.md",
@@ -110,7 +42,6 @@
       "docs/engineering/RAPID_DIRECTIVE.md"
     ],
     "current_task": [
-      "docs/engineering/E2_VERIFICATION_90.json",
       "src/application/e2/fictional_workspace.h",
       "tests/p7_sandbox/e2_primary_seed_tests.cpp",
       "src/application/p7_sandbox/sqlite_repository.h",
@@ -130,7 +61,7 @@
       "docs/qa/ACCEPTANCE_REGISTER.md",
       "docs/engineering/DECISION_REGISTER.md"
     ],
-    "retrieval_rule": "Load only relevant current files; follow historical archive and manifest when needed, not on every startup."
+    "retrieval_rule": "Read the current sources only. Use the historical archives for recovery, provenance or regression questions. Reconcile newer automatic CI before making changes."
   },
   "reference_manifest": "docs/engineering/REFERENCE_MANIFEST.json",
   "historical_state": {
@@ -138,47 +69,20 @@
     "source": "6b67af6a16c3deb98085d37c66444377c7afdcca",
     "scope": "Exact full pre-cleanup state, all prior design, approval, migration, recovery and asset records preserved."
   },
-  "continuity_audit": {
-    "path": "docs/engineering/DOCUMENT_AUDIT_91.md",
-    "validator": "docs/engineering/validate_documentation.py",
-    "map": "docs/engineering/DOCUMENTATION_MAP.md",
-    "scope": "Documentation and validation tooling only; no application source/assets, weights, workflow or showcase change.",
-    "recovery": "Repository-only handoff simulation; independent fresh-chat isolation not certified."
+  "previous_state": {
+    "path": "docs/engineering/archive/CONTINUATION_STATE_91.json",
+    "source": "83037f9709dea6660df429a4a934c0485deb84a0"
   },
-  "references": [
-    "AGENTS.md",
-    "START_HERE.md",
-    "docs/design/MASTER_DESIGN_BRIEF.md",
-    "docs/design/VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md",
-    "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png",
-    "docs/design/system/d2-native-v01/D2_APPROVAL.md",
-    "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md",
-    "docs/engineering/CHECKPOINT_HISTORY.md",
-    "docs/engineering/DECISION_REGISTER.md",
-    "docs/engineering/DEVELOPMENT_PROGRESS.json",
-    "docs/engineering/DOCUMENTATION_MAP.md",
-    "docs/engineering/DOCUMENT_AUDIT_91.md",
-    "docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md",
-    "docs/engineering/E2_VERIFICATION_90.json",
-    "docs/engineering/MASTER_CONTINUATION_PROMPT.md",
-    "docs/engineering/MASTER_ROADMAP.md",
-    "docs/engineering/RAPID_DIRECTIVE.md",
-    "docs/engineering/REFERENCE_MANIFEST.json",
-    "docs/engineering/archive/CONTINUATION_STATE_90.json",
-    "docs/engineering/validate_documentation.py",
-    "docs/product/MASTER_SPECIFICATION.md",
-    "docs/qa/ACCEPTANCE_REGISTER.md",
-    "rentalsystem.h",
-    "spikes/qtquick_p2/Main.qml",
-    "src/application/e2/fictional_workspace.h",
-    "src/application/fleet_read_service.h",
-    "src/application/p7_sandbox/sqlite_read_projection.h",
-    "src/application/p7_sandbox/sqlite_repository.h",
-    "src/application/rental_confirm_service.h",
-    "src/application/rental_quote_service.h",
-    "src/application/rental_read_service.h",
-    "tests/p7_sandbox/CMakeLists.txt",
-    "tests/p7_sandbox/e2_primary_seed_tests.cpp",
-    "tests/verify_ctest_inventory.py"
+  "documentation": {
+    "map": "docs/engineering/DOCUMENTATION_MAP.md",
+    "validator": "docs/engineering/validate_documentation.py",
+    "latest_audit": "docs/engineering/DOCUMENT_AUDIT_92.md"
+  },
+  "open_continuity_items": [
+    "CI artifact bytes are temporary; reproducible source and exact hashes archived, do not claim permanent PNG storage."
+  ],
+  "governance_advisories": [
+    "Audited main unprotected and audited HEAD unsigned; no configuration changes authorized or made.",
+    "Weighted plan v0.1 remains provisional."
   ]
 }

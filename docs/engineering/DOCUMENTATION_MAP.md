@@ -1,24 +1,31 @@
-# Documentation architecture | v2
+# Documentation architecture | single-owner v3
 
-Use [START_HERE](../../START_HERE.md) as the entry. Current facts live in the documents below; link instead of copying historical narratives.
+[START_HERE](../../START_HERE.md) is navigation only. Every live information category below has exactly one authoritative record. Derived views, references and immutable historical facts are permitted, not manually duplicated current status.
 
-| Responsibility | Authority |
-|---|---|
-| Engineering constraints and portfolio policy | [AGENTS](../../AGENTS.md) |
-| Execution workflow | [RAPID](RAPID_DIRECTIVE.md) |
-| Current checkpoint, next task, blockers, CI pointer | [State](../../CONTINUATION_STATE.json) |
-| Accepted weights and check criteria | [Progress JSON](DEVELOPMENT_PROGRESS.json), [readable mirror](DEVELOPMENT_PROGRESS.md) |
-| Explicit owner grants and consumed scope | [Decisions](DECISION_REGISTER.md) |
-| Product scope and current E2 details | [Product charter](../product/MASTER_SPECIFICATION.md), [E2 contract](E2_PRIMARY_PERSISTENCE_PROPOSAL.md) |
-| Current verification | [QA register](../qa/ACCEPTANCE_REGISTER.md), [E2 evidence](E2_VERIFICATION_90.json) |
-| Delivery sequence | [Roadmap](MASTER_ROADMAP.md) |
-| Open obligations | [Issues](KNOWN_ISSUES.md) |
-| Historical chronology and asset provenance | [History](CHECKPOINT_HISTORY.md), [exact state 90](archive/CONTINUATION_STATE_90.json), [reference inventory](REFERENCE_MANIFEST.json) |
+| Information category | Sole owner | Other documents |
+|---|---|---|
+| Engineering constraints, standing policy | [AGENTS](../../AGENTS.md) | Link |
+| Execution procedure | [RAPID](RAPID_DIRECTIVE.md) | Link |
+| Current checkpoint, next action, blockers, latest evidence pointer | [State](../../CONTINUATION_STATE.json) | Link |
+| Weighted criteria, acceptance, numeric progress | [Progress JSON](DEVELOPMENT_PROGRESS.json) | [Markdown](DEVELOPMENT_PROGRESS.md) generated, never hand-edited |
+| Explicit grants and approval history | [Decisions](DECISION_REGISTER.md) | State points to applicable grant |
+| Product scope and requirement routing | [Product charter](../product/MASTER_SPECIFICATION.md) | Links to requirement detail |
+| E2 detailed behavior and migration criteria | [E2 contract](E2_PRIMARY_PERSISTENCE_PROPOSAL.md) | Link; weighted IDs provide traceability |
+| Design and imagery requirements | [Design brief](../design/MASTER_DESIGN_BRIEF.md) and its linked addenda | Link |
+| Native run facts | Individual immutable evidence record, pointed to by state | Link; no live CI counts in navigation pages |
+| QA verification discipline | [QA register](../qa/ACCEPTANCE_REGISTER.md) | Link |
+| Phase sequence/dependencies | [Roadmap](MASTER_ROADMAP.md) | No live phase status or percentages |
+| Technical/visual defect inventory | [Obligation index](KNOWN_ISSUES.md) routes to original finding records | Current blockers in state |
+| Chronology | [History](CHECKPOINT_HISTORY.md) | Dated facts are historical, not live status |
+| Historical recovery inventory | [Reference manifest](REFERENCE_MANIFEST.json) | Retrieve only as needed |
 
-Historical snapshots, source audits, visual concepts and component contracts retain their exact recorded context; they are not current directives. Full prior versions of edited documents are preserved at [pinned checkpoint 90](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/tree/6b67af6a16c3deb98085d37c66444377c7afdcca).
+The state schema v3 intentionally excludes weighted totals, copied approval narratives, copied CI counts and repeated policy text. It retains pointers and operational decisions (such as whether the next task requires owner action). Prior exact states and source revisions are linked from state. The archived design/asset provenance and all historical facts remain accessible.
 
-## Maintenance and validation
+## Update workflow
 
-From a complete checkout: `python docs/engineering/validate_documentation.py`. Optional `--ref <commit>` checks an immutable Git revision. No external dependencies, network, paid resources or additional CI infrastructure. This command validates tracked document links, state and archive references, progress mirror, current evidence pointers and state size. It cannot validate semantic truth or remote CI freshness without a live connector, visual quality, external URLs or every Markdown syntax/anchor. Reconcile newer CI through live HEAD on resume. When adding approved checks, keep the mirror and baseline inventory in sync.
+1. Change only the owner of an affected fact. Keep dated evidence immutable; add a new evidence record rather than rewriting old test outcomes.
+2. If the progress register changes, run `python docs/engineering/validate_documentation.py --write-progress`. The generator calculates the readable report from JSON only. Never hand-edit that report.
+3. Run `python docs/engineering/validate_documentation.py` from a complete checkout. Optional `--ref <commit>` validates an immutable Git revision. The validator rejects drift in the complete generated report, missing paths, invalid acceptance totals, invalid current task, archive changes and reintroduced duplicate state fields.
+4. Publish one coherent checkpoint. Keep the state small and record chronology once. Reconcile current remote CI separately; local validation cannot prove remote freshness.
 
-Keep live state below 12,000 characters and 250 lines where feasible; archive historical details with pinned source rather than removing them. Update the history once and use evidence pointers. If state must grow to preserve a new requirement, explain why rather than discard it. This is documentation maintenance, not an acceptance gate or a product requirement.
+Static routing pages do not need changes merely because the percentage, phase or CI run changes. Policy, requirements and acceptance gates are unchanged; no new owner approval or product criterion introduced. The validator uses Python standard library and Git only; no new workflow or cost. External links/anchors, natural-language contradictions and independent fresh-chat isolation require separate evidence.
