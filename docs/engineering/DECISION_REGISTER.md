@@ -50,3 +50,7 @@ Owner explicit approval:
 > I approve transferring the outstanding E0-03 physical performance verification to E4 without weakening requirements or awarding unearned points. Verify checkpoint 78 and proceed to E1 Cobalt implementation.
 
 Accepted and consumed at checkpoint 79. E0-03 remains 0/3, E0 remains 7/10; no criteria, weights or approved targets weakened. E4 must satisfy original E0-03 and separate E4 checks with representative physical evidence; no double credit. E1 implementation may proceed with E0-03 open. Checkpoint 78 CI not yet complete at initial inspection; verification remains required. Final brand, product acceptance, data policy, scope, spending, manual CI and release remain separate.
+
+## DEC-007 | E2 bounded contract submitted for review (checkpoint 89)
+
+E1 engineering acceptance does not grant primary persistence authority. [E2 proposal](E2_PRIMARY_PERSISTENCE_PROPOSAL.md) is ready for explicit owner decision; no data-policy, expanded operations, or primary storage changes are adopted yet. DEC-027 remains consumed.

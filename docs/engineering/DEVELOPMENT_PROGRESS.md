@@ -1,6 +1,6 @@
 # Development progress | plan v0.1 (provisional)
 
-**54/100 accepted points (54%).** E0 7/10, E1 12/18 (66.7%). Checkpoint 85 earns E1-02/03 +8 on checkpoint 84 verified native/visual evidence. Checkpoint 87 native pass; checkpoint 88 latest outcome and modal evidence pending. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
+**60/100 accepted points (60%).** E0 7/10; E1 18/18 (100%, engineering accepted); E2 0/12. Checkpoint 89 earns E1-04/05 +6 from verified checkpoint 88. E2 primary contract pending explicit approval. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -11,12 +11,12 @@
 | D1 | High-fidelity concepts | 10 | 10 | 100.0% |
 | D2 | Design system and motion | 10 | 10 | 100.0% |
 | E0 | Engineering foundation | 10 | 7 | 70.0% |
-| E1 | Core workspace redesign | 18 | 12 | 66.7% |
+| E1 | Core workspace redesign | 18 | 18 | 100.0% |
 | E2 | Unified SQLite persistence | 12 | 0 | 0.0% |
 | E3 | Expanded operations (provisional) | 12 | 0 | 0.0% |
 | E4 | Visual refinement and performance | 10 | 0 | 0.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 54 | 54.0% |
+| Total | | 100 | 60 | 60.0% |
 
 ## Rules
 
@@ -90,14 +90,14 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 | E1-01 | 4 | Approved native shell/navigation and adaptive layout implemented and accepted | accepted | Checkpoint 80 dde1530de61a60c5a9d7b265059b140002f8919f, run 48890548490: exact 150/150 tests per OS; verified 40 PNGs and reviewed real wide/compact/minimum and collapsed shell captures. Cobalt graphite/navigation/motion/booking focus and adaptive shell verified; E1_VERIFICATION_80.json. E4 physical/final acceptance separate. |
 | E1-02 | 4 | Overview redesign accepted against approved visual and behavior criteria | accepted | Checkpoint 84 run 48926273739: both native suites pass including actual unavailable/multiple-overdue/recovery, exact fixture restoration, verified Overview captures at both target and minimum sizes. E1_VERIFICATION_84.json. |
 | E1-03 | 4 | Fleet gallery/table/inspector redesign accepted | accepted | Checkpoint 84 run 48926273739: 131/131 production identity/pixel/credit, 70/70 hashes, real gallery/table/inspector/compact focus and screenshots both OS; former gaps corrected. E1_VERIFICATION_84.json. |
-| E1-04 | 4 | Rentals, booking and return flow redesign accepted | pending | Checkpoint 87 150/150 each OS, corrected alignment and minimum focus; verified native visuals and booking/return journey. E1_VERIFICATION_87.json. Checkpoint 88 latest outcome and minimum modal evidence pending. |
-| E1-05 | 2 | Integrated states, keyboard and regression acceptance across redesigned workspaces | pending | Pending |
+| E1-04 | 4 | Rentals, booking and return flow redesign accepted | accepted | Checkpoint 88 6af3886 run 48941588618: 150/150 each OS; alignment, narrow focus, contract detail and return cancel focus, authoritative latest return outcome; actual Windows/Linux minimum captures and Windows lifecycle reviewed; E1_VERIFICATION_88.json. |
+| E1-05 | 2 | Integrated states, keyboard and regression acceptance across redesigned workspaces | accepted | Checkpoint 88 exact accepted 150-name inventory on both OS, 150/150 each; Linux focus/modal/outcome and Overview recovery markers; Windows walkthrough/relocation, previous integrated shell/Fleet/Overview evidence preserved; E1_VERIFICATION_88.json. Physical and final assistive review remain E4. |
 
 ### E2 | Unified SQLite persistence
 
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
-| E2-01 | 3 | Approved schema/repository and migration contract with fictional-only safety | pending | Pending |
+| E2-01 | 3 | Approved schema/repository and migration contract with fictional-only safety | pending | [Proposed contract](E2_PRIMARY_PERSISTENCE_PROPOSAL.md); DEC-007 approval pending. |
 | E2-02 | 3 | Exact money, IDs, transactional booking and history rules verified | pending | Pending |
 | E2-03 | 3 | Safe migration/recovery with preserved records verified | pending | Pending |
 | E2-04 | 3 | Primary UI and persistent lifecycle integrated and regression-tested | pending | Pending |

@@ -10,27 +10,27 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E1-rentals-latest-outcome-modal-proof-88",
-  "status": "E1_checkpoint87_native_pass_checkpoint88_outcome_modal_proof_pending",
-  "last_verified_parent": "00b43e3822c59835a622f7dc4148a39e748477b2",
+  "checkpoint": "E1-accepted-E2-contract-proposed-89",
+  "status": "E1_engineering_accepted_E2_primary_persistence_owner_gate",
+  "last_verified_parent": "6af3886969ef11a13a34c48a58dcbc3e152c8840",
   "next_task": {
-    "id": "E1-04",
-    "action": "Verify checkpoint 88 native CI, latest return outcome, minimum contract/return confirmation screenshots, cancel and focus restoration. Correct defects; accept E1-04/05 only with complete evidence, then E2 under standing authority and approved schema boundary.",
-    "owner_action_required": false
+    "id": "E2-01",
+    "action": "Obtain explicit owner approval of docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md under DEC-007; then implement approved primary SQLite contract and E2-02/03/04 with synthetic evidence. Do not replay DEC-027 or switch storage before approval.",
+    "owner_action_required": true
   },
   "subsequent_task": {
-    "id": "E0-03",
-    "action": "Establish representative hardware measurement and actual larger Windows viewport evidence; preserve E4 revalidation and original quality targets.",
+    "id": "E2-02",
+    "action": "Implement exact cents and transactional repository/controller parity, then staged fictional migration/recovery and UI integration after E2-01 approval.",
     "owner_action_required": false
   },
   "progress": {
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
-    "functional": "Checkpoint 87 production Cobalt shell, Overview, Fleet and Rentals native 150/150 per OS; main SQLite integration and expanded scope pending.",
-    "engineering": "Checkpoint 87 exact source 00b43e3, run 48930169653: 150/150 CTests on each OS; Linux wide/compact alignment, stacking, repeated focus reveal/restoration and protected fixtures passed. Both screenshot ZIP digests verified; 96 PNGs decoded; 12 reviewed native register/booking/minimum captures and six Windows journey frames from verified archive. Booking/return/history/availability demonstrated. Old booking receipt remains visible after return; checkpoint 88 prioritises the actual C++ return outcome without erasing the retained booking receipt. Added real booking-to-return outcome assertion and minimum contract/return confirmation, cancel and focus restoration captures. New source verification pending; E1-04/05 remain unearned.",
-    "aesthetic": "D2 design and motion system explicitly approved; production E1 and final visual acceptance remain pending.",
+    "functional": "E1 core production workspaces engineering accepted at checkpoint 88, 150/150 native tests each OS. Primary SQLite and expanded operations not implemented.",
+    "engineering": "Checkpoint 88 source 6af3886, run 48941588618: exact 150/150 CTests on each OS; minimum focus, contract details, cancel and latest authoritative return outcome passed. Verified three archive SHA-256s and decoded 104 PNGs plus 54 walkthrough JPEGs. Reviewed eight minimum modal captures (1024x660) and four real Windows journey frames (1280x720); correct R001 R1,400 booked total and R003 returned banner/vehicle availability. E1-04/05 engineering accepted +6; E1 18/18, overall 60/100. Final visual/physical/accessibility and release acceptance remain separate. E2 primary schema/migration proposal prepared; DEC-007 owner approval required.",
+    "aesthetic": "D1/D2 approved and E1 engineering accepted; final aesthetic/physical/assistive and product acceptance separate.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 87 exact source 00b43e3, run 48930169653: 150/150 CTests on each OS; Linux wide/compact alignment, stacking, repeated focus reveal/restoration and protected fixtures passed. Both screenshot ZIP digests verified; 96 PNGs decoded; 12 reviewed native register/booking/minimum captures and six Windows journey frames from verified archive. Booking/return/history/availability demonstrated. Old booking receipt remains visible after return; checkpoint 88 prioritises the actual C++ return outcome without erasing the retained booking receipt. Added real booking-to-return outcome assertion and minimum contract/return confirmation, cancel and focus restoration captures. New source verification pending; E1-04/05 remain unearned.",
+    "verification": "Checkpoint 88 source 6af3886, run 48941588618: exact 150/150 CTests on each OS; minimum focus, contract details, cancel and latest authoritative return outcome passed. Verified three archive SHA-256s and decoded 104 PNGs plus 54 walkthrough JPEGs. Reviewed eight minimum modal captures (1024x660) and four real Windows journey frames (1280x720); correct R001 R1,400 booked total and R003 returned banner/vehicle availability. E1-04/05 engineering accepted +6; E1 18/18, overall 60/100. Final visual/physical/accessibility and release acceptance remain separate. E2 primary schema/migration proposal prepared; DEC-007 owner approval required.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -321,11 +321,13 @@
     "spikes/qtquick_p2/ConfirmActionDialog.qml",
     "docs/engineering/E1_VERIFICATION_85.json",
     "docs/engineering/E1_FAILURE_86.json",
-    "docs/engineering/E1_VERIFICATION_87.json"
+    "docs/engineering/E1_VERIFICATION_87.json",
+    "docs/engineering/E1_VERIFICATION_88.json",
+    "docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md"
   ],
   "blockers": [
-    "E0-03 physical requirements retained for E4, unearned.",
-    "E1-04/05 checkpoint 88 latest outcome and minimum modal evidence pending native CI."
+    "E2-01 primary SQLite schema/migration contract owner approval (DEC-007).",
+    "E0-03 physical requirements retained for E4, unearned."
   ],
   "updated": "2026-12-12",
   "migration_evidence": {
@@ -338,29 +340,32 @@
     "showcase_unchanged": true
   },
   "destination_ci": {
-    "source": "00b43e3822c59835a622f7dc4148a39e748477b2",
-    "run_id": 48930169653,
+    "source": "6af3886969ef11a13a34c48a58dcbc3e152c8840",
+    "run_id": 48941588618,
     "status_at_checkpoint": "completed_success",
     "logs_verified": true,
-    "evidence": "150/150 each OS; 96 PNGs decoded and 12 reviewed; six Windows journey frames reviewed; E1_VERIFICATION_87.json."
+    "evidence": "docs/engineering/E1_VERIFICATION_88.json"
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
-    "earned_points": 54,
+    "earned_points": 60,
     "total_points": 100,
-    "overall_percent": 54,
-    "current_phase": "E1",
-    "phase_earned": 12,
-    "phase_total": 18,
-    "phase_percent": 66.66666666666667,
+    "overall_percent": 60,
+    "current_phase": "E2",
+    "phase_earned": 0,
+    "phase_total": 12,
+    "phase_percent": 0,
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 0,
-    "phase_percentage_points": 0,
-    "accepted_checks": []
+    "overall_percentage_points": 6,
+    "phase_percentage_points": 33.33333333333333,
+    "accepted_checks": [
+      "E1-04",
+      "E1-05"
+    ]
   },
-  "approval_gate": "D1/D2 consumed; DEC-027 explicit E0-03 physical verification sequencing to E4 and E1 implementation approval consumed. No requirements waived or points awarded. Final brand/product, scope, data policy, spending, manual CI and release separate.",
+  "approval_gate": "D1/D2 and DEC-027 consumed. E1 engineering accepted. DEC-007 primary SQLite contract requires separate owner approval; E2 proposal ready. Final brand/product, expanded scope, data policy, spending, manual CI and release remain separate.",
   "design_brief_approval": {
     "version": "0.1",
     "approved_revision": "e6978a8f157e2b7e9bbb31a8b52875f3f482f967",
@@ -830,45 +835,18 @@
       "CONTINUATION_STATE.json"
     ],
     "current_task": [
-      "docs/engineering/E1_COBALT_IMPLEMENTATION.md",
-      "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md",
-      "docs/design/concepts/d1-cobalt-photo-v18/DESIGN_REVIEW.md",
-      "spikes/qtquick_p2/DesignTokens.qml",
-      "spikes/qtquick_p2/WorkspaceSidebar.qml",
-      "spikes/qtquick_p2/WorkspaceHeader.qml",
-      "spikes/qtquick_p2/WorkspaceNavButton.qml",
-      "spikes/qtquick_p2/PrecisionPrimaryButton.qml",
-      "spikes/qtquick_p2/Main.qml",
-      "spikes/qtquick_p2/native_ui_smoke.cpp",
-      "docs/engineering/E0_RUNTIME_PROBE.md",
-      "docs/engineering/E0_VERIFICATION_77.json",
-      "spikes/qtquick_p2/runtime_probe.cpp",
-      "spikes/qtquick_p2/fleet_photo_store.cpp",
-      ".github/workflows/native.yml",
-      "docs/qa/BASELINE_TEST_INVENTORY.md",
-      "docs/design/MASTER_DESIGN_BRIEF.md",
-      "docs/engineering/E0_VERIFICATION_78.json",
-      "spikes/qtquick_p2/OverviewMetricCard.qml",
-      "spikes/qtquick_p2/OverviewAvailabilityPanel.qml",
-      "spikes/qtquick_p2/EditorialVehiclePreview.qml",
-      "docs/engineering/E1_VERIFICATION_80.json",
-      "spikes/qtquick_p2/FocusFrame.qml",
-      "spikes/qtquick_p2/FleetStatusPill.qml",
-      "docs/engineering/E1_VERIFICATION_81.json",
-      "spikes/qtquick_p2/CMakeLists.txt",
-      "spikes/qtquick_p2/fleet_photo_store.h",
-      "docs/design/VEHICLE_IMAGE_COVERAGE.tsv",
-      "spikes/cobalt_d2/catalogue.json",
-      "portfolio/vehicles.txt",
-      "docs/engineering/E1_FAILURE_82.json",
-      "docs/engineering/E1_FAILURE_83.json",
-      "docs/engineering/E1_VERIFICATION_84.json",
-      "spikes/qtquick_p2/RentalStatusLabel.qml",
-      "spikes/qtquick_p2/AccessibleTextField.qml",
-      "spikes/qtquick_p2/ConfirmActionDialog.qml",
-      "docs/engineering/E1_VERIFICATION_85.json",
-      "docs/engineering/E1_FAILURE_86.json",
-      "docs/engineering/E1_VERIFICATION_87.json"
+      "docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md",
+      "docs/engineering/E1_VERIFICATION_88.json",
+      "docs/engineering/DECISION_REGISTER.md",
+      "docs/product/MASTER_SPECIFICATION.md",
+      "docs/engineering/CAPABILITY_REGISTER.md",
+      "src/application/p7_sandbox/sqlite_repository.h",
+      "src/application/p7_sandbox/sqlite_read_projection.h",
+      "tests/p7_sandbox/p7_legacy_preflight_tests.cpp",
+      "tests/p7_sandbox/p7_normalized_repository_tests.cpp",
+      "tests/p7_sandbox/p7_sqlite_backup_tests.cpp",
+      "rentalsystem.h",
+      "spikes/qtquick_p2/Main.qml"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

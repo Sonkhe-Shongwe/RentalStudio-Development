@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "plan_version": "0.1-provisional",
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 54,
-  "overall_percent": 54,
-  "source_revision": "00b43e3822c59835a622f7dc4148a39e748477b2",
+  "earned_points": 60,
+  "overall_percent": 60,
+  "source_revision": "6af3886969ef11a13a34c48a58dcbc3e152c8840",
   "phases": [
     {
       "id": "BOOT",
@@ -247,15 +247,15 @@
           "id": "E1-04",
           "weight": 4,
           "criterion": "Rentals, booking and return flow redesign accepted",
-          "status": "pending",
-          "evidence": "Checkpoint 87 150/150 each OS, corrected alignment and minimum focus; verified native visuals and booking/return journey. E1_VERIFICATION_87.json. Checkpoint 88 latest outcome and minimum modal evidence pending."
+          "status": "accepted",
+          "evidence": "Checkpoint 88 6af3886 run 48941588618: 150/150 each OS; alignment, narrow focus, contract detail and return cancel focus, authoritative latest return outcome; actual Windows/Linux minimum captures and Windows lifecycle reviewed; E1_VERIFICATION_88.json."
         },
         {
           "id": "E1-05",
           "weight": 2,
           "criterion": "Integrated states, keyboard and regression acceptance across redesigned workspaces",
-          "status": "pending",
-          "evidence": null
+          "status": "accepted",
+          "evidence": "Checkpoint 88 exact accepted 150-name inventory on both OS, 150/150 each; Linux focus/modal/outcome and Overview recovery markers; Windows walkthrough/relocation, previous integrated shell/Fleet/Overview evidence preserved; E1_VERIFICATION_88.json. Physical and final assistive review remain E4."
         }
       ]
     },
@@ -268,7 +268,7 @@
           "weight": 3,
           "criterion": "Approved schema/repository and migration contract with fictional-only safety",
           "status": "pending",
-          "evidence": null
+          "evidence": "Proposed bounded primary SQLite contract in E2_PRIMARY_PERSISTENCE_PROPOSAL.md; DEC-007 owner approval pending."
         },
         {
           "id": "E2-02",

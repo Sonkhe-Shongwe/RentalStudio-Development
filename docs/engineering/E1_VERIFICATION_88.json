@@ -1,0 +1,59 @@
+{
+  "source": "6af3886969ef11a13a34c48a58dcbc3e152c8840",
+  "run": 48941588618,
+  "environment": "Qt 6.8.3 hosted Windows MSVC and Linux GCC",
+  "command": "Existing native.yml: exact accepted CTest inventory, native CTests, screenshot verification, Windows hosted diagnostic, walkthrough and relocation",
+  "linux": {
+    "job": 150527611937,
+    "passed": 150,
+    "total": 150,
+    "seconds": 214.9,
+    "markers": [
+      "E1 RENTALS MINIMUM FOCUS PASS wide/compact",
+      "E1 RENTALS MINIMUM MODALS PASS wide/compact",
+      "E1 RENTALS LATEST OUTCOME PASS 1500x860/1280x720",
+      "PRODUCTION REFERENCE COVERAGE 131/131 70/70",
+      "E1 OVERVIEW STATE COVERAGE PASS both sizes"
+    ]
+  },
+  "windows": {
+    "job": 150527612114,
+    "passed": 150,
+    "total": 150,
+    "seconds": 244.01,
+    "details": "Exact inventory, native tests, screenshot checks, hosted diagnostic, walkthrough and relocation all passed; detailed GUI markers absent from Windows log."
+  },
+  "artifacts": [
+    {
+      "id": 16602729648,
+      "sha256": "06e7dbc8765f676f06a85f3994e21b849fb962a6e6975b87de07dbccbbc87630",
+      "decoded_pngs": 52
+    },
+    {
+      "id": 16602978642,
+      "sha256": "6c1fe35dbeb868c8b68dd50b9b5b9a55e22e663d58b625653d582aa9932f95f1",
+      "decoded_pngs": 52
+    },
+    {
+      "id": 16603217512,
+      "sha256": "761b9bd2ebd6ab2c45d6159b6bc38084f9aeff15c408449664705bd67b7dd4b7",
+      "decoded_jpegs": 54
+    }
+  ],
+  "review": {
+    "native": "Eight PNGs, e1-rentals-minimum-contract-{wide,compact}.png and e1-rentals-minimum-return-confirm-{wide,compact}.png on each OS. All exactly 1024x660. R001 read-only contract, booked R1,400 total, Close in frame; return R001 confirmation/cancel visible.",
+    "journey": [
+      "05-booked-5.jpg",
+      "06-return-5.jpg",
+      "07-returned-5.jpg",
+      "09-available-again-5.jpg"
+    ],
+    "journey_outcome": "R003 booked, confirmation, Returned rental R003 banner, C001 available again; 1280x720."
+  },
+  "accepted_checks": [
+    "E1-04",
+    "E1-05"
+  ],
+  "delta": 6,
+  "limitations": "Hosted tests do not constitute physical E0-03, complete scaling/assistive technology, final aesthetic/product/brand or release acceptance. No production SQLite migration performed."
+}

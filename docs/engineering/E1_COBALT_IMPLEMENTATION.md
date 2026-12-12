@@ -67,3 +67,9 @@ Checkpoint 87: checkpoint 86 both native builds succeeded, 148/150 tests each OS
 Checkpoint 87 exact source 00b43e3, run 48930169653: 150/150 CTests on each OS; Linux wide/compact alignment, stacking, repeated focus reveal/restoration and protected fixtures passed. Both screenshot ZIP digests verified; 96 PNGs decoded; 12 reviewed native register/booking/minimum captures and six Windows journey frames from verified archive. Booking/return/history/availability demonstrated. Old booking receipt remains visible after return; checkpoint 88 prioritises the actual C++ return outcome without erasing the retained booking receipt. Added real booking-to-return outcome assertion and minimum contract/return confirmation, cancel and focus restoration captures. New source verification pending; E1-04/05 remain unearned.
 
 [Checkpoint 87 evidence](E1_VERIFICATION_87.json). No C++ transaction or receipt semantics modified; status lane uses controller outcome only, with booking receipt retained. Minimum modal tests cancel rather than write. Existing CTest inventory unchanged.
+
+## Checkpoint 89 | E1 engineering closure
+
+Checkpoint 88 source 6af3886, run 48941588618: exact 150/150 CTests on each OS; minimum focus, contract details, cancel and latest authoritative return outcome passed. Verified three archive SHA-256s and decoded 104 PNGs plus 54 walkthrough JPEGs. Reviewed eight minimum modal captures (1024x660) and four real Windows journey frames (1280x720); correct R001 R1,400 booked total and R003 returned banner/vehicle availability. E1-04/05 engineering accepted +6; E1 18/18, overall 60/100. Final visual/physical/accessibility and release acceptance remain separate. E2 primary schema/migration proposal prepared; DEC-007 owner approval required.
+
+[Verified evidence](E1_VERIFICATION_88.json). The E1 implementation gate is closed; E4 quality targets and final owner signoff remain independent.
