@@ -1,0 +1,202 @@
+{
+  "checkpoint": 133,
+  "source": "696957b6e6e05fc79b869334f03bd0b3e8f7d71f",
+  "run_id": 48997112804,
+  "event": "push",
+  "status": "completed_success",
+  "environment": "Qt 6.8.3 Linux GCC / Windows MSVC",
+  "inventory": "154 exact CTests each OS",
+  "jobs": [
+    {
+      "id": 150704836427,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 236.77,
+      "restart_seconds": 26.86
+    },
+    {
+      "id": 150704836136,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 279.03,
+      "restart_seconds": 31.58
+    }
+  ],
+  "scope": "Native persistent Close footer geometry, contextual unselected dropdowns, Escape and focus restoration with unchanged fictional data, exact inventory, existing screenshot checks, primary capture integration, hosted diagnostic, walkthrough and relocation all passed.",
+  "artifacts": {
+    "linux": {
+      "id": 16626397763,
+      "bytes": 10692296,
+      "sha256": "3dcf1f70c8099a10feecbc5bd38a04516e108b9991d5aeaa3a53ad8e96c45f58",
+      "checksum_verified": true,
+      "storage": "Temporary GitHub Actions artifact"
+    },
+    "windows": {
+      "id": 16626459393,
+      "bytes": 9372961,
+      "sha256": "2fddfc3637fc0c935883595c0ee03e299df30f1c54d163800f1524d9183abe7e",
+      "checksum_verified": true,
+      "storage": "Temporary GitHub Actions artifact"
+    },
+    "diagnostic": {
+      "id": 16626822392,
+      "bytes": 9700,
+      "sha256": "08b42694e1670ef284c259c6de1622044a342ede073881d2c47e7d5c6ae385f3",
+      "checksum_verified": true,
+      "storage": "Temporary GitHub Actions artifact"
+    },
+    "walkthrough": {
+      "id": 16626892404,
+      "bytes": 7710144,
+      "sha256": "22e6444a6e5764f3eb06f65c250cbef469f12fdbd7cc7a1d0da874b24d6aa501",
+      "checksum_verified": true,
+      "storage": "Temporary GitHub Actions artifact"
+    }
+  },
+  "accepted_checks": [],
+  "accepted_delta": 0,
+  "diagnostic": {
+    "operations": 240,
+    "failures": 0,
+    "trials_per_operation": 30,
+    "raw_p95_independently_recomputed": true,
+    "environment": {
+      "cpu": "AMD EPYC 7763",
+      "cores": 2,
+      "logical_processors": 4,
+      "ram_bytes": 17174360064,
+      "gpu": "Microsoft Hyper-V Video",
+      "gpu_reported_refresh_hz": 1,
+      "qt_reported_refresh_hz": 64,
+      "qt_quick_backend": "software",
+      "reduced_motion": true,
+      "window": [
+        1500,
+        860
+      ],
+      "device_pixel_ratio": 1,
+      "fixture_vehicles": 131
+    },
+    "operation_p95_ms": {
+      "keyboard_workspace": {
+        "command_ms": 1.7219,
+        "state_observed_ms": 1.7274,
+        "action_to_first_observed_qt_swap_ms": 13.4652
+      },
+      "keyboard_sidebar": {
+        "command_ms": 0.6143,
+        "state_observed_ms": 0.6219,
+        "action_to_first_observed_qt_swap_ms": 13.2419
+      },
+      "controller_filter": {
+        "command_ms": 1.078,
+        "state_observed_ms": 31.6563,
+        "action_to_first_observed_qt_swap_ms": 35.8519
+      },
+      "controller_inspector": {
+        "command_ms": 30.6309,
+        "state_observed_ms": 129.3347,
+        "action_to_first_observed_qt_swap_ms": 52.1719
+      },
+      "programmatic_gallery_scroll": {
+        "command_ms": 0.6678,
+        "state_observed_ms": 0.7131,
+        "action_to_first_observed_qt_swap_ms": 10.4284
+      },
+      "controller_quote_valid": {
+        "command_ms": 0.4975,
+        "state_observed_ms": 1.4927,
+        "action_to_first_observed_qt_swap_ms": null
+      },
+      "controller_booking_rejected": {
+        "command_ms": 0.5145,
+        "state_observed_ms": 0.526,
+        "action_to_first_observed_qt_swap_ms": null
+      },
+      "controller_booking_commit": {
+        "command_ms": 39.9024,
+        "state_observed_ms": 48.237,
+        "action_to_first_observed_qt_swap_ms": null
+      }
+    },
+    "startup_observed_qt_swap_ms": [
+      305.5089,
+      296.0538
+    ],
+    "limitation": "Hosted software, not physical input-to-visible or frame presentation; variable CPU, no controlled performance comparison. Inspector observation 129.33 ms remains variable; durable booking 48.24 ms vs 537.45 ms at 130 is descriptive only."
+  },
+  "visual_review": {
+    "status": "engineering review completed on sampled states; owner approval outstanding",
+    "archive_entries_per_os": 57,
+    "walkthrough_archive_frames": 54,
+    "reviewed": {
+      "primary_captures_per_os": 5,
+      "core_captures_per_os": 8,
+      "terminal_walkthrough_frames": 9
+    },
+    "primary_dimensions": {
+      "Windows": [
+        1500,
+        860
+      ],
+      "Linux": [
+        1024,
+        788
+      ]
+    },
+    "primary_files": [
+      {
+        "file": "e4-primary-operationsDialog.png",
+        "windows_sha256": "45bc616ced57eada40e039193243f1ee2dc37437fc52d321fc4568604ddfb2f9",
+        "linux_sha256": "7fc352c24cf3a21dd8fa71d2e8c98f1360fd143855267e0433054396b1b271b0"
+      },
+      {
+        "file": "e4-primary-report-empty.png",
+        "windows_sha256": "d2fb9bad702ff3bd28fefcd887913dcd3205c2c60c7d3b74ba54ec78eac84d6f",
+        "linux_sha256": "fa00d2025b6ed6701611e03a74a27bd60bac7ea49c4cda1b6ecf31f4f19943cc"
+      },
+      {
+        "file": "e4-primary-report-reviewed.png",
+        "windows_sha256": "3f73642b662249e25047880eceadf781f4545a7be0e9e2a15c11acbd69a8a208",
+        "linux_sha256": "34830cd40e7bc780a21f22cc159cc7760626cc1ce445b16d2b1dac49c453a534"
+      },
+      {
+        "file": "e4-primary-reportDialog.png",
+        "windows_sha256": "fca7f3dc12aeb1e7a033f93786ae9e190cf2498bfa407457491dfbff111ce610",
+        "linux_sha256": "de161f6948410969cee77ed08a2bfe80a91ce30d7ba7035d8d73b01830538ca3"
+      },
+      {
+        "file": "e4-primary-reservationDialog.png",
+        "windows_sha256": "d558f6f3d95615c9c36330e0e24b82267b5c5d7b1b031435e15afe9af79da0af",
+        "linux_sha256": "322ffb85ba0d370124165828cbddf10b60219630a9b80e3be66eecb18343d796"
+      }
+    ],
+    "core_files": [
+      "catalogue-qt-overview-1500x860.png",
+      "catalogue-qt-fleet-all-1500x860.png",
+      "catalogue-qt-C091-table-1280x720.png",
+      "catalogue-qt-rentals-1500x860.png",
+      "catalogue-qt-overview-unavailable-1280x720.png",
+      "catalogue-qt-overview-multiple-overdue-1280x720.png",
+      "e1-fleet-minimum-compact.png",
+      "e1-rentals-minimum-return-confirm-compact.png"
+    ],
+    "findings": [
+      "Reservation and operations Close visible in fixed footer on both operating systems; visible unselected dropdowns have explicit prompts. Lower operations form still scrolls as intended, and footer remains visible.",
+      "Report reviewed, populated and empty states distinguish records and totals. Shared input outlines and prompts clearer in sampled captures. No gross overlap in sampled core states or nine terminal walkthrough frames at contact-sheet scale.",
+      "No further speculative visual edits; actual rendered contrast across every state, real scaling, screen reader and physical performance remain open."
+    ],
+    "review_package": {
+      "filename": "RENTinMOTION_133_visual_review.zip",
+      "sha256": "fc8c057791ebb59e74dbca9e6e98098c6e300ecfd1be7cf7e6528a35032bc17c",
+      "entries": 22,
+      "storage": "Session delivery only; not committed. Reproduce using exact artifact IDs/digests or pinned source plus automatic native capture process."
+    },
+    "limitations": [
+      "Review is sampled, not a claim that every artifact image was manually reviewed.",
+      "No owner approval, no physical acceptance, no new points."
+    ]
+  }
+}

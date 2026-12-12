@@ -4,21 +4,21 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e4-operational-modal-clarity-133",
-  "last_verified_parent": "a8a167132165bdf7c556d7cc9f409202f896dbe3",
+  "checkpoint": "e4-owner-visual-review-handoff-134",
+  "last_verified_parent": "696957b6e6e05fc79b869334f03bd0b3e8f7d71f",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E4-03",
-    "action": "Reconcile automatic runs 131, 132 and 133; inspect updated primary captures from both OS for persistent Close, explicit unselected choices and contrast. Prepare owner visual review; only correct concrete defects and preserve physical acceptance gates.",
-    "owner_action_required": false
+    "action": "Owner review of exact checkpoint 133 native visual evidence: approve visual consistency and regression captures for E4-03 or identify concrete revisions. No implicit approval from next/pass or CI. Review package and artifact digests documented in E4_VERIFICATION_133.json. Preserve all other gates.",
+    "owner_action_required": true
   },
   "subsequent_task": {
     "id": "E4-02",
-    "action": "Obtain representative Windows actual scaling/screen-reader and physical E0-03/E4-01 timing/presentation evidence; retain owner-only visual/brand/release decisions.",
+    "action": "Obtain physical Windows 100/125/150% scaling and screen-reader evidence, and E0-03/E4-01 actual timing/presentation on representative hardware using existing protocol; E4-04 integrated final owner acceptance and release remain separate.",
     "owner_action_required": true
   },
   "blockers": [
-    "Physical Windows timing/presentation, real OS scaling and screen-reader evidence outstanding; E0-03/E4-01/E4-02 unearned. Checkpoint 131 Linux 154/154 with five captures inspected; Windows 131 and both 132 jobs pending at preflight. Checkpoint 133 modal refinements await native verification.",
+    "Checkpoint 133 native regression and sampled engineering visual review complete. E4-03 awaits explicit owner approval or requested revisions. Physical Windows timing/presentation, actual OS scaling and screen-reader evidence outstanding; E0-03/E4-01/E4-02 unearned.",
     "Final visual, brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -27,7 +27,7 @@
     "phase_percentage_points": 0,
     "accepted_checks": []
   },
-  "latest_application_evidence": "docs/engineering/E4_VERIFICATION_130.json",
+  "latest_application_evidence": "docs/engineering/E4_VERIFICATION_133.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
     "decision_id": "DEC-027",
@@ -66,7 +66,10 @@
       ".github/workflows/native.yml",
       "spikes/qtquick_p2/AccessibleTextField.qml",
       "spikes/qtquick_p2/DesignTokens.qml",
-      "docs/engineering/E4_VISUAL_REVIEW_131_LINUX.json"
+      "docs/engineering/E4_VISUAL_REVIEW_131_LINUX.json",
+      "docs/engineering/E4_VERIFICATION_131.json",
+      "docs/engineering/E4_VERIFICATION_132.json",
+      "docs/engineering/E4_VERIFICATION_133.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

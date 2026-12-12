@@ -1,0 +1,54 @@
+{
+  "checkpoint": 131,
+  "source": "79def8509f955ebba258ab2dcd5e400b46d67994",
+  "run_id": 48995917173,
+  "event": "push",
+  "status": "completed_success",
+  "environment": "Qt 6.8.3 Linux GCC / Windows MSVC",
+  "inventory": "154 exact CTests each OS",
+  "jobs": [
+    {
+      "id": 150700946701,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 245.07,
+      "restart_seconds": 27.58
+    },
+    {
+      "id": 150700946473,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 275.24,
+      "restart_seconds": 30.82
+    }
+  ],
+  "scope": "Native capture integration, primary SQLite restart and existing screenshot verification, hosted diagnostic, Windows walkthrough and relocation passed.",
+  "artifacts": {
+    "linux": {
+      "id": 16626246461,
+      "bytes": 10654404,
+      "sha256": "6412c7dbfbb4de4b3808b8b19f4e680e0a59e537ce3d62a6c8397ac6e30c43fd",
+      "checksum_verified": true,
+      "storage": "Temporary GitHub Actions artifact"
+    },
+    "windows": {
+      "id": 16626221964,
+      "bytes": 9316005,
+      "sha256": "1034372109d38c7f3b3afdee740d29461af0350ea15be2381804ebba05b07e73",
+      "checksum_verified": false,
+      "storage": "Temporary GitHub Actions artifact"
+    },
+    "diagnostic": {
+      "id": 16626356320,
+      "bytes": 9579,
+      "sha256": "c83b56f4bd637243815ad74106217c48b7d2a87be45be1a320eb5e8ff79c4dda",
+      "checksum_verified": false,
+      "storage": "Temporary GitHub Actions artifact"
+    }
+  },
+  "accepted_checks": [],
+  "accepted_delta": 0,
+  "partial_visual_review": "docs/engineering/E4_VISUAL_REVIEW_131_LINUX.json"
+}

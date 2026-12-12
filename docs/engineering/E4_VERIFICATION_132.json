@@ -1,0 +1,53 @@
+{
+  "checkpoint": 132,
+  "source": "a8a167132165bdf7c556d7cc9f409202f896dbe3",
+  "run_id": 48996375385,
+  "event": "push",
+  "status": "completed_success",
+  "environment": "Qt 6.8.3 Linux GCC / Windows MSVC",
+  "inventory": "154 exact CTests each OS",
+  "jobs": [
+    {
+      "id": 150702442921,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 236.61,
+      "restart_seconds": 26.85
+    },
+    {
+      "id": 150702442661,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 280.33,
+      "restart_seconds": 31.59
+    }
+  ],
+  "scope": "Native input contrast roles, component and accessibility wide/compact assertions, primary restart, screenshot checks, hosted diagnostic, walkthrough and relocated application passed.",
+  "artifacts": {
+    "linux": {
+      "id": 16626845447,
+      "bytes": 10707332,
+      "sha256": "e4eecb67168695c9d977f84fd50af659c5ae6b4b752c1386e49055c49237f073",
+      "checksum_verified": false,
+      "storage": "Temporary GitHub Actions artifact"
+    },
+    "windows": {
+      "id": 16625904550,
+      "bytes": 9336134,
+      "sha256": "8e661bbb492382169bbe019e8a66026257028ee2a3599da659d892207bb6aa0c",
+      "checksum_verified": false,
+      "storage": "Temporary GitHub Actions artifact"
+    },
+    "diagnostic": {
+      "id": 16625963295,
+      "bytes": 9770,
+      "sha256": "8f16381b8b6662bc6090f89b1eefe94ea72585294964ace141f64ef69dcaec5c",
+      "checksum_verified": false,
+      "storage": "Temporary GitHub Actions artifact"
+    }
+  },
+  "accepted_checks": [],
+  "accepted_delta": 0
+}
