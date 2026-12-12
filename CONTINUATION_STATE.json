@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e2-verified-recovery-candidates-98",
-  "last_verified_parent": "b8ef5c8b204f134b58a19fe6995387802ef58540",
+  "checkpoint": "e2-native-restart-evidence-99",
+  "last_verified_parent": "ade460fe0121d90e5ccf7cb0ca156c13f3241229",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E2-02",
-    "action": "Reconcile 96/97/98 native CI and fix regressions first. Verify explicit primary launch, unavailable-state UI, recovery commands and interrupted staging; add native process restart/UI and photo-sidecar evidence. Complete E2-02/03/04 only on acceptance evidence.",
+    "action": "Reconcile automatic CI 96–99, diagnose/fix any failure before expanding. Execute E2 native restart and recovery evidence, complete UI click-path and unavailable-state coverage, verify all acceptance checks; do not award points before passing.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "E2 primary application and verified snapshot/restore-candidate source implemented; native evidence, actual primary restart, unavailable-state display and photo-sidecar recovery tests pending. No active restore switch implemented; candidate remains separate.",
+    "E2 primary launch, recovery and independent native-process test source implemented. Native CI pending; actual QML click-path, complete unavailable-state presentation and acceptance reconciliation still required.",
     "E0-03 physical requirements retained for E4, unearned."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -71,7 +71,9 @@
       "spikes/qtquick_p2/launch_options.cpp",
       "spikes/qtquick_p2/CMakeLists.txt",
       ".github/workflows/native.yml",
-      "src/application/e2/workspace_recovery.h"
+      "src/application/e2/workspace_recovery.h",
+      "spikes/qtquick_p2/e2_native_restart.h",
+      "spikes/qtquick_p2/NativeTests.cmake"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

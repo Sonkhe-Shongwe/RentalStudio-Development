@@ -17,7 +17,7 @@ def main():
     result = subprocess.run(["ctest", "--test-dir", args.build_dir, "-C", args.config, "--show-only=json-v1"], check=True, capture_output=True, text=True, encoding="utf-8")
     actual = [test["name"] for test in json.loads(result.stdout)["tests"]]
     # E2 approved additional cases; original 150 names remain mandatory.
-    e2 = {"rental_studio_e2_primary_seed", "rental_studio_e2_primary_refusal", "rental_studio_e2_primary_commands"}
+    e2 = {"rental_studio_e2_primary_seed", "rental_studio_e2_primary_refusal", "rental_studio_e2_primary_commands", "rental_studio_e2_primary_native_restart"}
     expected = set(names) | e2
     missing = sorted(expected - set(actual))
     extra = sorted(set(actual) - expected)

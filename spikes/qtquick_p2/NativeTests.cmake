@@ -1,4 +1,8 @@
 if(BUILD_TESTING)
+    add_test(NAME rental_studio_e2_primary_native_restart
+        COMMAND rental_studio_qtquick_spike --e2-native-restart)
+    set_tests_properties(rental_studio_e2_primary_native_restart PROPERTIES
+        ENVIRONMENT "QT_QUICK_BACKEND=software" TIMEOUT 155)
     if(BUILD_P7_SQLITE_SANDBOX)
         foreach(SIZE wide compact)
             set(P7_ARGS --p7-fictional-sql-app-smoke)

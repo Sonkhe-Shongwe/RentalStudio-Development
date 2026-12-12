@@ -74,6 +74,7 @@ static bool readFile(const QString &path, QByteArray *bytes) {
 #include "launch_options.h"
 #include "portfolio_walkthrough.h"
 #include "process_test_harness.h"
+#include "e2_native_restart.h"
 
 int main(int argc, char *argv[]) {
     QElapsedTimer startupClock; startupClock.start();
@@ -82,6 +83,16 @@ int main(int argc, char *argv[]) {
     QCommandLineParser parser;
     registerLaunchOptions(parser);
     parser.process(app);
+    if(parser.isSet("e2-native-restart")) {
+        if(parser.optionNames().size()!=1)return 819;
+        return e2::nativeRestartParent();
+    }
+    QString e2Stage;
+    for(const QString &stage:{QString("seed"),QString("finish"),QString("verify")})
+        if(parser.isSet("e2-native-child-"+stage))e2Stage=stage;
+    const bool e2Child=!e2Stage.isEmpty();
+    const QString e2Root=e2Child?e2::nativeTestRoot():QString{};
+    if(e2Child&&(e2Root.isEmpty()||parser.optionNames().size()!=1))return 819;
     const bool runtimeProbe = parser.isSet("e0-runtime-probe");
     const bool startupProbe = parser.isSet("e0-startup-probe");
     if ((runtimeProbe || startupProbe) && parser.optionNames().size()!=1) {
@@ -170,7 +181,7 @@ int main(int argc, char *argv[]) {
     const bool persistentDemo=parser.isSet("persistent-fictional-demo") || sessionTest;
     const bool sqlBackup=parser.isSet("persistent-sqlite-backup");
     const bool sqlRestore=parser.isSet("persistent-sqlite-restore-candidate");
-    const bool primarySql=parser.isSet("persistent-sqlite-demo")||sqlBackup||sqlRestore;
+    const bool primarySql=parser.isSet("persistent-sqlite-demo")||sqlBackup||sqlRestore||e2Child;
     if(primarySql && parser.optionNames().size()!=1) {
         qCritical()<<"Persistent SQLite mode must run alone";return 801;
     }
@@ -293,7 +304,7 @@ int main(int argc, char *argv[]) {
     std::unique_ptr<p7fiction::Repository> sqlRepository;
     std::unique_ptr<e2::SqliteApplicationRepository> sqlAdapter;
     if(primarySql) {
-        const QString parent=QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+        const QString parent=e2Child?e2Root:QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
         if(parent.isEmpty()||!QDir().mkpath(parent)||QFileInfo(parent).isSymLink()) {
             qCritical()<<"Cannot open local SQLite workspace parent";return 802;
         }
@@ -476,6 +487,8 @@ int main(int argc, char *argv[]) {
     startupWindow->setPosition(startupArea.x()+
             std::max(0,(startupArea.width()-startupW)/2),
         startupArea.y()+std::max(0,(startupArea.height()-startupH)/2));
+    if(e2Child)return e2::nativeRestartStage(e2Stage,*startupWindow,fleet,fleetAdmin,fleetRemove,
+        fleetPhotos,rentalModel,bookingActions,rentalActions,archiveActions,archivedDelete);
     if (runtimeProbe || startupProbe)
         return runRuntimeProbe(*startupWindow, startupClock, startupProbe,
             fleet, rentalModel, bookingActions, rentalActions);

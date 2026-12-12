@@ -1048,8 +1048,8 @@ ApplicationWindow {
                         OverviewMetricCard {
                             objectName: "overviewTotalCard"
                             metricLabel: "Total vehicles"
-                            value: String(fleet.totalCount)
-                            note: fleet.carCount + " cars · " + fleet.motorcycleCount + " motorcycles"
+                            value: fleet.snapshotAvailable ? String(fleet.totalCount) : "Unavailable"
+                            note: fleet.snapshotAvailable ? fleet.carCount + " cars · " + fleet.motorcycleCount + " motorcycles" : "Fleet read unavailable"
                             metricIcon: "car-front"
                             accent: designTokens.cobaltInk
                             compact: window.height < 800
@@ -1058,8 +1058,8 @@ ApplicationWindow {
                         OverviewMetricCard {
                             objectName: "overviewAvailableCard"
                             metricLabel: "Available vehicles"
-                            value: String(fleet.availableCount)
-                            note: fleet.totalCount > 0
+                            value: fleet.snapshotAvailable ? String(fleet.availableCount) : "Unavailable"
+                            note: !fleet.snapshotAvailable ? "Fleet read unavailable" : fleet.totalCount > 0
                                 ? Math.round(100 * fleet.availableCount / fleet.totalCount) +
                                   "% of fleet ready"
                                 : "No fleet vehicles"
@@ -1964,7 +1964,7 @@ ApplicationWindow {
                                     Layout.minimumHeight: 44
                                     Layout.preferredWidth: fleetWorkspaceRow.narrowFleet ? 96 : 124
                                     hoverEnabled: true
-                                    enabled: fleetAdmin.canAdd
+                                    enabled: fleetAdmin.canAdd && fleet.snapshotAvailable
                                     background: Rectangle {
                                         radius: 6
                                         color: !fleetAddButton.enabled ? designTokens.disabledSurface :

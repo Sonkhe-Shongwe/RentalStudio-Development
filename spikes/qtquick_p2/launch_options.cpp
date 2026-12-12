@@ -21,6 +21,10 @@ void registerLaunchOptions(QCommandLineParser &parser) {
     parser.addOption({"rentals-archive-smoke", "Drive real QML archival confirmation on a returned fictional rental."});
     parser.addOption({"persistent-sqlite-backup", "Create a verified new local fictional SQLite backup; close the workspace first."});
     parser.addOption({"persistent-sqlite-restore-candidate", "Restore backup to a verified separate candidate without switching active records."});
+    parser.addOption({"e2-native-restart", "CI-only three-process fictional primary SQLite verification."});
+    parser.addOption({"e2-native-child-seed", "CI-only isolated SQLite seed and booking stage."});
+    parser.addOption({"e2-native-child-finish", "CI-only isolated SQLite return and archive stage."});
+    parser.addOption({"e2-native-child-verify", "CI-only isolated SQLite final verification stage."});
     parser.addOption({"persistent-sqlite-demo", "Explicit persistent fictional SQLite workspace with the 131-vehicle catalogue."});
     parser.addOption({"persistent-fictional-demo", "Opt-in fixed app-owned fictional session surviving restart; never real customer storage."});
     parser.addOption({"p5-session-seed-test", "CI-only first process persists a controlled fictional booking."});
