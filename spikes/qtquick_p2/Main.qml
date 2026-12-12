@@ -3045,6 +3045,7 @@ ApplicationWindow {
                 Flickable {
                     id: rentalsPageScroll
                     objectName: "rentalsPageScroll"
+                    readonly property bool narrowRentals: rentalPageContent.width < 900
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     contentWidth: width
@@ -3390,10 +3391,12 @@ ApplicationWindow {
                     // rental ID lookup have separate, predictable rows.
                     // This is presentation only. C++ still owns all filters,
                     // record selection, persisted operations and validation.
-                    RowLayout {
+                    GridLayout {
                         objectName: "rentalEditorialSummary"
                         Layout.fillWidth: true
-                        spacing: 10
+                        columns: rentalsPageScroll.narrowRentals ? 2 : 4
+                        rowSpacing: 8
+                        columnSpacing: 10
                         Repeater {
                             model: [
                                 { id: "rentalMetricActive", label: "ACTIVE CONTRACTS", count: rentalsModel.activeCount, tint: designTokens.cobaltAccent, money: false, icon: "key-round" },
@@ -3449,10 +3452,12 @@ ApplicationWindow {
                             }
                         }
                     }
-                    RowLayout {
+                    GridLayout {
                         objectName: "rentalContractWorkspace"
                         Layout.fillWidth: true
-                        spacing: 12
+                        columns: rentalsPageScroll.narrowRentals ? 1 : 2
+                        rowSpacing: 12
+                        columnSpacing: 12
                         ColumnLayout {
                             objectName: "rentalRegisterColumn"
                             Layout.fillWidth: true
@@ -3471,7 +3476,9 @@ ApplicationWindow {
                         // UX-S1 native focus/scroll constraints require
                         // >=160px visible list and >=90px compact-page range.
                         // Measured c14b12ce 470/520 broke both on Linux/Windows.
-                        Layout.preferredHeight: window.height < 800
+                        Layout.preferredHeight: rentalsPageScroll.narrowRentals
+                            ? (sparseRegister ? 420 : 580)
+                            : window.height < 800
                             ? (sparseRegister ? 605 : 620)
                             : (sparseRegister ? 495 : 510)
                         // Keep tested scroll and ListView geometry, while the
@@ -3745,16 +3752,21 @@ ApplicationWindow {
                         }
                     }
                     }
-                            RowLayout {
+                            Item {
                                 objectName: "rentalTableHeader"
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 28
-                                spacing: 16
-                                Label { text: "RENTAL ID"; color: designTokens.cobaltMuted; font.pixelSize: 11; Layout.preferredWidth: 74 }
-                                Label { text: "VEHICLE"; color: designTokens.cobaltMuted; font.pixelSize: 11; Layout.preferredWidth: 138 }
-                                Label { text: "STATUS"; color: designTokens.cobaltMuted; font.pixelSize: 11; Layout.preferredWidth: 100 }
-                                Label { text: "RETURN TIMING"; color: designTokens.cobaltMuted; font.pixelSize: 11; Layout.fillWidth: true }
-                                Label { text: "BOOKED VALUE"; color: designTokens.cobaltMuted; font.pixelSize: 11 }
+                                RowLayout {
+                                    anchors.fill: parent
+                                    anchors.leftMargin: 10
+                                    anchors.rightMargin: 10
+                                    spacing: 12
+                                    Label { objectName: "rentalHeaderId"; text: "RENTAL ID"; color: designTokens.cobaltMuted; font.pixelSize: 11; Layout.preferredWidth: 74; Layout.minimumWidth: 74; Layout.maximumWidth: 74 }
+                                    Label { objectName: "rentalHeaderVehicle"; text: "VEHICLE"; color: designTokens.cobaltMuted; font.pixelSize: 11; Layout.fillWidth: true; Layout.minimumWidth: 80; elide: Text.ElideRight }
+                                    Label { objectName: "rentalHeaderStatus"; text: "STATUS"; color: designTokens.cobaltMuted; font.pixelSize: 11; Layout.preferredWidth: 100; Layout.minimumWidth: 100; Layout.maximumWidth: 100 }
+                                    Label { objectName: "rentalHeaderTiming"; text: "RETURN TIMING"; color: designTokens.cobaltMuted; font.pixelSize: 11; Layout.preferredWidth: 106; Layout.minimumWidth: 106; Layout.maximumWidth: 106; elide: Text.ElideRight }
+                                    Label { objectName: "rentalHeaderValue"; text: "BOOKED VALUE"; color: designTokens.cobaltMuted; font.pixelSize: 11; Layout.preferredWidth: 112; Layout.minimumWidth: 112; Layout.maximumWidth: 112; horizontalAlignment: Text.AlignRight }
+                                }
                             }
                             Rectangle {
                                 Layout.fillWidth: true
@@ -3797,6 +3809,10 @@ ApplicationWindow {
                                     required property real total
                                     width: rentalList.width
                                     height: 62
+                                    leftPadding: 10
+                                    rightPadding: 10
+                                    topPadding: 6
+                                    bottomPadding: 6
                                     // The ListView is the single keyboard Tab stop; arrow keys
                                     // select records and rows remain pointer-clickable.
                                     activeFocusOnTab: false
@@ -3832,16 +3848,19 @@ ApplicationWindow {
                                         }
                                     }
                                     contentItem: RowLayout {
-                                        anchors.margins: 10
                                         spacing: 12
                                         Label {
+                                            objectName: "rentalCellId"
                                             text: rentalRow.rentalId
                                             color: designTokens.cobaltInk; font.bold: true
                                             Layout.preferredWidth: 74
+                                            Layout.minimumWidth: 74
+                                            Layout.maximumWidth: 74
                                         }
                                         ColumnLayout {
-                                            Layout.preferredWidth: 138
-                                            Layout.minimumWidth: 116
+                                            objectName: "rentalCellVehicle"
+                                            Layout.fillWidth: true
+                                            Layout.minimumWidth: 80
                                             spacing: 0
                                             Label {
                                                 text: fleet.vehicleNames[rentalRow.vehicleId] ||
@@ -3863,6 +3882,8 @@ ApplicationWindow {
                                              objectName: "rentalStatusPill"
                                              statusValue: rentalRow.status
                                              Layout.preferredWidth: 100
+                                             Layout.minimumWidth: 100
+                                             Layout.maximumWidth: 100
                                         }
                                         Label {
                                             objectName: "rentalDueLabel" + rentalRow.rentalId
@@ -3871,12 +3892,21 @@ ApplicationWindow {
                                                    rentalRow.dueState === "DueToday"
                                                 ? designTokens.cobaltWarning : ink
                                             font.bold: rentalRow.dueState === "Overdue"
-                                            Layout.fillWidth: true
+                                            Layout.preferredWidth: 106
+                                            Layout.minimumWidth: 106
+                                            Layout.maximumWidth: 106
+                                            elide: Text.ElideRight
                                             Accessible.name: "Return due: " + text
                                         }
                                         Label {
+                                            objectName: "rentalCellValue"
                                             text: window.rentalMoney(rentalRow.total)
                                             color: designTokens.cobaltInk; font.bold: true
+                                            Layout.preferredWidth: 112
+                                            Layout.minimumWidth: 112
+                                            Layout.maximumWidth: 112
+                                            horizontalAlignment: Text.AlignRight
+                                            elide: Text.ElideLeft
                                         }
                                     }
                                 }
@@ -3961,7 +3991,9 @@ ApplicationWindow {
                         Layout.preferredHeight: rentalActionContent.implicitHeight + 28
                         // Register-first workspace: about 69% list and 31% contract actions.
                         Layout.minimumWidth: 288
-                        Layout.preferredWidth: Math.max(288,
+                        Layout.fillWidth: rentalsPageScroll.narrowRentals
+                        Layout.preferredWidth: rentalsPageScroll.narrowRentals
+                            ? rentalPageContent.width : Math.max(288,
                             (rentalPageContent.width - 12) * 0.31)
                         Layout.maximumWidth: Layout.preferredWidth
                         implicitHeight: rentalActionContent.implicitHeight + 28

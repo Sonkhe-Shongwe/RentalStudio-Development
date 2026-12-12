@@ -1,0 +1,22 @@
+{
+  "source": "26b08fff47c89ad14384b24be283b7f95fc207a7",
+  "run": 48927633109,
+  "windows": {
+    "job": 150481886739,
+    "tests": 150,
+    "seconds": 239.85,
+    "artifact": 16597340471,
+    "sha256": "6ceff44e380dfe1a6aaae592482503c0d572947e3faefe7376b79c68d49e0d1e",
+    "png_count": 44
+  },
+  "linux": {
+    "job": 150481886572,
+    "tests": 150,
+    "seconds": 206.7,
+    "artifact": 16595659933,
+    "sha256": "2b1c2f108848d5c7499b4b3dbeb7c36e510c619427faadace60a373dc2ceea04",
+    "png_count": 44
+  },
+  "verification": "Both exact 150-name suites passed; Windows hosted diagnostic, walkthrough and relocation passed. Recovered both screenshot archives, verified hashes and PNG integrity (88 total); reviewed eight actual screenshots in two four-frame montages, including wide and compact catalogue Rentals, compact register and initial booking modal. Status and timing header/row alignment materially incorrect. Minimum Rentals geometry not tested in checkpoint 85. New source corrects widths/padding and stacks narrow register/inspector, adds actual native geometry/focus regression. No acceptance points yet.",
+  "limitations": "No direct contract detail/confirmation screenshot reviewed; quote/return/booking functional tests passed. E4 physical and final aesthetic gates separate."
+}

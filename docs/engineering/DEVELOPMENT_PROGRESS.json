@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 54,
   "overall_percent": 54,
-  "source_revision": "4035e7c0deb61921e5c42b77f754ccdade0e5d9a",
+  "source_revision": "26b08fff47c89ad14384b24be283b7f95fc207a7",
   "phases": [
     {
       "id": "BOOT",
@@ -248,7 +248,7 @@
           "weight": 4,
           "criterion": "Rentals, booking and return flow redesign accepted",
           "status": "pending",
-          "evidence": "Checkpoint 85 source integrates Cobalt Rentals register and contract/booking/return/archive presentations; native and visual verification pending."
+          "evidence": "Checkpoint 85 run 48927633109: native 150/150 each OS, actual register/booking review; observed column alignment issue. Checkpoint 86 source corrects alignment and narrow stacking, minimum/focus test pending. E1_VERIFICATION_85.json."
         },
         {
           "id": "E1-05",

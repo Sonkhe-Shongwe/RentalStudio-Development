@@ -142,6 +142,7 @@ jobs:
             build/ci/spikes/qtquick_p2/e1-overview-minimum-*.png
             build/ci/spikes/qtquick_p2/pa-fleet-003-*.png
             build/ci/spikes/qtquick_p2/pa-rentals-004-*.png
+            build/ci/spikes/qtquick_p2/e1-rentals-minimum-*.png
             build/ci/spikes/qtquick_p2/ux-vis-001-*.png
             build/ci/spikes/qtquick_p2/e1-fleet-minimum-*.png
             build/ci/spikes/qtquick_p2/catalogue-qt-fleet-all-*.png

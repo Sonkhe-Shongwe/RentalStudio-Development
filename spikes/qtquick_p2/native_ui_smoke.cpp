@@ -4756,6 +4756,60 @@ int runNativeUiSmoke(
                 qCritical()<<"PA Rentals register / status screenshot unavailable";
                 app.exit(1083);return;
             }
+            // Exact column starts and right-aligned values must agree with
+            // the visible R001 row, not merely fit inside the register.
+            const auto alignmentOk=[&]() {
+                auto *row=get("rentalRow");
+                if(!row)return false;
+                const QList<QPair<QString,QString>> pairs{
+                    {"rentalHeaderId","rentalCellId"},
+                    {"rentalHeaderVehicle","rentalCellVehicle"},
+                    {"rentalHeaderStatus","rentalStatusPill"},
+                    {"rentalHeaderValue","rentalCellValue"}};
+                for(const auto &pair:pairs) {
+                    auto *h=get(pair.first);
+                    auto *cell=find(find,row,pair.second);
+                    if(!h||!cell||qAbs(sceneRect(h).left()-sceneRect(cell).left())>2 ||
+                       qAbs(h->width()-cell->width())>2) {
+                        qCritical()<<"E1 rental column alignment"<<pair.first
+                                   <<(h?sceneRect(h):QRectF{})<<(cell?sceneRect(cell):QRectF{});
+                        return false;
+                    }
+                }
+                auto *timing=get("rentalHeaderTiming");
+                auto *due=find(find,row,"rentalDueLabel"+row->property("rentalId").toString());
+                return timing&&due&&qAbs(sceneRect(timing).left()-sceneRect(due).left())<=2 &&
+                    qAbs(timing->width()-due->width())<=2;
+            };
+            if(!alignmentOk()) {app.exit(1120);return;}
+            window->resize(1024,660);
+            scroll->setProperty("contentY",0);
+            QTest::qWait(250);
+            if(window->size()!=QSize(1024,660) ||
+               !scroll->property("narrowRentals").toBool() ||
+               sceneRect(actions).top()<sceneRect(records).bottom()-2 ||
+               qAbs(actions->width()-records->width())>3 ||
+               !sceneRect(records).adjusted(-2,-2,2,2).contains(sceneRect(filters)) ||
+               !alignmentOk()) {
+                qCritical()<<"E1 minimum rental stacked layout invalid"
+                           <<window->size()<<sceneRect(records)<<sceneRect(actions);
+                app.exit(1121);return;
+            }
+            const QString mode=compact?"compact":"wide";
+            if(!window->grabWindow().save("e1-rentals-minimum-register-"+mode+".png","PNG")) {
+                app.exit(1122);return;
+            }
+            // Actual keyboard focus reveal of the enabled return action.
+            returnAction->forceActiveFocus(Qt::TabFocusReason);
+            QTest::qWait(180);
+            const QRectF viewport=sceneRect(scroll);
+            if(!returnAction->hasActiveFocus() ||
+               !viewport.adjusted(-2,-2,2,2).contains(sceneRect(returnAction)) ||
+               !window->grabWindow().save("e1-rentals-minimum-inspector-"+mode+".png","PNG")) {
+                qCritical()<<"E1 minimum inspector focus reveal failed"
+                           <<viewport<<sceneRect(returnAction);
+                app.exit(1123);return;
+            }
             QByteArray afterFleet,afterRentals;
             if(!readFile(vehicles,&afterFleet)||!readFile(rentals,&afterRentals)||
                afterFleet!=beforeVehicles||afterRentals!=beforeRentals) {

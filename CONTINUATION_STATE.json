@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E1-cobalt-rentals-source-85",
-  "status": "E1_02_03_accepted_rentals_source_CI_pending",
-  "last_verified_parent": "4035e7c0deb61921e5c42b77f754ccdade0e5d9a",
+  "checkpoint": "E1-rentals-adaptive-register-source-86",
+  "status": "E1_checkpoint85_native_pass_rentals_layout_refinement_pending",
+  "last_verified_parent": "26b08fff47c89ad14384b24be283b7f95fc207a7",
   "next_task": {
     "id": "E1-04",
-    "action": "Verify checkpoint 85 native CI and actual Rentals register, selected contract, quote, confirmation, detail and compact/minimum captures; fix regressions, complete E1-04 and integrated E1-05. Physical E0-03 retained for E4.",
+    "action": "Verify checkpoint 86 exact native suite and new alignment/minimum focus evidence; correct failures; inspect booking/contract details and return state evidence, accept E1-04/05 when requirements met. Physical E0-03 retained for E4.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -27,10 +27,10 @@
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
-    "engineering": "Checkpoint 85: checkpoint 84 native 150/150 per OS and exact inventory, production 131/131 identity/credit/decoded pixels and 70/70 hashes passed at both sizes; multiple-overdue, unavailable, recovery and protected bytes passed. Linux detailed predicates true; Windows portfolio tests passed despite omitted detailed output. Both screenshot ZIP digests matched, 80 PNG dimensions checked and 16 actual captures reviewed; previously missing C094, M001 and C121 correct; minimum Fleet and Overview verified in historical five-record fixture. E1-02/03 engineering accepted +8. E1-04 source increment integrates Cobalt register, selected contract matte/contain, metrics, selection/status, booking quote/actions, contract detail and return/archive confirmations; preserved domain guards and original geometry. CI pending. E4 physical/final aesthetic/assistive acceptance separate.",
+    "engineering": "Checkpoint 86: checkpoint 85 exact 150/150 tests both OS, Windows diagnostic/walkthrough/relocation passed; both screenshot ZIP hashes verified, 88 PNG files verified; reviewed eight actual wide/compact register/booking captures. Visual issue: header STATUS and RETURN TIMING not aligned to rows. Minimum Rentals layout remains unverified. New source: shared fixed column widths and 10px row/header padding, flexible vehicle column, right-aligned amounts, narrow width <900 stacks inspector beneath register and uses 2-column KPIs; wide/compact split remains. Extended existing native Rentals smoke to require column alignment, actual 1024x660 stacked geometry, return-action focus reveal and screenshot capture without writes. New CI pending; no E1-04/05 credit.",
     "aesthetic": "D2 design and motion system explicitly approved; production E1 and final visual acceptance remain pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 85: checkpoint 84 native 150/150 per OS and exact inventory, production 131/131 identity/credit/decoded pixels and 70/70 hashes passed at both sizes; multiple-overdue, unavailable, recovery and protected bytes passed. Linux detailed predicates true; Windows portfolio tests passed despite omitted detailed output. Both screenshot ZIP digests matched, 80 PNG dimensions checked and 16 actual captures reviewed; previously missing C094, M001 and C121 correct; minimum Fleet and Overview verified in historical five-record fixture. E1-02/03 engineering accepted +8. E1-04 source increment integrates Cobalt register, selected contract matte/contain, metrics, selection/status, booking quote/actions, contract detail and return/archive confirmations; preserved domain guards and original geometry. CI pending. E4 physical/final aesthetic/assistive acceptance separate.",
+    "verification": "Checkpoint 86: checkpoint 85 exact 150/150 tests both OS, Windows diagnostic/walkthrough/relocation passed; both screenshot ZIP hashes verified, 88 PNG files verified; reviewed eight actual wide/compact register/booking captures. Visual issue: header STATUS and RETURN TIMING not aligned to rows. Minimum Rentals layout remains unverified. New source: shared fixed column widths and 10px row/header padding, flexible vehicle column, right-aligned amounts, narrow width <900 stacks inspector beneath register and uses 2-column KPIs; wide/compact split remains. Extended existing native Rentals smoke to require column alignment, actual 1024x660 stacked geometry, return-action focus reveal and screenshot capture without writes. New CI pending; no E1-04/05 credit.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -318,11 +318,12 @@
     "docs/engineering/E1_VERIFICATION_84.json",
     "spikes/qtquick_p2/RentalStatusLabel.qml",
     "spikes/qtquick_p2/AccessibleTextField.qml",
-    "spikes/qtquick_p2/ConfirmActionDialog.qml"
+    "spikes/qtquick_p2/ConfirmActionDialog.qml",
+    "docs/engineering/E1_VERIFICATION_85.json"
   ],
   "blockers": [
     "E0-03 physical requirements retained for E4, unearned.",
-    "E1-04 source pending native verification; E1-05 integrated acceptance pending."
+    "E1-04 alignment/minimum layout source correction pending CI; E1-05 integrated acceptance pending."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -335,11 +336,11 @@
     "showcase_unchanged": true
   },
   "destination_ci": {
-    "source": "4035e7c0deb61921e5c42b77f754ccdade0e5d9a",
-    "run_id": 48926273739,
+    "source": "26b08fff47c89ad14384b24be283b7f95fc207a7",
+    "run_id": 48927633109,
     "status_at_checkpoint": "completed_success",
     "logs_verified": true,
-    "evidence": "150/150 each OS; full production photo and Overview state checks; 80 PNGs; E1_VERIFICATION_84.json"
+    "evidence": "150/150 each OS; 88 PNGs, Windows diagnostic/walkthrough/relocation; E1_VERIFICATION_85.json"
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
@@ -353,12 +354,9 @@
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 8,
-    "phase_percentage_points": 44.44444444444444,
-    "accepted_checks": [
-      "E1-02",
-      "E1-03"
-    ]
+    "overall_percentage_points": 0,
+    "phase_percentage_points": 0,
+    "accepted_checks": []
   },
   "approval_gate": "D1/D2 consumed; DEC-027 explicit E0-03 physical verification sequencing to E4 and E1 implementation approval consumed. No requirements waived or points awarded. Final brand/product, scope, data policy, spending, manual CI and release separate.",
   "design_brief_approval": {
@@ -865,7 +863,8 @@
       "docs/engineering/E1_VERIFICATION_84.json",
       "spikes/qtquick_p2/RentalStatusLabel.qml",
       "spikes/qtquick_p2/AccessibleTextField.qml",
-      "spikes/qtquick_p2/ConfirmActionDialog.qml"
+      "spikes/qtquick_p2/ConfirmActionDialog.qml",
+      "docs/engineering/E1_VERIFICATION_85.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
