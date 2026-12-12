@@ -10,6 +10,7 @@ Button {
     property string vehicleName: ""
     property string vehicleType: "Car"
     property real dailyRate: 0
+    property string dailyRateText: Number(dailyRate).toFixed(2)
     property int photoRevision: 0
     property bool hasPhoto: false
     property bool compact: false
@@ -21,7 +22,7 @@ Button {
     hoverEnabled: true
     activeFocusOnTab: true
     Accessible.name: "View available " + vehicleName + ", " + vehicleId +
-                     ", rate R " + Number(dailyRate).toFixed(2) + " per day"
+                     ", rate R " + dailyRateText + " per day"
     Accessible.description: "Open the real Fleet view and select this vehicle"
     onClicked: selected(vehicleId)
     background: Rectangle {
@@ -90,7 +91,7 @@ Button {
                 elide: Text.ElideRight
             }
             Label {
-                text: "R " + Number(card.dailyRate).toFixed(2) + " / day"
+                text: "R " + card.dailyRateText + " / day"
                 color: "#111318"
                 font.pixelSize: 12
                 font.weight: Font.DemiBold

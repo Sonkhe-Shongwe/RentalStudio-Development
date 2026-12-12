@@ -4,6 +4,8 @@
 #include <QVariantMap>
 #include <algorithm>
 #include <utility>
+#include <limits>
+#include "src/application/e2/application_repository.h"
 
 namespace {
 QString statusText(RentalRecordStatus status) {
@@ -56,6 +58,29 @@ int RentalListModel::dueTodayCount() const {
            item.dueState==RentalDueState::DueToday) ++n;
     return n;
 }
+QString RentalListModel::amountText(const QString &rentalId,bool daily) const {
+    if(!m_snapshotAvailable)return {};
+    for(const auto &r:m_allItems)if(r.rentalId==rentalId) {
+        const qint64 cents=daily?r.dailyCents:r.totalCents;
+        return cents>0?formatBookingCents(cents):QString::number(daily?r.legacyDailyRate:r.legacyTotal,'f',2);
+    }
+    return {};
+}
+
+QString RentalListModel::activeBookedValueText() const {
+    if(!m_snapshotAvailable)return QStringLiteral("Unavailable");
+    qint64 cents=0;bool legacy=false,exact=false;
+    for(const auto &item:m_allItems) {
+        if(item.status!=RentalRecordStatus::Active)continue;
+        if(item.totalCents<=0){legacy=true;continue;}
+        exact=true;
+        if(cents>std::numeric_limits<qint64>::max()-item.totalCents)return QStringLiteral("Unavailable");
+        cents+=item.totalCents;
+    }
+    if(legacy&&exact)return QStringLiteral("Unavailable");
+    return legacy?QString::number(activeBookedValue(),'f',2):formatBookingCents(cents);
+}
+
 double RentalListModel::activeBookedValue() const {
     double amount=0.0;
     for(const auto &item:m_allItems)
@@ -188,6 +213,8 @@ QVariant RentalListModel::data(const QModelIndex &index, int role) const {
     case DaysRole:               return item.rentalDays;
     case DailyRateRole:          return item.legacyDailyRate;
     case TotalRole:              return item.legacyTotal;
+    case TotalTextRole:          return amountText(item.rentalId);
+    case DailyRateTextRole:      return amountText(item.rentalId,true);
     case StatusRole:             return statusText(item.status);
     case DueStateRole:           return dueStateText(item.dueState);
     default:                     return {};
@@ -205,7 +232,7 @@ QHash<int, QByteArray> RentalListModel::roleNames() const {
         {DailyRateRole, "dailyRate"},
         {TotalRole, "total"},
         {StatusRole, "status"},
-        {DueStateRole, "dueState"}
+        {DueStateRole, "dueState"}, {TotalTextRole,"totalText"}, {DailyRateTextRole,"dailyRateText"}
     };
 }
 

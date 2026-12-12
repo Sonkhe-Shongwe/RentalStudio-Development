@@ -5,6 +5,7 @@
 #include "src/application/rental_admin_commands.h"
 
 class RentalSystem;
+class ApplicationRepository;
 
 // Presentation-only command: the existing domain owns the transaction.
 // A fresh canonical vehicle ID and an exact confirmation phrase are required.
@@ -16,6 +17,9 @@ public:
     FleetRemoveController(RentalSystem &system, bool disposable,
                           std::function<void()> afterCommit,
                           QObject *parent=nullptr);
+    FleetRemoveController(ApplicationRepository &repository,bool enabled,std::function<void()> afterCommit,QObject *parent=nullptr);
+    Q_PROPERTY(bool persistentWorkspace READ persistentWorkspace CONSTANT)
+    bool persistentWorkspace() const { return m_repository!=nullptr; }
     QString lastMessage() const { return m_message; }
     bool canRemove() const { return m_disposable; }
     // May remove only when the domain has no surviving rental references.
@@ -27,7 +31,8 @@ signals:
     void messageChanged();
 private:
     FleetWriteService m_writer;
-    RentalSystem &m_system;
+    RentalSystem *m_system = nullptr;
+    ApplicationRepository *m_repository = nullptr;
     bool m_disposable=false;
     std::function<void()> m_afterCommit;
     QString m_message;

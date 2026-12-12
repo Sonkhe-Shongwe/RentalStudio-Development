@@ -34,6 +34,7 @@ class RentalListModel final : public QAbstractListModel {
     Q_PROPERTY(int overdueCount READ overdueCount NOTIFY metricsChanged)
     Q_PROPERTY(int dueTodayCount READ dueTodayCount NOTIFY metricsChanged)
     Q_PROPERTY(double activeBookedValue READ activeBookedValue NOTIFY metricsChanged)
+    Q_PROPERTY(QString activeBookedValueText READ activeBookedValueText NOTIFY metricsChanged)
     Q_PROPERTY(QString oldestOverdueRentalId READ oldestOverdueRentalId NOTIFY metricsChanged)
     Q_PROPERTY(QVariantMap oldestOverduePreview READ oldestOverduePreview NOTIFY metricsChanged)
     // At most four latest rental START dates, then ID descending. Purpose-
@@ -53,7 +54,7 @@ public:
         DailyRateRole,
         TotalRole,
         StatusRole,
-        DueStateRole
+        DueStateRole, TotalTextRole, DailyRateTextRole
     };
 
     explicit RentalListModel(const RentalReadService &service,
@@ -75,6 +76,8 @@ public:
     int overdueCount() const;
     int dueTodayCount() const;
     double activeBookedValue() const;
+    QString activeBookedValueText() const;
+    Q_INVOKABLE QString amountText(const QString &rentalId,bool daily=false) const;
     QString oldestOverdueRentalId() const;
     QVariantMap oldestOverduePreview() const;
     QVariantList recentActivities() const;

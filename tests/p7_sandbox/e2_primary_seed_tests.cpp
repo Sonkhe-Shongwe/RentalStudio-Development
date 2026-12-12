@@ -60,7 +60,7 @@ bool commands(){
         FleetWriteService fleet(adapter);
         RentalReadService reads(adapter);
         RentalListModel model(reads);
-        if(!check(model.snapshotAvailable()&&model.activeCount()==1&&
+        if(!check(model.snapshotAvailable()&&model.activeCount()==1&&model.activeBookedValueText()=="1400.00"&&
                   fleet.remove("C001").error==FleetWriteError::VehicleReferencedByRental&&
                   fleet.remove("C002").error==FleetWriteError::VehicleInUse,
                   "returned and active history guard removal"))return false;
@@ -90,7 +90,7 @@ bool commands(){
                   db.next("R")==3&&db.count("rentals")==2,"application commit failure and ID rollback"))return false;
         const auto booked=confirmations.confirm(request);
         model.refresh();
-        if(!check(model.activeCount()==2,"model reads committed bookings"))return false;
+        if(!check(model.activeCount()==2&&model.activeBookedValueText()=="1770.35"&&model.amountText("R003")=="370.35","model reads committed exact cents"))return false;
         RentalReturnController returns(adapter,reads,model,[]{});
         RentalArchiveController archives(adapter,reads,model);
         if(!check(booked.ok()&&booked.receipt->rentalId=="R003"&&booked.receipt->totalCents==37035&&

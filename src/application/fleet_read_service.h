@@ -6,6 +6,7 @@
 #include <optional>
 
 class RentalSystem;
+class ApplicationRepository;
 
 // A value-only view of legacy Fleet data. Qt/QML consumers do not own
 // Vehicle objects or receive pointers to mutable domain entities.
@@ -31,11 +32,14 @@ class FleetReadService final {
 public:
     explicit FleetReadService(const RentalSystem &system);
 
+    explicit FleetReadService(const ApplicationRepository &repository);
+    std::optional<QList<FleetVehicleSummary>> snapshot() const;
     QList<FleetVehicleSummary> vehicles() const;
     std::optional<FleetVehicleSummary> vehicleById(const QString &id) const;
 
 private:
-    const RentalSystem &m_system;
+    const RentalSystem *m_system = nullptr;
+    const ApplicationRepository *m_repository = nullptr;
 };
 
 #endif

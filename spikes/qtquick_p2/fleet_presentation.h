@@ -6,6 +6,7 @@
 #include <QVariantList>
 #include <QVariantMap>
 #include "src/application/fleet_read_service.h"
+#include "src/application/e2/application_repository.h"
 
 // The P3 typed application read boundary snapshots RentalSystem objects as
 // values from disposable fictional fixtures. No Vehicle* reaches QML.
@@ -14,18 +15,21 @@ class FleetModel final : public QAbstractListModel {
 public:
     enum Role {
         VehicleId = Qt::UserRole + 1,
-        DisplayName, VehicleType, DailyRate, Available, Details
+        DisplayName, VehicleType, DailyRate, Available, Details, DailyRateText, DailyCents
     };
     explicit FleetModel(const FleetReadService &readService, QObject *parent = nullptr)
         : QAbstractListModel(parent), m_readService(readService),
-          m_vehicles(readService.vehicles()) {}
+          m_vehicles() { refresh(); }
     // Explicitly re-snapshot the authoritative domain only when the caller
     // knows its transaction has committed. No implicit polling or UI writes.
     void refresh() {
         beginResetModel();
-        m_vehicles = m_readService.vehicles();
+        auto snapshot=m_readService.snapshot();
+        m_available=snapshot.has_value();
+        m_vehicles=snapshot.value_or(QList<FleetVehicleSummary>{});
         endResetModel();
     }
+    bool snapshotAvailable() const {return m_available;}
     const FleetVehicleSummary *findById(const QString &id) const {
         for (const auto &item : m_vehicles) {
             if (item.id.compare(id.trimmed(), Qt::CaseInsensitive) == 0)
@@ -42,7 +46,8 @@ public:
                 {QStringLiteral("vehicleId"), vehicle.id},
                 {QStringLiteral("displayName"), vehicle.displayName()},
                 {QStringLiteral("vehicleType"), vehicle.type},
-                {QStringLiteral("dailyRate"), vehicle.legacyDailyRate}
+                {QStringLiteral("dailyRate"), vehicle.legacyDailyRate},
+                {QStringLiteral("dailyRateText"),vehicle.dailyCents>0?formatBookingCents(vehicle.dailyCents):QString::number(vehicle.legacyDailyRate,'f',2)}
             });
             if (rows.size() >= limit)
                 break;
@@ -73,6 +78,8 @@ public:
         case DisplayName: return v.displayName();
         case VehicleType: return v.type;
         case DailyRate: return v.legacyDailyRate;
+        case DailyRateText: return v.dailyCents>0?formatBookingCents(v.dailyCents):QString::number(v.legacyDailyRate,'f',2);
+        case DailyCents: return v.dailyCents;
         case Available: return v.available;
         case Details: return v.details;
         default: return {};
@@ -81,11 +88,12 @@ public:
     QHash<int, QByteArray> roleNames() const override {
         return {{VehicleId,"vehicleId"},{DisplayName,"displayName"},
                 {VehicleType,"vehicleType"},{DailyRate,"dailyRate"},
-                {Available,"available"},{Details,"details"}};
+                {Available,"available"},{Details,"details"},{DailyRateText,"dailyRateText"},{DailyCents,"dailyCents"}};
     }
 private:
     const FleetReadService &m_readService;
     QList<FleetVehicleSummary> m_vehicles;
+    bool m_available=false;
 };
 
 class FleetProxy final : public QSortFilterProxyModel {
@@ -126,6 +134,8 @@ protected:
     }
     bool lessThan(const QModelIndex &lhs, const QModelIndex &rhs) const override {
         if (m_sortBy == "Rate") {
+            const qint64 ac=lhs.data(FleetModel::DailyCents).toLongLong(),bc=rhs.data(FleetModel::DailyCents).toLongLong();
+            if(ac>0&&bc>0&&ac!=bc)return ac<bc;
             const double a = lhs.data(FleetModel::DailyRate).toDouble();
             const double b = rhs.data(FleetModel::DailyRate).toDouble();
             if (a != b) return a < b;
@@ -152,6 +162,7 @@ class FleetController final : public QObject {
     Q_PROPERTY(QString selectedDetails READ selectedDetails NOTIFY selectionChanged)
     Q_PROPERTY(QString selectedRate READ selectedRate NOTIFY selectionChanged)
     Q_PROPERTY(bool selectedAvailable READ selectedAvailable NOTIFY selectionChanged)
+    Q_PROPERTY(bool snapshotAvailable READ snapshotAvailable NOTIFY fleetChanged)
     Q_PROPERTY(int totalCount READ totalCount NOTIFY fleetChanged)
     Q_PROPERTY(int availableCount READ availableCount NOTIFY fleetChanged)
     Q_PROPERTY(QVariantList availableHighlights READ availableHighlights NOTIFY fleetChanged)
@@ -166,6 +177,11 @@ public:
         m_proxy.setSourceModel(&m_source);
         m_proxy.sort(0);
     }
+    explicit FleetController(ApplicationRepository &repository,QObject *parent=nullptr)
+        : QObject(parent),m_readService(repository),m_source(m_readService,this),m_proxy(this) {
+        m_proxy.setSourceModel(&m_source); m_proxy.sort(0);
+    }
+    bool snapshotAvailable() const {return m_source.snapshotAvailable();}
     QObject *visibleModel() { return &m_proxy; }
     QString query() const { return m_query; }
     QString status() const { return m_status; }
@@ -207,7 +223,7 @@ public:
     }
     QString selectedRate() const {
         const auto *v = selectedVehicle();
-        return v ? QString::number(v->legacyDailyRate, 'f', 2) : QString();
+        return v ? (v->dailyCents>0?formatBookingCents(v->dailyCents):QString::number(v->legacyDailyRate,'f',2)) : QString();
     }
     bool selectedAvailable() const {
         const auto *v = selectedVehicle();

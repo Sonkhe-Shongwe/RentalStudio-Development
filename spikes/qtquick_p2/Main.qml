@@ -466,6 +466,11 @@ ApplicationWindow {
     }
 
     // Presentation formatting only; the C++ value is authoritative.
+    function exactMoney(text) {
+        if (text === "Unavailable" || text === "") return "Unavailable"
+        const parts = text.split(".")
+        return "R " + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + parts[1]
+    }
     function rentalMoney(value) {
         const parts = Number(value || 0).toFixed(2).split(".")
         return "R " + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") +
@@ -1074,7 +1079,7 @@ ApplicationWindow {
                         OverviewMetricCard {
                             objectName: "overviewValueCard"
                             metricLabel: "Active booked value"
-                            value: rentalsModel.snapshotAvailable ? "R " + Number(rentalsModel.activeBookedValue).toFixed(2) : "Unavailable"
+                            value: rentalsModel.snapshotAvailable ? (rentalsModel.activeBookedValueText === "Unavailable" ? "Unavailable" : "R " + rentalsModel.activeBookedValueText) : "Unavailable"
                             note: "Contract value, not payments"
                             metricIcon: "database"
                             accent: designTokens.cobaltAccent
@@ -1528,7 +1533,7 @@ ApplicationWindow {
                                             // Group only the visible contract amount;
                                             // the spoken accessible rental-row name
                                             // and authoritative C++ money stay unchanged.
-                                            text: window.rentalMoney(modelData.total)
+                                            text: window.exactMoney(rentalsModel.amountText(modelData.rentalId,false))
                                             color: designTokens.cobaltInk
                                             font.pixelSize: 13
                                             font.weight: Font.DemiBold
@@ -1539,7 +1544,7 @@ ApplicationWindow {
                                     }
                                     text: modelData.rentalId + "  ·  " + modelData.vehicleId +
                                           "  ·  " + modelData.startDate + "  ·  " + modelData.status +
-                                          "  ·  R " + Number(modelData.total).toFixed(2)
+                                          "  ·  R " + rentalsModel.amountText(modelData.rentalId,false)
                                     Accessible.name: "Review rental " + modelData.rentalId +
                                                      ", " + (fleet.vehicleNames[modelData.vehicleId] ||
                                                        ("Vehicle " + modelData.vehicleId)) +
@@ -1547,7 +1552,7 @@ ApplicationWindow {
                                                      ", started " + modelData.startDate +
                                                      ", " + modelData.status +
                                                      ", booked value R " +
-                                                     Number(modelData.total).toFixed(2)
+                                                     rentalsModel.amountText(modelData.rentalId,false)
                                     Accessible.description: "View contract in Rentals without changing it"
                                     onActiveFocusChanged: {
                                         if (activeFocus) {
@@ -1674,6 +1679,7 @@ ApplicationWindow {
                                     vehicleName: modelData.displayName
                                     vehicleType: modelData.vehicleType
                                     dailyRate: modelData.dailyRate
+                                    dailyRateText: modelData.dailyRateText
                                     photoRevision: fleetPhotos.revision
                                     hasPhoto: fleetPhotos.revision >= 0 &&
                                               fleetPhotos.hasPhoto(modelData.vehicleId)
@@ -2091,6 +2097,7 @@ ApplicationWindow {
                                     required property string displayName
                                     required property string vehicleType
                                     required property double dailyRate
+                                    required property string dailyRateText
                                     required property bool available
                                     width: galleryView.cellWidth - 12
                                     height: window.height < 800 ? 219 : 257
@@ -2229,7 +2236,7 @@ ApplicationWindow {
                                                 objectName: "fleetCardRate"
                                                 // Presentation-only thousands separators;
                                                 // C++ continues to own the daily rate.
-                                                text: window.rentalMoney(vehicleCard.dailyRate)
+                                                text: window.exactMoney(vehicleCard.dailyRateText)
                                                 color: designTokens.cobaltInk
                                                 // Leave room for the status pill when
                                                 // model rates have four digits.
@@ -2360,6 +2367,7 @@ ApplicationWindow {
                                     required property string displayName
                                     required property string vehicleType
                                     required property double dailyRate
+                                    required property string dailyRateText
                                     required property bool available
                                     width: tableView.width
                                     height: 60
@@ -2410,7 +2418,7 @@ ApplicationWindow {
                                         }
                                         Label {
                                             objectName: "fleetTableRate"
-                                            text: window.rentalMoney(vehicleRow.dailyRate)
+                                            text: window.exactMoney(vehicleRow.dailyRateText)
                                             Layout.preferredWidth: 110
                                             color: designTokens.cobaltInk
                                             font.pixelSize: 12
@@ -2921,7 +2929,7 @@ ApplicationWindow {
                                         }
                                         Label {
                                             objectName: "fleetInspectorRateValue"
-                                            text: window.rentalMoney(Number(fleet.selectedRate))
+                                            text: window.exactMoney(fleet.selectedRate)
                                             color: designTokens.cobaltInk
                                             font.pixelSize: window.height < 800 ? 19 : 23
                                             font.weight: Font.DemiBold
@@ -3460,7 +3468,7 @@ ApplicationWindow {
                                 Accessible.role: Accessible.StaticText
                                 Accessible.name: modelData.label + ": " +
                                     (!rentalsModel.snapshotAvailable ? "Unavailable" :
-                                     (modelData.money ? window.rentalMoney(modelData.count)
+                                     (modelData.money ? window.exactMoney(rentalsModel.activeBookedValueText)
                                                       : String(modelData.count)))
                                 ColumnLayout {
                                     anchors.fill: parent
@@ -3482,7 +3490,7 @@ ApplicationWindow {
                                     Label {
                                         text: !rentalsModel.snapshotAvailable ? "Unavailable" :
                                             modelData.money
-                                                ? window.rentalMoney(modelData.count)
+                                                ? window.exactMoney(rentalsModel.activeBookedValueText)
                                                 : String(modelData.count).padStart(2, "0")
                                         color: modelData.tint
                                         font.family: designTokens.shellFontFamily
@@ -3850,6 +3858,7 @@ ApplicationWindow {
                                     required property string status
                                     required property string dueState
                                     required property real total
+                                    required property string totalText
                                     width: rentalList.width
                                     height: 62
                                     leftPadding: 10
@@ -3867,7 +3876,7 @@ ApplicationWindow {
                                                      rentalId + ", " + status +
                                                      ", vehicle " + vehicleId +
                                                      ", " + window.dueStateLabel(dueState) +
-                                                     ", total R " + Number(total).toFixed(2)
+                                                     ", total R " + totalText
                                     onClicked: rentalsModel.selectById(rentalId)
                                     background: FocusFrame {
                                         hovered: rentalRow.hovered
@@ -3943,7 +3952,7 @@ ApplicationWindow {
                                         }
                                         Label {
                                             objectName: "rentalCellValue"
-                                            text: window.rentalMoney(rentalRow.total)
+                                            text: window.exactMoney(rentalRow.totalText)
                                             color: designTokens.cobaltInk; font.bold: true
                                             Layout.preferredWidth: 112
                                             Layout.minimumWidth: 112
@@ -4171,7 +4180,7 @@ ApplicationWindow {
                                 objectName: "rentalInspectorValue"
                                 text: rentalsModel.selectedContract.total !== undefined
                                     ? "Booked value · " +
-                                      window.rentalMoney(rentalsModel.selectedContract.total)
+                                      window.exactMoney(rentalsModel.amountText(rentalsModel.selectedContract.rentalId,false))
                                     : "Contract values are not payments"
                                 color: designTokens.cobaltInk
                                 font.pixelSize: 14
@@ -4569,7 +4578,7 @@ Button {
                                         Label { text: "Daily rate"; color: designTokens.cobaltMuted; font.pixelSize: 12 }
                                         Label {
                                             objectName: "rentalDetailRate"
-                                            text: window.rentalMoney(rentalsModel.selectedContract.dailyRate)
+                                            text: window.exactMoney(rentalsModel.amountText(rentalsModel.selectedContract.rentalId,true))
                                             color: designTokens.cobaltInk; font.bold: true; font.pixelSize: 16
                                             Accessible.name: "Daily rate: " + text
                                         }
@@ -4648,7 +4657,7 @@ Button {
                                     }
                                     Label {
                                         objectName: "rentalDetailTotal"
-                                        text: window.rentalMoney(rentalsModel.selectedContract.total)
+                                        text: window.exactMoney(rentalsModel.amountText(rentalsModel.selectedContract.rentalId,false))
                                         color: designTokens.cobaltInk
                                         font.pixelSize: 26
                                         font.bold: true

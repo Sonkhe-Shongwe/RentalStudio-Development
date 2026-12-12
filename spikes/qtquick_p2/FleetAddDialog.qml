@@ -141,7 +141,7 @@ Dialog {
             }
             Label {
                 Layout.fillWidth: true
-                text: "Selected photos are stored locally for this session."
+                text: command && command.persistentWorkspace ? "Selected photos are stored locally in the fictional workspace." : "Selected photos are stored locally for this session."
                 color: "#5F6F82"
                 font.pixelSize: 11
                 wrapMode: Text.WordWrap
@@ -165,7 +165,9 @@ Dialog {
                 activeFocusOnTab: true
                 enabled: command && command.canAdd
                 onClicked: {
-                    if(command.addVehicle(addType.currentText,addBrand.text,
+                    if(command.persistentWorkspace ? command.addVehicleText(addType.currentText,addBrand.text,
+                                             addModel.text,addRate.text,addExtra.value) :
+                       command.addVehicle(addType.currentText,addBrand.text,
                                              addModel.text,Number(addRate.text),
                                              addExtra.value))
                         addDialog.close()

@@ -63,7 +63,7 @@ Dialog {
     contentItem: ColumnLayout {
         spacing: 12
         Label {
-            text: "This removes the vehicle from the current session. This action cannot be undone here."
+            text: command && command.persistentWorkspace ? "This removes the vehicle from the fictional workspace. Rental history is preserved." : "This removes the vehicle from the current session. This action cannot be undone here."
             color: "#17324D"
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
