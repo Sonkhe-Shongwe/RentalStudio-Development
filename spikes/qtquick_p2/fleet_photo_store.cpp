@@ -166,15 +166,32 @@ void FleetPhotoStore::setVehicleIdentityLookup(IdentityLookup lookup) {
     ++m_revision;
     emit changed();
 }
+void FleetPhotoStore::setVehicleIdentitySnapshot(QHash<QString,QPair<QString,QString>> identities) {
+    {
+        QWriteLocker guard(&m_identityLock);
+        m_snapshotMode=true;
+        m_identitySnapshot=std::move(identities);
+    }
+    ++m_revision;
+    emit changed();
+}
+QPair<QString,QString> FleetPhotoStore::identityFor(const QString &id) const {
+    if(!safeId(id))return {};
+    {
+        QReadLocker guard(&m_identityLock);
+        if(m_snapshotMode)return m_identitySnapshot.value(id);
+    }
+    return m_vehicleIdentityLookup?m_vehicleIdentityLookup(id):QPair<QString,QString>{};
+}
 bool FleetPhotoStore::hasLiveVehicle(const QString &id) const {
-    if(!safeId(id) || !m_vehicleIdentityLookup)return false;
-    const auto identity=m_vehicleIdentityLookup(id);
+    const auto identity=identityFor(id);
     return !identity.first.trimmed().isEmpty() &&
            !identity.second.trimmed().isEmpty();
 }
 QString FleetPhotoStore::seededResource(const QString &id) const {
-    if(!hasLiveVehicle(id))return {};
-    return seed(id,m_vehicleIdentityLookup(id),m_portfolioShowcase);
+    const auto identity=identityFor(id);
+    if(identity.first.trimmed().isEmpty()||identity.second.trimmed().isEmpty())return {};
+    return seed(id,identity,m_portfolioShowcase);
 }
 QString FleetPhotoStore::imagePath(const QString &id) const {
     return QDir(m_root).filePath(QStringLiteral("fleet_images/%1.png").arg(id));
@@ -317,7 +334,10 @@ void FleetPhotoStore::discardStaged() {
 }
 bool FleetPhotoStore::saveStagedFor(const QString &id) {
     if(m_staged.isNull())return true; // A fallback silhouette is valid.
-    if(!hasLiveVehicle(id)) {
+    // Fresh GUI-thread lookup allows attachment immediately after add commit,
+    // before the new model snapshot is published to asynchronous image readers.
+    const auto committed=safeId(id)&&m_vehicleIdentityLookup?m_vehicleIdentityLookup(id):QPair<QString,QString>{};
+    if(committed.first.trimmed().isEmpty()||committed.second.trimmed().isEmpty()) {
         m_feedback=QStringLiteral("Photo not attached: unsafe vehicle ID.");
         ++m_revision;emit changed();return false;
     }

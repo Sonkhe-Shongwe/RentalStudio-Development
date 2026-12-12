@@ -249,6 +249,7 @@ public:
     // An application command, NOT a QML Button, should call this after a
     // successful domain commit. Refresh both Fleet and Rentals in the same
     // non-reentrant caller turn so Overview/Fleet cannot stay stale.
+    Q_INVOKABLE void retrySnapshot() { refreshAfterCommit(); }
     void refreshAfterCommit() {
         const QString previouslySelected = m_selectedId;
         m_source.refresh();

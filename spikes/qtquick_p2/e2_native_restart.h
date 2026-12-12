@@ -11,6 +11,8 @@
 #include <QQuickWindow>
 #include <QQuickItem>
 #include <QImage>
+#include <QSqlDatabase>
+#include <QSqlQuery>
 #include "fleet_presentation.h"
 #include "fleet_add_controller.h"
 #include "fleet_remove_controller.h"
@@ -174,6 +176,37 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                   rentals.amountText("R003",false)=="370.35"&&
                   photos.hasCustomPhoto("C122")&&!deletion.canDeleteSelected()&&
                   metric("overviewValueCard","R 1400.00"),"independent final restart"))return 835;
+        // Genuine SQLite lock, confined to the disposable native test root.
+        const QString conn="e2-native-read-lock";
+        bool refused=false;
+        {
+            auto lock=QSqlDatabase::addDatabase("QSQLITE",conn);
+            lock.setDatabaseName(QDir(SeedWorkspace::location(QDir::currentPath())).filePath("fictional.sqlite"));
+            if(lock.open()) {
+                QSqlQuery query(lock);
+                if(query.exec("PRAGMA busy_timeout=0")&&query.exec("BEGIN EXCLUSIVE")) {
+                    fleet.refreshAfterCommit();
+                    rentals.refresh();
+                    QTest::qWait(185);
+                    refused=check(!fleet.snapshotAvailable()&&!rentals.snapshotAvailable()&&
+                        rentals.selectedContract().isEmpty()&&metric("overviewTotalCard","Unavailable")&&
+                        metric("overviewActiveCard","Unavailable")&&metric("overviewValueCard","Unavailable")&&
+                        control("primaryReadUnavailableNotice")&&
+                        !booking.preview("C003",1)&&!booking.canConfirm()&&
+                        !admin.addVehicleText("Car","Fictional","Locked","1.00",4),
+                        "actual SQL read outage, no false zero, stale details or writes");
+                    query.exec("ROLLBACK");
+                }
+            }
+            lock.close();
+        }
+        QSqlDatabase::removeDatabase(conn);
+        if(!refused||!check(press("primaryReadRetryButton")&&fleet.snapshotAvailable()&&
+              rentals.snapshotAvailable()&&fleet.totalCount()==132&&fleet.rentedCount()==1&&
+              rentals.locateById("R003")&&rentals.amountText("R003",false)=="370.35"&&
+              metric("overviewValueCard","R 1400.00")&&!control("primaryReadUnavailableNotice"),
+              "actual QML read retry restores unchanged authoritative data"))return 837;
+        qInfo()<<"E2 actual SQL lock / unavailable / retry PASS";
     } else return 836;
     qInfo()<<"E2 actual Cobalt QML operator controls and bound Overview PASS"<<stage;
     return 0;

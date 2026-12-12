@@ -125,7 +125,8 @@ ApplicationWindow {
 
     // Open the booking dialog after the Rentals workspace has loaded.
     function beginNewRental(fromSidebar) {
-        if (bookingDialog.visible) return false
+        if (bookingDialog.visible || (primarySqliteWorkspace &&
+                (!fleet.snapshotAvailable || !rentalsModel.snapshotAvailable))) return false
         window.bookingReceiptNotice = ""
         window.bookingCancelledNotice = ""
         window.returnOutcomeNotice = ""
@@ -1015,6 +1016,29 @@ ApplicationWindow {
                 inkColor: window.ink
             }
             Rectangle { Layout.fillWidth: true; height: 1; color: designTokens.border }
+            RowLayout {
+                objectName: "primaryReadUnavailableNotice"
+                visible: primarySqliteWorkspace &&
+                         (!fleet.snapshotAvailable || !rentalsModel.snapshotAvailable)
+                Layout.fillWidth: true
+                Label {
+                    text: "Workspace records unavailable. Saved records are retained. Retry the read."
+                    color: designTokens.cobaltWarning
+                    wrapMode: Text.WordWrap
+                    Layout.fillWidth: true
+                    Accessible.name: text
+                }
+                Button {
+                    objectName: "primaryReadRetryButton"
+                    text: "Retry read"
+                    activeFocusOnTab: true
+                    onClicked: {
+                        bookingActions.discardPreview()
+                        fleet.retrySnapshot()
+                        rentalsModel.refresh()
+                    }
+                }
+            }
 
             StackLayout {
                 id: workspacePages
@@ -1166,7 +1190,7 @@ ApplicationWindow {
                                         : editorialOverviewHero.needsAttention
                                         ? editorialOverviewHero.overduePreview.rentalId +
                                           "  ·  Vehicle " + editorialOverviewHero.overduePreview.vehicleId
-                                        : fleet.availableCount + " vehicles ready for the next rental"
+                                        : !fleet.snapshotAvailable ? "Fleet records unavailable" : fleet.availableCount + " vehicles ready for the next rental"
                                     color: designTokens.cobaltInk
                                     font.pixelSize: 12
                                     font.weight: Font.DemiBold
@@ -1668,7 +1692,7 @@ ApplicationWindow {
                                 color: designTokens.cobaltBorder
                             }
                             Label {
-                                text: "No vehicles currently available."
+                                text: fleet.snapshotAvailable ? "No vehicles currently available." : "Fleet records unavailable."
                                 visible: fleet.availableHighlights.length === 0
                                 color: designTokens.cobaltMuted
                                 font.pixelSize: 12
@@ -1713,7 +1737,7 @@ ApplicationWindow {
                             Item { Layout.fillHeight: true }
                             Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: designTokens.cobaltBorder }
                             Label {
-                                text: Math.min(2, fleet.availableCount) + " shown · " +
+                                text: !fleet.snapshotAvailable ? "Fleet records unavailable" : Math.min(2, fleet.availableCount) + " shown · " +
                                       fleet.availableCount + " currently available"
                                 color: designTokens.cobaltMuted
                                 font.pixelSize: 11
@@ -3211,6 +3235,7 @@ ApplicationWindow {
                             Button {
                                 id: bookingPreviewButton
                                 objectName: "bookingPreviewButton"
+                                enabled: !primarySqliteWorkspace || (fleet.snapshotAvailable && rentalsModel.snapshotAvailable)
                                 text: bookingActions.needsFreshQuote ? "Refresh quote" : "Preview quote"
                                 Layout.minimumHeight: 44
                                 hoverEnabled: true
@@ -3321,7 +3346,7 @@ ApplicationWindow {
                                     objectName: "bookingConfirmButton"
                                     text: "Confirm booking"
                                     Layout.minimumHeight: 44
-                                    enabled: bookingActions.canConfirm
+                                    enabled: bookingActions.canConfirm && (!primarySqliteWorkspace || (fleet.snapshotAvailable && rentalsModel.snapshotAvailable))
                                     hoverEnabled: true
                                     background: Rectangle {
                                         radius: 6
@@ -3848,7 +3873,7 @@ ApplicationWindow {
                                 // larger sets keep their own virtualized list scroll.
                                 interactive: rentalsModel.count > 4
                                 Keys.onPressed: (event) => window.handleRentalArrow(event)
-                                model: rentalsModel
+                                model: primarySqliteWorkspace && !rentalsModel.snapshotAvailable ? null : rentalsModel
                                 Accessible.role: Accessible.List
                                 Accessible.name: "Rental records"
                                 ScrollBar.vertical: ScrollBar {}

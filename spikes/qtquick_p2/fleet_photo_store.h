@@ -3,6 +3,8 @@
 #include <QImage>
 #include <QUrl>
 #include <QPair>
+#include <QHash>
+#include <QReadWriteLock>
 #include <functional>
 #include <QQuickImageProvider>
 #include <QString>
@@ -19,6 +21,7 @@ public:
     // must never grant access to a previous model's reference photograph.
     using IdentityLookup = std::function<QPair<QString,QString>(const QString &)>;
     void setVehicleIdentityLookup(IdentityLookup lookup);
+    void setVehicleIdentitySnapshot(QHash<QString,QPair<QString,QString>> identities);
     bool hasStaged() const { return !m_staged.isNull(); }
     // The legacy five-vehicle fixture retains its historical art baseline.
     // The normal 131-vehicle portfolio resolves the complete approved model catalogue.
@@ -52,8 +55,12 @@ private:
     QString imagePath(const QString &vehicleId) const;
     QString seededResource(const QString &vehicleId) const;
     bool hasLiveVehicle(const QString &vehicleId) const;
+    QPair<QString,QString> identityFor(const QString &id) const;
     QString m_root;
     IdentityLookup m_vehicleIdentityLookup;
+    mutable QReadWriteLock m_identityLock;
+    QHash<QString,QPair<QString,QString>> m_identitySnapshot;
+    bool m_snapshotMode=false;
     QString m_feedback;
     QImage m_staged;
     int m_revision=0;

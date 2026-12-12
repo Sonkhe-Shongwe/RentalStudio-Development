@@ -306,6 +306,7 @@ int main(int argc, char *argv[]) {
     std::unique_ptr<p7fiction::Repository> sqlRepository;
     std::unique_ptr<e2::SqliteApplicationRepository> sqlAdapter;
     if(primarySql) {
+        if(e2Child)qInfo()<<"E2 startup: isolated SQL workspace";
         const QString parent=e2Child?e2Root:QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
         if(parent.isEmpty()||!QDir().mkpath(parent)||QFileInfo(parent).isSymLink()) {
             qCritical()<<"Cannot open local SQLite workspace parent";return 802;
@@ -337,6 +338,7 @@ int main(int argc, char *argv[]) {
         sqlAdapter=std::make_unique<e2::SqliteApplicationRepository>(*sqlRepository);
         dataDirectory=path;
     }
+    if(e2Child)qInfo()<<"E2 startup: repository ready; composing controllers";
     auto fleetOwner=primarySql?std::make_unique<FleetController>(*sqlAdapter):std::make_unique<FleetController>(system);
     auto &fleet=*fleetOwner;
     // Photo sidecars live only in the already verified fictional session root.
@@ -358,6 +360,17 @@ int main(int argc, char *argv[]) {
             : QPair<QString,QString>{};
     };
     fleetPhotos.setVehicleIdentityLookup(livePhotoIdentity);
+    if(primarySql) {
+        // Asynchronous QML image requests must not touch the GUI-thread SQL connection.
+        const auto refreshPhotoIdentities=[&fleetPhotos,&sqlAdapter] {
+            QHash<QString,QPair<QString,QString>> identities;
+            const auto rows=sqlAdapter->fleet();
+            if(rows)for(const auto &row:*rows)identities.insert(row.id,{row.brand,row.model});
+            fleetPhotos.setVehicleIdentitySnapshot(std::move(identities));
+        };
+        refreshPhotoIdentities();
+        QObject::connect(&fleet,&FleetController::fleetChanged,&fleetPhotos,refreshPhotoIdentities);
+    }
     // Photo replacement is explicitly unavailable in the fixed fictional session.
     fleetPhotos.setReplacementEnabled(!persistentDemo);
     const auto afterAdd=[&fleet](const QString &id) {
@@ -466,7 +479,9 @@ int main(int argc, char *argv[]) {
 #endif
     );
     engine.rootContext()->setContextProperty("primarySqliteWorkspace",primarySql);
+    if(e2Child)qInfo()<<"E2 startup: loading Cobalt QML";
     engine.loadFromModule("RentalStudioSpike", "Main");
+    if(e2Child)qInfo()<<"E2 startup: QML loaded";
     if (engine.rootObjects().isEmpty()) {
         qCritical() << "Qt Quick did not load the P2 window";
         return 5;
@@ -489,6 +504,7 @@ int main(int argc, char *argv[]) {
     startupWindow->setPosition(startupArea.x()+
             std::max(0,(startupArea.width()-startupW)/2),
         startupArea.y()+std::max(0,(startupArea.height()-startupH)/2));
+    if(e2Child)qInfo()<<"E2 startup: entering native operator stage";
     if(e2Child)return e2::nativeRestartStage(e2Stage,*startupWindow,fleet,fleetAdmin,fleetRemove,
         fleetPhotos,rentalModel,bookingActions,rentalActions,archiveActions,archivedDelete);
     if (runtimeProbe || startupProbe)
