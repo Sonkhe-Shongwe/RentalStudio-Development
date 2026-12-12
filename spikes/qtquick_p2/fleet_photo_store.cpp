@@ -20,12 +20,61 @@ bool safeId(const QString &id) {
     static const QRegularExpression pattern(QStringLiteral("^[CM][0-9]{3,8}$"));
     return pattern.match(id).hasMatch();
 }
+// Shared canonical production/lab catalogue; keys remain live make/model,
+// never historical vehicle IDs. The historical five-record demo preserves its
+// original three references, including its intentionally missing bike art.
+struct ApprovedReferences {
+    QHash<QString,QString> byModel;
+    QHash<QString,QVariantMap> credits;
+};
+const ApprovedReferences &approvedReferences() {
+    static const ApprovedReferences approved=[] {
+        ApprovedReferences result;
+        QFile catalogue(QStringLiteral(":/approved-references/spikes/cobalt_d2/catalogue.json"));
+        if(!catalogue.open(QIODevice::ReadOnly))return result;
+        static const QRegularExpression safePath(
+            QStringLiteral("^(assets/(portfolio/)?[a-z0-9_]+[.]jpg|catalogue_acquisition/batch0[1-9]/images/[a-z0-9_]+[.]jpg)$"));
+        const auto rows=QJsonDocument::fromJson(catalogue.readAll()).array();
+        for(const auto &value:rows) {
+            const auto row=value.toObject();
+            const auto path=row.value("asset").toString();
+            const auto creator=row.value("creator").toString().trimmed();
+            const auto licence=row.value("licence").toString().trimmed();
+            const auto source=row.value("source").toString();
+            const auto licencePage=row.value("licenceUrl").toString();
+            if(!safePath.match(path).hasMatch() || creator.isEmpty() || licence.isEmpty() ||
+               !source.startsWith("https://commons.wikimedia.org/wiki/File:") ||
+               !(licencePage.startsWith("https://creativecommons.org/") ||
+                 licencePage.startsWith("http://creativecommons.org/")))continue;
+            const auto resource=QStringLiteral(":/approved-references/")+path;
+            result.credits.insert(resource,{{"creator",creator},{"licence",licence},
+                {"sourcePage",source},{"licencePage",licencePage},
+                {"sha256",row.value("sha256").toString()},
+                {"modification",row.value("modification").toString()},
+                {"kind",QStringLiteral("reference")}});
+        }
+        QFile coverage(QStringLiteral(":/approved-references/docs/design/VEHICLE_IMAGE_COVERAGE.tsv"));
+        if(!coverage.open(QIODevice::ReadOnly))return result;
+        for(const auto &line:QString::fromUtf8(coverage.readAll()).split('\n')) {
+            const auto fields=line.trimmed().split('\t');
+            if(fields.size()!=7 || !safePath.match(fields.at(5)).hasMatch())continue;
+            const auto resource=QStringLiteral(":/approved-references/")+fields.at(5);
+            if(!result.credits.contains(resource)||!QFile::exists(resource))continue;
+            result.byModel.insert(fields.at(1).trimmed().toCaseFolded()+
+                QLatin1Char('|')+fields.at(2).trimmed().toCaseFolded(),resource);
+        }
+        return result;
+    }();
+    return approved;
+}
 QString seed(const QString &id,const QPair<QString,QString> &identity,
              bool portfolioShowcase) {
+    Q_UNUSED(id);
     const QString make=identity.first.trimmed();
     const QString model=identity.second.trimmed();
-    // Explicit representative model association, never an ID-number alias.
-    // Trims/years remain unknown, so these are still illustrative only.
+    if(portfolioShowcase)
+        return approvedReferences().byModel.value(
+            make.toCaseFolded()+QLatin1Char('|')+model.toCaseFolded());
     if(make.compare(QStringLiteral("Toyota"),Qt::CaseInsensitive)==0 &&
        model.compare(QStringLiteral("Corolla"),Qt::CaseInsensitive)==0)
         return QStringLiteral(":/fleet-demo-photos/toyota_corolla.jpg");
@@ -35,110 +84,29 @@ QString seed(const QString &id,const QPair<QString,QString> &identity,
     if(make.compare(QStringLiteral("Hyundai"),Qt::CaseInsensitive)==0 &&
        model.compare(QStringLiteral("i20"),Qt::CaseInsensitive)==0)
         return QStringLiteral(":/fleet-demo-photos/hyundai_i20.jpg");
-    if(!portfolioShowcase)return {};
-    // Model-matched local Commons resources, never generic brand substitutes.
-    // Two low-quality compositions and six unsourced models use silhouettes.
-    static const QHash<QString,QString> catalogueImages=[] {
-        QHash<QString,QString> map;
-        QFile file(QStringLiteral(":/catalogue-photos/model_photo_map.tsv"));
-        if(!file.open(QIODevice::ReadOnly))return map;
-        static const QRegularExpression safePath(
-            QStringLiteral("^batch0[1-5]/images/[a-z0-9_]+$"));
-        for(const auto &line:QString::fromUtf8(file.readAll()).split('\n')) {
-            const auto fields=line.trimmed().split('|');
-            if(fields.size()!=3 || !safePath.match(fields.at(2)).hasMatch())continue;
-            map.insert(fields.at(0).trimmed().toCaseFolded()+
-                QLatin1Char('|')+fields.at(1).trimmed().toCaseFolded(),fields.at(2));
-        }
-        return map;
-    }();
-    const QString key=make.toCaseFolded()+QLatin1Char('|')+model.toCaseFolded();
-    const QString candidate=catalogueImages.value(key);
-    if(!candidate.isEmpty()) {
-        const QString resource=QStringLiteral(":/catalogue-photos/")+
-                               candidate+QStringLiteral(".jpg");
-        if(QFile::exists(resource))return resource;
-    }
-    // Preserve earlier CC0 model-specific references, never wrong-brand maps.
-    // Portfolio photos are embedded, rights-audited representatives.
-    // When not downloaded, the existing offline silhouette is used.
-    static const QHash<QString,QString> portfolioImages=[] {
-        QHash<QString,QString> mapping;
-        QFile file(QStringLiteral(":/portfolio-demo/photo_map.tsv"));
-        if(!file.open(QIODevice::ReadOnly))return mapping;
-        for(const auto &line:QString::fromUtf8(file.readAll()).split('\n')) {
-            const auto fields=line.trimmed().split('|');
-            if(fields.size()!=3)continue;
-            static const QRegularExpression safeSlug(QStringLiteral("^[a-z0-9_]+$"));
-            if(!safeSlug.match(fields.at(2)).hasMatch())continue;
-            mapping.insert(fields.at(0).trimmed().toCaseFolded()+
-                QLatin1Char('|')+fields.at(1).trimmed().toCaseFolded(),
-                fields.at(2));
-        }
-        return mapping;
-    }();
-    const QString slug=portfolioImages.value(key);
-    const QString resource=QStringLiteral(":/portfolio-photos/")+slug+
-        QStringLiteral(".jpg");
-    return !slug.isEmpty() && QFile::exists(resource)?resource:QString{};
+    return {};
 }
 QVariantMap photoAttribution(const QString &resource) {
-    // Keys come from actual offline resources, not guessed model names.
-    static const QHash<QString,QVariantMap> credits=[] {
-        QHash<QString,QVariantMap> entries;
-        const auto readManifest=[&](const QString &manifest,
-                                    const QString &localPrefix,
-                                    const QString &resourcePrefix) {
-            QFile file(manifest);
-            if(!file.open(QIODevice::ReadOnly))return;
-            const QJsonDocument doc=QJsonDocument::fromJson(file.readAll());
-            if(!doc.isObject())return;
-            for(const QJsonValue &value:doc.object().value("images").toArray()) {
-                const QJsonObject row=value.toObject();
-                const QString path=row.value("local_file").toString();
-                const QString creator=row.value("creator").toString().trimmed();
-                const QString licence=row.value("licence").toString().trimmed();
-                const QString source=row.value("source_page").toString();
-                const QString licencePage=row.value("licence_url").toString();
-                if(!path.startsWith(localPrefix) || !path.endsWith(".jpg") ||
-                   creator.isEmpty() || licence.isEmpty() ||
-                   !source.startsWith("https://commons.wikimedia.org/wiki/File:") ||
-                   !(licencePage.startsWith("https://creativecommons.org/licenses/") ||
-                     licencePage.startsWith("http://creativecommons.org/publicdomain/")))continue;
-                entries.insert(resourcePrefix+path.mid(localPrefix.size()),
-                               {{"creator",creator},{"licence",licence},
-                                {"sourcePage",source},{"licencePage",licencePage},
-                                {"kind",QStringLiteral("reference")}});
-            }
-        };
-        for(int batch=1;batch<=5;++batch) {
-            const QString folder=QStringLiteral("batch%1").arg(batch,2,10,QChar('0'));
-            readManifest(QStringLiteral(":/fleet-credit-data/")+folder+
-                             QStringLiteral("/source_manifest.json"),
-                         QStringLiteral("catalogue_acquisition/")+folder+QLatin1Char('/'),
-                         QStringLiteral(":/catalogue-photos/")+folder+QLatin1Char('/'));
-        }
-        readManifest(QStringLiteral(":/portfolio-credit-data/source_manifest.json"),
-                     QStringLiteral("assets/portfolio/"),
-                     QStringLiteral(":/portfolio-photos/"));
-        // Three existing original CC0 photos, independently logged in assets/README.md.
-        entries.insert(QStringLiteral(":/fleet-demo-photos/toyota_corolla.jpg"),
-                       {{"creator",QStringLiteral("01x07x2022000")},{"licence",QStringLiteral("CC0 1.0")},
-                        {"sourcePage",QStringLiteral("https://commons.wikimedia.org/wiki/File:Toyota_Corolla_IMG_6391.JPG")},
-                        {"licencePage",QStringLiteral("https://creativecommons.org/publicdomain/zero/1.0/")},
-                        {"kind",QStringLiteral("reference")}});
-        entries.insert(QStringLiteral(":/fleet-demo-photos/ford_ranger.jpg"),
-                       {{"creator",QStringLiteral("Hyins")},{"licence",QStringLiteral("CC0 1.0")},
-                        {"sourcePage",QStringLiteral("https://commons.wikimedia.org/wiki/File:2nd_Gen_2025_Ford_Ranger_T6_RA_XLT_4WD_P789_China_Front_Three_Quarter_View.jpg")},
-                        {"licencePage",QStringLiteral("https://creativecommons.org/publicdomain/zero/1.0/")},
-                        {"kind",QStringLiteral("reference")}});
-        entries.insert(QStringLiteral(":/fleet-demo-photos/hyundai_i20.jpg"),
-                       {{"creator",QStringLiteral("Trop86")},{"licence",QStringLiteral("CC0 1.0")},
-                        {"sourcePage",QStringLiteral("https://commons.wikimedia.org/wiki/File:Hyundai_i20_133151.jpg")},
-                        {"licencePage",QStringLiteral("https://creativecommons.org/publicdomain/zero/1.0/")},
-                        {"kind",QStringLiteral("reference")}});
-        return entries;
-    }();
+    if(resource.startsWith(QStringLiteral(":/approved-references/")))
+        return approvedReferences().credits.value(resource);
+    // Existing non-portfolio references retain their historical exact credits.
+    static const QHash<QString,QVariantMap> credits{
+        {QStringLiteral(":/fleet-demo-photos/toyota_corolla.jpg"),
+         {{"creator",QStringLiteral("01x07x2022000")},{"licence",QStringLiteral("CC0 1.0")},
+          {"sourcePage",QStringLiteral("https://commons.wikimedia.org/wiki/File:Toyota_Corolla_IMG_6391.JPG")},
+          {"licencePage",QStringLiteral("https://creativecommons.org/publicdomain/zero/1.0/")},
+          {"kind",QStringLiteral("reference")}}},
+        {QStringLiteral(":/fleet-demo-photos/ford_ranger.jpg"),
+         {{"creator",QStringLiteral("Hyins")},{"licence",QStringLiteral("CC0 1.0")},
+          {"sourcePage",QStringLiteral("https://commons.wikimedia.org/wiki/File:2nd_Gen_2025_Ford_Ranger_T6_RA_XLT_4WD_P789_China_Front_Three_Quarter_View.jpg")},
+          {"licencePage",QStringLiteral("https://creativecommons.org/publicdomain/zero/1.0/")},
+          {"kind",QStringLiteral("reference")}}},
+        {QStringLiteral(":/fleet-demo-photos/hyundai_i20.jpg"),
+         {{"creator",QStringLiteral("Trop86")},{"licence",QStringLiteral("CC0 1.0")},
+          {"sourcePage",QStringLiteral("https://commons.wikimedia.org/wiki/File:Hyundai_i20_133151.jpg")},
+          {"licencePage",QStringLiteral("https://creativecommons.org/publicdomain/zero/1.0/")},
+          {"kind",QStringLiteral("reference")}}}
+    };
     return credits.value(resource);
 }
 // Cache decoded immutable embedded references only, never editable sidecars.

@@ -1132,6 +1132,7 @@ ApplicationWindow {
                                     font.weight: Font.DemiBold
                                 }
                                 Label {
+                                    objectName: "overviewPriorityTitle"
                                     text: !rentalsModel.snapshotAvailable
                                         ? "Rental records cannot\nbe verified."
                                         : editorialOverviewHero.needsAttention

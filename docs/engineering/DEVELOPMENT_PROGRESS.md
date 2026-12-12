@@ -1,6 +1,6 @@
 # Development progress | plan v0.1 (provisional)
 
-**46/100 accepted points (46%).** E0 7/10 with physical E0-03 deferred to E4; E1 4/18 (22.2%). Checkpoint 81 earns E1-01 +4 on verified checkpoint 80 shell/adaptive and regression evidence. Overview state correction and Fleet source pending native verification. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
+**46/100 accepted points (46%).** E0 7/10, E1 4/18 (22.2%). Checkpoint 81 native parity verified; checkpoint 82 complete photo mapping and Overview targeted state verification source pending CI; no new points. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -88,8 +88,8 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
 | E1-01 | 4 | Approved native shell/navigation and adaptive layout implemented and accepted | accepted | Checkpoint 80 dde1530de61a60c5a9d7b265059b140002f8919f, run 48890548490: exact 150/150 tests per OS; verified 40 PNGs and reviewed real wide/compact/minimum and collapsed shell captures. Cobalt graphite/navigation/motion/booking focus and adaptive shell verified; E1_VERIFICATION_80.json. E4 physical/final acceptance separate. |
-| E1-02 | 4 | Overview redesign accepted against approved visual and behavior criteria | pending | Checkpoint 80 full native and visual core Overview evidence at both target sizes and actual 1024x660. Checkpoint 81 corrects unavailable-snapshot wording and multiple-overdue count; new verification pending; E1_VERIFICATION_80.json. |
-| E1-03 | 4 | Fleet gallery/table/inspector redesign accepted | pending | Checkpoint 81 source: Cobalt gallery/table focus, matte contain and semantic status, responsive toolbar and compact inspector scroll/focus reveal. Actual native and visual verification pending. |
+| E1-02 | 4 | Overview redesign accepted against approved visual and behavior criteria | pending | Checkpoint 81 full native parity and verified Overview screenshots; checkpoint 82 adds actual main QML multiple-overdue/unavailable/restore tests, pending CI. |
+| E1-03 | 4 | Fleet gallery/table/inspector redesign accepted | pending | Checkpoint 81 full native parity and actual gallery/table/inspector/minimum captures; uncovered old production photo gaps. Checkpoint 82 canonical 70-family/131-record source integrated with complete pixel/hash/credit regression, pending CI. E1_VERIFICATION_81.json. |
 | E1-04 | 4 | Rentals, booking and return flow redesign accepted | pending | Pending |
 | E1-05 | 2 | Integrated states, keyboard and regression acceptance across redesigned workspaces | pending | Pending |
 

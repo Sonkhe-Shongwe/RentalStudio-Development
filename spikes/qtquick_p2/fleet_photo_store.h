@@ -20,8 +20,8 @@ public:
     using IdentityLookup = std::function<QPair<QString,QString>(const QString &)>;
     void setVehicleIdentityLookup(IdentityLookup lookup);
     bool hasStaged() const { return !m_staged.isNull(); }
-    // The legacy 5-vehicle native checks keep their original no-bike-photo
-    // baseline. Only the 100-vehicle showcase opts into CC0 representatives.
+    // The legacy five-vehicle fixture retains its historical art baseline.
+    // The normal 131-vehicle portfolio resolves the complete approved model catalogue.
     void setPortfolioShowcase(bool enabled) { m_portfolioShowcase=enabled; }
     QString feedback() const { return m_feedback; }
     int revision() const { return m_revision; }

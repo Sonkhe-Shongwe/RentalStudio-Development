@@ -120,6 +120,10 @@ jobs:
             build/ci/spikes/qtquick_p2/pa-fleet-003-*.png
             build/ci/spikes/qtquick_p2/e1-fleet-minimum-*.png
             build/ci/spikes/qtquick_p2/catalogue-qt-fleet-all-*.png
+            build/ci/spikes/qtquick_p2/catalogue-qt-C017-*.png
+            build/ci/spikes/qtquick_p2/catalogue-qt-C091-*.png
+            build/ci/spikes/qtquick_p2/catalogue-qt-C121-*.png
+            build/ci/spikes/qtquick_p2/catalogue-qt-M001-*.png
             build/ci/spikes/qtquick_p2/catalogue-qt-rentals-*.png
             build/ci/spikes/qtquick_p2/p7-real-app-fictional-sql-lab-*.png
           if-no-files-found: error

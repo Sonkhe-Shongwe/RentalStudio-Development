@@ -18,6 +18,10 @@
 #include <QTimer>
 #include <QImage>
 #include <QImageReader>
+#include <QJsonDocument>
+#include <QJsonArray>
+#include <QJsonObject>
+#include <QSet>
 #include <QColor>
 #include <QTest>
 #include <QPointF>
@@ -113,25 +117,58 @@ int runNativeUiSmoke(
             if(!protectedBytes || fleet.totalCount()!=131 ||
                fleet.carCount()!=121 || fleet.motorcycleCount()!=10 ||
                fleet.availableCount()!=130 || fleet.rentedCount()!=1 ||
-               rentalModel.count()!=2 || !fleetPhotos.hasPhoto("C001") ||
-               !fleetPhotos.hasPhoto("C004") ||
-               !fleetPhotos.hasPhoto("C005") ||
-               !fleetPhotos.hasPhoto("M001") ||
-               !fleetPhotos.hasPhoto("C012") ||
-               !fleetPhotos.hasPhoto("C091") ||
-               fleetPhotos.hasPhoto("C017") ||
-               fleetPhotos.hasPhoto("C121") ||
-               fleetPhotos.hasPhoto("C019") ||
-               fleetPhotos.hasPhoto("C022") ||
-               fleetPhotos.hasPhoto("C099") ||
-               fleetPhotos.hasPhoto("C103") ||
-               fleetPhotos.hasPhoto("C114") ||
-               fleetPhotos.hasPhoto("C117") ||
-               fleetPhotos.hasPhoto("C118") ||
-               fleetPhotos.hasPhoto("C120")) {
+               rentalModel.count()!=2) {
                 qCritical()<<"Portfolio source, counts or base photo invalid";
                 app.exit(714);return;
             }
+            // Validate the real production provider against each reviewed D2
+            // reference: 131 live IDs, 70 raw byte hashes, exact decoded pixels
+            // and complete source/creator/license metadata. No mockup mapping.
+            QFile catalogue(QStringLiteral(":/approved-references/spikes/cobalt_d2/catalogue.json"));
+            if(!catalogue.open(QIODevice::ReadOnly)) { app.exit(1110);return; }
+            const auto approvedRows=QJsonDocument::fromJson(catalogue.readAll()).array();
+            QSet<QString> coveredIds, checkedAssets;
+            for(const auto &entry:approvedRows) {
+                const auto row=entry.toObject();
+                const auto id=row.value("vid").toString();
+                const auto asset=row.value("asset").toString();
+                const auto path=QStringLiteral(":/approved-references/")+asset;
+                const auto identity=livePhotoIdentity(id);
+                const auto credit=fleetPhotos.attributionFor(id);
+                if(coveredIds.contains(id)||identity.first+" "+identity.second!=row.value("name").toString() ||
+                   !fleetPhotos.hasPhoto(id) || credit.value("kind").toString()!="reference" ||
+                   credit.value("creator").toString()!=row.value("creator").toString() ||
+                   credit.value("licence").toString()!=row.value("licence").toString() ||
+                   credit.value("sourcePage").toString()!=row.value("source").toString() ||
+                   credit.value("licencePage").toString()!=row.value("licenceUrl").toString() ||
+                   credit.value("sha256").toString()!=row.value("sha256").toString()) {
+                    qCritical()<<"Production reference identity/attribution mismatch"<<id<<asset;
+                    app.exit(1111);return;
+                }
+                if(!checkedAssets.contains(asset)) {
+                    QFile bytes(path);
+                    if(!bytes.open(QIODevice::ReadOnly) ||
+                       QCryptographicHash::hash(bytes.readAll(),QCryptographicHash::Sha256).toHex()!=row.value("sha256").toString().toLatin1()) {
+                        qCritical()<<"Production reference byte hash mismatch"<<asset;
+                        app.exit(1112);return;
+                    }
+                    checkedAssets.insert(asset);
+                }
+                QImageReader oracle(path);
+                oracle.setAutoTransform(true);
+                const auto expected=oracle.read();
+                const auto observed=fleetPhotos.imageFor(id);
+                if(expected.isNull()||observed.isNull()||expected!=observed) {
+                    qCritical()<<"Production reference decoded pixel mismatch"<<id<<asset;
+                    app.exit(1113);return;
+                }
+                coveredIds.insert(id);
+            }
+            if(coveredIds.size()!=131||checkedAssets.size()!=70) {
+                qCritical()<<"Production reference coverage incomplete"<<coveredIds.size()<<checkedAssets.size();
+                app.exit(1114);return;
+            }
+            qInfo()<<"PRODUCTION REFERENCE COVERAGE"<<coveredIds.size()<<"/131"<<checkedAssets.size()<<"/70";
             // Real 131-vehicle Overview showcase, not the five-record
             // regression fixture. Capture the actual C++-backed dashboard
             // before switching to the portfolio Gallery photo audit.
@@ -226,15 +263,15 @@ int runNativeUiSmoke(
                 qCritical()<<"Portfolio gallery search reset failed";
                 app.exit(718);return;
             }
-            // Check real Gallery and Inspector states for both the retained
-            // CC0 reference and the silhouette used for omitted photos.
+            // Verify real Gallery/Inspector for formerly omitted and retained
+            // models, including the corrected Honda motorcycle reference.
             for(const QString &id : QStringList{
                     QStringLiteral("C017"),QStringLiteral("C091"),
-                    QStringLiteral("C121")}) {
+                    QStringLiteral("C121"),QStringLiteral("M001")}) {
                 fleet.setQuery(id);
                 fleet.selectById(id);
                 QTest::qWait(250);
-                const bool hasReference=id==QStringLiteral("C091");
+                const bool hasReference=true;
                 if(fleet.selectedId()!=id ||
                    gallery->property("count").toInt()!=1 ||
                    fleetPhotos.hasPhoto(id)!=hasReference) {
@@ -306,7 +343,7 @@ int runNativeUiSmoke(
                    (!hasReference && !record.isEmpty()) ||
                    (hasReference && (record.value("kind").toString()!="reference" ||
                     record.value("creator").toString().isEmpty() ||
-                    record.value("licence").toString()!="CC0" ||
+                    record.value("licence").toString().isEmpty() ||
                     !record.value("sourcePage").toString().startsWith(
                         "https://commons.wikimedia.org/wiki/File:")))) {
                     qCritical()<<"Portfolio displayed photo lacks exact-source credit"<<id;
@@ -349,6 +386,53 @@ int runNativeUiSmoke(
                !savePortfolioShot(QStringLiteral("rentals"))) {
                 qCritical()<<"Portfolio actual 131-vehicle Rentals screenshot invalid";
                 app.exit(779);return;
+            }
+            // Exercise actual Overview bindings with a temporary copy-only
+            // provider (no C++ transaction or protected fixture change).
+            const auto originalSnapshot=rentalRead.records();
+            auto multi=originalSnapshot;
+            const auto originalOverdue=rentalRead.recordById(QStringLiteral("R001"));
+            if(!originalOverdue) {app.exit(1115);return;}
+            auto extra=*originalOverdue;
+            extra.rentalId=QStringLiteral("R999");
+            extra.vehicleId=QStringLiteral("C003");
+            multi.append(extra);
+            bool refuseRead=false;
+            RentalListModel reviewModel([&]() -> std::optional<QList<RentalRecordSummary>> {
+                if(refuseRead)return std::nullopt;
+                return multi;
+            });
+            startupWindow->setProperty("workspace",0);
+            engine.rootContext()->setContextProperty("rentalsModel",&reviewModel);
+            QTest::qWait(220);
+            auto *priorityTitle=findVisibleItem(findVisibleItem,startupWindow->contentItem(),"overviewPriorityTitle");
+            auto *emptyRecent=findVisibleItem(findVisibleItem,startupWindow->contentItem(),"overviewRecentEmpty");
+            auto *overdueAction=findVisibleItem(findVisibleItem,startupWindow->contentItem(),"overviewReviewOverdue");
+            const bool multiOk=reviewModel.overdueCount()==2 && priorityTitle &&
+                priorityTitle->property("text").toString().startsWith("2 rentals need") &&
+                savePortfolioShot(QStringLiteral("overview-multiple-overdue"));
+            refuseRead=true;
+            reviewModel.refresh();
+            QTest::qWait(180);
+            const bool unavailableOk=!reviewModel.snapshotAvailable() && priorityTitle &&
+                priorityTitle->property("text").toString().startsWith("Rental records cannot") &&
+                portfolioActive->property("value").toString()=="Unavailable" &&
+                portfolioBooked->property("value").toString()=="Unavailable" &&
+                emptyRecent && emptyRecent->isVisible() &&
+                emptyRecent->property("text").toString()=="Rental records unavailable." &&
+                overdueAction && !overdueAction->isEnabled() &&
+                savePortfolioShot(QStringLiteral("overview-unavailable"));
+            engine.rootContext()->setContextProperty("rentalsModel",&rentalModel);
+            QTest::qWait(100);
+            QByteArray finalVehicles,finalRentals;
+            if(!multiOk||!unavailableOk||
+               portfolioActive->property("value").toString()!="1" ||
+               portfolioBooked->property("value").toString()!="R 1400.00" ||
+               !readFile(vehicles,&finalVehicles)||!readFile(rentals,&finalRentals)||
+               finalVehicles!=originalVehicles||finalRentals!=originalRentals) {
+                qCritical()<<"Actual Overview unavailable/multiple-overdue binding or restoration failed"
+                           <<multiOk<<unavailableOk;
+                app.exit(1116);return;
             }
             qInfo()<<"PORTFOLIO fictional 131-vehicle model-photo Fleet PASS"
                    <<(parser.isSet("compact")?"1280x720":"1500x860");

@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 46,
   "overall_percent": 46,
-  "source_revision": "dde1530de61a60c5a9d7b265059b140002f8919f",
+  "source_revision": "404b6266ee1cac5fdbe8f87fd739d7030f5a7bc0",
   "phases": [
     {
       "id": "BOOT",
@@ -234,14 +234,14 @@
           "weight": 4,
           "criterion": "Overview redesign accepted against approved visual and behavior criteria",
           "status": "pending",
-          "evidence": "Checkpoint 80 full native and visual core Overview evidence at both target sizes and actual 1024x660. Checkpoint 81 corrects unavailable-snapshot wording and multiple-overdue count; new verification pending; E1_VERIFICATION_80.json."
+          "evidence": "Checkpoint 81 full native parity and verified Overview screenshots; checkpoint 82 adds actual main QML multiple-overdue/unavailable/restore tests, pending CI."
         },
         {
           "id": "E1-03",
           "weight": 4,
           "criterion": "Fleet gallery/table/inspector redesign accepted",
           "status": "pending",
-          "evidence": "Checkpoint 81 source: Cobalt gallery/table focus, matte contain and semantic status, responsive toolbar and compact inspector scroll/focus reveal. Actual native and visual verification pending."
+          "evidence": "Checkpoint 81 full native parity and actual gallery/table/inspector/minimum captures; uncovered old production photo gaps. Checkpoint 82 canonical 70-family/131-record source integrated with complete pixel/hash/credit regression, pending CI. E1_VERIFICATION_81.json."
         },
         {
           "id": "E1-04",

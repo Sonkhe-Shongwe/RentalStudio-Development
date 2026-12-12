@@ -94,55 +94,37 @@ qt_add_resources(rental_studio_qtquick_spike "portfolio_seed"
     FILES
         "${PROJECT_SOURCE_DIR}/portfolio/vehicles.txt"
         "${PROJECT_SOURCE_DIR}/portfolio/photo_map.tsv")
-file(GLOB PORTFOLIO_CC0_IMAGES CONFIGURE_DEPENDS
-    "${PROJECT_SOURCE_DIR}/assets/portfolio/*.jpg")
-if(PORTFOLIO_CC0_IMAGES)
-    qt_add_resources(rental_studio_qtquick_spike "portfolio_cc0_images"
-        PREFIX "/portfolio-photos"
-        BASE "${PROJECT_SOURCE_DIR}/assets/portfolio"
-        FILES ${PORTFOLIO_CC0_IMAGES})
-endif()
-# Only intentionally model-matched candidate files enter the QA executable.
-# Attribution and per-file licences are shipped with the Windows review ZIP.
-file(STRINGS "${PROJECT_SOURCE_DIR}/catalogue_acquisition/model_photo_map.tsv"
-    CURATED_PHOTO_MAP_LINES)
-set(CURATED_PHOTO_FILES)
-foreach(CURATED_PHOTO_MAP_LINE IN LISTS CURATED_PHOTO_MAP_LINES)
-    string(REPLACE "|" ";" CURATED_PHOTO_FIELDS "${CURATED_PHOTO_MAP_LINE}")
-    list(LENGTH CURATED_PHOTO_FIELDS CURATED_PHOTO_FIELDS_COUNT)
-    if(NOT CURATED_PHOTO_FIELDS_COUNT EQUAL 3)
-        message(FATAL_ERROR "Invalid curated model image map row")
+# Use exactly the reviewed 70 model references and existing D2 credits in
+# the production portfolio, rather than the superseded partial acquisition maps.
+file(STRINGS "${PROJECT_SOURCE_DIR}/docs/design/VEHICLE_IMAGE_COVERAGE.tsv" APPROVED_COVERAGE)
+list(REMOVE_AT APPROVED_COVERAGE 0)
+set(APPROVED_REFERENCE_FILES)
+foreach(ROW IN LISTS APPROVED_COVERAGE)
+    string(REPLACE "\t" ";" FIELDS "${ROW}")
+    list(LENGTH FIELDS FIELD_COUNT)
+    if(NOT FIELD_COUNT EQUAL 7)
+        message(FATAL_ERROR "Invalid approved model coverage row")
     endif()
-    list(GET CURATED_PHOTO_FIELDS 2 CURATED_PHOTO_RELATIVE)
-    if(NOT CURATED_PHOTO_RELATIVE MATCHES "^batch0[1-5]/images/[a-z0-9_]+$")
-        message(FATAL_ERROR "Unsafe model image path")
+    list(GET FIELDS 5 REL)
+    if(NOT REL MATCHES "^(assets/(portfolio/)?[a-z0-9_]+[.]jpg|catalogue_acquisition/batch0[1-9]/images/[a-z0-9_]+[.]jpg)$")
+        message(FATAL_ERROR "Invalid approved model reference path: ${REL}")
     endif()
-    set(CURATED_PHOTO_SOURCE "${PROJECT_SOURCE_DIR}/catalogue_acquisition/${CURATED_PHOTO_RELATIVE}.jpg")
-    if(NOT EXISTS "${CURATED_PHOTO_SOURCE}")
-        message(FATAL_ERROR "Curated model reference image missing")
+    if(NOT EXISTS "${PROJECT_SOURCE_DIR}/${REL}")
+        message(FATAL_ERROR "Missing approved model reference: ${REL}")
     endif()
-    list(APPEND CURATED_PHOTO_FILES "${CURATED_PHOTO_SOURCE}")
+    list(APPEND APPROVED_REFERENCE_FILES "${PROJECT_SOURCE_DIR}/${REL}")
 endforeach()
-qt_add_resources(rental_studio_qtquick_spike "curated_model_family_photos"
-    PREFIX "/catalogue-photos"
-    BASE "${PROJECT_SOURCE_DIR}/catalogue_acquisition"
-    FILES
-        "${PROJECT_SOURCE_DIR}/catalogue_acquisition/model_photo_map.tsv"
-        ${CURATED_PHOTO_FILES})
-# Exact existing author/source/licence metadata, bundled for offline display.
-qt_add_resources(rental_studio_qtquick_spike "curated_photo_credit_metadata"
-    PREFIX "/fleet-credit-data"
-    BASE "${PROJECT_SOURCE_DIR}/catalogue_acquisition"
-    FILES
-        "${PROJECT_SOURCE_DIR}/catalogue_acquisition/batch01/source_manifest.json"
-        "${PROJECT_SOURCE_DIR}/catalogue_acquisition/batch02/source_manifest.json"
-        "${PROJECT_SOURCE_DIR}/catalogue_acquisition/batch03/source_manifest.json"
-        "${PROJECT_SOURCE_DIR}/catalogue_acquisition/batch04/source_manifest.json"
-        "${PROJECT_SOURCE_DIR}/catalogue_acquisition/batch05/source_manifest.json")
-qt_add_resources(rental_studio_qtquick_spike "portfolio_photo_credit_metadata"
-    PREFIX "/portfolio-credit-data"
-    BASE "${PROJECT_SOURCE_DIR}/assets/portfolio"
-    FILES "${PROJECT_SOURCE_DIR}/assets/portfolio/source_manifest.json")
+list(REMOVE_DUPLICATES APPROVED_REFERENCE_FILES)
+list(LENGTH APPROVED_REFERENCE_FILES APPROVED_REFERENCE_COUNT)
+if(NOT APPROVED_REFERENCE_COUNT EQUAL 70)
+    message(FATAL_ERROR "Expected 70 approved model references")
+endif()
+qt_add_resources(rental_studio_qtquick_spike "approved_model_references"
+    PREFIX "/approved-references"
+    BASE "${PROJECT_SOURCE_DIR}"
+    FILES ${APPROVED_REFERENCE_FILES}
+        "${PROJECT_SOURCE_DIR}/docs/design/VEHICLE_IMAGE_COVERAGE.tsv"
+        "${PROJECT_SOURCE_DIR}/spikes/cobalt_d2/catalogue.json")
 # Explicit fictional-only integration into this REAL Qt Quick executable.
 # NOT the default workspace, not commercial storage and not a Widgets change.
 if(BUILD_P7_SQLITE_SANDBOX)

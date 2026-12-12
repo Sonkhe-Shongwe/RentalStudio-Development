@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E1-cobalt-fleet-source-81",
-  "status": "E1_01_accepted_overview_state_and_fleet_source_CI_pending",
-  "last_verified_parent": "dde1530de61a60c5a9d7b265059b140002f8919f",
+  "checkpoint": "E1-production-complete-photo-source-82",
+  "status": "E1_overview_and_fleet_verified_layout_photo_gap_corrected_source_pending",
+  "last_verified_parent": "404b6266ee1cac5fdbe8f87fd739d7030f5a7bc0",
   "next_task": {
     "id": "E1-02/E1-03",
-    "action": "Recover checkpoint 81 native CI and actual Fleet gallery/table/selected/minimum captures, correct failures, verify Overview unavailable/overdue states and Fleet adaptive scrolling/keyboard/provenance against Cobalt; then continue Rentals and booking. Physical E0-03 retained for E4.",
+    "action": "Recover checkpoint 82 full native CI and actual complete catalogue/Overview state screenshots, resolve any failures. Require 131/131 and 70/70 production identity/credit/hash/pixel checks, real main Overview unavailable/multiple-overdue tests, then accept E1-02/03 and implement Rentals/booking. E0-03 physical retained for E4.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -27,10 +27,10 @@
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
-    "engineering": "Checkpoint 81: checkpoint 80 exact 150/150 native CTests each OS, Windows diagnostic/walkthrough/relocation passed; verified both screenshot ZIP SHA-256, 40 actual PNG sizes, reviewed eight wide/compact/minimum/expanded/collapsed shell/Overview captures. E1-01 engineering accepted +4 on verified native shell and adaptive layout. Overview core visual/data verified, but corrected unavailable/multiple-overdue wording pending new CI; E1-02 stays open. Fleet actual source increment: cobalt filters/selection/focus/booking, matte contain photos, semantic status chips, compact toolbar and independent inspector scroll/focus reveal below 700px; unchanged domain services, identity, provenance and test inventory. New native regression and screenshots pending. E0-03 physical remains deferred.",
+    "engineering": "Checkpoint 82: checkpoint 81 exact 150/150 native tests per OS, Windows diagnostic/walkthrough/relocation pass; both archive hashes and 52 actual PNG dimensions verified. Actual screenshot exposed production photo coverage mismatch (e.g. C094 Audi RS6 Avant generic art). Root cause: old production map only batches 01–05, and existing test expected missing images. Reconciled canonical coverage TSV, D2 credits and 131 live seed rows: 70 unique families/assets, zero identity/path discrepancies. Production resources now use approved 70 photos and existing credit/hash metadata, live make/model mapping, historical five-record fixture and custom sidecars unchanged. Existing portfolio smoke now requires 131/131 decoded pixel/identity/credit matches and 70/70 raw hashes; real main Overview multiple-overdue/unavailable binding/restore test added with copy-only provider. Source only pending CI. E1-02/03 remain pending, no new points.",
     "aesthetic": "D2 design and motion system explicitly approved; production E1 and final visual acceptance remain pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 81: checkpoint 80 exact 150/150 native CTests each OS, Windows diagnostic/walkthrough/relocation passed; verified both screenshot ZIP SHA-256, 40 actual PNG sizes, reviewed eight wide/compact/minimum/expanded/collapsed shell/Overview captures. E1-01 engineering accepted +4 on verified native shell and adaptive layout. Overview core visual/data verified, but corrected unavailable/multiple-overdue wording pending new CI; E1-02 stays open. Fleet actual source increment: cobalt filters/selection/focus/booking, matte contain photos, semantic status chips, compact toolbar and independent inspector scroll/focus reveal below 700px; unchanged domain services, identity, provenance and test inventory. New native regression and screenshots pending. E0-03 physical remains deferred.",
+    "verification": "Checkpoint 82: checkpoint 81 exact 150/150 native tests per OS, Windows diagnostic/walkthrough/relocation pass; both archive hashes and 52 actual PNG dimensions verified. Actual screenshot exposed production photo coverage mismatch (e.g. C094 Audi RS6 Avant generic art). Root cause: old production map only batches 01–05, and existing test expected missing images. Reconciled canonical coverage TSV, D2 credits and 131 live seed rows: 70 unique families/assets, zero identity/path discrepancies. Production resources now use approved 70 photos and existing credit/hash metadata, live make/model mapping, historical five-record fixture and custom sidecars unchanged. Existing portfolio smoke now requires 131/131 decoded pixel/identity/credit matches and 70/70 raw hashes; real main Overview multiple-overdue/unavailable binding/restore test added with copy-only provider. Source only pending CI. E1-02/03 remain pending, no new points.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -308,11 +308,15 @@
     ".github/workflows/native.yml",
     "docs/engineering/E1_VERIFICATION_80.json",
     "spikes/qtquick_p2/FocusFrame.qml",
-    "spikes/qtquick_p2/FleetStatusPill.qml"
+    "spikes/qtquick_p2/FleetStatusPill.qml",
+    "docs/engineering/E1_VERIFICATION_81.json",
+    "spikes/qtquick_p2/CMakeLists.txt",
+    "spikes/qtquick_p2/fleet_photo_store.h",
+    "portfolio/vehicles.txt"
   ],
   "blockers": [
-    "E0-03 physical requirements deferred to E4, unearned; physical display DPI, presentation, assistive technology and final product/brand separate.",
-    "Checkpoint 81 Overview corrected state and Fleet source pending native compile, regressions and visual review."
+    "E0-03 physical requirements retained for E4, unearned.",
+    "E1-02 targeted Overview state test and E1-03 complete production imagery verification pending checkpoint 82 native CI."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -325,11 +329,11 @@
     "showcase_unchanged": true
   },
   "destination_ci": {
-    "source": "dde1530de61a60c5a9d7b265059b140002f8919f",
-    "run_id": 48890548490,
+    "source": "404b6266ee1cac5fdbe8f87fd739d7030f5a7bc0",
+    "run_id": 48892646126,
     "status_at_checkpoint": "completed_success",
     "logs_verified": true,
-    "evidence": "150/150 exact tests per OS; 40 PNGs recovered; Windows diagnostic/walkthrough/relocation pass; E1_VERIFICATION_80.json"
+    "evidence": "150/150 each OS; 52 PNGs; Windows diagnostic/walkthrough/relocation; E1_VERIFICATION_81.json. Actual visual gap in old production photo mapping."
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
@@ -343,11 +347,9 @@
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 4,
-    "phase_percentage_points": 22.22222222222222,
-    "accepted_checks": [
-      "E1-01"
-    ]
+    "overall_percentage_points": 0,
+    "phase_percentage_points": 0,
+    "accepted_checks": []
   },
   "approval_gate": "D1/D2 consumed; DEC-027 explicit E0-03 physical verification sequencing to E4 and E1 implementation approval consumed. No requirements waived or points awarded. Final brand/product, scope, data policy, spending, manual CI and release separate.",
   "design_brief_approval": {
@@ -842,7 +844,13 @@
       "spikes/qtquick_p2/EditorialVehiclePreview.qml",
       "docs/engineering/E1_VERIFICATION_80.json",
       "spikes/qtquick_p2/FocusFrame.qml",
-      "spikes/qtquick_p2/FleetStatusPill.qml"
+      "spikes/qtquick_p2/FleetStatusPill.qml",
+      "docs/engineering/E1_VERIFICATION_81.json",
+      "spikes/qtquick_p2/CMakeLists.txt",
+      "spikes/qtquick_p2/fleet_photo_store.h",
+      "docs/design/VEHICLE_IMAGE_COVERAGE.tsv",
+      "spikes/cobalt_d2/catalogue.json",
+      "portfolio/vehicles.txt"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -980,7 +988,15 @@
       "replaced_records": 1,
       "status": "corrected model and all credits verified in browser; 70/70 local dialog checks"
     },
-    "v18_evidence": "docs/design/concepts/d1-cobalt-photo-v18/evidence/verification-57.json"
+    "v18_evidence": "docs/design/concepts/d1-cobalt-photo-v18/evidence/verification-57.json",
+    "production": {
+      "status": "full_canonical_mapping_integrated_source_pending_native_verification",
+      "source": "404b6266ee1cac5fdbe8f87fd739d7030f5a7bc0",
+      "expected_records": 131,
+      "expected_families": 70,
+      "prior_visual_gap": "C094 and other batch06-09 families omitted by legacy production mapping; D2 coverage remains verified",
+      "native_evidence_pending": true
+    }
   },
   "portfolio_engineering": {
     "purpose": "local fictional portfolio/demo, not commercial production",

@@ -1,0 +1,22 @@
+{
+  "source": "404b6266ee1cac5fdbe8f87fd739d7030f5a7bc0",
+  "run": 48892646126,
+  "windows": {
+    "job": 150362929400,
+    "tests": 150,
+    "seconds": 231.73,
+    "artifact": 16579479792,
+    "sha256": "6b4b379f49585cbc5f2deabdf028d595fb0b452a4c72b25a84c78b50a0ee2bdc",
+    "png_count": 26
+  },
+  "linux": {
+    "job": 150362929759,
+    "tests": 150,
+    "seconds": 201.39,
+    "artifact": 16579268809,
+    "sha256": "4e3f28fbb28eb23df7a93337f2aa551f9712cb6704ccd759fee11945e5bf7d25",
+    "png_count": 26
+  },
+  "verification": "Exact 150 tests per OS; Windows diagnostic, walkthrough and relocation passed; 52 PNG headers and both archive SHA256 verified. Reviewed 12 captures from two OS including full 131-record gallery, compact selected gallery, table, 1024x660 inspector/focus and Overview. Real catalogue screenshot shows C094 Audi RS6 Avant generic illustration despite approved photo. Root cause: production prior maps use only batches 01-05 and historical fallback tests expect omitted references. Do not accept Fleet yet. Checkpoint 82 integrates canonical coverage TSV and D2 credit catalogue into production and updates existing portfolio test to check every ID, bytes and pixels. Overview multiple/unavailable targeted main QML test added; pending native verification.",
+  "limitations": "No physical display/assistive evidence. Captured minimum-size test fixture has five records; production catalogue 131."
+}
