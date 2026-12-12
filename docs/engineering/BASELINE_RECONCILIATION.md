@@ -26,4 +26,4 @@ See [TECHNICAL_DEBT_REGISTER.md](TECHNICAL_DEBT_REGISTER.md) and [baseline test 
 See [visual baseline audit](../design/VISUAL_BASELINE_AUDIT.md): eight actual screenshots, current native motion and accessibility primitives, 29 credited photos, 60/131 records mapped, 28/70 model families mapped; eight open design findings. No external license or native performance acceptance.
 
 ## R0-05 consolidated acceptance
-[RECONCILIATION_ACCEPTANCE.md](RECONCILIATION_ACCEPTANCE.md) is the current baseline acceptance and D0 handoff; 208/208 source parity reconfirmed. All 12 technical and 8 visual obligations remain open.
+[RECONCILIATION_ACCEPTANCE.md](RECONCILIATION_ACCEPTANCE.md) is the historical baseline acceptance and D0 handoff; 208/208 source parity reconfirmed. All 12 technical and 8 visual obligations were open at R0 acceptance; current routing is [open obligations](KNOWN_ISSUES.md).

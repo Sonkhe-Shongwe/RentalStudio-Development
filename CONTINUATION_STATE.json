@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "project": "Rental Studio",
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
@@ -10,27 +10,28 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E2-approved-bundled-seed-repository-90",
-  "status": "E2_01_approved_seed_repository_source_pending_CI",
-  "last_verified_parent": "649da3d75be33e260687d3b2b71fb4ba0115a7f6",
+  "checkpoint": "documentation-health-migration-ready-91",
+  "status": "E2_01_accepted_checkpoint_90_native_verified_documentation_handoff",
+  "last_verified_parent": "6b67af6a16c3deb98085d37c66444377c7afdcca",
+  "updated": "2026-12-12",
   "next_task": {
     "id": "E2-02",
-    "action": "Verify checkpoint 90 exact 150 baseline + 3 E2 native cases; correct failures, then integrate shared repository interface and canonical cents in production controllers, backup/restore and explicit SQLite mode. No credit before evidence.",
+    "action": "Implement shared repository read/command interface and canonical integer cents in actual application services/controllers. Preserve existing reset and lab modes. Checkpoint 90 seed and repository tests already passed; do not repeat routine verification or replay owner approval. Then E2-03 backup/restore/interruption proof and E2-04 explicit persistent SQLite UI integration.",
     "owner_action_required": false
   },
   "subsequent_task": {
     "id": "E2-03",
-    "action": "Verify migration and backup/restore, then complete E2-04 primary UI parity.",
+    "action": "Complete staged migration and recovery/backup/restore checks, then E2-04 actual persistent UI restart parity.",
     "owner_action_required": false
   },
   "progress": {
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
-    "functional": "E1 engineering accepted; E2 staged bundled seed and command source implemented but not yet executed; primary UI still legacy.",
-    "engineering": "Checkpoint 90: explicit owner adoption of checkpoint 89 bounded E2 contract; schema/interface reconciled against existing P7 normalized repository and exact bundled source. E2-01 accepted +3. Source increment: fixed embedded fictional seed hashes, typed strict preflight, transactional seed insertion, per-record exact reconciliation and independent reopen before staged directory publication; unreferenced removal with history guard/rollback and nonreused IDs. Three additional native tests (153 total, original 150 preserved). No new native execution yet, no E2-02/03/04 credit or UI cutover.",
+    "functional": "E1 engineering accepted. E2 seed and transactional commands verified in native test executable; actual app still uses text storage.",
+    "engineering": "E2-01 approved; checkpoint 90 passed 153/153 CTests per OS, including 3 E2 cases. No primary controller or UI integration yet.",
+    "verification": "docs/engineering/E2_VERIFICATION_90.json",
     "aesthetic": "D1/D2 approved and E1 engineering accepted; final aesthetic/physical/assistive and product acceptance separate.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 90: explicit owner adoption of checkpoint 89 bounded E2 contract; schema/interface reconciled against existing P7 normalized repository and exact bundled source. E2-01 accepted +3. Source increment: fixed embedded fictional seed hashes, typed strict preflight, transactional seed insertion, per-record exact reconciliation and independent reopen before staged directory publication; unreferenced removal with history guard/rollback and nonreused IDs. Three additional native tests (153 total, original 150 preserved). No new native execution yet, no E2-02/03/04 credit or UI cutover.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -41,313 +42,16 @@
     "design_direction": "Cobalt Quiet Luxury v1.8 selected; D2 design/motion accepted with larger Windows proof transferred to E0/E4; final brand and product separate",
     "ci_automatic": "standard free hosted runners enabled; monitor quotas/storage"
   },
-  "references": [
-    "START_HERE.md",
-    "AGENTS.md",
-    "docs/engineering/SOURCE_MIGRATION.md",
-    "docs/engineering/BASELINE_RECONCILIATION.md",
-    "docs/engineering/MASTER_ROADMAP.md",
-    "docs/product/MASTER_SPECIFICATION.md",
-    "docs/design/DESIGN_BLUEPRINT.md",
-    "docs/qa/ACCEPTANCE_REGISTER.md",
-    "docs/engineering/DECISION_REGISTER.md",
-    "docs/engineering/DEVELOPMENT_PROGRESS.md",
-    "docs/engineering/DEVELOPMENT_PROGRESS.json",
-    "docs/engineering/CAPABILITY_REGISTER.md",
-    "docs/engineering/TECHNICAL_DEBT_REGISTER.md",
-    "docs/qa/BASELINE_TEST_INVENTORY.md",
-    "docs/design/VISUAL_BASELINE_AUDIT.md",
-    "docs/engineering/RECONCILIATION_ACCEPTANCE.md",
-    "docs/engineering/KNOWN_ISSUES.md",
-    "docs/design/COMPARATIVE_DESIGN_RESEARCH.md",
-    "docs/design/MASTER_DESIGN_BRIEF.md",
-    "docs/design/BRAND_EXPLORATION.md",
-    "docs/engineering/CONTINUATION_HEALTH_AUDIT.md",
-    "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png",
-    "docs/engineering/RECOVERY_TEST_EVIDENCE.md",
-    "docs/engineering/RAPID_DIRECTIVE.md",
-    "docs/engineering/MASTER_CONTINUATION_PROMPT.md",
-    "docs/design/concepts/d1-v01/README.md",
-    "docs/design/concepts/d1-v01/ASSET_HASHES.tsv",
-    "docs/design/concepts/d1-v01/generate.mjs",
-    "docs/design/FIGMA_AUTHORING_PROOF.md",
-    "docs/design/concepts/d1-figma-v02/README.md",
-    "docs/design/concepts/d1-figma-v02/reconstruct.js",
-    "docs/design/concepts/d1-figma-fleet-v02/README.md",
-    "docs/design/concepts/d1-figma-fleet-v02/PHOTO_TRANSFER.json",
-    "docs/design/concepts/d1-figma-fleet-v02/reconstruct.js",
-    "docs/design/concepts/d1-figma-fleet-v02/NODE_MANIFEST.json",
-    "docs/design/concepts/d1-figma-rentals-v02/README.md",
-    "docs/design/concepts/d1-figma-rentals-v02/reconstruct.js",
-    "docs/design/concepts/d1-figma-rentals-v02/NODE_MANIFEST.json",
-    "docs/design/concepts/d1-figma-adaptive-lab-v02/README.md",
-    "docs/design/concepts/d1-figma-adaptive-lab-v02/LAB_INTERACTION_CONTRACT.md",
-    "docs/design/concepts/d1-figma-adaptive-lab-v02/reconstruct.js",
-    "docs/design/concepts/d1-figma-adaptive-lab-v02/NODE_MANIFEST.json",
-    "docs/design/concepts/d1-figma-quality-v02/README.md",
-    "docs/design/concepts/d1-figma-quality-v02/ASSET_STAGING.md",
-    "docs/design/concepts/d1-figma-quality-v02/CONTRAST_AFTER.json",
-    "docs/design/concepts/d1-figma-quality-v02/create-original.js",
-    "docs/design/concepts/d1-figma-quality-v02/correct-minimum.js",
-    "docs/design/concepts/d1-figma-quality-v02/correct-contrast.js",
-    "docs/design/concepts/d1-flagship-v03/README.md",
-    "docs/design/concepts/d1-flagship-v03/flagships.svg",
-    "docs/design/concepts/d1-flagship-v03/generate.mjs",
-    "docs/design/concepts/d1-flagship-v03/rebuild.mjs",
-    "docs/design/concepts/d1-flagship-v03/verification.json",
-    "docs/design/concepts/d1-flagship-v03/render.py",
-    ".github/workflows/design-visual.yml",
-    "docs/design/concepts/d1-flagship-v03/evidence/report.json",
-    "docs/design/concepts/d1-flagship-v04/README.md",
-    "docs/design/concepts/d1-flagship-v04/generate.mjs",
-    "docs/design/concepts/d1-flagship-v04/rebuild.mjs",
-    "docs/design/concepts/d1-flagship-v04/render.py",
-    "docs/design/concepts/d1-flagship-v04/flagships.svg",
-    "docs/design/concepts/d1-flagship-v04/evidence/report.json",
-    "docs/design/concepts/d1-workspaces-v05/README.md",
-    "docs/design/concepts/d1-workspaces-v05/generate.py",
-    "docs/design/concepts/d1-workspaces-v05/render.py",
-    ".github/workflows/design-workspaces.yml",
-    "docs/design/concepts/d1-workspaces-v05/evidence/report.json",
-    "docs/design/concepts/d1-workspaces-v06/README.md",
-    "docs/design/concepts/d1-workspaces-v06/generate.py",
-    "docs/design/concepts/d1-workspaces-v06/render.py",
-    "docs/design/OWNER_CREATIVE_DIRECTION_2026-12-11.md",
-    "docs/design/concepts/d1-workspaces-v06/evidence/report.json",
-    "docs/design/concepts/d1-cobalt-v07/README.md",
-    "docs/design/concepts/d1-cobalt-v07/generate.py",
-    "docs/design/concepts/d1-cobalt-v07/render.py",
-    "docs/design/concepts/d1-cobalt-v07/evidence/report.json",
-    "docs/design/concepts/d1-cobalt-v07/evidence/cobalt-review.jpg",
-    "docs/design/concepts/d1-cobalt-experience-v08/README.md",
-    "docs/design/concepts/d1-cobalt-experience-v08/prototype.html",
-    "docs/design/concepts/d1-cobalt-experience-v08/build.py",
-    "docs/design/concepts/d1-cobalt-experience-v08/test_experience.py",
-    "docs/design/concepts/d1-cobalt-experience-v08/evidence/report.json",
-    "docs/design/concepts/d1-cobalt-experience-v09/README.md",
-    "docs/design/concepts/d1-cobalt-experience-v09/prototype.html",
-    "docs/design/concepts/d1-cobalt-experience-v09/build.py",
-    "docs/design/concepts/d1-cobalt-experience-v09/test_experience.py",
-    "docs/design/concepts/d1-cobalt-experience-v09/evidence/report.json",
-    "docs/design/concepts/d1-cobalt-experience-v10/README.md",
-    "docs/design/concepts/d1-cobalt-experience-v10/prototype.html",
-    "docs/design/concepts/d1-cobalt-experience-v10/build.py",
-    "docs/design/concepts/d1-cobalt-experience-v10/test_experience.py",
-    "docs/design/concepts/d1-cobalt-experience-v10/evidence/report.json",
-    "docs/design/concepts/d1-cobalt-experience-v10/evidence/photo-framing.json",
-    "docs/design/concepts/d1-cobalt-experience-v10/DESIGN_REVIEW.md",
-    "docs/design/concepts/d1-cobalt-experience-v11/README.md",
-    "docs/design/concepts/d1-cobalt-experience-v11/prototype.html",
-    "docs/design/concepts/d1-cobalt-experience-v11/build.py",
-    "docs/design/concepts/d1-cobalt-experience-v11/test_experience.py",
-    "docs/design/concepts/d1-cobalt-experience-v11/evidence/report.json",
-    "docs/engineering/CHECKPOINT_HISTORY.md",
-    "docs/engineering/PROJECT_INTEGRITY_AUDIT_2026-12-11.md",
-    "docs/design/concepts/d1-cobalt-closure-v12/closure.js",
-    "docs/design/concepts/d1-cobalt-closure-v12/closure.css",
-    "docs/design/concepts/d1-cobalt-closure-v12/build.py",
-    "docs/design/concepts/d1-cobalt-closure-v12/test_closure.py",
-    "docs/design/concepts/d1-cobalt-closure-v12/README.md",
-    "docs/design/concepts/d1-cobalt-closure-v12/evidence/initial-report.json",
-    "docs/design/concepts/d1-cobalt-catalogue-v13/build.py",
-    "docs/design/concepts/d1-cobalt-catalogue-v13/catalogue.js",
-    "docs/design/concepts/d1-cobalt-catalogue-v13/catalogue.css",
-    "docs/design/concepts/d1-cobalt-catalogue-v13/test_catalogue.py",
-    "docs/design/concepts/d1-cobalt-catalogue-v13/README.md",
-    "docs/design/concepts/d1-cobalt-closure-v12/evidence/corrected-verification.json",
-    "docs/design/concepts/d1-cobalt-catalogue-v13/evidence/verification-45.json",
-    "docs/design/concepts/d1-cobalt-catalogue-v13/DESIGN_REVIEW.md",
-    "docs/design/concepts/d1-cobalt-studio-v14/art.js",
-    "docs/design/concepts/d1-cobalt-studio-v14/art.css",
-    "docs/design/concepts/d1-cobalt-studio-v14/build.py",
-    "docs/design/concepts/d1-cobalt-studio-v14/test_studio.py",
-    "docs/design/concepts/d1-cobalt-studio-v14/README.md",
-    "docs/design/concepts/d1-cobalt-studio-v14/evidence/verification-46.json",
-    "docs/design/concepts/d1-cobalt-studio-v14/evidence/verification-47.json",
-    "docs/design/concepts/d1-cobalt-studio-v14/DESIGN_REVIEW.md",
-    "docs/design/concepts/d1-cobalt-studio-v14/quality_audit.py",
-    "docs/design/VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md",
-    "docs/design/VEHICLE_IMAGE_COVERAGE.tsv",
-    "catalogue_acquisition/batch06/README.md",
-    "catalogue_acquisition/batch06/candidates.json",
-    "catalogue_acquisition/batch06/acquire.py",
-    ".github/workflows/vehicle-reference-acquisition.yml",
-    "catalogue_acquisition/batch06/source_manifest.json",
-    "catalogue_acquisition/batch06/model_photo_map.tsv",
-    "docs/design/concepts/d1-cobalt-photo-v15/README.md",
-    "docs/design/concepts/d1-cobalt-photo-v15/build.py",
-    "docs/design/concepts/d1-cobalt-photo-v15/credits.js",
-    "docs/design/concepts/d1-cobalt-photo-v15/test_photo.py",
-    "docs/design/concepts/d1-cobalt-photo-v15/evidence/verification-52.json",
-    "catalogue_acquisition/batch07/README.md",
-    "catalogue_acquisition/batch07/source_manifest.json",
-    "catalogue_acquisition/batch07/model_photo_map.tsv",
-    ".github/workflows/vehicle-reference-batch07.yml",
-    "docs/design/concepts/d1-cobalt-photo-v16/README.md",
-    "docs/design/concepts/d1-cobalt-photo-v16/build.py",
-    "docs/design/concepts/d1-cobalt-photo-v16/test_photo.py",
-    "docs/design/concepts/d1-cobalt-photo-v16/evidence/verification-53.json",
-    "catalogue_acquisition/batch08/candidates.json",
-    ".github/workflows/vehicle-reference-batch08.yml",
-    "catalogue_acquisition/batch08/README.md",
-    "docs/design/concepts/d1-cobalt-photo-v17/build.py",
-    "docs/design/concepts/d1-cobalt-photo-v17/test_photo.py",
-    "docs/design/concepts/d1-cobalt-photo-v17/README.md",
-    "catalogue_acquisition/batch08/source_manifest.json",
-    "catalogue_acquisition/batch08/model_photo_map.tsv",
-    "catalogue_acquisition/batch08/images/toyota_quantum_sesfikile.jpg",
-    "catalogue_acquisition/batch08/images/toyota_gr_yaris_front.jpg",
-    ".github/workflows/design-experience.yml",
-    "docs/design/concepts/d1-cobalt-photo-v17/evidence/verification-55.json",
-    "catalogue_acquisition/batch09/legacy_sources.json",
-    "catalogue_acquisition/batch09/reconcile.py",
-    "catalogue_acquisition/batch09/candidates.json",
-    ".github/workflows/vehicle-reference-batch09.yml",
-    "catalogue_acquisition/batch09/README.md",
-    "docs/design/concepts/d1-cobalt-photo-v18/build.py",
-    "docs/design/concepts/d1-cobalt-photo-v18/test_photo.py",
-    "docs/design/concepts/d1-cobalt-photo-v18/README.md",
-    "catalogue_acquisition/batch09/legacy_reconciliation.json",
-    "catalogue_acquisition/batch09/source_manifest.json",
-    "catalogue_acquisition/batch09/images/honda_cb500f_2021.jpg",
-    "docs/design/concepts/d1-cobalt-photo-v18/evidence/verification-57.json",
-    "docs/design/concepts/d1-cobalt-photo-v18/DESIGN_REVIEW.md",
-    "docs/design/system/d2-cobalt-v01/system.css",
-    "docs/design/system/d2-cobalt-v01/build.py",
-    "docs/design/system/d2-cobalt-v01/test_system.py",
-    "docs/design/system/d2-cobalt-v01/README.md",
-    ".github/workflows/d2-design-system.yml",
-    "docs/design/system/d2-cobalt-v01/evidence/local-58.json",
-    "docs/design/system/d2-cobalt-v02/refine.css",
-    "docs/design/system/d2-cobalt-v02/refine.js",
-    "docs/design/system/d2-cobalt-v02/build.py",
-    "docs/design/system/d2-cobalt-v02/test_refine.py",
-    "docs/design/system/d2-cobalt-v02/evidence/local-59.json",
-    "docs/design/system/d2-cobalt-v02/README.md",
-    "spikes/cobalt_d2/CMakeLists.txt",
-    "spikes/cobalt_d2/Theme.qml",
-    "spikes/cobalt_d2/RimButton.qml",
-    "spikes/cobalt_d2/RimField.qml",
-    "spikes/cobalt_d2/RimStatus.qml",
-    "spikes/cobalt_d2/RimMetric.qml",
-    "spikes/cobalt_d2/RimPanel.qml",
-    "spikes/cobalt_d2/RimNotice.qml",
-    "spikes/cobalt_d2/RimSelect.qml",
-    "spikes/cobalt_d2/RimVehicleCard.qml",
-    "spikes/cobalt_d2/RimSidebar.qml",
-    "spikes/cobalt_d2/RimInspector.qml",
-    "spikes/cobalt_d2/RimDialog.qml",
-    "spikes/cobalt_d2/Main.qml",
-    "spikes/cobalt_d2/main.cpp",
-    ".github/workflows/d2-native.yml",
-    "docs/design/system/d2-native-v01/browser-verification-60.json",
-    "docs/design/system/d2-native-v01/README.md",
-    "docs/design/system/d2-native-v01/correction-61.json",
-    "spikes/cobalt_d2/catalogue.json",
-    "docs/design/system/d2-native-v01/correction-62.json",
-    "docs/design/system/d2-native-v01/native-render-63.json",
-    "docs/design/system/d2-native-v01/verification-64.json",
-    "README.md",
-    "docs/ASSET_CREDITS.md",
-    "docs/engineering/DOCUMENT_AUDIT_64.md",
-    "docs/design/system/d2-native-v01/component-contract-65.md",
-    "spikes/cobalt_d2/RimRegisterHeader.qml",
-    "spikes/cobalt_d2/RimRegisterRow.qml",
-    "spikes/cobalt_d2/RimRentalRegister.qml",
-    "spikes/cobalt_d2/RimOverview.qml",
-    "docs/design/system/d2-native-v01/verification-66.json",
-    "docs/design/system/d2-native-v01/component-contract-66.md",
-    "docs/design/system/d2-native-v01/component-contract-67.md",
-    "spikes/cobalt_d2/RimLabSpecimens.qml",
-    "docs/design/system/d2-native-v01/component-contract-68.md",
-    "docs/design/system/d2-native-v01/verification-67.json",
-    "docs/design/system/d2-native-v01/component-contract-69.md",
-    "docs/design/system/d2-native-v01/verification-68.json",
-    "docs/design/system/d2-native-v01/component-contract-70.md",
-    "docs/design/system/d2-native-v01/verification-70.json",
-    "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md",
-    "docs/engineering/E0_FOUNDATION.md",
-    "docs/design/system/d2-native-v01/D2_APPROVAL.md",
-    "spikes/qtquick_p2/fleet_presentation.h",
-    "spikes/qtquick_p2/NativeTests.cmake",
-    "cmake/LegacyTests.cmake",
-    "tests/verify_ctest_inventory.py",
-    "spikes/qtquick_p2/launch_options.h",
-    "spikes/qtquick_p2/launch_options.cpp",
-    "spikes/qtquick_p2/portfolio_walkthrough.h",
-    "spikes/qtquick_p2/portfolio_walkthrough.cpp",
-    "spikes/qtquick_p2/process_test_harness.h",
-    "spikes/qtquick_p2/process_test_harness.cpp",
-    "docs/engineering/E0_VERIFICATION_73.json",
-    "spikes/qtquick_p2/native_smoke.h",
-    "spikes/qtquick_p2/reject_write_storage.h",
-    "spikes/qtquick_p2/native_preflight_tests.cpp",
-    "spikes/qtquick_p2/native_ui_smoke.cpp",
-    "docs/engineering/E0_VERIFICATION_74.json",
-    "spikes/qtquick_p2/WorkspaceSidebar.qml",
-    "spikes/qtquick_p2/WorkspaceHeader.qml",
-    "spikes/qtquick_p2/workspace_bindings.h",
-    "spikes/qtquick_p2/workspace_bindings.cpp",
-    "docs/engineering/E0_VERIFICATION_75.json",
-    "spikes/qtquick_p2/runtime_probe.h",
-    "spikes/qtquick_p2/runtime_probe.cpp",
-    "tools/run_e0_baseline.py",
-    "docs/engineering/E0_VERIFICATION_76.json",
-    "docs/engineering/E0_RUNTIME_PROBE.md",
-    "spikes/qtquick_p2/fleet_photo_store.cpp",
-    "docs/engineering/E0_VERIFICATION_77.json",
-    "docs/engineering/E1_COBALT_IMPLEMENTATION.md",
-    "spikes/qtquick_p2/DesignTokens.qml",
-    "spikes/qtquick_p2/WorkspaceNavButton.qml",
-    "spikes/qtquick_p2/PrecisionPrimaryButton.qml",
-    "spikes/qtquick_p2/Main.qml",
-    "docs/engineering/E0_VERIFICATION_78.json",
-    "spikes/qtquick_p2/OverviewMetricCard.qml",
-    "spikes/qtquick_p2/OverviewAvailabilityPanel.qml",
-    "spikes/qtquick_p2/EditorialVehiclePreview.qml",
-    ".github/workflows/native.yml",
-    "docs/engineering/E1_VERIFICATION_80.json",
-    "spikes/qtquick_p2/FocusFrame.qml",
-    "spikes/qtquick_p2/FleetStatusPill.qml",
-    "docs/engineering/E1_VERIFICATION_81.json",
-    "spikes/qtquick_p2/CMakeLists.txt",
-    "spikes/qtquick_p2/fleet_photo_store.h",
-    "portfolio/vehicles.txt",
-    "docs/engineering/E1_FAILURE_82.json",
-    "docs/engineering/E1_FAILURE_83.json",
-    "docs/engineering/E1_VERIFICATION_84.json",
-    "spikes/qtquick_p2/RentalStatusLabel.qml",
-    "spikes/qtquick_p2/AccessibleTextField.qml",
-    "spikes/qtquick_p2/ConfirmActionDialog.qml",
-    "docs/engineering/E1_VERIFICATION_85.json",
-    "docs/engineering/E1_FAILURE_86.json",
-    "docs/engineering/E1_VERIFICATION_87.json",
-    "docs/engineering/E1_VERIFICATION_88.json",
-    "docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md",
-    "src/application/e2/fictional_workspace.h",
-    "tests/p7_sandbox/e2_primary_seed_tests.cpp",
-    "tests/p7_sandbox/CMakeLists.txt"
-  ],
   "blockers": [
-    "E2-02/03/04 native verification, controller integration, backup/restore and explicit persistent UI pending.",
+    "E2-02 actual shared service/controller parity and canonical cents; E2-03 interrupted staging and backup/restore; E2-04 explicit persistent mode and integrated restart/imagery/regression.",
     "E0-03 physical requirements retained for E4, unearned."
   ],
-  "updated": "2026-12-12",
-  "migration_evidence": {
-    "merge": "d5ea4073a0ed9483f918617b7055642f7c7a57ff",
-    "source_entries": 208,
-    "bootstrap_entries": 11,
-    "merged_entries": 219,
-    "mismatches": 0,
-    "unexpected_paths": 0,
-    "showcase_unchanged": true
-  },
   "destination_ci": {
-    "source": "6af3886969ef11a13a34c48a58dcbc3e152c8840",
-    "run_id": 48941588618,
+    "source": "6b67af6a16c3deb98085d37c66444377c7afdcca",
+    "run_id": 48945338851,
     "status_at_checkpoint": "completed_success",
     "logs_verified": true,
-    "evidence": "docs/engineering/E1_VERIFICATION_88.json"
+    "evidence": "docs/engineering/E2_VERIFICATION_90.json"
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
@@ -361,467 +65,11 @@
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 3,
-    "phase_percentage_points": 25,
-    "accepted_checks": [
-      "E2-01"
-    ]
+    "overall_percentage_points": 0,
+    "phase_percentage_points": 0,
+    "accepted_checks": []
   },
   "approval_gate": "DEC-007 primary SQLite bounded implementation authorized by explicit owner approval at checkpoint 89, recorded and consumed at checkpoint 90. No E3, data-policy expansion, final product/brand, spending, manual CI or release approval.",
-  "design_brief_approval": {
-    "version": "0.1",
-    "approved_revision": "e6978a8f157e2b7e9bbb31a8b52875f3f482f967",
-    "date": "2026-12-11",
-    "evidence": "Explicit owner approval on 2026-12-11 of MASTER_DESIGN_BRIEF.md v0.1 at e6978a8f157e2b7e9bbb31a8b52875f3f482f967: \"I approve the Rental Studio master design brief v0.1, including its proposed quality criteria and performance targets. Record D0-02 acceptance and proceed to D1 design exploration.\" Approval is limited to brief and exploration; no final direction, expanded scope, spending or weighting approval."
-  },
-  "design_workspace": {
-    "url": "https://www.figma.com/design/df6Dqvgl3h3GnDkey37g78",
-    "status": "54 existing editable Figma frames preserved; v0.4 exact original-asset flagship browser captures inspected and archived, zero detected glyph overlaps or viewport overflow. Compact/workspace propagation and D1 acceptance pending.",
-    "proof_node": "4:2",
-    "proof_children": [
-      "4:3",
-      "4:4",
-      "4:5"
-    ],
-    "evidence": "docs/design/FIGMA_AUTHORING_PROOF.md",
-    "concept_nodes": [
-      {
-        "direction": "obsidian",
-        "node_id": "6:2",
-        "git_blob": "f48db2c4d7b51ec6aff1e0631952b2e82de296fa"
-      },
-      {
-        "direction": "precision",
-        "node_id": "6:139",
-        "git_blob": "d6bcd57df4d58371644ea70f9769fae0b8dcac0b"
-      },
-      {
-        "direction": "atelier",
-        "node_id": "6:254",
-        "git_blob": "fb26b3335dafa9c10e1ed6e8baf397a05d72307c"
-      }
-    ],
-    "concept_archive": "docs/design/concepts/d1-figma-v02/README.md",
-    "fleet_archive": "docs/design/concepts/d1-figma-fleet-v02/README.md",
-    "fleet_nodes": [
-      {
-        "key": "obsidian-gallery-1500-selected",
-        "node_id": "9:2",
-        "git_blob": "3fceca2e3508a30372238dfbc87a4d2d15a0199c"
-      },
-      {
-        "key": "precision-gallery-1500-selected",
-        "node_id": "9:177",
-        "git_blob": "76b3410880eb11ce4147a16b65cd5fee7fa5aa64"
-      },
-      {
-        "key": "atelier-gallery-1500-selected",
-        "node_id": "9:324",
-        "git_blob": "8ed2b6ad5a4ce20c35595d9114061e195c3a9285"
-      },
-      {
-        "key": "obsidian-gallery-1280-selected",
-        "node_id": "9:500",
-        "git_blob": "f2d2a263309d05619caf12b462065bafb6df7592"
-      },
-      {
-        "key": "precision-gallery-1280-selected",
-        "node_id": "9:647",
-        "git_blob": "a2f4c5957ab83782113f754a8693a160d7dfb6f7"
-      },
-      {
-        "key": "atelier-gallery-1280-selected",
-        "node_id": "9:766",
-        "git_blob": "fb0ed54eae7c6a8ca4a051dc7903a310c91b75f9"
-      },
-      {
-        "key": "obsidian-table-1500-unselected",
-        "node_id": "9:913",
-        "git_blob": "c1d3d3d8bf66082bb72e2fbfb5df685d2a95ade3"
-      },
-      {
-        "key": "precision-table-1500-unselected",
-        "node_id": "9:1046",
-        "git_blob": "f25440834a9cd66c91308670a84e114faf2c3f26"
-      },
-      {
-        "key": "atelier-table-1500-unselected",
-        "node_id": "9:1151",
-        "git_blob": "07580753c640695fdece13cdea31bb36831bd597"
-      },
-      {
-        "key": "obsidian-table-1500-selected",
-        "node_id": "9:1285",
-        "git_blob": "1487bf2a248cd4838f968a813cf2abcb75cf1708"
-      },
-      {
-        "key": "precision-table-1500-selected",
-        "node_id": "9:1424",
-        "git_blob": "3667cdd52256a84c59c21a2c443c6763858f7c4d"
-      },
-      {
-        "key": "atelier-table-1500-selected",
-        "node_id": "9:1535",
-        "git_blob": "58bb116c05981344d93bd4312d168088339692cf"
-      }
-    ],
-    "photo_transfer_manifest": "docs/design/concepts/d1-figma-fleet-v02/PHOTO_TRANSFER.json",
-    "rental_archive": "docs/design/concepts/d1-figma-rentals-v02/README.md",
-    "rental_nodes": [
-      {
-        "key": "obsidian-register-1500",
-        "node_id": "12:2",
-        "git_blob": "8e7ae1538ef12a7831803779e3e804a180c88b57"
-      },
-      {
-        "key": "precision-register-1500",
-        "node_id": "12:102",
-        "git_blob": "119ea5966cc3692ff4cc930ce0085d623649af30"
-      },
-      {
-        "key": "atelier-register-1500",
-        "node_id": "12:174",
-        "git_blob": "a2492393bc8bb98cd40bb9a94629340b2d76bb48"
-      },
-      {
-        "key": "obsidian-register-1280",
-        "node_id": "12:275",
-        "git_blob": "9f4450fa94818fe9d956de6e3d7ceb61ee30dc92"
-      },
-      {
-        "key": "precision-register-1280",
-        "node_id": "12:375",
-        "git_blob": "a479eca77a3c99a45fb1a0024c1a7f73f90f75ef"
-      },
-      {
-        "key": "atelier-register-1280",
-        "node_id": "12:447",
-        "git_blob": "0f644f800fdf0a83cdab16f1026f9c470f13b686"
-      },
-      {
-        "key": "obsidian-booking-1500",
-        "node_id": "12:547",
-        "git_blob": "b7e103bc139f2ec7f5e4937190a710883636b17f"
-      },
-      {
-        "key": "precision-booking-1500",
-        "node_id": "12:637",
-        "git_blob": "6700f34ec72c9e14c638ad9582e544a4e6992ae5"
-      },
-      {
-        "key": "atelier-booking-1500",
-        "node_id": "12:699",
-        "git_blob": "60db7742d6b512f3ec321d4ce5a73a8b544a349b"
-      },
-      {
-        "key": "obsidian-return-review-1500",
-        "node_id": "12:790",
-        "git_blob": "37dde57f2dccfcf5ccdb1cd3d4a9430f774aca46"
-      },
-      {
-        "key": "precision-return-review-1500",
-        "node_id": "12:873",
-        "git_blob": "62e234e43fb26452b7e1a2949f802e9c28a2b439"
-      },
-      {
-        "key": "atelier-return-review-1500",
-        "node_id": "12:928",
-        "git_blob": "28c9275d3947f71da7fb2e6c54c7570fb90c6c29"
-      },
-      {
-        "key": "obsidian-booking-states-1500",
-        "node_id": "12:1012",
-        "git_blob": "3f3b3718fecdac9cedc892e6480581a4063be7ab"
-      },
-      {
-        "key": "precision-booking-states-1500",
-        "node_id": "12:1096",
-        "git_blob": "4d980b99cd1566afdafc8b3b22525e5a5424e9df"
-      },
-      {
-        "key": "atelier-booking-states-1500",
-        "node_id": "12:1152",
-        "git_blob": "34487d3d99140a883bf07d558ddaa88c5d668286"
-      }
-    ],
-    "adaptive_lab_archive": "docs/design/concepts/d1-figma-adaptive-lab-v02/README.md",
-    "adaptive_lab_nodes": [
-      {
-        "key": "obsidian-overview-1280",
-        "node_id": "14:2",
-        "git_blob": "8c44bbcbb9e7f2ad22e27d7466660e9593448803"
-      },
-      {
-        "key": "precision-overview-1280",
-        "node_id": "14:98",
-        "git_blob": "b42477f6fdb920b2492aecc9b95d413f05afbba7"
-      },
-      {
-        "key": "atelier-overview-1280",
-        "node_id": "14:158",
-        "git_blob": "329c8096dc8b92792040141484a2f33f66a5e5a8"
-      },
-      {
-        "key": "obsidian-overview-1024",
-        "node_id": "14:254",
-        "git_blob": "f6ee196b2c49cab62bcd2e90700fe2097a55e955"
-      },
-      {
-        "key": "precision-overview-1024",
-        "node_id": "14:350",
-        "git_blob": "5c46dd33aaac334c2493415ada0a440ee137ee54"
-      },
-      {
-        "key": "atelier-overview-1024",
-        "node_id": "14:410",
-        "git_blob": "115835628e69479ef60077e361166ef119175f33"
-      },
-      {
-        "key": "obsidian-lab-1500",
-        "node_id": "14:506",
-        "git_blob": "8d05db6b69be44982bbc94b0b91f5b4067a838b7"
-      },
-      {
-        "key": "precision-lab-1500",
-        "node_id": "14:609",
-        "git_blob": "164f8817308ed280b18ef92efb9fa0cff1d4e9c0"
-      },
-      {
-        "key": "atelier-lab-1500",
-        "node_id": "14:684",
-        "git_blob": "3f1cea5dd1365db95c56cd5d4ed24e30b2c0f102"
-      },
-      {
-        "key": "obsidian-inspector-states-1500",
-        "node_id": "14:788",
-        "git_blob": "3af6cfb4fd04c0a6fae7adfba75e6d342c5ccf6c"
-      },
-      {
-        "key": "precision-inspector-states-1500",
-        "node_id": "14:872",
-        "git_blob": "704387d1838aba9142071e1b06249c920cbf068e"
-      },
-      {
-        "key": "atelier-inspector-states-1500",
-        "node_id": "14:928",
-        "git_blob": "293bcdd02df164514838c0ed8c0312191ea75a32"
-      }
-    ],
-    "quality_archive": "docs/design/concepts/d1-figma-quality-v02/README.md",
-    "quality_nodes": [
-      {
-        "key": "obsidian-fleet-min-1024",
-        "node_id": "16:2",
-        "git_blob": "d4e32326298247f1eadde4bdcab462bb31ff3f05"
-      },
-      {
-        "key": "precision-fleet-min-1024",
-        "node_id": "16:112",
-        "git_blob": "0a5105df8fc3ab9e2bb7d012c8254c39ba89ace5"
-      },
-      {
-        "key": "atelier-fleet-min-1024",
-        "node_id": "16:194",
-        "git_blob": "424358b664a3d6eb07c477b9a74d01e93311dc78"
-      },
-      {
-        "key": "obsidian-rental-min-1024",
-        "node_id": "16:304",
-        "git_blob": "7e708f919f5b6648c50e2bd237049f63b20a1b0f"
-      },
-      {
-        "key": "precision-rental-min-1024",
-        "node_id": "16:397",
-        "git_blob": "374443c2aa834525fffcadb56c2a7c0225e6901d"
-      },
-      {
-        "key": "atelier-rental-min-1024",
-        "node_id": "16:462",
-        "git_blob": "cc63dfc12706e6ddb5d9fe4ce640339042070d93"
-      },
-      {
-        "key": "obsidian-lab-lifecycle-1500",
-        "node_id": "16:555",
-        "git_blob": "386443e33cf70a53a1ab4b5653014f37e74d44f2"
-      },
-      {
-        "key": "precision-lab-lifecycle-1500",
-        "node_id": "16:651",
-        "git_blob": "33ede7879738d5c8c2036c1f993507f2c2e25591"
-      },
-      {
-        "key": "atelier-lab-lifecycle-1500",
-        "node_id": "16:719",
-        "git_blob": "82f04ca1453b50f9194eb2dc639ee9cbe7023d7b"
-      },
-      {
-        "key": "obsidian-feedback-states-1500",
-        "node_id": "16:816",
-        "git_blob": "24e9c6aea1b31ab65390158a9fa82deb90959d5c"
-      },
-      {
-        "key": "precision-feedback-states-1500",
-        "node_id": "16:906",
-        "git_blob": "cd0113512e6b18ab0a0bae194858ebeaecd94fd1"
-      },
-      {
-        "key": "atelier-feedback-states-1500",
-        "node_id": "16:968",
-        "git_blob": "fbad54692bae884a5ca49f89a62880f86324e1f3"
-      }
-    ],
-    "contrast_corrections": [
-      {
-        "node_id": "9:324",
-        "git_blob": "b6c27f0608a62bbb7de5e1e2a58a5016f91bfa9f",
-        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-9-324.png"
-      },
-      {
-        "node_id": "9:766",
-        "git_blob": "160e6ab81b682a5a1504860b676c09911cf3387e",
-        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-9-766.png"
-      },
-      {
-        "node_id": "9:1151",
-        "git_blob": "7f4bf4da268d0770860d1a932afee526698fcd99",
-        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-9-1151.png"
-      },
-      {
-        "node_id": "9:1535",
-        "git_blob": "09f16963cd2cbd9d18ca1a6ae10551fc2e824e39",
-        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-9-1535.png"
-      },
-      {
-        "node_id": "12:174",
-        "git_blob": "6dbbea18120836fde9a20a706551ad0d26d4a790",
-        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-12-174.png"
-      },
-      {
-        "node_id": "12:447",
-        "git_blob": "fc969b23563aa6d4516114f0ec7a351fb2628b65",
-        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-12-447.png"
-      },
-      {
-        "node_id": "12:928",
-        "git_blob": "f8ff26959a046c46bd9279011fb4a8e8fea7a7bb",
-        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-12-928.png"
-      },
-      {
-        "node_id": "12:1152",
-        "git_blob": "cd1d53c45da87411d94d6681fb483fb6055e5a04",
-        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-12-1152.png"
-      },
-      {
-        "node_id": "14:684",
-        "git_blob": "a69676d263fc9efc6d6cbb47876f5e1b40280f08",
-        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-14-684.png"
-      },
-      {
-        "node_id": "14:928",
-        "git_blob": "511262e4231821bdc6f381ac238bb5bd2e6052cf",
-        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-14-928.png"
-      },
-      {
-        "node_id": "16:194",
-        "git_blob": "424358b664a3d6eb07c477b9a74d01e93311dc78",
-        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-16-194.png"
-      },
-      {
-        "node_id": "16:462",
-        "git_blob": "cc63dfc12706e6ddb5d9fe4ce640339042070d93",
-        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-16-462.png"
-      },
-      {
-        "node_id": "16:719",
-        "git_blob": "82f04ca1453b50f9194eb2dc639ee9cbe7023d7b",
-        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-16-719.png"
-      },
-      {
-        "node_id": "16:968",
-        "git_blob": "fbad54692bae884a5ca49f89a62880f86324e1f3",
-        "path": "docs/design/concepts/d1-figma-quality-v02/contrast/atelier-16-968.png"
-      }
-    ],
-    "flagship_archive": "docs/design/concepts/d1-flagship-v04/README.md",
-    "flagship_board": "docs/design/concepts/d1-flagship-v04/flagships.svg",
-    "cross_workspace_archive": "docs/design/concepts/d1-workspaces-v06/README.md",
-    "owner_creative_direction": "docs/design/OWNER_CREATIVE_DIRECTION_2026-12-11.md",
-    "preferred_accent": {
-      "name": "Cobalt",
-      "hex": "#174DAB",
-      "status": "selected as part of approved Cobalt v1.8 direction; final brand/system approval separate",
-      "date": "2026-12-11"
-    },
-    "focused_candidate": "docs/design/concepts/d1-cobalt-v07/README.md",
-    "focused_candidate_evidence": {
-      "source": "e9e4258d2b7726438ca8bb56f2fc187c28b58802",
-      "run": 48802326025,
-      "job": 150043360507,
-      "frames": 21,
-      "candidate_frames": 15,
-      "gallery_regressions": 6,
-      "preview_path": "docs/design/concepts/d1-cobalt-v07/evidence/cobalt-review.jpg",
-      "preview_git_blob": "0f378cc790ed8ea47ee0f9f0b0d35e1f41fe5814",
-      "preview_sha256": "e67f25b678fcee64a69ed195f7e0d4f8975847effaabaf856ec5c68f5d9c8201",
-      "approval": "provisional, not final selection"
-    },
-    "interactive_candidate": "docs/design/concepts/d1-cobalt-experience-v11/README.md",
-    "interactive_candidate_evidence": {
-      "source": "35e3765b99c336efd76ec48baeec542d4877af6e",
-      "run": 48812263261,
-      "job": 150078504620,
-      "prototype_sha256": "6cc695cf96555f609c6fea2e3a7191d4016e9d120794c405c23e41f527460ec2",
-      "artifact": 16536847412,
-      "artifact_sha256": "393d52897afd91e291d8c5cd750b012ca996955d072442d875076ed536a5aa88",
-      "scenarios": 21,
-      "viewports": [
-        1500,
-        1280,
-        1024
-      ],
-      "approval": "provisional; no D1/D2/native acceptance"
-    }
-  },
-  "brand": {
-    "working_codename": "Rental Studio",
-    "final_name": null,
-    "owner_requirement": "distinctive marketable product identity, not Rental Studio or generic",
-    "status": "Leading candidate and requested logo exploration recorded; final identity approval and trademark/domain clearance pending.",
-    "leading_candidate": "RENTinMOTION",
-    "tagline_candidate": "Precision in every mile.",
-    "wordmark": "RENT and MOTION uppercase, in lowercase",
-    "owner_preference": "Owner proposed RENTinMOTION and said they liked the identity; requested a car next to the three lines. Generated concept received; no explicit final brand or revised-logo approval.",
-    "asset": {
-      "filename": "rent_in_motion_precision_in_every_mile.png",
-      "intended_repository_path": "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png",
-      "sha256": "df379a908349b7c3be9b096b7360cf6757c701bc272081b3135e5eb74b53603e",
-      "bytes": 1556775,
-      "width": 1448,
-      "height": 1086,
-      "format": "PNG",
-      "status": "Archived in GitHub and exact source identity verified by matching Git blob digest",
-      "generation_id": "9d160301-a035-41b7-80d4-1c00e7ecba22",
-      "archive_commit": "63accf3c9acbedee35b6b7ea07710f15cd3604e3",
-      "git_blob_sha": "a49e2b4871852dceccfb3f76a4798d04e4ca790b",
-      "verification": "Owner upload commit 63accf3c9acbedee35b6b7ea07710f15cd3604e3; remote tree blob a49e2b4871852dceccfb3f76a4798d04e4ca790b, 1556775 bytes. Independently computed local original SHA-256 matches recorded digest and Git blob SHA-1 (header + bytes) matches remote tree. PNG 1448x1086. UTF-8 blob fetch rejected binary; identity verified by Git blob digest comparison, not remote byte download."
-    }
-  },
-  "open_continuity_items": [
-    "CI artifact bytes are temporary; reproducible source and exact hashes archived, do not claim permanent PNG storage."
-  ],
-  "recovery_test": {
-    "status": "passed_with_documented_limitations",
-    "audited_head": "a07cf5a6c2169abdb75966f2cb77e4dcfd552764",
-    "date": "2026-12-11",
-    "evidence": "docs/engineering/RECOVERY_TEST_EVIDENCE.md",
-    "provenance": "Owner-returned recovery diagnostic; live repository corroboration",
-    "isolation": "Not independently certifiable; no formal claim of memory isolation",
-    "reported_remote_png_sha256": "df379a908349b7c3be9b096b7360cf6757c701bc272081b3135e5eb74b53603e"
-  },
-  "governance_advisories": [
-    "Audited main unprotected and audited HEAD unsigned; no configuration changes authorized or made.",
-    "Weighted plan v0.1 remains provisional."
-  ],
   "execution_directive": {
     "name": "RAPID",
     "version": "1.0",
@@ -830,13 +78,39 @@
     "launcher": "docs/engineering/MASTER_CONTINUATION_PROMPT.md",
     "authority": "Owner requested PilotODIN-style concise outcome-first continuation; existing project-specific gates retained."
   },
+  "owner_workflow_preference": "Avoid routine owner downloads/uploads or moving files between systems. Automate asset handling where possible; reserve owner involvement for consequential approvals and unavoidable blockers.",
+  "design_direction_approval": {
+    "selected": "Cobalt Quiet Luxury v1.8",
+    "approved_revision": "87403d18ac71851f84a8140ed96f93105d884815",
+    "record": "docs/engineering/DECISION_REGISTER.md"
+  },
+  "brand": {
+    "leading_candidate": "RENTinMOTION",
+    "final_name": null,
+    "status": "Leading candidate and requested logo exploration recorded; final identity approval and trademark/domain clearance pending.",
+    "asset": "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png"
+  },
+  "d2_system": {
+    "status": "D2 fully accepted, larger Windows proof transferred to E0/E4",
+    "current_contract": "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md",
+    "approval_record": "docs/design/system/d2-native-v01/D2_APPROVAL.md"
+  },
+  "image_coverage_summary": "131 fictional fleet records and 70 model-reference hashes previously verified; preserve imagery and provenance. Full prior state archived.",
+  "open_continuity_items": [
+    "CI artifact bytes are temporary; reproducible source and exact hashes archived, do not claim permanent PNG storage."
+  ],
+  "governance_advisories": [
+    "Audited main unprotected and audited HEAD unsigned; no configuration changes authorized or made.",
+    "Weighted plan v0.1 remains provisional."
+  ],
   "active_context": {
     "entry": [
+      "START_HERE.md",
       "AGENTS.md",
-      "docs/engineering/RAPID_DIRECTIVE.md",
-      "CONTINUATION_STATE.json"
+      "docs/engineering/RAPID_DIRECTIVE.md"
     ],
     "current_task": [
+      "docs/engineering/E2_VERIFICATION_90.json",
       "src/application/e2/fictional_workspace.h",
       "tests/p7_sandbox/e2_primary_seed_tests.cpp",
       "src/application/p7_sandbox/sqlite_repository.h",
@@ -856,173 +130,55 @@
       "docs/qa/ACCEPTANCE_REGISTER.md",
       "docs/engineering/DECISION_REGISTER.md"
     ],
-    "retrieval_rule": "Read only needed current paths; full references are integrity inventory. Historical details at docs/engineering/CHECKPOINT_HISTORY.md and immutable pre-audit snapshot."
+    "retrieval_rule": "Load only relevant current files; follow historical archive and manifest when needed, not on every startup."
   },
-  "design_concepts": {
-    "version": "0.1",
-    "path": "docs/design/concepts/d1-v01/README.md",
-    "hashes": "docs/design/concepts/d1-v01/ASSET_HASHES.tsv",
-    "source_blob": "fcaa1f4f3a6f3fa5f1502758934f8b82a27e5241",
-    "source_sha256": "c0ae3bee7e9c523c2f6452f56a0bd687c56a25570d520aee69a6bfd2069a6147",
-    "frames": 21,
-    "dimensions": [
-      "1500x860",
-      "1280x720"
-    ],
-    "status": "Historical original three-direction comparison; D1-04 later accepted Cobalt v1.8",
-    "verification": "21 rasterized, zero text viewport/overlap violations in stated check, 22 blob hashes match local; remaining fidelity/state/rubric requirements not accepted"
+  "reference_manifest": "docs/engineering/REFERENCE_MANIFEST.json",
+  "historical_state": {
+    "path": "docs/engineering/archive/CONTINUATION_STATE_90.json",
+    "source": "6b67af6a16c3deb98085d37c66444377c7afdcca",
+    "scope": "Exact full pre-cleanup state, all prior design, approval, migration, recovery and asset records preserved."
   },
-  "owner_workflow_preference": "Avoid routine owner downloads/uploads or moving files between systems. Automate asset handling where possible; reserve owner involvement for consequential approvals and unavoidable blockers.",
   "continuity_audit": {
-    "path": "docs/engineering/DOCUMENT_AUDIT_64.md",
-    "history_index": "docs/engineering/CHECKPOINT_HISTORY.md",
-    "audited_input": "26a5bf59c52032c515fe005484a9c096120b9574",
-    "input_blobs": 563,
-    "input_markdown": 70,
-    "input_references_verified": 204,
-    "input_active_context_paths": 47,
-    "current_active_context_paths": 13,
-    "input_relative_links_verified": 444,
-    "input_broken_relative_links": 0,
-    "upstream_files_checked": 208,
-    "upstream_unchanged": 207,
-    "upstream_document_changed": "docs/ASSET_CREDITS.md",
-    "showcase_head": "5a40c597096024e15041d9354e65f659da012eea",
-    "approval_scope": "documentation-only; no source, workflow, assets, weight or showcase changes",
-    "native_evidence": "docs/design/system/d2-native-v01/verification-64.json",
-    "previous_audit_snapshot": "https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/CONTINUATION_STATE.json"
+    "path": "docs/engineering/DOCUMENT_AUDIT_91.md",
+    "validator": "docs/engineering/validate_documentation.py",
+    "map": "docs/engineering/DOCUMENTATION_MAP.md",
+    "scope": "Documentation and validation tooling only; no application source/assets, weights, workflow or showcase change.",
+    "recovery": "Repository-only handoff simulation; independent fresh-chat isolation not certified."
   },
-  "closure_candidate": {
-    "path": "docs/design/concepts/d1-cobalt-closure-v12/README.md",
-    "baseline": "2f346ac774048eb4a14673c6459a08e707b58dbe",
-    "verification": "Corrected v1.2 browser passed; independent artifact verification and 8-frame visual sample",
-    "approval": "provisional only",
-    "initial_run": {
-      "run": 48816523510,
-      "job": 150093589158,
-      "source": "bbb31abadcf5879db41ac7902ab5ae2d37cc4e93",
-      "captures": 36,
-      "report": "docs/design/concepts/d1-cobalt-closure-v12/evidence/initial-report.json"
-    },
-    "historical": true
-  },
-  "catalogue_candidate": {
-    "path": "docs/design/concepts/d1-cobalt-catalogue-v13/README.md",
-    "status": "corrected v1.3 CI verified 87 captures and independent hashes",
-    "run": 48826838800,
-    "job": 150130249342,
-    "artifact": 16546200507,
-    "report": "docs/design/concepts/d1-cobalt-catalogue-v13/evidence/verification-45.json",
-    "rubric": "docs/design/concepts/d1-cobalt-catalogue-v13/DESIGN_REVIEW.md",
-    "score": 72,
-    "historical": true
-  },
-  "studio_candidate": {
-    "path": "docs/design/concepts/d1-cobalt-studio-v14/README.md",
-    "evidence": "docs/design/concepts/d1-cobalt-studio-v14/evidence/verification-46.json",
-    "status": "v1.4 corrected rendered-quality automatic repeat passed in v1.5 run; historical original-art rubric only",
-    "last_rubric": 80,
-    "run": 48830874035,
-    "job": 150144643682,
-    "artifact": 16547720250,
-    "review": "docs/design/concepts/d1-cobalt-studio-v14/DESIGN_REVIEW.md",
-    "latest_evidence": "docs/design/concepts/d1-cobalt-studio-v14/evidence/verification-47.json",
-    "review_scope": "historical original-art score under earlier fallback allowance; not compliant with clarified image requirement",
-    "historical": true
-  },
-  "image_coverage": {
-    "requirement": "docs/design/VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md",
-    "inventory": "docs/design/VEHICLE_IMAGE_COVERAGE.tsv",
-    "records": 131,
-    "families": 70,
-    "mapped_records": 131,
-    "mapped_families": 70,
-    "missing_records": 0,
-    "missing_families": 0,
-    "rights": "70 current model-family sources reviewed, browser attribution interactions and native exact resource hashes verified; final release review separate",
-    "target": "131/131 model-matched records, 70/70 families; generic fallback not sufficient",
-    "batch06": {
-      "path": "catalogue_acquisition/batch06/README.md",
-      "run": 48835593368,
-      "job": 150161350182,
-      "artifact": 16551971530,
-      "accepted_images": 17,
-      "new_records": 42,
-      "status": "v1.5 browser CI passed; 17 models x 3 widths"
-    },
-    "photo_candidate": "docs/design/concepts/d1-cobalt-photo-v18/README.md",
-    "v15_evidence": "docs/design/concepts/d1-cobalt-photo-v15/evidence/verification-52.json",
-    "batch07": {
-      "path": "catalogue_acquisition/batch07/README.md",
-      "run": 48836944343,
-      "job": 150166171033,
-      "artifact": 16551307717,
-      "acquired_images": 25,
-      "accepted_images": 24,
-      "new_records": 28,
-      "withheld": "Toyota Quantum C120",
-      "status": "actual bytes reviewed and integrated; v1.6 browser CI passed"
-    },
-    "v16_evidence": "docs/design/concepts/d1-cobalt-photo-v16/evidence/verification-53.json",
-    "batch08": {
-      "path": "catalogue_acquisition/batch08/README.md",
-      "run": 48839495116,
-      "job": 150175265251,
-      "artifact": 16552441627,
-      "acquired_images": 4,
-      "accepted_images": 2,
-      "new_records": 1,
-      "replacement_records": 1,
-      "status": "reviewed source integrated; final v1.8 runtime and complete native catalogue verification passed"
-    },
-    "v17_evidence": "docs/design/concepts/d1-cobalt-photo-v17/evidence/verification-55.json",
-    "batch09": {
-      "path": "catalogue_acquisition/batch09/README.md",
-      "run": 48847126293,
-      "job": 150202469451,
-      "artifact": 16556606528,
-      "legacy_reconciled": 28,
-      "retained_legacy": 27,
-      "accepted_images": 1,
-      "replaced_records": 1,
-      "status": "corrected model and all credits verified in browser; 70/70 local dialog checks"
-    },
-    "v18_evidence": "docs/design/concepts/d1-cobalt-photo-v18/evidence/verification-57.json",
-    "production": {
-      "status": "verified_both_native_hosts_131_records_70_families",
-      "source": "4035e7c0deb61921e5c42b77f754ccdade0e5d9a",
-      "expected_records": 131,
-      "expected_families": 70,
-      "prior_visual_gap": "C094 and other batch06-09 families omitted by legacy production mapping; D2 coverage remains verified",
-      "native_evidence_pending": false
-    }
-  },
-  "portfolio_engineering": {
-    "purpose": "local fictional portfolio/demo, not commercial production",
-    "owner_clarification": "2026-12-11",
-    "priority": "visual quality, complete imagery, fluidity, functional workflows",
-    "security": "proportionate basic safeguards; no speculative enterprise security or compliance work",
-    "reference": "AGENTS.md",
-    "weights_unchanged": true
-  },
-  "design_direction_approval": {
-    "selected": "Cobalt Quiet Luxury v1.8",
-    "date": "2026-12-11",
-    "approved_revision": "87403d18ac71851f84a8140ed96f93105d884815",
-    "evidence": "I approve Cobalt Quiet Luxury v1.8 as the D1 design direction. Record D1-04 acceptance and proceed to D2 design system and motion refinement. Final brand and final product acceptance remain separate.",
-    "scope": "D1-04 and authority to proceed to D2 only"
-  },
-  "d2_system": {
-    "path": "docs/design/system/d2-native-v01/README.md",
-    "status": "D2 fully accepted, larger Windows proof transferred to E0/E4",
-    "evidence": "docs/design/system/d2-native-v01/verification-70.json",
-    "current_contract": "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md",
-    "selected_baseline": "87403d18ac71851f84a8140ed96f93105d884815",
-    "approval": {
-      "date": "2026-12-11",
-      "review_revision": "5ab0f8a31da07d1e5a0fe1ec94775a61b40c29f1",
-      "quote": "I approve the Cobalt D2 design system and motion specification. Accept D2-01 and D2-04, transfer the outstanding larger Windows viewport verification to E0/E4 without weakening the original requirements, and proceed to E0. Final brand and product acceptance remain separate.",
-      "record": "docs/design/system/d2-native-v01/D2_APPROVAL.md"
-    }
-  }
+  "references": [
+    "AGENTS.md",
+    "START_HERE.md",
+    "docs/design/MASTER_DESIGN_BRIEF.md",
+    "docs/design/VEHICLE_IMAGE_REQUIREMENT_2026-12-11.md",
+    "docs/design/brand/references/rent_in_motion_precision_in_every_mile.png",
+    "docs/design/system/d2-native-v01/D2_APPROVAL.md",
+    "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md",
+    "docs/engineering/CHECKPOINT_HISTORY.md",
+    "docs/engineering/DECISION_REGISTER.md",
+    "docs/engineering/DEVELOPMENT_PROGRESS.json",
+    "docs/engineering/DOCUMENTATION_MAP.md",
+    "docs/engineering/DOCUMENT_AUDIT_91.md",
+    "docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md",
+    "docs/engineering/E2_VERIFICATION_90.json",
+    "docs/engineering/MASTER_CONTINUATION_PROMPT.md",
+    "docs/engineering/MASTER_ROADMAP.md",
+    "docs/engineering/RAPID_DIRECTIVE.md",
+    "docs/engineering/REFERENCE_MANIFEST.json",
+    "docs/engineering/archive/CONTINUATION_STATE_90.json",
+    "docs/engineering/validate_documentation.py",
+    "docs/product/MASTER_SPECIFICATION.md",
+    "docs/qa/ACCEPTANCE_REGISTER.md",
+    "rentalsystem.h",
+    "spikes/qtquick_p2/Main.qml",
+    "src/application/e2/fictional_workspace.h",
+    "src/application/fleet_read_service.h",
+    "src/application/p7_sandbox/sqlite_read_projection.h",
+    "src/application/p7_sandbox/sqlite_repository.h",
+    "src/application/rental_confirm_service.h",
+    "src/application/rental_quote_service.h",
+    "src/application/rental_read_service.h",
+    "tests/p7_sandbox/CMakeLists.txt",
+    "tests/p7_sandbox/e2_primary_seed_tests.cpp",
+    "tests/verify_ctest_inventory.py"
+  ]
 }

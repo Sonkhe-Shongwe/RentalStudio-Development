@@ -1,0 +1,53 @@
+{
+  "checkpoint": 90,
+  "source": "6b67af6a16c3deb98085d37c66444377c7afdcca",
+  "run_id": 48945338851,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "command": "ctest --test-dir build/ci -C Release --output-on-failure",
+  "inventory": "150 preserved baseline names + 3 E2 cases, exactly 153",
+  "jobs": [
+    {
+      "id": 150539705609,
+      "os": "Linux",
+      "passed": 153,
+      "failed": 0,
+      "seconds": 208.33,
+      "e2": {
+        "seed": 0.01,
+        "refusal": 0,
+        "commands": 0.01
+      }
+    },
+    {
+      "id": 150539705850,
+      "os": "Windows",
+      "passed": 153,
+      "failed": 0,
+      "seconds": 246.63,
+      "e2": {
+        "seed": 0.09,
+        "refusal": 0.02,
+        "commands": 0.42
+      },
+      "hosted_diagnostic": "passed",
+      "walkthrough": "passed",
+      "relocation": "passed"
+    }
+  ],
+  "tests": [
+    "rental_studio_e2_primary_seed",
+    "rental_studio_e2_primary_refusal",
+    "rental_studio_e2_primary_commands"
+  ],
+  "verified_scope": "Actual embedded 131 vehicles (121 cars, 10 motorcycles), 2 contracts, 230000 booked cents; staged reconciliation, independently reopened DB, C/M/R counters, duplicate destination refusal, unchanged resources, malformed/duplicate/orphan/money/occupancy rejection, rollback, history-guarded removal, exact-cent booking/return/archive and reopen.",
+  "limitations": [
+    "Primary controllers and UI remain legacy; no application cutover.",
+    "Production-mode backup and verified restore, interrupted-stage proof and UI parity remain pending.",
+    "Hosted CI is not physical E0-03 or final E4/release acceptance.",
+    "New screenshots not independently visually reviewed for this documentation audit."
+  ],
+  "accepted_delta": 0
+}

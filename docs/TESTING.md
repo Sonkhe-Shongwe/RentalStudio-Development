@@ -1,6 +1,12 @@
 # Testing Rental Studio
 
-## CI results
+## Current development verification
+
+Checkpoint 90 at `6b67af6a16c3deb98085d37c66444377c7afdcca` passed exactly 153 CTests per OS, preserving all 150 baseline cases plus three E2 cases. [Run 48945338851](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/actions/runs/48945338851) · [Evidence and limitations](engineering/E2_VERIFICATION_90.json). The current primary app is still text-backed; hosted Windows verification is not a clean offline physical-machine acceptance.
+
+Documentation validation (from a complete Git checkout): `python docs/engineering/validate_documentation.py`. No Qt build or network needed.
+
+## Historical upstream CI results
 
 Source [`536aede8e976`](https://github.com/Sonkhe-Shongwe/VehicleRentalSystem/commit/536aede8e9767ecb8679079d333beaf776b7c8d7) passed [GitHub Actions run 43415843061](https://github.com/Sonkhe-Shongwe/VehicleRentalSystem/actions/runs/43415843061).
 

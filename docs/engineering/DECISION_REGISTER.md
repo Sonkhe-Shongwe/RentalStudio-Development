@@ -9,7 +9,7 @@ Records below distinguish adopted authority, historical exploration and current 
 | DEC-004 | Preserve source history via non-force merge of bootstrap and pinned upstream | Accepted; migration verified |
 | DEC-005 | Keep C++/Qt Quick and existing regression coverage | Recommended baseline; no stack change authorized |
 | DEC-006 | Atelier/Obsidian/Precision exploration | Historical exploration; superseded by explicit Cobalt selection in DEC-023 |
-| DEC-007 | SQLite as main persistence; expanded operations | Proposed; exact scope and migration contract unapproved |
+| DEC-007 | Bounded primary SQLite persistence | Approved at checkpoint 89, recorded/consumed at 90; E3 expanded operations still unapproved. See detailed approval below. |
 | DEC-008 | R0 additional cost, evidence-based checks and explicit release boundary | Working defaults from agreed setup; no paid action authorized |
 | DEC-009 | Keep standard public GitHub Actions enabled; monitor storage and avoid paid resources | Agreed during migration |
 | DEC-010 | Transparent weighted percentage progress with check-level evidence | Owner requested; initial weights v0.1 provisional pending approval |
@@ -29,11 +29,11 @@ Records below distinguish adopted authority, historical exploration and current 
 | DEC-024 | Isolated native C++17/Qt Quick component laboratory | Engineering delivery under D2 authority, not production integration or owner acceptance |
 | DEC-025 | Documentation consolidation at checkpoint 64 | Owner requested full audit, update, cleanup, removal of redundancy, optimisation and verification; previous evidence preserved in Git, no new scope/weights |
 
-## Exact current direction approval
+## Historical D1 direction approval (DEC-023)
 
 I approve Cobalt Quiet Luxury v1.8 as the D1 design direction. Record D1-04 acceptance and proceed to D2 design system and motion refinement. Final brand and final product acceptance remain separate.
 
-Approved source: 87403d18ac71851f84a8140ed96f93105d884815. D2-04, final brand, expanded scope, primary persistence contract, paid action, manual CI dispatch and release/publication retain independent gates. Prior aesthetic preferences and original artwork are preserved. [Historical index](CHECKPOINT_HISTORY.md).
+Approved source: 87403d18ac71851f84a8140ed96f93105d884815. At that checkpoint D2-04 and primary persistence remained independent gates, subsequently resolved by DEC-026 and DEC-007 respectively. Final brand, expanded scope, paid action, manual CI dispatch and release/publication remain separate. Prior aesthetic preferences and original artwork are preserved. [Historical index](CHECKPOINT_HISTORY.md).
 
 ## DEC-026 | D2 system approval and transferred Windows viewport evidence
 
@@ -51,7 +51,7 @@ Owner explicit approval:
 
 Accepted and consumed at checkpoint 79. E0-03 remains 0/3, E0 remains 7/10; no criteria, weights or approved targets weakened. E4 must satisfy original E0-03 and separate E4 checks with representative physical evidence; no double credit. E1 implementation may proceed with E0-03 open. Checkpoint 78 CI not yet complete at initial inspection; verification remains required. Final brand, product acceptance, data policy, scope, spending, manual CI and release remain separate.
 
-## DEC-007 | E2 bounded contract submitted for review (checkpoint 89)
+## DEC-007 | Historical E2 proposal (checkpoint 89; superseded by approval below)
 
 E1 engineering acceptance does not grant primary persistence authority. [E2 proposal](E2_PRIMARY_PERSISTENCE_PROPOSAL.md) is ready for explicit owner decision; no data-policy, expanded operations, or primary storage changes are adopted yet. DEC-027 remains consumed.
 

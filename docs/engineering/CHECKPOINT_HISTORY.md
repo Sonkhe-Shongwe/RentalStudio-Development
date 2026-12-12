@@ -238,3 +238,7 @@ Checkpoint 88 source 6af3886, run 48941588618: exact 150/150 CTests on each OS; 
 ## Checkpoint 90 | E2 approved and actual bundled seed repository
 
 Checkpoint 90: explicit owner adoption of checkpoint 89 bounded E2 contract; schema/interface reconciled against existing P7 normalized repository and exact bundled source. E2-01 accepted +3. Source increment: fixed embedded fictional seed hashes, typed strict preflight, transactional seed insertion, per-record exact reconciliation and independent reopen before staged directory publication; unreferenced removal with history guard/rollback and nonreused IDs. Three additional native tests (153 total, original 150 preserved). No new native execution yet, no E2-02/03/04 credit or UI cutover.
+
+## Checkpoint 91 | Documentation health consolidation and migration handoff
+
+Checkpoint 90 exact source 6b67af6, run 48945338851: 153/153 CTests on each OS, original 150 plus all three E2 cases. Bundled seed, exact cents, refusal, transactional lifecycle and reopen passed; primary UI cutover, controller parity, backup/restore and interrupted-stage evidence remain pending. Accepted points unchanged at 63/100, E2 3/12. Historical state preserved exactly; current state compacted, full Markdown link audit and live recovery checks recorded in [audit](DOCUMENT_AUDIT_91.md). No app/source/assets, workflow, weights, scope or showcase changes.

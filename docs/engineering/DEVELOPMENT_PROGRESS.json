@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 63,
   "overall_percent": 63,
-  "source_revision": "649da3d75be33e260687d3b2b71fb4ba0115a7f6",
+  "source_revision": "6b67af6a16c3deb98085d37c66444377c7afdcca",
   "phases": [
     {
       "id": "BOOT",
@@ -275,21 +275,21 @@
           "weight": 3,
           "criterion": "Exact money, IDs, transactional booking and history rules verified",
           "status": "pending",
-          "evidence": null
+          "evidence": "Checkpoint 90 native 153/153 per OS; seed command lifecycle, exact cents, removal/rollback/history and restart passed. Actual shared controller and exact-money UI parity still pending. E2_VERIFICATION_90.json."
         },
         {
           "id": "E2-03",
           "weight": 3,
           "criterion": "Safe migration/recovery with preserved records verified",
           "status": "pending",
-          "evidence": null
+          "evidence": "Checkpoint 90 actual bundled 131 vehicles/2 contracts imported/reconciled and reopened; malformed and duplicate destination refused. Interrupted staging and primary backup/restore still pending. E2_VERIFICATION_90.json."
         },
         {
           "id": "E2-04",
           "weight": 3,
           "criterion": "Primary UI and persistent lifecycle integrated and regression-tested",
           "status": "pending",
-          "evidence": null
+          "evidence": "Existing primary UI remains on text storage; explicit SQLite mode and integrated restart parity pending."
         }
       ]
     },

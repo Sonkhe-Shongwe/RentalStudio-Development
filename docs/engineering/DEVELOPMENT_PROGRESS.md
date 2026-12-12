@@ -1,6 +1,6 @@
 # Development progress | plan v0.1 (provisional)
 
-**63/100 accepted points (63%).** E1 18/18; E0 7/10; E2 3/12 (25%). E2-01 owner approval +3. Checkpoint 90 source pending native verification. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
+**63/100 accepted points (63%).** E1 18/18; E0 7/10; E2 3/12 (25%). Checkpoint 90 verified 153/153 on each OS; checkpoint 91 is documentation-only, +0. [Evidence](E2_VERIFICATION_90.json) · [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -98,9 +98,9 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
 | E2-01 | 3 | Approved schema/repository and migration contract with fictional-only safety | accepted | Explicit owner adoption of checkpoint 89 contract, recorded at checkpoint 90 in DEC-007. P7 schema, exact bundled seed and repository interface reconciled; implementation/runtime gates separate. |
-| E2-02 | 3 | Exact money, IDs, transactional booking and history rules verified | pending | Pending |
-| E2-03 | 3 | Safe migration/recovery with preserved records verified | pending | Pending |
-| E2-04 | 3 | Primary UI and persistent lifecycle integrated and regression-tested | pending | Pending |
+| E2-02 | 3 | Exact money, IDs, transactional booking and history rules verified | pending | Checkpoint 90 native 153/153 per OS; seed command lifecycle, exact cents, removal/rollback/history and restart passed. Actual shared controller and exact-money UI parity still pending. E2_VERIFICATION_90.json. |
+| E2-03 | 3 | Safe migration/recovery with preserved records verified | pending | Checkpoint 90 actual bundled 131 vehicles/2 contracts imported/reconciled and reopened; malformed and duplicate destination refused. Interrupted staging and primary backup/restore still pending. E2_VERIFICATION_90.json. |
+| E2-04 | 3 | Primary UI and persistent lifecycle integrated and regression-tested | pending | Existing primary UI remains on text storage; explicit SQLite mode and integrated restart parity pending. |
 
 ### E3 | Expanded operations (provisional)
 

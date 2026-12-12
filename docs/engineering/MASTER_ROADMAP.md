@@ -18,13 +18,13 @@ M0, R0 and D0 are accepted. Cobalt v1.8 direction explicitly accepted; final bra
 
 ## Active delivery path: E2
 
-D2 10/10 accepted; overall 63/100; E0 7/10; E1 18/18 engineering accepted; E2 3/12. DEC-027 explicitly sequences remaining E0-03 physical verification at E4 without waiver or reweighting. [E1 implementation](E1_COBALT_IMPLEMENTATION.md).
+63/100 accepted; E1 18/18; E0 7/10; E2 3/12. E0-03 physical evidence retained at E4 (DEC-027). DEC-007 approved bounded primary SQLite only.
 
 | Check | Points | Current action |
 |---|---:|---|
-| E0-01 | 3 | Modularize application and test orchestration; prove regression parity |
-| E0-02 | 2 | Establish reusable native UI architecture and domain boundaries |
-| E0-03 | 3 | Deferred verification at E4; unearned; original requirements retained |
-| E0-04 | 2 | Verify regression parity and maintainability |
+| E2-01 | 3 | Accepted owner-approved schema and migration contract |
+| E2-02 | 3 | Native seed command tests passed; actual shared controllers and exact money integration pending |
+| E2-03 | 3 | Bundled seed reconciliation/reopen passed; interruption and backup/restore pending |
+| E2-04 | 3 | Explicit persistent SQLite mode and real UI restart parity pending |
 
-E1 engineering accepted. E2-01 approved; checkpoint 90 staged bundled seed and repository commands pending native verification. Shared controller integration, backup/restore and explicit SQLite mode remain pending. E3–REL remain separate.
+[Approved contract](E2_PRIMARY_PERSISTENCE_PROPOSAL.md) · [Native evidence](E2_VERIFICATION_90.json) · [Current state](../../CONTINUATION_STATE.json). E3 scope, E4 physical/final review and release separate.

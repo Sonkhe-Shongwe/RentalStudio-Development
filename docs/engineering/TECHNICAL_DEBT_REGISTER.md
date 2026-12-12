@@ -2,6 +2,8 @@
 
 Audit source: `ddff49c1293e50f1ae11985a215062e29dbeec48`, reviewed 2026-12-11. Baseline runtime evidence: run 48740332013 at d5ea4073a0ed9483f918617b7055642f7c7a57ff. This is a source review, not a new native test run. Findings distinguish direct source contradictions from predicted effects and architectural risks; fixes require later authorized packages and tests.
 
+**Historical R0 diagnosis.** The source observations and original obligations below are preserved at their recorded revision. Current acceptance and open work are routed through [live state](../../CONTINUATION_STATE.json), [open obligations](KNOWN_ISSUES.md) and [E2 evidence](E2_VERIFICATION_90.json). Bounded E2 is approved; primary controller and backup/restore work remains open.
+
 ## Architecture and contracts
 
 | Boundary | Actual implementation | Preserve / improvement target |
@@ -34,7 +36,7 @@ Source: rentalsystem.h/.cpp, vehicle.h, rental.h, src/application/, spikes/qtqui
 | Remove fleet | No active occupancy or surviving historical reference; Quick exact REMOVE ID, temporary only | Erase then atomic fleet save; restore on failure, delete after success; optional photo cleanup separate | domain, p3_admin_commands, p6_fleet_remove |
 | Read & KPIs | Rental ledger reconstructs occupancy; full snapshot determines active booked value (not payments), filters only presentation; invalid optional SQL read revokes availability without pretending empty | No source rewrite on open; refresh after successful commit; selected contract disarmed when unavailable | domain, p3_read/model/filter, p7_qml_read_model, actual_app_lab |
 | SQL lifecycle | Generated canonical counters, exact cents, valid dates, one active contract per vehicle, retirement retains references | Atomic SQL transaction with counter and mutation in same commit, foreign-key/index/schema integrity, consistent read snapshot | p7_normalized, p7_process, p7_qml |
-| SQL backup/preflight | Separate test-only harnesses demonstrate migration report/backup/restore/crash/contention behavior | Not a primary application import/backup/settings feature; implementation and authorization still required | p7_preflight/report/backup/process |
+| SQL backup/preflight | Separate test-only harnesses demonstrate migration report/backup/restore/crash/contention behavior | Not a primary application import/backup/settings feature; implementation required; bounded E2 authorization subsequently granted | p7_preflight/report/backup/process |
 
 Text schema: vehicles 7 fields (type, id, brand, model, price, rented, extra); rental 13 fields (type, id, name, phone, vehicle, start, expected, actual, days, rate, total, returned, archived); legacy 14-field format adds driver licence before vehicle. Serializer emits 13 fields. SQL v1 uses vehicles(id,kind,brand,model,spec,rate_cents,state), rentals(id,vehicle_id,start_date,expected_date,actual_date,days,daily_cents,total_cents,status), counters(kind,next_id). Separate isolated database has no customer schema.
 

@@ -2,6 +2,8 @@
 
 Reviewed destination source at `57ceee26930f0513afe67680e786c0bfa6acb16e` on 2026-12-11. Native baseline verification: [run 48740332013](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/actions/runs/48740332013), source d5ea4073a0ed9483f918617b7055642f7c7a57ff. This is a source-backed reachable feature inventory, not a new interactive test or an exhaustive line-by-line correctness proof. CI-only paths are not operator features.
 
+**Historical R0 snapshot.** Current E1 engineering redesign and E2 approved work supersede baseline UI descriptions. Checkpoint 90 added a test-executable seed repository and unreferenced removal, not a new operator mode. [Current state](../../CONTINUATION_STATE.json) · [E2 evidence](E2_VERIFICATION_90.json).
+
 ## Build and launch modes
 
 | Mode | Target / switch | Fleet / data | Persistence / boundaries |

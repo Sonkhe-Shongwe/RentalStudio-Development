@@ -2,6 +2,8 @@
 
 Date: 2026-12-11. Audit input revision: `41010719e567f9dbd04b5f0f085ae2bbd0acc3d4`. This document is the consolidated acceptance boundary for R0, not a claim of product completion or correctness certification. It supersedes stale prospective status statements in prior audit records; their source evidence remains valid at the recorded revisions.
 
+Historical R0 acceptance and D0 handoff. For the current phase, use [live state](../../CONTINUATION_STATE.json); later decisions and evidence supersede prospective statements below.
+
 ## 1. Verified baseline
 
 | Dimension | Verified evidence | Acceptance boundary |
