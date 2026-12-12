@@ -155,7 +155,14 @@ bool reservationCommands(){
         db.failNextCommitForTest();
         if(!check(db.reserve(1,*first,today).status==Status::Failed&&db.reservationRows()->isEmpty(),
                   "reservation rollback"))return false;
+        // An independent connection reviews the same interval. The first
+        // committed writer wins; the second must recheck under BEGIN IMMEDIATE.
+        Repository competitor(path,true);
+        const auto competing=competitor.reservationQuote("C003",2,next,end,today);
+        if(!check(competing.has_value(),"independent connection reviews before commit"))return false;
         const auto saved=db.reserve(1,*first,today);
+        if(!check(competitor.reserve(2,*competing,today).status==Status::Unavailable&&
+                  db.reservationRows()->size()==1,"second writer cannot commit stale overlap"))return false;
         if(!check(saved.status==Status::Ok&&saved.id==1&&
                   !db.reservationQuote("C003",2,next.addDays(1),end.addDays(1),today)&&
                   db.reservationQuote("C003",2,end,end.addDays(1),today)&&

@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-cobalt-reservation-controls-110",
-  "last_verified_parent": "14cd4fae8c5dd7eadecdf750792da464fe1f50f6",
+  "checkpoint": "e3-native-v2-journey-111",
+  "last_verified_parent": "535bed2e9ab43634496ff249a0517f511da75c49",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-02",
-    "action": "Reconcile native 107–110. Fix actual failures; wire verified guarded activation to explicit primary mode and add real three-process reservation workflow, concurrency and backup parity tests. No E3-02 acceptance before actual proof.",
+    "action": "Reconcile 109–111 CI; fix any actual native journey failures. Only after guarded v2 startup, reservation UI, independent restarts and recovery pass on both OS, enable normal explicit primary startup and verify it. E3-02 acceptance pending.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "Cobalt reservation dialog and typed controller composed, but deliberately hidden until primary v2 activation. 107–110 native CI pending; real operator/restart and concurrent writer evidence outstanding.",
+    "V2 activation now wired only to marked disposable native child, actual QML reservation/create/cancel/convert and restart assertions extended. Normal explicit persistent SQLite mode remains v1 pending full native evidence; 109 Windows/110/111 pending at inspection.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",

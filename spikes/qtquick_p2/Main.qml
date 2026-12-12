@@ -3322,8 +3322,9 @@ ApplicationWindow {
                         focus: true
                         standardButtons: Dialog.NoButton
                         closePolicy: Popup.CloseOnEscape
-                        property string selectedId: ""
+                        readonly property string selectedId: reservationPicker.currentValue || ""
                         property string pendingAction: ""
+                        onSelectedIdChanged: pendingAction = ""
                         readonly property var selectedRow: {
                             const rows = reservationActions.rows
                             for(let i=0;i<rows.length;i++) if(rows[i].id===selectedId) return rows[i]
@@ -3331,7 +3332,7 @@ ApplicationWindow {
                         }
                         onOpened: {
                             reservationActions.refresh()
-                            selectedId = ""
+                            reservationPicker.currentIndex = -1
                             pendingAction = ""
                             reservationVehicle.text = ""
                             reservationStart.text = reservationActions.todayText
@@ -3432,9 +3433,8 @@ ApplicationWindow {
                                     })
                                     textRole: "label"
                                     valueRole: "id"
-                                    currentIndex: indexOfValue(reservationDialog.selectedId)
                                     Accessible.name: "Select reservation record"
-                                    onActivated: {reservationDialog.selectedId=currentValue;reservationDialog.pendingAction=""}
+                                    onActivated: reservationDialog.pendingAction=""
                                 }
                                 Label {
                                     Layout.fillWidth: true
@@ -3476,7 +3476,7 @@ ApplicationWindow {
                                     text: "Conversion is permitted on the scheduled start date only, if the vehicle is actually available."
                                     color: designTokens.cobaltMuted
                                 }
-                                Button { text: "Close"; Layout.alignment: Qt.AlignRight; onClicked: reservationDialog.close() }
+                                Button { objectName: "reservationClose"; text: "Close"; Layout.alignment: Qt.AlignRight; onClicked: reservationDialog.close() }
                             }
                         }
                     }

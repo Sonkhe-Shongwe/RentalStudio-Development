@@ -332,7 +332,15 @@ int main(int argc, char *argv[]) {
         }
         const QFileInfo db(QDir(path).filePath("fictional.sqlite"));
         if(!db.isFile()||db.isSymLink()) {qCritical()<<"SQLite database missing or unsafe; no reset performed";return 805;}
-        sqlRepository=std::make_unique<p7fiction::Repository>(path);
+        // Exercise the actual migration/UI composition only in the marked
+        // disposable native test until both-platform acceptance is established.
+        if(e2Child){
+            QString reason;
+            if(!e2::WorkspaceRecovery::activateV2(parent,&reason)){
+                qCritical()<<"E3 guarded native activation refused"<<reason;return 809;
+            }
+        }
+        sqlRepository=std::make_unique<p7fiction::Repository>(path,e2Child);
         if(!sqlRepository->ready()||!sqlRepository->fleetRows()) {
             qCritical()<<"SQLite workspace unavailable; existing records retained";return 806;
         }
@@ -510,7 +518,7 @@ int main(int argc, char *argv[]) {
         startupArea.y()+std::max(0,(startupArea.height()-startupH)/2));
     if(e2Child)qInfo()<<"E2 startup: entering native operator stage";
     if(e2Child)return e2::nativeRestartStage(e2Stage,*startupWindow,fleet,fleetAdmin,fleetRemove,
-        fleetPhotos,rentalModel,bookingActions,rentalActions,archiveActions,archivedDelete);
+        fleetPhotos,rentalModel,bookingActions,rentalActions,archiveActions,archivedDelete,reservationActions);
     if (runtimeProbe || startupProbe)
         return runRuntimeProbe(*startupWindow, startupClock, startupProbe,
             fleet, rentalModel, bookingActions, rentalActions);

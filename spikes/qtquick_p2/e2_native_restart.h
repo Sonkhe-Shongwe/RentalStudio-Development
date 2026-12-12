@@ -14,6 +14,7 @@
 #include <QSqlDatabase>
 #include <QSqlQuery>
 #include "fleet_presentation.h"
+#include "reservation_controller.h"
 #include "fleet_add_controller.h"
 #include "fleet_remove_controller.h"
 #include "fleet_photo_store.h"
@@ -71,7 +72,9 @@ inline int nativeRestartParent() {
         qCritical()<<"E2 native image recovery failed"<<reason;return 823;
     }
     const auto path=WorkspaceRecovery::restoreLocation(root.path());
-    p7fiction::Repository restored(path);
+    p7fiction::Repository restored(path,true);
+    p7fiction::Repository preUpgrade(WorkspaceRecovery::preUpgradeLocation(root.path()));
+    const auto reservationRows=restored.reservationRows();
     FleetPhotoStore restoredPhotos(path);
     restoredPhotos.setVehicleIdentityLookup([&restored](const QString &id)->QPair<QString,QString>{
         const auto rows=restored.fleetRows();
@@ -82,8 +85,12 @@ inline int nativeRestartParent() {
     const QImage image=restoredPhotos.imageFor("C122");
     const QImage recoveredReference=restoredPhotos.imageFor("C003");
     const auto rental=restored.rental("R003");
-    if(!restored.ready()||!rental||rental->status!="ARCHIVED"||
-       rental->totalCents!=37035||restored.next("C")!=123||restored.next("R")!=4||
+    if(!preUpgrade.ready()||preUpgrade.schemaVersion()!=1||preUpgrade.count("vehicles")!=131||preUpgrade.next("R")!=3||
+       !reservationRows||reservationRows->size()!=2||reservationRows->first().status!="CONVERTED"||
+       reservationRows->first().rentalId!="R004"||reservationRows->first().totalCents!=70000||
+       reservationRows->last().status!="CANCELLED"||
+       !restored.ready()||!rental||rental->status!="ARCHIVED"||
+       rental->totalCents!=37035||restored.next("C")!=123||restored.next("R")!=5||
        !restoredPhotos.hasCustomPhoto("C122")||image.isNull()||
        image.pixelColor(0,0)!=QColor(24,67,109)||recoveredReference.isNull()||
        recoveredReference!=restoredPhotos.imageFor("C001")||
@@ -95,7 +102,7 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
     FleetController &fleet,FleetAddController &admin,FleetRemoveController &remove,
     FleetPhotoStore &photos,RentalListModel &rentals,RentalBookingController &booking,
     RentalReturnController &returns,RentalArchiveController &archive,
-    P6ArchivedDeleteController &deletion) {
+    P6ArchivedDeleteController &deletion,ReservationController &reservations) {
     const auto check=[](bool ok,const char *message){if(!ok)qCritical()<<"E2 native stage:"<<message;return ok;};
     const auto metric=[&](const char *name,const QString &value) {
         QTest::qWait(100);
@@ -161,6 +168,22 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                   "fixed fictional contact and real QML booking"))return 833;
         workspace(0);
         if(!check(metric("overviewValueCard","R 1770.35"),"committed overview"))return 833;
+        workspace(2);
+        const auto today=QDate::fromString(reservations.todayText(),Qt::ISODate);
+        const auto end=today.addDays(2).toString(Qt::ISODate);
+        if(!check(reservations.supported()&&press("reservationOpen")&&reservations.available()&&
+                  reservations.profiles().size()==8&&field("reservationVehicle",QString("C004"))&&
+                  field("reservationEnd",end)&&press("reservationPreview")&&
+                  reservations.quoteText().contains("700.00")&&press("reservationConfirm")&&
+                  reservations.rows().size()==1&&fleet.rentedCount()==2&&
+                  !booking.preview("C004",1),"E3 actual profile/reservation creation and direct booking guard"))return 844;
+        if(!check(press("reservationPreview")&&!reservations.canConfirm()&&
+                  field("reservationVehicle",QString("C005"))&&
+                  field("reservationStart",today.addDays(3).toString(Qt::ISODate))&&
+                  field("reservationEnd",today.addDays(4).toString(Qt::ISODate))&&
+                  field("reservationProfile",1,"currentIndex")&&press("reservationPreview")&&
+                  press("reservationConfirm")&&reservations.rows().size()==2&&
+                  press("reservationClose"),"E3 actual overlap refusal and second fictional profile"))return 845;
     } else if(stage=="finish") {
         if(!check(fleet.totalCount()==132&&fleet.rentedCount()==2&&
                   photos.hasCustomPhoto("C122")&&metric("overviewValueCard","R 1770.35")&&
@@ -205,12 +228,25 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                   "E3 edited known model receives correct reference pixels and credit"))return 842;
         workspace(0);
         if(!check(metric("overviewValueCard","R 1400.00"),"returned overview"))return 834;
+        workspace(2);
+        if(!check(press("reservationOpen")&&reservations.rows().size()==2&&
+                  reservations.rows().first().toMap().value("profile").toString()=="Fictional Customer 01"&&
+                  reservations.rows().last().toMap().value("profile").toString()=="Fictional Customer 02"&&
+                  field("reservationPicker",1,"currentIndex")&&press("reservationCancel")&&
+                  press("reservationCancel")&&reservations.rows().last().toMap().value("status").toString()=="CANCELLED",
+                  "E3 independent reopen and actual cancellation"))return 846;
+        if(!check(field("reservationPicker",0,"currentIndex")&&press("reservationConvert")&&
+                  press("reservationConvert")&&reservations.rows().first().toMap().value("rental").toString()=="R004"&&
+                  rentals.amountText("R004",false)=="700.00"&&fleet.rentedCount()==2&&
+                  press("reservationClose"),"E3 actual conversion refreshes fleet and contracts"))return 847;
+        workspace(0);
+        if(!check(metric("overviewValueCard","R 2100.00"),"E3 converted overview"))return 847;
     } else if(stage=="verify") {
-        if(!check(fleet.totalCount()==132&&fleet.rentedCount()==1&&rentals.locateById("R003")&&
+        if(!check(fleet.totalCount()==132&&fleet.rentedCount()==2&&rentals.locateById("R003")&&
                   rentals.selectedContract().value("status").toString()=="Archived"&&
                   rentals.amountText("R003",false)=="370.35"&&
                   photos.hasCustomPhoto("C122")&&!deletion.canDeleteSelected()&&
-                  metric("overviewValueCard","R 1400.00"),"independent final restart"))return 835;
+                  metric("overviewValueCard","R 2100.00"),"independent final restart"))return 835;
         workspace(1);
         fleet.selectById("C003");
         if(!check(fleet.selectedName()=="Toyota Corolla"&&photos.hasPhoto("C003")&&
@@ -219,9 +255,9 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                   "E3 changed reference identity persists across restart"))return 843;
         fleet.setStatus("Retired");fleet.selectById("C122");
         if(!check(fleet.selectedRetired()&&fleet.selectedRate()=="125.67"&&fleet.selectedVisibleIndex()==0&&
-                  fleet.retiredCount()==1&&fleet.rentedCount()==1&&
+                  fleet.retiredCount()==1&&fleet.rentedCount()==2&&
                   press("fleetEditButton")&&press("fleetLifecycleAction")&&press("fleetLifecycleAction")&&
-                  fleet.retiredCount()==0&&fleet.availableCount()==131&&fleet.rentedCount()==1,
+                  fleet.retiredCount()==0&&fleet.availableCount()==130&&fleet.rentedCount()==2,
                   "E3 independent restart, retired filter and actual QML reactivation"))return 840;
         fleet.setStatus("All");fleet.selectById("C122");
         if(!check(fleet.selectedAvailable()&&fleet.selectedRate()=="125.67"&&photos.hasCustomPhoto("C122")&&
@@ -253,11 +289,19 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
         }
         QSqlDatabase::removeDatabase(conn);
         if(!refused||!check(press("primaryReadRetryButton")&&fleet.snapshotAvailable()&&
-              rentals.snapshotAvailable()&&fleet.totalCount()==132&&fleet.rentedCount()==1&&
+              rentals.snapshotAvailable()&&fleet.totalCount()==132&&fleet.rentedCount()==2&&
               rentals.locateById("R003")&&rentals.amountText("R003",false)=="370.35"&&
-              metric("overviewValueCard","R 1400.00")&&!control("primaryReadUnavailableNotice"),
+              metric("overviewValueCard","R 2100.00")&&!control("primaryReadUnavailableNotice"),
               "actual QML read retry restores unchanged authoritative data"))return 837;
         qInfo()<<"E2 actual SQL lock / unavailable / retry PASS";
+        workspace(2);
+        if(!check(press("reservationOpen")&&reservations.rows().size()==2&&
+                  reservations.rows().first().toMap().value("status").toString()=="CONVERTED"&&
+                  reservations.rows().last().toMap().value("status").toString()=="CANCELLED"&&
+                  field("reservationPicker",0,"currentIndex")&&control("reservationConvert")&&
+                  !control("reservationConvert")->isEnabled()&&
+                  rentals.amountText("R004",false)=="700.00"&&press("reservationClose"),
+                  "E3 final restart preserves both states and refuses duplicate conversion"))return 848;
     } else return 836;
     qInfo()<<"E2 actual Cobalt QML operator controls and bound Overview PASS"<<stage;
     return 0;
