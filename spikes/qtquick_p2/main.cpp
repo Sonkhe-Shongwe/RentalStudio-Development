@@ -90,9 +90,10 @@ int main(int argc, char *argv[]) {
         return e2::nativeRestartParent();
     }
     QString e2Stage;
-    for(const QString &stage:{QString("seed"),QString("finish"),QString("verify")})
+    for(const QString &stage:{QString("seed"),QString("finish"),QString("verify"),QString("operations"),QString("operations-verify")})
         if(parser.isSet("e2-native-child-"+stage))e2Stage=stage;
     const bool e2Child=!e2Stage.isEmpty();
+    const bool operationsChild=e2Stage=="operations"||e2Stage=="operations-verify";
     const bool explicitPrimary=parser.isSet("persistent-sqlite-demo");
     const QString e2Root=e2Child?e2::nativeTestRoot():QString{};
     // A marked CI child may exercise the explicit operator flag. Other
@@ -340,10 +341,14 @@ int main(int argc, char *argv[]) {
         // the same verified backup-first migration, under the existing lock.
         // Backup/restore-only commands return above and never activate a schema.
         QString reason;
-        if(!e2::WorkspaceRecovery::activateV2(parent,&reason)){
+        // Keep the accepted v2 journey intact. Only marked operations stages
+        // activate v3, on the same previously used and verified workspace.
+        const bool activated=operationsChild?e2::WorkspaceRecovery::activateV3(parent,&reason):
+            e2::WorkspaceRecovery::activateV2(parent,&reason);
+        if(!activated){
             qCritical()<<"E3 guarded primary activation refused"<<reason;return 809;
         }
-        sqlRepository=std::make_unique<p7fiction::Repository>(path,true);
+        sqlRepository=std::make_unique<p7fiction::Repository>(path,true,operationsChild);
         if(!sqlRepository->ready()||!sqlRepository->fleetRows()) {
             qCritical()<<"SQLite workspace unavailable; existing records retained";return 806;
         }
@@ -523,7 +528,7 @@ int main(int argc, char *argv[]) {
         startupArea.y()+std::max(0,(startupArea.height()-startupH)/2));
     if(e2Child)qInfo()<<"E2 startup: entering native operator stage";
     if(e2Child)return e2::nativeRestartStage(e2Stage,*startupWindow,fleet,fleetAdmin,fleetRemove,
-        fleetPhotos,rentalModel,bookingActions,rentalActions,archiveActions,archivedDelete,reservationActions);
+        fleetPhotos,rentalModel,bookingActions,rentalActions,archiveActions,archivedDelete,reservationActions,operationsActions);
     if (runtimeProbe || startupProbe)
         return runRuntimeProbe(*startupWindow, startupClock, startupProbe,
             fleet, rentalModel, bookingActions, rentalActions);

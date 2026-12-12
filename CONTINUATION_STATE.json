@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-cobalt-operations-controls-115",
-  "last_verified_parent": "f29b8ad0b0b5c17db4018ffc0cab76a4dc57dad9",
+  "checkpoint": "e3-v3-native-operations-116",
+  "last_verified_parent": "d2fed9b3be59e41fd6d7d4a4b833bcad327377ff",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-03",
-    "action": "Reconcile 114/115 native CI and correct failures; integrate backup-first v3 activation only for marker-constrained native journey, exercise actual operation controls, inspection conditions, maintenance status and independent recovery before normal v3 startup.",
+    "action": "Reconcile checkpoint 116 automatic native CI and fix concrete failures. If full isolated v3 operations and recovery pass, enable the same guarded upgrade for explicit normal persistent startup (v1 to v2 to v3, v3 reopen), verify shared operator path, then accept E3-03 only with complete evidence.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "Cobalt operations controls and inspection choices composed with maintenance-specific projection and count; normal explicit startup still v2. Native verification and guarded v3 journey pending.",
+    "Checkpoint 115 native regression passed; checkpoint 116 adds marker-only v3 migration and five-process operator journey. New native evidence pending; normal explicit startup remains v2.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -27,7 +27,7 @@
     "phase_percentage_points": 0,
     "accepted_checks": []
   },
-  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_112.json",
+  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_115.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
     "decision_id": "DEC-028",
@@ -45,7 +45,6 @@
       "docs/engineering/E3_EXPANDED_OPERATIONS_PROPOSAL.md",
       "docs/engineering/E3_RESERVATION_CONTRACT.md",
       "docs/engineering/E3_OPERATIONS_CONTRACT.md",
-      "docs/engineering/E3_VERIFICATION_112.json",
       "src/application/p7_sandbox/sqlite_repository.h",
       "src/application/e2/workspace_recovery.h",
       "src/application/e2/application_repository.h",
@@ -60,7 +59,9 @@
       "spikes/qtquick_p2/fleet_presentation.h",
       "src/application/rental_booking_controller.cpp",
       "src/application/rental_return_controller.cpp",
-      "spikes/qtquick_p2/ConfirmActionDialog.qml"
+      "spikes/qtquick_p2/ConfirmActionDialog.qml",
+      "docs/engineering/E3_VERIFICATION_115.json",
+      "spikes/qtquick_p2/launch_options.cpp"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

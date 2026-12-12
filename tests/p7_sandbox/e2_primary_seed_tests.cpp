@@ -338,6 +338,38 @@ bool maintenanceInspectionCommands(){
                  reopened.rental("R003")->status=="RETURNED"&&reopened.rental("R003")->totalCents==80000,
                  "independent v3 recovery retains operation history and amounts");
 }
+bool guardedOperationsActivation(){
+    QTemporaryDir root;
+    if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path())&&
+              e2::WorkspaceRecovery::activateV2(root.path()),"v2 seed before operations migration"))return false;
+    const auto path=e2::SeedWorkspace::location(root.path());
+    const auto file=QDir(path).filePath("fictional.sqlite");
+    {
+        Repository v2(path,true);
+        const QDate today(2026,12,12);
+        const auto quote=v2.reservationQuote("C003",1,today,today.addDays(2),today);
+        if(!check(quote&&v2.reserve(1,*quote,today).status==Status::Ok,"retain used v2 records"))return false;
+    }
+    const auto before=read(file);
+    QString reason;
+    if(!check(!e2::WorkspaceRecovery::activateV3(root.path(),&reason,true)&&read(file)==before,
+              "interrupt after v2 backup retains original bytes"))return false;
+    const auto backup=e2::WorkspaceRecovery::preOperationsLocation(root.path());
+    const auto bytes=read(QDir(backup).filePath("fictional.sqlite"));
+    {
+        Repository v2(backup,true);
+        if(!check(v2.ready()&&v2.schemaVersion()==2&&v2.reservationRows()->size()==1,
+                  "independent v2 backup retains reservation"))return false;
+    }
+    if(!check(e2::WorkspaceRecovery::activateV3(root.path(),&reason)&&
+              e2::WorkspaceRecovery::activateV3(root.path(),&reason)&&
+              read(QDir(backup).filePath("fictional.sqlite"))==bytes,"retry and idempotence retain backup"))return false;
+    Repository v3(path,true,true);
+    const auto rows=v3.fleetRows();
+    return check(v3.ready()&&v3.schemaVersion()==3&&rows&&rows->reservations.size()==1&&
+                 rows->reservations.first().totalCents==80000&&rows->extensions.isEmpty()&&
+                 rows->maintenance.isEmpty()&&rows->inspections.isEmpty(),"reopen v3 with exact v2 reservation and empty new tables");
+}
 bool fleetLifecycle(){
     QTemporaryDir root;
     if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path()),"E3 seed"))return false;
@@ -496,7 +528,7 @@ int main(int argc,char **argv){
     const auto args=app.arguments();
     if(args.size()!=2)return 2;
     const auto mode=args[1];
-    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()&&reservationCommands()&&guardedActivation()&&extensionCommands()&&maintenanceInspectionCommands()):false;
+    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()&&reservationCommands()&&guardedActivation()&&extensionCommands()&&maintenanceInspectionCommands()&&guardedOperationsActivation()):false;
     if(ok)qInfo()<<"E2 PRIMARY SEED PASS"<<mode;
     return ok?0:1;
 }

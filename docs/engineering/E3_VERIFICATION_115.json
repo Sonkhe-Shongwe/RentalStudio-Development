@@ -1,0 +1,36 @@
+{
+  "checkpoint": 115,
+  "source": "d2fed9b3be59e41fd6d7d4a4b833bcad327377ff",
+  "run_id": 48964937946,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact names",
+  "jobs": [
+    {
+      "id": 150602447491,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 221.86,
+      "native_restart_seconds": 13.16,
+      "commands_seconds": 0.17
+    },
+    {
+      "id": 150602447685,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 263.81,
+      "native_restart_seconds": 15.78,
+      "commands_seconds": 1.97
+    }
+  ],
+  "accepted_checks": [],
+  "accepted_delta": 0,
+  "limitations": [
+    "Existing v2 native journey and v3 disposable command assertions passed; new v3 QML controls not exercised until checkpoint 116.",
+    "Hosted native verification is not physical acceptance."
+  ]
+}

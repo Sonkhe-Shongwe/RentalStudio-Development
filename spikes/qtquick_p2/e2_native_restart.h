@@ -15,6 +15,7 @@
 #include <QSqlQuery>
 #include "fleet_presentation.h"
 #include "reservation_controller.h"
+#include "operations_controller.h"
 #include "fleet_add_controller.h"
 #include "fleet_remove_controller.h"
 #include "fleet_photo_store.h"
@@ -49,7 +50,7 @@ inline int nativeRestartParent() {
        marker.write(token)!=token.size()||!marker.flush())return 821;
     marker.close();
     if(nativeTestRoot(root.path()).isEmpty())return 825;
-    for(const QString &stage:{QString("seed"),QString("finish"),QString("verify")}) {
+    for(const QString &stage:{QString("seed"),QString("finish"),QString("verify"),QString("operations"),QString("operations-verify")}) {
         QProcess child;
         child.setProgram(QCoreApplication::applicationFilePath());
         child.setWorkingDirectory(root.path());
@@ -74,7 +75,9 @@ inline int nativeRestartParent() {
         qCritical()<<"E2 native image recovery failed"<<reason;return 823;
     }
     const auto path=WorkspaceRecovery::restoreLocation(root.path());
-    p7fiction::Repository restored(path,true);
+    p7fiction::Repository restored(path,true,true);
+    p7fiction::Repository preOperations(WorkspaceRecovery::preOperationsLocation(root.path()),true);
+    const auto operationRows=restored.fleetRows();
     p7fiction::Repository preUpgrade(WorkspaceRecovery::preUpgradeLocation(root.path()));
     const auto reservationRows=restored.reservationRows();
     FleetPhotoStore restoredPhotos(path);
@@ -88,11 +91,20 @@ inline int nativeRestartParent() {
     const QImage recoveredReference=restoredPhotos.imageFor("C003");
     const auto rental=restored.rental("R003");
     if(!preUpgrade.ready()||preUpgrade.schemaVersion()!=1||preUpgrade.count("vehicles")!=131||preUpgrade.next("R")!=3||
-       !reservationRows||reservationRows->size()!=2||reservationRows->first().status!="CONVERTED"||
+       !preOperations.ready()||preOperations.schemaVersion()!=2||preOperations.next("R")!=5||
+       !preOperations.rental("R004")||preOperations.rental("R004")->totalCents!=70000||
+       !operationRows||restored.schemaVersion()!=3||operationRows->extensions.size()!=1||
+       operationRows->extensions.first().rentalId!="R004"||operationRows->extensions.first().previousTotalCents!=70000||
+       operationRows->extensions.first().additionalCents!=35000||operationRows->maintenance.size()!=2||
+       operationRows->maintenance.first().status!="CANCELLED"||operationRows->maintenance.last().status!="COMPLETED"||
+       operationRows->inspections.size()!=4||!restored.rental("R005")||restored.rental("R005")->status!="RETURNED"||
+       restored.rental("R005")->totalCents!=12567||!restored.rental("R006")||restored.rental("R006")->status!="RETURNED"||
+       !restored.rental("R004")||restored.rental("R004")->totalCents!=105000||
+       !reservationRows||reservationRows->size()!=3||reservationRows->first().status!="CONVERTED"||
        reservationRows->first().rentalId!="R004"||reservationRows->first().totalCents!=70000||
-       reservationRows->last().status!="CANCELLED"||
+       reservationRows->at(1).status!="CANCELLED"||reservationRows->last().status!="CONVERTED"||reservationRows->last().rentalId!="R006"||
        !restored.ready()||!rental||rental->status!="ARCHIVED"||
-       rental->totalCents!=37035||restored.next("C")!=123||restored.next("R")!=5||
+       rental->totalCents!=37035||restored.next("C")!=123||restored.next("R")!=7||
        !restoredPhotos.hasCustomPhoto("C122")||image.isNull()||
        image.pixelColor(0,0)!=QColor(24,67,109)||recoveredReference.isNull()||
        recoveredReference!=restoredPhotos.imageFor("C001")||
@@ -104,7 +116,7 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
     FleetController &fleet,FleetAddController &admin,FleetRemoveController &remove,
     FleetPhotoStore &photos,RentalListModel &rentals,RentalBookingController &booking,
     RentalReturnController &returns,RentalArchiveController &archive,
-    P6ArchivedDeleteController &deletion,ReservationController &reservations) {
+    P6ArchivedDeleteController &deletion,ReservationController &reservations,OperationsController &operations) {
     const auto check=[](bool ok,const char *message){if(!ok)qCritical()<<"E2 native stage:"<<message;return ok;};
     const auto metric=[&](const char *name,const QString &value) {
         QTest::qWait(100);
@@ -304,6 +316,77 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                   !control("reservationConvert")->isEnabled()&&
                   rentals.amountText("R004",false)=="700.00"&&press("reservationClose"),
                   "E3 final restart preserves both states and refuses duplicate conversion"))return 848;
+    } else if(stage=="operations") {
+        const auto today=QDate::fromString(operations.todayText(),Qt::ISODate);
+        if(!check(operations.supported()&&today.isValid()&&fleet.totalCount()==132&&fleet.rentedCount()==2&&
+                  metric("overviewValueCard","R 2100.00")&&photos.hasCustomPhoto("C122"),
+                  "v3 migration retains the used v2 workspace"))return 850;
+        workspace(2);
+        if(!check(press("operationsOpen")&&operations.available()&&operations.extensions().isEmpty()&&
+                  operations.inspections().isEmpty()&&operations.maintenance().isEmpty()&&
+                  operations.activeRentals().size()==1&&
+                  field("extensionRental",0,"currentIndex")&&
+                  field("extensionEnd",today.addDays(3).toString(Qt::ISODate))&&press("extensionPreview")&&
+                  operations.canConfirm()&&operations.quoteText().contains("700.00")&&
+                  operations.quoteText().contains("350.00")&&press("extensionConfirm")&&
+                  rentals.amountText("R004",false)=="1050.00"&&operations.extensions().size()==1,
+                  "actual QML extension preview and exact confirmed charge"))return 851;
+        if(!check(field("maintenanceVehicle",QString("C005"))&&field("maintenanceReason",0,"currentIndex")&&
+                  field("maintenanceEnd",today.addDays(1).toString(Qt::ISODate))&&press("maintenanceSchedule")&&
+                  press("maintenanceSchedule")&&operations.maintenance().size()==1&&
+                  fleet.maintenanceCount()==1&&fleet.rentedCount()==2&&fleet.availableCount()==129&&
+                  press("operationsClose"),"actual maintenance schedule and disjoint occupancy"))return 852;
+        workspace(1);fleet.setStatus("Maintenance");fleet.selectById("C005");
+        if(!check(fleet.selectedMaintenance()&&!fleet.selectedAvailable()&&fleet.selectedVisibleIndex()==0&&
+                  !booking.preview("C005",1),"maintenance filter, selected status and quote refusal"))return 853;
+        fleet.setStatus("All");fleet.selectById("C122");
+        if(!check(press("fleetBookSelectedButton")&&field("bookingDays",1,"value")&&press("bookingPreviewButton")&&
+                  control("bookingConfirmButton")&&!control("bookingConfirmButton")->isEnabled()&&
+                  field("bookingInspectionCondition",0,"currentIndex")&&press("bookingConfirmButton")&&
+                  booking.lastRentalId()=="R005"&&rentals.amountText("R005",false)=="125.67",
+                  "actual inspected checkout requires explicit choice"))return 854;
+        workspace(2);
+        if(!check(rentals.locateById("R005")&&press("rentalReturnButton")&&control("rentalReturnConfirm")&&
+                  !control("rentalReturnConfirm")->isEnabled()&&field("returnInspectionCondition",1,"currentIndex")&&
+                  press("rentalReturnConfirm")&&rentals.locateById("R005")&&
+                  rentals.selectedContract().value("status").toString()=="Returned",
+                  "actual inspected return requires explicit choice"))return 855;
+        if(!check(press("operationsOpen")&&operations.inspections().size()==2&&
+                  operations.inspections().first().toMap().value("condition").toString()=="GOOD"&&
+                  operations.inspections().last().toMap().value("condition").toString()=="MINOR_WEAR"&&
+                  press("operationsClose"),"actual inspection history"))return 856;
+    } else if(stage=="operations-verify") {
+        const auto today=QDate::fromString(operations.todayText(),Qt::ISODate);
+        if(!check(operations.supported()&&fleet.maintenanceCount()==1&&fleet.rentedCount()==2&&
+                  rentals.amountText("R004",false)=="1050.00"&&rentals.amountText("R005",false)=="125.67"&&
+                  photos.hasCustomPhoto("C122")&&metric("overviewValueCard","R 2450.00"),
+                  "independent v3 restart preserves extension, maintenance and inspected rental"))return 857;
+        workspace(2);
+        if(!check(press("operationsOpen")&&operations.extensions().size()==1&&operations.inspections().size()==2&&
+                  operations.maintenance().size()==1&&field("maintenancePicker",0,"currentIndex")&&
+                  press("maintenanceCancel")&&press("maintenanceCancel")&&fleet.maintenanceCount()==0&&
+                  operations.maintenance().first().toMap().value("status").toString()=="CANCELLED",
+                  "actual cancel releases availability after restart"))return 858;
+        if(!check(field("maintenanceVehicle",QString("C006"))&&field("maintenanceReason",1,"currentIndex")&&
+                  field("maintenanceEnd",today.addDays(1).toString(Qt::ISODate))&&press("maintenanceSchedule")&&
+                  press("maintenanceSchedule")&&operations.maintenance().size()==2&&
+                  field("maintenancePicker",1,"currentIndex")&&press("maintenanceComplete")&&press("maintenanceComplete")&&
+                  fleet.maintenanceCount()==0&&operations.maintenance().last().toMap().value("status").toString()=="COMPLETED"&&
+                  press("operationsClose"),"actual maintenance completion releases availability"))return 859;
+        if(!check(press("reservationOpen")&&field("reservationVehicle",QString("C005"))&&
+                  field("reservationEnd",today.addDays(1).toString(Qt::ISODate))&&press("reservationPreview")&&
+                  press("reservationConfirm")&&reservations.rows().size()==3&&field("reservationPicker",2,"currentIndex")&&
+                  control("reservationConvert")&&!control("reservationConvert")->isEnabled()&&
+                  field("reservationInspectionCondition",2,"currentIndex")&&press("reservationConvert")&&press("reservationConvert")&&
+                  reservations.rows().last().toMap().value("rental").toString()=="R006"&&press("reservationClose"),
+                  "actual inspected reservation conversion after maintenance cancellation"))return 860;
+        if(!check(rentals.locateById("R006")&&press("rentalReturnButton")&&
+                  field("returnInspectionCondition",0,"currentIndex")&&press("rentalReturnConfirm")&&
+                  press("operationsOpen")&&operations.inspections().size()==4&&
+                  operations.inspections().at(2).toMap().value("condition").toString()=="NEEDS_ATTENTION"&&
+                  operations.inspections().last().toMap().value("condition").toString()=="GOOD"&&press("operationsClose"),
+                  "converted rental return and both condition snapshots"))return 861;
+        qInfo()<<"E3 actual v3 operations and independent restart PASS";
     } else return 836;
     qInfo()<<"E2 actual Cobalt QML operator controls and bound Overview PASS"<<stage;
     return 0;
