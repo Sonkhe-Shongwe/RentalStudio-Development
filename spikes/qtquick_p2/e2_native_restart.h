@@ -78,12 +78,16 @@ inline int nativeRestartParent() {
         if(rows)for(const auto &v:rows->vehicles)if(v.id==id)return {v.brand,v.model};
         return {};
     });
+    restoredPhotos.setPortfolioShowcase(true);
     const QImage image=restoredPhotos.imageFor("C122");
+    const QImage recoveredReference=restoredPhotos.imageFor("C003");
     const auto rental=restored.rental("R003");
     if(!restored.ready()||!rental||rental->status!="ARCHIVED"||
        rental->totalCents!=37035||restored.next("C")!=123||restored.next("R")!=4||
        !restoredPhotos.hasCustomPhoto("C122")||image.isNull()||
-       image.pixelColor(0,0)!=QColor(24,67,109))return 824;
+       image.pixelColor(0,0)!=QColor(24,67,109)||recoveredReference.isNull()||
+       recoveredReference!=restoredPhotos.imageFor("C001")||
+       restoredPhotos.attributionFor("C003")!=restoredPhotos.attributionFor("C001"))return 824;
     qInfo()<<"E2 NATIVE RESTART AND PHOTO RECOVERY PASS";
     return 0;
 }
@@ -180,6 +184,25 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
         if(!check(press("fleetEditButton")&&press("fleetLifecycleAction")&&press("fleetLifecycleAction")&&
                   fleet.selectedRetired()&&fleet.retiredCount()==1&&fleet.rentedCount()==1&&fleet.availableCount()==130&&
                   !booking.preview("C122",1),"E3 actual QML retirement and occupancy"))return 839;
+        // Exercise the real editor against an existing approved reference.
+        // C003 starts as Hyundai i20; C001 is the known Toyota Corolla.
+        fleet.setStatus("All");fleet.setQuery("");fleet.selectById("C003");
+        const QImage original=photos.imageFor("C003");
+        const QImage corolla=photos.imageFor("C001");
+        const auto priorCredit=photos.attributionFor("C003");
+        if(!check(!original.isNull()&&!corolla.isNull()&&original!=corolla&&
+                  !priorCredit.isEmpty()&&!photos.hasCustomPhoto("C003")&&
+                  press("fleetEditButton")&&field("fleetEditBrand",QString("Fictional"))&&
+                  field("fleetEditModel",QString("Unmapped Test"))&&press("fleetEditSave")&&
+                  fleet.selectedName()=="Fictional Unmapped Test"&&!photos.hasPhoto("C003")&&
+                  photos.imageFor("C003").isNull()&&photos.attributionFor("C003").isEmpty(),
+                  "E3 unknown model never inherits former reference"))return 841;
+        if(!check(press("fleetEditButton")&&field("fleetEditBrand",QString("Toyota"))&&
+                  field("fleetEditModel",QString("Corolla"))&&press("fleetEditSave")&&
+                  fleet.selectedName()=="Toyota Corolla"&&photos.hasPhoto("C003")&&
+                  photos.imageFor("C003")==corolla&&photos.attributionFor("C003")==photos.attributionFor("C001")&&
+                  photos.attributionFor("C003")!=priorCredit,
+                  "E3 edited known model receives correct reference pixels and credit"))return 842;
         workspace(0);
         if(!check(metric("overviewValueCard","R 1400.00"),"returned overview"))return 834;
     } else if(stage=="verify") {
@@ -189,6 +212,11 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                   photos.hasCustomPhoto("C122")&&!deletion.canDeleteSelected()&&
                   metric("overviewValueCard","R 1400.00"),"independent final restart"))return 835;
         workspace(1);
+        fleet.selectById("C003");
+        if(!check(fleet.selectedName()=="Toyota Corolla"&&photos.hasPhoto("C003")&&
+                  !photos.imageFor("C003").isNull()&&photos.imageFor("C003")==photos.imageFor("C001")&&
+                  photos.attributionFor("C003")==photos.attributionFor("C001"),
+                  "E3 changed reference identity persists across restart"))return 843;
         fleet.setStatus("Retired");fleet.selectById("C122");
         if(!check(fleet.selectedRetired()&&fleet.selectedRate()=="125.67"&&fleet.selectedVisibleIndex()==0&&
                   fleet.retiredCount()==1&&fleet.rentedCount()==1&&

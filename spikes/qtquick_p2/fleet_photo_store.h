@@ -39,6 +39,8 @@ public:
     Q_INVOKABLE bool replaceFor(const QString &vehicleId,const QUrl &localFile);
     // Reveal only a local fictional override; default resources are read-only.
     Q_INVOKABLE bool hasCustomPhoto(const QString &vehicleId) const;
+    // Any existing override must be resolved before identity edits, even if unreadable.
+    bool hasPhotoOverrideEntry(const QString &vehicleId) const;
     Q_INVOKABLE bool restoreDefaultFor(const QString &vehicleId);
     bool saveStagedFor(const QString &vehicleId);
     void forgetVehicle(const QString &vehicleId);

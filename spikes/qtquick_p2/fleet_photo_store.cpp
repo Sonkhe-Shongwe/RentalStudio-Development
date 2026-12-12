@@ -295,6 +295,11 @@ bool FleetPhotoStore::replaceFor(const QString &id,const QUrl &file) {
     }
     return saved;
 }
+bool FleetPhotoStore::hasPhotoOverrideEntry(const QString &id) const {
+    if(!safeId(id))return false;
+    const QFileInfo info(imagePath(id));
+    return info.exists()||info.isSymLink();
+}
 bool FleetPhotoStore::hasCustomPhoto(const QString &id) const {
     if(!hasLiveVehicle(id) || !safeSidecarFolder(m_root))return false;
     const QFileInfo info(imagePath(id));

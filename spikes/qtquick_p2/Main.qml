@@ -1780,6 +1780,14 @@ ApplicationWindow {
                                         border.width: fleetStatusCombo.activeFocus ? 3 : 1
                                     }
                                     model: primarySqliteWorkspace ? ["All", "Available", "Rented", "Retired"] : ["All", "Available", "Rented"]
+                                    Connections {
+                                        target: fleet
+                                        function onStatusChanged() {
+                                            const index = fleetStatusCombo.find(fleet.status)
+                                            if(index >= 0 && fleetStatusCombo.currentIndex !== index)
+                                                fleetStatusCombo.currentIndex = index
+                                        }
+                                    }
                                     // Only LEFT/RIGHT when the native popup is closed:
                                     // Up/Down, Enter and popup selection stay native.
                                     Keys.priority: Keys.BeforeItem
@@ -3035,7 +3043,7 @@ ApplicationWindow {
                                 enabled: fleet.snapshotAvailable && (fleet.selectedAvailable || fleet.selectedRetired)
                                 Layout.fillWidth: true
                                 Layout.minimumHeight: 44
-                                text: "Edit vehicle / lifecycle"
+                                text: "Edit vehicle"
                                 Accessible.name: text
                                 onClicked: {
                                     const review = fleet.beginEdit(fleet.selectedId)
@@ -3062,6 +3070,7 @@ ApplicationWindow {
                                 Accessible.name: "Remove selected available vehicle"
                                 Accessible.description: !fleetRemove.canRemove
                                     ? "Removal is unavailable in this saved session"
+                                    : fleet.selectedRetired ? "Reactivate this vehicle before removal"
                                     : !fleet.selectedAvailable
                                       ? "Return the active rental before vehicle removal"
                                       : fleetRemove.hasRentalHistory(fleet.selectedId)

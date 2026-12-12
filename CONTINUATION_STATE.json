@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-fleet-editor-native-105",
-  "last_verified_parent": "eb84f263d28fde306e1b02da6d6d84a7c2a64b45",
+  "checkpoint": "e3-reference-identity-proof-106",
+  "last_verified_parent": "e026b6a80272ee921f779c8b1abf6ead4bf5b341",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-01",
-    "action": "Reconcile native CI 104/105, fix any regression. Verify primary Cobalt reviewed edit, retire/reactivate, distinct status and counts, custom-photo guard, persisted exact rate and original booked amounts; finish remaining reference-photo change and lifecycle acceptance evidence before E3-01 closure.",
+    "action": "Reconcile automatic CI 104–106 and fix actual failures. Verify E3-01 lifecycle and reference identity evidence before acceptance; proceed to approved E3-02 only once accepted.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "E3-01 backend, Cobalt editing/lifecycle and retired projections implemented. Native source tests extended to real buttons, decimal and custom-photo guard, independent restart/reactivation; runtime pending. Future reservation guards will be integrated with E3-02; reference-photo change verification outstanding.",
+    "E3-01 real Cobalt lifecycle and reference-image identity-change test source complete. New test covers wrong-model refusal, correct mapped pixels/credits, unknown-model fallback and restart/restore; runtime CI pending. Reservation guard required when E3-02 schema adds reservations.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -61,7 +61,8 @@
       "spikes/qtquick_p2/fleet_photo_store.cpp",
       "spikes/qtquick_p2/FleetStatusPill.qml",
       "spikes/qtquick_p2/OverviewAvailabilityPanel.qml",
-      "spikes/qtquick_p2/main.cpp"
+      "spikes/qtquick_p2/main.cpp",
+      "spikes/qtquick_p2/fleet_photo_store.h"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

@@ -373,7 +373,7 @@ int main(int argc, char *argv[]) {
     }
     // Photo replacement is explicitly unavailable in the fixed fictional session.
     fleetPhotos.setReplacementEnabled(!persistentDemo);
-    if(primarySql)fleet.setCustomPhotoGuard([&fleetPhotos](const QString &id){return fleetPhotos.hasCustomPhoto(id);});
+    if(primarySql)fleet.setCustomPhotoGuard([&fleetPhotos](const QString &id){return fleetPhotos.hasPhotoOverrideEntry(id);});
     const auto afterAdd=[&fleet](const QString &id) {
             fleet.setQuery(QString{});
             fleet.setStatus(QStringLiteral("All"));
