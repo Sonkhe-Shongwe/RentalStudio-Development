@@ -9,6 +9,7 @@
 #include <QDebug>
 #include <QTest>
 #include <QQuickWindow>
+#include <QQuickItem>
 #include <QImage>
 #include "fleet_presentation.h"
 #include "fleet_add_controller.h"
@@ -97,7 +98,26 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
         if(actual!=value)qCritical()<<"E2 bound metric mismatch"<<name<<actual<<value;
         return actual==value;
     };
-    QTest::qWait(350);
+    const auto find=[](const auto &self,QQuickItem *item,const QString &name)->QQuickItem* {
+        if(!item)return nullptr;
+        if(item->objectName()==name&&item->isVisible())return item;
+        for(auto *child:item->childItems())if(auto *hit=self(self,child,name))return hit;
+        return nullptr;
+    };
+    const auto control=[&](const QString &name){return find(find,window.contentItem(),name);};
+    const auto press=[&](const QString &name){
+        auto *target=control(name);
+        if(!target||!target->isEnabled()) {qCritical()<<"E2 missing or disabled QML control"<<name;return false;}
+        target->forceActiveFocus(Qt::TabFocusReason);
+        QTest::keyClick(&window,Qt::Key_Space);
+        QCoreApplication::processEvents();QTest::qWait(155);return true;
+    };
+    const auto field=[&](const QString &name,const QVariant &value,const char *property="text"){
+        auto *item=control(name);
+        return item&&item->setProperty(property,value);
+    };
+    const auto workspace=[&](int value){window.setProperty("workspace",value);QTest::qWait(185);};
+    QTest::qWait(650);
     auto *mode=window.findChild<QObject*>("sessionModeNotice");
     if(!check(window.isVisible()&&mode&&mode->property("text").toString().contains("SQLITE")&&
               fleet.snapshotAvailable()&&rentals.snapshotAvailable(),"actual Cobalt window and SQLite disclosure"))return 830;
@@ -107,26 +127,47 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                   "initial approved catalogue, image and overview"))return 831;
         QImage sample(40,24,QImage::Format_RGB32);sample.fill(QColor(24,67,109));
         const QString imagePath=QDir(QDir::currentPath()).filePath("fictional-test.png");
-        if(!check(sample.save(imagePath,"PNG")&&photos.chooseFile(QUrl::fromLocalFile(imagePath))&&
-                  !admin.addVehicleText("Car","Fictional","Restart Test","123.456",4)&&
-                  admin.addVehicleText("Car","Fictional","Restart Test","123.45",4)&&
-                  fleet.selectedId()=="C122"&&photos.hasCustomPhoto("C122"),
-                  "exact decimal fleet addition and scoped image"))return 832;
-        fleet.setQuery("C122");
+        workspace(1);
+        if(!check(press("fleetAddButton")&&field("fleetAddBrand",QString("Fictional"))&&
+                  field("fleetAddModel",QString("Restart Test"))&&field("fleetAddRate",QString("123.456"))&&
+                  field("fleetAddExtra",4,"value")&&sample.save(imagePath,"PNG")&&
+                  photos.chooseFile(QUrl::fromLocalFile(imagePath))&&press("fleetAddConfirm")&&
+                  fleet.totalCount()==131&&control("fleetAddConfirm")&&
+                  field("fleetAddRate",QString("123.45"))&&press("fleetAddConfirm")&&
+                  fleet.selectedId()=="C122"&&fleet.totalCount()==132&&photos.hasCustomPhoto("C122"),
+                  "real QML exact-decimal refusal/addition and scoped image"))return 832;
+        auto *search=control("fleetSearchField");
+        if(!check(search!=nullptr,"Fleet search field"))return 833;
+        search->forceActiveFocus(Qt::TabFocusReason);
+        QTest::keyClick(&window,Qt::Key_C);
+        QTest::keyClick(&window,Qt::Key_1);
+        QTest::keyClick(&window,Qt::Key_2);
+        QTest::keyClick(&window,Qt::Key_2);
+        QTest::qWait(185);
         if(!check(fleet.selectedVisibleIndex()==0&&fleet.selectedRate()=="123.45"&&
-                  booking.preview("C122",3)&&booking.quoteSummary().contains("370.35")&&
-                  booking.confirm("Fictional Demo Session","0000000000")&&
-                  booking.lastRentalId()=="R003"&&fleet.rentedCount()==2&&
-                  metric("overviewValueCard","R 1770.35")&&
-                  !remove.canRemoveVehicle("C122"),"search, quote, booking, occupancy and overview"))return 833;
+                  press("fleetBookSelectedButton")&&field("bookingDays",3,"value")&&
+                  press("bookingPreviewButton")&&booking.quoteSummary().contains("370.35"),
+                  "real QML search and exact quote"))return 833;
+        auto *customer=control("bookingCustomer"),*phone=control("bookingPhone");
+        if(!check(customer&&phone&&!customer->isEnabled()&&!phone->isEnabled()&&
+                  press("bookingConfirmButton")&&booking.lastRentalId()=="R003"&&
+                  fleet.rentedCount()==2&&!remove.canRemoveVehicle("C122"),
+                  "fixed fictional contact and real QML booking"))return 833;
+        workspace(0);
+        if(!check(metric("overviewValueCard","R 1770.35"),"committed overview"))return 833;
     } else if(stage=="finish") {
         if(!check(fleet.totalCount()==132&&fleet.rentedCount()==2&&
                   photos.hasCustomPhoto("C122")&&metric("overviewValueCard","R 1770.35")&&
-                  rentals.locateById("R003")&&returns.canReturnSelected()&&
-                  returns.returnSelectedFor("R003")&&archive.canArchiveSelected()&&
-                  archive.archiveSelectedFor("R003")&&fleet.rentedCount()==1&&
-                  metric("overviewValueCard","R 1400.00")&&!deletion.canDeleteSelected()&&
-                  !remove.canRemoveVehicle("C122"),"reopen, return, archive, guard history"))return 834;
+                  rentals.locateById("R003")&&returns.canReturnSelected(),"reopen and locate active booking"))return 834;
+        workspace(2);
+        if(!check(field("returnLookupField",QString("C122"))&&press("returnLookupButton")&&
+                  rentals.selectedRentalId()=="R003"&&press("rentalReturnButton")&&
+                  press("rentalReturnConfirm")&&fleet.rentedCount()==1&&rentals.locateById("R003")&&
+                  archive.canArchiveSelected()&&press("rentalArchiveButton")&&press("rentalArchiveConfirm")&&
+                  !deletion.canDeleteSelected()&&!remove.canRemoveVehicle("C122"),
+                  "real QML return/archive and history guard"))return 834;
+        workspace(0);
+        if(!check(metric("overviewValueCard","R 1400.00"),"returned overview"))return 834;
     } else if(stage=="verify") {
         if(!check(fleet.totalCount()==132&&fleet.rentedCount()==1&&rentals.locateById("R003")&&
                   rentals.selectedContract().value("status").toString()=="Archived"&&
@@ -134,7 +175,7 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                   photos.hasCustomPhoto("C122")&&!deletion.canDeleteSelected()&&
                   metric("overviewValueCard","R 1400.00"),"independent final restart"))return 835;
     } else return 836;
-    qInfo()<<"E2 actual Cobalt controller and bound Overview PASS"<<stage;
+    qInfo()<<"E2 actual Cobalt QML operator controls and bound Overview PASS"<<stage;
     return 0;
 }
 }

@@ -15,10 +15,11 @@ Rectangle {
     property int dueToday: 0
     property int history: 0
     property string oldestOverdueId: ""
+    property bool fleetSnapshotAvailable: true
     property bool rentalSnapshotAvailable: true
     property real bookedValue: 0
     property bool compact: false
-    readonly property real availableShare: total > 0
+    readonly property real availableShare: fleetSnapshotAvailable && total > 0
         ? Math.max(0, Math.min(1, available / total)) : 0
     readonly property int availablePercent: Math.round(100 * availableShare)
     Layout.fillWidth: true
@@ -28,7 +29,7 @@ Rectangle {
     border.width: 1
     border.color: colors.cobaltBorder
     Accessible.role: Accessible.StaticText
-    Accessible.name: "Fleet readiness: " + availablePercent + "%; " +
+    Accessible.name: !fleetSnapshotAvailable ? "Fleet readiness unavailable" : "Fleet readiness: " + availablePercent + "%; " +
         available + " available, " + rented + " rented of " + total
     DesignTokens { id: colors }
     ColumnLayout {
@@ -77,24 +78,24 @@ Rectangle {
                 Label {
                     objectName: "overviewAvailablePercent"
                     anchors.centerIn: parent
-                    text: panel.availablePercent + "%"
+                    text: panel.fleetSnapshotAvailable ? panel.availablePercent + "%" : "—"
                     font.pixelSize: panel.compact ? 20 : 24
                     font.weight: Font.DemiBold
                     color: colors.cobaltSuccess
-                    Accessible.name: text + " of the fleet available"
+                    Accessible.name: panel.fleetSnapshotAvailable ? text + " of the fleet available" : "Fleet availability unavailable"
                 }
             }
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
                 Label {
-                    text: "of the fleet"
+                    text: panel.fleetSnapshotAvailable ? "of the fleet" : "Fleet records"
                     font.pixelSize: 12
                     font.weight: Font.DemiBold
                     color: colors.cobaltInk
                 }
                 Label {
-                    text: "is ready to rent"
+                    text: panel.fleetSnapshotAvailable ? "is ready to rent" : "unavailable"
                     font.pixelSize: 12
                     color: colors.cobaltMuted
                 }
@@ -115,14 +116,14 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true
             Label {
-                text: panel.available + " available"
+                text: panel.fleetSnapshotAvailable ? panel.available + " available" : "Unavailable"
                 font.pixelSize: 11
                 font.weight: Font.DemiBold
                 color: colors.cobaltSuccess
                 Layout.fillWidth: true
             }
             Label {
-                text: panel.rented + " rented"
+                text: panel.fleetSnapshotAvailable ? panel.rented + " rented" : ""
                 font.pixelSize: 11
                 font.weight: Font.DemiBold
                 color: colors.cobaltAccent
@@ -134,7 +135,7 @@ Rectangle {
             color: colors.cobaltBorder
         }
         Label {
-            text: panel.carCount + " cars · " +
+            text: !panel.fleetSnapshotAvailable ? "Fleet snapshot unavailable" : panel.carCount + " cars · " +
                   panel.motorcycleCount + " motorcycles · " + panel.total + " total"
             font.pixelSize: 11
             color: colors.cobaltInk

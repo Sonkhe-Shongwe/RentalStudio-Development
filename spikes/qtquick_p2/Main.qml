@@ -1349,6 +1349,7 @@ ApplicationWindow {
                             dueToday: rentalsModel.dueTodayCount
                             history: rentalsModel.historyCount
                             oldestOverdueId: rentalsModel.oldestOverdueRentalId
+                            fleetSnapshotAvailable: fleet.snapshotAvailable
                             rentalSnapshotAvailable: rentalsModel.snapshotAvailable
                             bookedValue: rentalsModel.activeBookedValue
                             compact: window.height < 800
@@ -1858,7 +1859,7 @@ ApplicationWindow {
                                 RowLayout {
                                     // Badges duplicate the authoritative Fleet
                                     // snapshot and must not force gallery overflow.
-                                    visible: window.width >= 1650
+                                    visible: fleet.snapshotAvailable && window.width >= 1650
                                     spacing: 6
                                     Layout.preferredWidth: visible ? implicitWidth : 0
                                     Rectangle {
@@ -1996,7 +1997,7 @@ ApplicationWindow {
                                 wrapMode: Text.WordWrap
                                 maximumLineCount: 2
                                 elide: Text.ElideRight
-                                text: fleet.totalCount === 0
+                                text: !fleet.snapshotAvailable ? "Fleet records unavailable. Reopen the workspace to retry." : fleet.totalCount === 0
                                     ? "No fleet vehicles"
                                     : "Fleet snapshot: " + fleet.carCount + " cars · " +
                                       fleet.motorcycleCount + " motorcycles · " +
@@ -2062,7 +2063,7 @@ ApplicationWindow {
                                     visible: galleryView.count === 0
                                     Label {
                                         width: parent.width
-                                        text: fleet.totalCount === 0 ? "No fleet vehicles yet" :
+                                        text: !fleet.snapshotAvailable ? "Fleet unavailable" : fleet.totalCount === 0 ? "No fleet vehicles yet" :
                                               "No vehicles match this search"
                                         color: designTokens.cobaltInk
                                         font.pixelSize: 19
@@ -2072,7 +2073,7 @@ ApplicationWindow {
                                     }
                                     Label {
                                         width: parent.width
-                                        text: fleet.totalCount === 0
+                                        text: !fleet.snapshotAvailable ? "Reopen the workspace to retry. Existing records are retained." : fleet.totalCount === 0
                                             ? "Add a vehicle to begin managing the fleet."
                                             : "Try another name or show all availability states."
                                         color: designTokens.cobaltMuted
@@ -2331,7 +2332,7 @@ ApplicationWindow {
                                     visible: tableView.count === 0
                                     Label {
                                         width: parent.width
-                                        text: fleet.totalCount === 0 ? "No fleet vehicles yet" :
+                                        text: !fleet.snapshotAvailable ? "Fleet unavailable" : fleet.totalCount === 0 ? "No fleet vehicles yet" :
                                               "No vehicles match this search"
                                         color: designTokens.cobaltInk
                                         font.pixelSize: 19
@@ -2341,7 +2342,7 @@ ApplicationWindow {
                                     }
                                     Label {
                                         width: parent.width
-                                        text: fleet.totalCount === 0
+                                        text: !fleet.snapshotAvailable ? "Reopen the workspace to retry. Existing records are retained." : fleet.totalCount === 0
                                             ? "Add a vehicle to begin managing the fleet."
                                             : "Try another name or show all availability states."
                                         color: designTokens.cobaltMuted
@@ -2794,7 +2795,7 @@ ApplicationWindow {
                             // Never preselect an item or fabricate specifications.
                             Rectangle {
                                 objectName: "fleetInspectorEmptyGuide"
-                                visible: fleet.selectedId === "" && window.height >= 800
+                                visible: fleet.snapshotAvailable && fleet.selectedId === "" && window.height >= 800
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 136
                                 radius: 10

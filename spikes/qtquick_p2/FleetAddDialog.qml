@@ -46,7 +46,9 @@ Dialog {
     contentItem: ColumnLayout {
         spacing: 9
         Label {
-            text: "Vehicle additions are kept in this session and do not change saved records."
+            text: command && command.persistentWorkspace
+                ? "Vehicle additions are saved in this local fictional SQLite workspace."
+                : "Vehicle additions are kept in this session and do not change saved records."
             color: "#5F6F82"
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
