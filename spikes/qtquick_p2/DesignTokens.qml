@@ -14,6 +14,8 @@ QtObject {
     readonly property color quietSurface: "#F1F5F8"
     readonly property color pageHeading: "#111318"
     readonly property color secondaryText: "#535861"
+    // Shared active input outline; 3.81:1 against the white field surface.
+    readonly property color inputBorder: "#788492"
     // Cobalt workspace roles; legacy Fleet and Rentals remain until their slices.
     readonly property color cobaltInk: "#111318"
     readonly property color cobaltMuted: "#535861"

@@ -3391,6 +3391,16 @@ int runNativeUiSmoke(
                 qCritical()<<"P4 reusable rental field/quote UI missing or too small";
                 app.exit(212);return;
             }
+            // Verify the actual resolved QML placeholder colour, not a
+            // source-string check. Disabled inputs retain a distinct role.
+            for(auto *input:{vehicle,customer,phone}){
+                const QColor actual=input->property("placeholderTextColor").value<QColor>();
+                const QColor expected(input->isEnabled()?"#535861":"#6B7580");
+                if(actual!=expected){
+                    qCritical()<<"E4 booking input placeholder contrast role"<<input->objectName()<<actual<<expected;
+                    app.exit(212);return;
+                }
+            }
             vehicle->forceActiveFocus(Qt::TabFocusReason);
             for(Qt::Key key : {Qt::Key_C,Qt::Key_0,Qt::Key_0,Qt::Key_1})
                 QTest::keyClick(window,key);
@@ -7845,6 +7855,11 @@ int runNativeUiSmoke(
                 !checkName("fleetStatusCombo","Filter fleet status") ||
                 !checkName("fleetSortCombo","Sort fleet")) {
                 qCritical()<<"P4 native Fleet input accessible names absent";
+                app.exit(272);return;
+            }
+            auto *searchField=find(find,root,"fleetSearchField");
+            if(!searchField || searchField->property("placeholderTextColor").value<QColor>()!=QColor("#535861")){
+                qCritical()<<"E4 Fleet search placeholder contrast role not resolved";
                 app.exit(272);return;
             }
             // Both Fleet views expose the same live identity, status, exact

@@ -1860,7 +1860,7 @@ ApplicationWindow {
                                     background: Rectangle {
                                         radius: 9
                                         color: designTokens.surface
-                                        border.color: search.activeFocus ? designTokens.cobaltAccent : "#788492"
+                                        border.color: search.activeFocus ? designTokens.cobaltAccent : designTokens.inputBorder
                                         border.width: search.activeFocus ? 3 : 1
                                         SidebarGlyph {
                                             kind: "search"

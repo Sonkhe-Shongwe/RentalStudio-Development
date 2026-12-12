@@ -11,10 +11,15 @@ TextField {
     leftPadding: 12
     rightPadding: 12
     DesignTokens { id: fieldTokens }
+    // Do not inherit the platform's often very pale placeholder palette.
+    // Keep disabled fields visually distinct; no change to editable text.
+    placeholderTextColor: enabled ? fieldTokens.secondaryText : fieldTokens.disabledInk
     background: Rectangle {
         radius: parent.cobaltStyle ? 6 : 8
         color: fieldTokens.surface
-        border.color: parent.cobaltStyle ? (parent.activeFocus ? fieldTokens.cobaltAccent : "#788492") : (parent.activeFocus ? fieldTokens.navy : fieldTokens.border)
+        border.color: parent.activeFocus
+            ? (parent.cobaltStyle ? fieldTokens.cobaltAccent : fieldTokens.navy)
+            : (parent.enabled ? fieldTokens.inputBorder : fieldTokens.border)
         border.width: parent.activeFocus ? (parent.cobaltStyle ? 3 : 2) : 1
     }
     Accessible.name: fieldPurpose

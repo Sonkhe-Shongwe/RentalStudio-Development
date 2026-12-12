@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e4-primary-native-visual-coverage-131",
-  "last_verified_parent": "494186903c441c1ff9c9df3c7126014701f0c543",
+  "checkpoint": "e4-input-contrast-refinement-132",
+  "last_verified_parent": "79def8509f955ebba258ab2dcd5e400b46d67994",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E4-03",
-    "action": "Reconcile checkpoint 131 automatic CI and inspect five newly captured primary SQLite operational screens on both OS; compare to approved visual requirements, correct concrete visible defects and prepare owner visual review. E4-02 physical scaling/screen-reader and E0-03/E4-01 physical timing remain separate open checks.",
+    "action": "Reconcile automatic CI for checkpoints 131 and 132. Inspect five primary SQLite operational captures on both OS plus updated Fleet/booking input contrast. Correct concrete visual defects and prepare owner review; retain separate physical E0-03/E4-01 and real scaling/screen-reader E4-02 gates.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": true
   },
   "blockers": [
-    "Physical Windows input-to-visible, frame presentation, actual OS scaling and screen-reader verification unavailable from hosted CI; E0-03, E4-01 and E4-02 unearned. E4-03 awaits primary screen captures, visual review and approval. Checkpoint 131 native capture execution pending.",
+    "Physical Windows input-to-visible, frame presentation, actual OS scaling and screen-reader verification unavailable from hosted CI; E0-03, E4-01 and E4-02 unearned. Checkpoint 131 run 48995917173 building at preflight; primary captures not yet available. Checkpoint 132 input contrast refinement awaits native regression and rendered review.",
     "Final visual, brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -63,7 +63,9 @@
       "spikes/qtquick_p2/NativeTests.cmake",
       "docs/engineering/E4_VERIFICATION_129.json",
       "docs/engineering/E4_VERIFICATION_130.json",
-      ".github/workflows/native.yml"
+      ".github/workflows/native.yml",
+      "spikes/qtquick_p2/AccessibleTextField.qml",
+      "spikes/qtquick_p2/DesignTokens.qml"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
