@@ -1,5 +1,6 @@
 #include "src/application/rental_read_service.h"
 #include "rentalsystem.h"
+#include "src/application/e2/application_repository.h"
 #include "rental.h"
 
 #include <utility>
@@ -40,11 +41,19 @@ RentalRecordSummary makeSummary(const Rental &rental, const QDate &today) {
 }
 
 RentalReadService::RentalReadService(const RentalSystem &system, Today today)
-    : m_system(system), m_today(std::move(today)) {}
+    : m_system(&system), m_today(std::move(today)) {}
+
+RentalReadService::RentalReadService(const ApplicationRepository &repository):m_repository(&repository) {}
+
+std::optional<QList<RentalRecordSummary>> RentalReadService::snapshot() const {
+    if(m_repository)return m_repository->rentals();
+    return records();
+}
 
 QList<RentalRecordSummary> RentalReadService::records() const {
-    const QDate today = m_today ? m_today() : m_system.today();
-    const QList<Rental*> source = m_system.getRentals();
+    if(m_repository)return snapshot().value_or(QList<RentalRecordSummary>{});
+    const QDate today = m_today ? m_today() : m_system->today();
+    const QList<Rental*> source = m_system->getRentals();
     QList<RentalRecordSummary> result;
     result.reserve(source.size());
     for (const Rental *rental : source) {
@@ -66,10 +75,15 @@ QList<RentalRecordSummary> RentalReadService::recordsByStatus(
 
 std::optional<RentalRecordSummary> RentalReadService::recordById(
         const QString &id) const {
+    if(m_repository) {
+        auto rows=snapshot(); if(!rows)return {};
+        for(const auto &row:*rows)if(row.rentalId.compare(id.trimmed(),Qt::CaseInsensitive)==0)return row;
+        return {};
+    }
     // Delegate trimmed, case-insensitive IDs to the authoritative domain.
-    const Rental *rental = m_system.findRentalById(id);
+    const Rental *rental = m_system->findRentalById(id);
     if (rental == nullptr)
         return std::nullopt;
-    const QDate today = m_today ? m_today() : m_system.today();
+    const QDate today = m_today ? m_today() : m_system->today();
     return makeSummary(*rental, today);
 }

@@ -150,7 +150,7 @@ QVariantMap RentalListModel::selectedContract() const {
 
 RentalListModel::RentalListModel(const RentalReadService &service, QObject *parent)
     : RentalListModel([&service]() -> std::optional<QList<RentalRecordSummary>> {
-          return service.records();
+          return service.snapshot();
       }, parent) {}
 
 RentalListModel::RentalListModel(SnapshotProvider provider, QObject *parent)

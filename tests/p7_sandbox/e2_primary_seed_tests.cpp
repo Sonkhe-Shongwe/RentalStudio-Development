@@ -1,6 +1,9 @@
 #include "src/application/e2/fictional_workspace.h"
 #include "src/application/e2/sqlite_application_repository.h"
 #include "src/application/e2/legacy_application_repository.h"
+#include "src/application/rental_return_controller.h"
+#include "src/application/rental_archive_controller.h"
+#include "src/application/rental_list_model.h"
 #include <QCoreApplication>
 #include <QDebug>
 using p7fiction::Repository;
@@ -53,18 +56,22 @@ bool commands(){
     {
         Repository db(path);
         const QDate today(2026,12,12);
-        if(!check(db.removeUnreferenced("C001")==Status::Unavailable&&
-                  db.removeUnreferenced("C002")==Status::Unavailable,
+        e2::SqliteApplicationRepository adapter(db,[today]{return today;});
+        FleetWriteService fleet(adapter);
+        RentalReadService reads(adapter);
+        RentalListModel model(reads);
+        if(!check(model.snapshotAvailable()&&model.activeCount()==1&&
+                  fleet.remove("C001").error==FleetWriteError::VehicleReferencedByRental&&
+                  fleet.remove("C002").error==FleetWriteError::VehicleInUse,
                   "returned and active history guard removal"))return false;
         db.failNextCommitForTest();
-        if(!check(db.removeUnreferenced("C003")==Status::Failed&&db.count("vehicles")==131,
+        if(!check(fleet.remove("C003").error==FleetWriteError::CommitRejected&&db.count("vehicles")==131,
                   "failed remove rolls back"))return false;
-        if(!check(db.removeUnreferenced("c003")==Status::Ok&&db.count("vehicles")==130&&
+        if(!check(fleet.remove("c003").ok()&&db.count("vehicles")==130&&
                   db.next("C")==122,"unreferenced remove keeps ID counter"))return false;
-        QString id;
-        if(!check(db.vehicle("Car","Fictional","Test","123.45",4,&id)==Status::Ok&&id=="C122",
-                  "next issued ID not reused"))return false;
-        e2::SqliteApplicationRepository adapter(db,[today]{return today;});
+        const auto added=fleet.add({FleetVehicleKind::Car,{},"Fictional","Test",123.45,4,12345});
+        const QString id=added.vehicleId;
+        if(!check(added.ok()&&id=="C122","next issued ID not reused"))return false;
         RentalQuoteService quotes(adapter);
         RentalConfirmService confirmations(adapter);
         const auto quote=quotes.preview(" c122 ",3);
@@ -82,11 +89,16 @@ bool commands(){
         if(!check(confirmations.confirm(request).error==RentalConfirmationError::CommitFailed&&
                   db.next("R")==3&&db.count("rentals")==2,"application commit failure and ID rollback"))return false;
         const auto booked=confirmations.confirm(request);
+        model.refresh();
+        if(!check(model.activeCount()==2,"model reads committed bookings"))return false;
+        RentalReturnController returns(adapter,reads,model,[]{});
+        RentalArchiveController archives(adapter,reads,model);
         if(!check(booked.ok()&&booked.receipt->rentalId=="R003"&&booked.receipt->totalCents==37035&&
                   confirmations.confirm(request).error==RentalConfirmationError::VehicleUnavailable&&
-                  db.returnRental(booked.receipt->rentalId,today,today)==Status::Ok&&
-                  db.archive(booked.receipt->rentalId)==Status::Ok&&
-                  db.removeUnreferenced(id)==Status::Unavailable,"SQL lifecycle and history"))return false;
+                  model.locateById(booked.receipt->rentalId)&&returns.canReturnSelected()&&
+                  returns.returnSelectedFor(booked.receipt->rentalId)&&archives.canArchiveSelected()&&
+                  archives.archiveSelectedFor(booked.receipt->rentalId)&&
+                  fleet.remove(id).error==FleetWriteError::VehicleReferencedByRental,"SQL lifecycle and history"))return false;
     }
     // Exercise the same application interface with the original text domain.
     QTemporaryDir legacyRoot;

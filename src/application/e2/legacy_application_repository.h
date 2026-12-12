@@ -17,6 +17,10 @@ public:
     RentalQuoteResult preview(const QString &id,int days,const QDate &date) const override {
         return RentalQuoteService(m_system,[date]{return date;}).preview(id,days);
     }
+    FleetWriteResult add(const FleetAddRequest &request) override { return FleetWriteService(m_system).add(request); }
+    FleetWriteResult remove(const QString &id) override { return FleetWriteService(m_system).remove(id); }
+    bool completeRental(const QString &id,const QDate &date) override { return m_system.completeRental(id,date); }
+    bool archiveRental(const QString &id) override { return m_system.archiveRental(id); }
     RentalConfirmationResult confirm(const RentalConfirmationRequest &request) override {
         return RentalConfirmService(m_system).confirm(request);
     }

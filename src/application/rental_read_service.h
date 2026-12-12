@@ -8,6 +8,7 @@
 #include <optional>
 
 class RentalSystem;
+class ApplicationRepository;
 
 // Archived is a distinct historical state, not an active or merely returned
 // record. Overdue is a derived due state, never an additional booking status.
@@ -40,12 +41,15 @@ public:
     explicit RentalReadService(const RentalSystem &system,
                                Today today = {});
 
+    explicit RentalReadService(const ApplicationRepository &repository);
+    std::optional<QList<RentalRecordSummary>> snapshot() const;
     QList<RentalRecordSummary> records() const;
     QList<RentalRecordSummary> recordsByStatus(RentalRecordStatus status) const;
     std::optional<RentalRecordSummary> recordById(const QString &id) const;
 
 private:
-    const RentalSystem &m_system;
+    const RentalSystem *m_system = nullptr;
+    const ApplicationRepository *m_repository = nullptr;
     Today m_today;
 };
 

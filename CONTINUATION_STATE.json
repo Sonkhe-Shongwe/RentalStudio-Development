@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e2-booking-service-boundary-94",
-  "last_verified_parent": "eada456d24dd60a4f450736a501e686f01148573",
+  "checkpoint": "e2-lifecycle-service-boundary-95",
+  "last_verified_parent": "9a5e3b859e1a207b914260e8d34ada96e3b4558f",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E2-02",
-    "action": "Reconcile checkpoint 94 automatic native CI for the shared booking/read adapter and exact quote cents; complete E2-02 by routing fleet add/remove, return/archive and actual model aggregations through the repository, including exact display and unavailable-state parity. Then E2-03 recovery and E2-04 explicit persistent UI mode.",
+    "action": "Reconcile checkpoint 94/95 automatic native CI; complete E2-02 fleet add/remove UI controller integration, exact aggregate and all monetary displays, and actual primary controller composition. Then E2-03 staged backup/restore/interruption and E2-04 explicit persistent UI restart parity.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "E2-02 shared booking/read adapter source staged; automatic native evidence pending; remaining fleet/return/archive commands, aggregate cents and primary controller wiring. E2-03 interrupted stage/backup/restore; E2-04 persistent UI integration.",
+    "E2-02 booking/fleet/return/archive adapter and rental read/controller source implemented; native evidence, fleet UI controllers, exact aggregates and primary wiring pending. E2-03 interrupted stage/backup/restore; E2-04 explicit persistent UI integration.",
     "E0-03 physical requirements retained for E4, unearned."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -59,7 +59,12 @@
       "src/application/e2/legacy_application_repository.h",
       "src/application/e2/sqlite_application_repository.h",
       "src/application/rental_booking_controller.cpp",
-      "src/application/rental_list_model.cpp"
+      "src/application/rental_list_model.cpp",
+      "src/application/rental_admin_commands.cpp",
+      "src/application/rental_return_controller.cpp",
+      "src/application/rental_archive_controller.cpp",
+      "spikes/qtquick_p2/fleet_add_controller.cpp",
+      "spikes/qtquick_p2/fleet_remove_controller.cpp"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

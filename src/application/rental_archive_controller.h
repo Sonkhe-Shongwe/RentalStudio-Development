@@ -6,6 +6,7 @@
 #include <QString>
 
 class RentalSystem;
+class ApplicationRepository;
 class RentalListModel;
 
 enum class RentalArchiveError {
@@ -22,9 +23,11 @@ struct RentalArchiveResult {
 class RentalArchiveService final {
 public:
     RentalArchiveService(RentalSystem &system, const RentalReadService &reads);
+    RentalArchiveService(ApplicationRepository &repository,const RentalReadService &reads);
     RentalArchiveResult archiveById(const QString &id);
 private:
-    RentalSystem &m_system;
+    RentalSystem *m_system = nullptr;
+    ApplicationRepository *m_repository = nullptr;
     const RentalReadService &m_reads;
 };
 
@@ -37,6 +40,8 @@ public:
                             const RentalReadService &reads,
                             RentalListModel &rentals,
                             QObject *parent = nullptr);
+    RentalArchiveController(ApplicationRepository &repository,const RentalReadService &reads,
+                            RentalListModel &rentals,QObject *parent = nullptr);
     bool canArchiveSelected() const;
     QString lastArchiveMessage() const { return m_message; }
     Q_INVOKABLE bool archiveSelected();

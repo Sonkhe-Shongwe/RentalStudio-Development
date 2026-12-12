@@ -1,10 +1,14 @@
 #include "src/application/rental_archive_controller.h"
 #include "src/application/rental_list_model.h"
 #include "rentalsystem.h"
+#include "src/application/e2/application_repository.h"
 
 RentalArchiveService::RentalArchiveService(
         RentalSystem &system, const RentalReadService &reads)
-    : m_system(system), m_reads(reads) {}
+    : m_system(&system), m_reads(reads) {}
+
+RentalArchiveService::RentalArchiveService(ApplicationRepository &repository,const RentalReadService &reads)
+    : m_repository(&repository),m_reads(reads) {}
 
 RentalArchiveResult RentalArchiveService::archiveById(const QString &id) {
     const auto item=m_reads.recordById(id);
@@ -15,7 +19,7 @@ RentalArchiveResult RentalArchiveService::archiveById(const QString &id) {
     if (item->status!=RentalRecordStatus::Returned)
         return {RentalArchiveError::NotReturned, {}};
     // The domain is the only writer and rolls status back if QSaveFile fails.
-    if (!m_system.archiveRental(item->rentalId))
+    if (!(m_repository ? m_repository->archiveRental(item->rentalId) : m_system->archiveRental(item->rentalId)))
         return {RentalArchiveError::CommitFailed, {}};
     return {RentalArchiveError::None, item->rentalId};
 }
@@ -24,6 +28,19 @@ RentalArchiveController::RentalArchiveController(
         RentalSystem &system, const RentalReadService &reads,
         RentalListModel &rentals, QObject *parent)
     : QObject(parent), m_service(system,reads), m_reads(reads),
+      m_rentals(rentals) {
+    connect(&m_rentals,&RentalListModel::selectionChanged,
+            this,&RentalArchiveController::stateChanged);
+    connect(&m_rentals,&QAbstractItemModel::modelReset,
+            this,&RentalArchiveController::stateChanged);
+    connect(&m_rentals,&RentalListModel::snapshotAvailabilityChanged,
+            this,&RentalArchiveController::stateChanged);
+}
+
+RentalArchiveController::RentalArchiveController(
+        ApplicationRepository &repository, const RentalReadService &reads,
+        RentalListModel &rentals, QObject *parent)
+    : QObject(parent), m_service(repository,reads), m_reads(reads),
       m_rentals(rentals) {
     connect(&m_rentals,&RentalListModel::selectionChanged,
             this,&RentalArchiveController::stateChanged);

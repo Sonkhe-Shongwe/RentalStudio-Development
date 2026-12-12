@@ -8,6 +8,7 @@
 #include <functional>
 
 class RentalSystem;
+class ApplicationRepository;
 class RentalListModel;
 
 enum class RentalReturnError {
@@ -28,10 +29,12 @@ public:
     using Today = std::function<QDate()>;
     RentalReturnService(RentalSystem &system, const RentalReadService &reads,
                         Today today = {});
+    RentalReturnService(ApplicationRepository &repository,const RentalReadService &reads,Today today = {});
     RentalReturnResult returnById(const QString &rentalId);
 
 private:
-    RentalSystem &m_system;
+    RentalSystem *m_system = nullptr;
+    ApplicationRepository *m_repository = nullptr;
     const RentalReadService &m_reads;
     Today m_today;
 };
@@ -51,6 +54,9 @@ public:
                            RentalReturnService::Today today =
                                {});
 
+    RentalReturnController(ApplicationRepository &repository,const RentalReadService &reads,
+                           RentalListModel &rentals,std::function<void()> refreshFleet,
+                           QObject *parent = nullptr,RentalReturnService::Today today = {});
     bool canReturnSelected() const;
     QString lastReturnMessage() const { return m_lastMessage; }
     Q_INVOKABLE bool returnSelected();

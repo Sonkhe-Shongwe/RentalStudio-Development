@@ -20,6 +20,40 @@ public:
     std::optional<QList<RentalRecordSummary>> rentals() const override {
         return p7fiction::ReadProjection(m_repo).rentals(today());
     }
+    FleetWriteResult add(const FleetAddRequest &req) override {
+        if(!req.id.isEmpty()||req.dailyCents<=0||req.dailyCents>100000000||
+           (req.kind==FleetVehicleKind::Car?(req.extra<2||req.extra>8):(req.extra<50||req.extra>3000)))
+            return {FleetWriteError::InvalidDetails,{}};
+        QString id;
+        const auto status=m_repo.vehicle(req.kind==FleetVehicleKind::Car?"Car":"Motorcycle",
+            req.brand,req.model,formatBookingCents(req.dailyCents),req.extra,&id);
+        if(status==p7fiction::Status::Ok)return {FleetWriteError::None,id};
+        return {status==p7fiction::Status::Invalid?FleetWriteError::InvalidDetails:FleetWriteError::CommitRejected,{}};
+    }
+    FleetWriteResult remove(const QString &id) override {
+        auto rows=m_repo.fleetRows();
+        if(!rows)return {FleetWriteError::CommitRejected,{}};
+        for(const auto &v:rows->vehicles) {
+            if(v.id.compare(id.trimmed(),Qt::CaseInsensitive)!=0)continue;
+            bool history=false;
+            for(const auto &r:rows->rentals) {
+                if(r.vehicleId.compare(v.id,Qt::CaseInsensitive)!=0)continue;
+                if(r.status=="ACTIVE")return {FleetWriteError::VehicleInUse,{}};
+                history=true;
+            }
+            if(history)return {FleetWriteError::VehicleReferencedByRental,{}};
+            if(v.state!="ACTIVE")return {FleetWriteError::VehicleInUse,{}};
+            return m_repo.removeUnreferenced(v.id)==p7fiction::Status::Ok
+                ?FleetWriteResult{FleetWriteError::None,v.id}:FleetWriteResult{FleetWriteError::CommitRejected,{}};
+        }
+        return {FleetWriteError::VehicleNotFound,{}};
+    }
+    bool completeRental(const QString &id,const QDate &date) override {
+        return m_repo.returnRental(id,date,today())==p7fiction::Status::Ok;
+    }
+    bool archiveRental(const QString &id) override {
+        return m_repo.archive(id)==p7fiction::Status::Ok;
+    }
     RentalQuoteResult preview(const QString &id,int days,const QDate &date) const override {
         if(days<1||days>365) return {RentalQuoteError::InvalidDuration,{}};
         auto rows=fleet();

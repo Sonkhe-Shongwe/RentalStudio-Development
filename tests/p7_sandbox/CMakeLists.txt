@@ -184,6 +184,10 @@ set_tests_properties(rental_studio_p7_qml_read_model PROPERTIES TIMEOUT 40)
 
 # E2: additional approved primary-workspace seed/repository tests. Baseline names preserved.
 add_executable(rental_studio_e2_primary_seed e2_primary_seed_tests.cpp
+    ${PROJECT_SOURCE_DIR}/src/application/rental_admin_commands.cpp
+    ${PROJECT_SOURCE_DIR}/src/application/rental_return_controller.cpp
+    ${PROJECT_SOURCE_DIR}/src/application/rental_archive_controller.cpp
+    ${PROJECT_SOURCE_DIR}/src/application/rental_list_model.cpp
     ${PROJECT_SOURCE_DIR}/src/application/rental_quote_service.cpp
     ${PROJECT_SOURCE_DIR}/src/application/rental_confirm_service.cpp
     ${PROJECT_SOURCE_DIR}/src/application/rental_read_service.cpp

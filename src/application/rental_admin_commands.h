@@ -4,6 +4,7 @@
 #include <QString>
 
 class RentalSystem;
+class ApplicationRepository;
 
 enum class FleetVehicleKind { Car, Motorcycle };
 struct FleetAddRequest {
@@ -13,6 +14,7 @@ struct FleetAddRequest {
     QString model;
     double dailyRate = 0;
     int extra = 0; // Car doors / Motorcycle engineCC under legacy schema.
+    qint64 dailyCents = 0; // Canonical value for the explicit SQLite adapter.
 };
 enum class FleetWriteError {
     None, InvalidDetails, DuplicateId, VehicleNotFound,
@@ -30,10 +32,12 @@ struct FleetWriteResult {
 class FleetWriteService final {
 public:
     explicit FleetWriteService(RentalSystem &system);
+    explicit FleetWriteService(ApplicationRepository &repository);
     FleetWriteResult add(const FleetAddRequest &request);
     FleetWriteResult remove(const QString &id);
 private:
-    RentalSystem &m_system;
+    RentalSystem *m_system = nullptr;
+    ApplicationRepository *m_repository = nullptr;
 };
 
 enum class ArchivedDeleteError {

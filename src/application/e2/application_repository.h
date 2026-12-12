@@ -4,6 +4,7 @@
 #include "src/application/fleet_read_service.h"
 #include "src/application/rental_read_service.h"
 #include "src/application/rental_confirm_service.h"
+#include "src/application/rental_admin_commands.h"
 
 class ApplicationRepository {
 public:
@@ -13,6 +14,10 @@ public:
     virtual std::optional<QList<RentalRecordSummary>> rentals() const = 0;
     virtual RentalQuoteResult preview(const QString &, int, const QDate &) const = 0;
     virtual RentalConfirmationResult confirm(const RentalConfirmationRequest &) = 0;
+    virtual FleetWriteResult add(const FleetAddRequest &) = 0;
+    virtual FleetWriteResult remove(const QString &) = 0;
+    virtual bool completeRental(const QString &, const QDate &) = 0;
+    virtual bool archiveRental(const QString &) = 0;
 };
 
 // Integer formatting never passes through a floating point value.

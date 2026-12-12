@@ -1,13 +1,17 @@
 #include "src/application/rental_return_controller.h"
 
 #include "rentalsystem.h"
+#include "src/application/e2/application_repository.h"
 #include "src/application/rental_list_model.h"
 
 #include <utility>
 
 RentalReturnService::RentalReturnService(
     RentalSystem &system, const RentalReadService &reads, Today today)
-    : m_system(system), m_reads(reads), m_today(std::move(today)) {}
+    : m_system(&system), m_reads(reads), m_today(std::move(today)) {}
+
+RentalReturnService::RentalReturnService(ApplicationRepository &repository,const RentalReadService &reads,Today today)
+    : m_repository(&repository),m_reads(reads),m_today(std::move(today)) {}
 
 RentalReturnResult RentalReturnService::returnById(const QString &id) {
     const auto snapshot = m_reads.recordById(id);
@@ -16,15 +20,15 @@ RentalReturnResult RentalReturnService::returnById(const QString &id) {
     if (snapshot->status != RentalRecordStatus::Active)
         return {RentalReturnError::NotActive, {}};
 
-    const QDate today = m_today ? m_today() : m_system.today();
+    const QDate today = m_today ? m_today() : (m_repository ? m_repository->today() : m_system->today());
     // Do not call legacy mutation with invalid, pre-start or future dates.
     if (!today.isValid() || today < snapshot->startDate ||
-        today > m_system.today())
+        today > (m_repository ? m_repository->today() : m_system->today()))
         return {RentalReturnError::InvalidReturnDate, {}};
 
     // Legacy RentalSystem owns persistence AND rollback after QSaveFile
     // failure. A false result cannot distinguish I/O from final rejection.
-    if (!m_system.completeRental(snapshot->rentalId, today))
+    if (!(m_repository ? m_repository->completeRental(snapshot->rentalId,today) : m_system->completeRental(snapshot->rentalId,today)))
         return {RentalReturnError::CommitFailed, {}};
     return {RentalReturnError::None, snapshot->rentalId};
 }
@@ -34,6 +38,21 @@ RentalReturnController::RentalReturnController(
     RentalListModel &rentals, std::function<void()> refreshFleet,
     QObject *parent, RentalReturnService::Today today)
     : QObject(parent), m_service(system, reads, std::move(today)),
+      m_reads(reads), m_rentals(rentals),
+      m_refreshFleet(std::move(refreshFleet)) {
+    connect(&m_rentals, &RentalListModel::selectionChanged, this,
+            &RentalReturnController::stateChanged);
+    connect(&m_rentals, &QAbstractItemModel::modelReset, this,
+            &RentalReturnController::stateChanged);
+    connect(&m_rentals, &RentalListModel::snapshotAvailabilityChanged, this,
+            &RentalReturnController::stateChanged);
+}
+
+RentalReturnController::RentalReturnController(
+    ApplicationRepository &repository, const RentalReadService &reads,
+    RentalListModel &rentals, std::function<void()> refreshFleet,
+    QObject *parent, RentalReturnService::Today today)
+    : QObject(parent), m_service(repository, reads, std::move(today)),
       m_reads(reads), m_rentals(rentals),
       m_refreshFleet(std::move(refreshFleet)) {
     connect(&m_rentals, &RentalListModel::selectionChanged, this,
