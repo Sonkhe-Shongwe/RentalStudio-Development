@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E1-rentals-adaptive-register-source-86",
-  "status": "E1_checkpoint85_native_pass_rentals_layout_refinement_pending",
+  "checkpoint": "E1-rentals-narrow-focus-reveal-fix-87",
+  "status": "E1_checkpoint86_minimum_focus_failed_correction_pending",
   "last_verified_parent": "26b08fff47c89ad14384b24be283b7f95fc207a7",
   "next_task": {
     "id": "E1-04",
-    "action": "Verify checkpoint 86 exact native suite and new alignment/minimum focus evidence; correct failures; inspect booking/contract details and return state evidence, accept E1-04/05 when requirements met. Physical E0-03 retained for E4.",
+    "action": "Verify checkpoint 87 native CI, actual narrow focus reveal/restoration, alignment/stacking and minimum captures. Review remaining contract detail/confirmation states; accept E1-04/05 only on verified evidence. E0-03 physical retained for E4.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -27,10 +27,10 @@
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
-    "engineering": "Checkpoint 86: checkpoint 85 exact 150/150 tests both OS, Windows diagnostic/walkthrough/relocation passed; both screenshot ZIP hashes verified, 88 PNG files verified; reviewed eight actual wide/compact register/booking captures. Visual issue: header STATUS and RETURN TIMING not aligned to rows. Minimum Rentals layout remains unverified. New source: shared fixed column widths and 10px row/header padding, flexible vehicle column, right-aligned amounts, narrow width <900 stacks inspector beneath register and uses 2-column KPIs; wide/compact split remains. Extended existing native Rentals smoke to require column alignment, actual 1024x660 stacked geometry, return-action focus reveal and screenshot capture without writes. New CI pending; no E1-04/05 credit.",
+    "engineering": "Checkpoint 87: checkpoint 86 both native builds succeeded, 148/150 tests each OS. Linux wide/compact PA Rentals tests passed alignment/stacked assertions then failed focus reveal (viewport y97..642, return y991..1035). Windows same two tests failed, exact GUI assertion detail absent. Existing page reveal helper ran only for custom focusEnabled routes, not ordinary focus changes. Added narrow-only page descendant focus connection with layout-settlement recheck; tests require genuine lookup-to-return focus event, reverse restore and repeated reveal, unchanged geometry and fixture bytes. New CI pending; no points.",
     "aesthetic": "D2 design and motion system explicitly approved; production E1 and final visual acceptance remain pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 86: checkpoint 85 exact 150/150 tests both OS, Windows diagnostic/walkthrough/relocation passed; both screenshot ZIP hashes verified, 88 PNG files verified; reviewed eight actual wide/compact register/booking captures. Visual issue: header STATUS and RETURN TIMING not aligned to rows. Minimum Rentals layout remains unverified. New source: shared fixed column widths and 10px row/header padding, flexible vehicle column, right-aligned amounts, narrow width <900 stacks inspector beneath register and uses 2-column KPIs; wide/compact split remains. Extended existing native Rentals smoke to require column alignment, actual 1024x660 stacked geometry, return-action focus reveal and screenshot capture without writes. New CI pending; no E1-04/05 credit.",
+    "verification": "Checkpoint 87: checkpoint 86 both native builds succeeded, 148/150 tests each OS. Linux wide/compact PA Rentals tests passed alignment/stacked assertions then failed focus reveal (viewport y97..642, return y991..1035). Windows same two tests failed, exact GUI assertion detail absent. Existing page reveal helper ran only for custom focusEnabled routes, not ordinary focus changes. Added narrow-only page descendant focus connection with layout-settlement recheck; tests require genuine lookup-to-return focus event, reverse restore and repeated reveal, unchanged geometry and fixture bytes. New CI pending; no points.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -319,11 +319,12 @@
     "spikes/qtquick_p2/RentalStatusLabel.qml",
     "spikes/qtquick_p2/AccessibleTextField.qml",
     "spikes/qtquick_p2/ConfirmActionDialog.qml",
-    "docs/engineering/E1_VERIFICATION_85.json"
+    "docs/engineering/E1_VERIFICATION_85.json",
+    "docs/engineering/E1_FAILURE_86.json"
   ],
   "blockers": [
     "E0-03 physical requirements retained for E4, unearned.",
-    "E1-04 alignment/minimum layout source correction pending CI; E1-05 integrated acceptance pending."
+    "E1-04 checkpoint 86 failed narrow focus reveal; checkpoint 87 correction pending native CI. E1-05 pending."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -336,11 +337,11 @@
     "showcase_unchanged": true
   },
   "destination_ci": {
-    "source": "26b08fff47c89ad14384b24be283b7f95fc207a7",
-    "run_id": 48927633109,
-    "status_at_checkpoint": "completed_success",
+    "source": "f70ae86a3077bcb4ec953c60e6ef7e893ab77cc7",
+    "run_id": 48928959362,
+    "status_at_checkpoint": "completed_failure",
     "logs_verified": true,
-    "evidence": "150/150 each OS; 88 PNGs, Windows diagnostic/walkthrough/relocation; E1_VERIFICATION_85.json"
+    "evidence": "148/150 each OS; Linux focus reveal failure after geometry checks. E1_FAILURE_86.json"
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
@@ -864,7 +865,8 @@
       "spikes/qtquick_p2/RentalStatusLabel.qml",
       "spikes/qtquick_p2/AccessibleTextField.qml",
       "spikes/qtquick_p2/ConfirmActionDialog.qml",
-      "docs/engineering/E1_VERIFICATION_85.json"
+      "docs/engineering/E1_VERIFICATION_85.json",
+      "docs/engineering/E1_FAILURE_86.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

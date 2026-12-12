@@ -8,7 +8,7 @@ The [weighted register](../engineering/DEVELOPMENT_PROGRESS.json) defines unchan
 | R0 | Accepted mapping, baseline and visual audit; [reconciliation](../engineering/RECONCILIATION_ACCEPTANCE.md). |
 | D0 | Accepted master design brief v0.1; [brief](../design/MASTER_DESIGN_BRIEF.md). |
 | D1 | Accepted 10/10: concept review 80/100 and owner explicitly selected Cobalt v1.8; [review](../design/concepts/d1-cobalt-photo-v18/DESIGN_REVIEW.md), [decisions](../engineering/DECISION_REGISTER.md). |
-| QA-DEST | Checkpoint 85 run 48927633109 exact 150/150 both OS; screenshot/diagnostic/walkthrough/relocation passed. [Evidence](../engineering/E1_VERIFICATION_85.json). Checkpoint 86 layout refinement pending CI. |
+| QA-DEST | Checkpoint 85 last full pass; checkpoint 86 run 48928959362 failed both PA Rentals tests on each OS (148/150); Linux minimum focus reveal failure. [Evidence](../engineering/E1_FAILURE_86.json). Checkpoint 87 correction pending. |
 | D2 native | Run 48870992787: 6/6 per OS; 131/70 verified catalogue, 288 PNGs and ZIP digests checked. [Evidence](../design/system/d2-native-v01/verification-70.json). |
 | D2-01/02/03 | Accepted; D2-01 explicit owner approval, D2-02/03 engineering acceptance. [Approval](../design/system/d2-native-v01/D2_APPROVAL.md). |
 | D2-04 | Accepted by owner with larger Windows viewport proof transferred to E0/E4, not waived. |

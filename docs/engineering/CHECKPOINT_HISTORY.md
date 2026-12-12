@@ -222,3 +222,7 @@ Checkpoint 85: checkpoint 84 native 150/150 per OS and exact inventory, producti
 ## Checkpoint 86 | Rentals adaptive refinement
 
 Checkpoint 86: checkpoint 85 exact 150/150 tests both OS, Windows diagnostic/walkthrough/relocation passed; both screenshot ZIP hashes verified, 88 PNG files verified; reviewed eight actual wide/compact register/booking captures. Visual issue: header STATUS and RETURN TIMING not aligned to rows. Minimum Rentals layout remains unverified. New source: shared fixed column widths and 10px row/header padding, flexible vehicle column, right-aligned amounts, narrow width <900 stacks inspector beneath register and uses 2-column KPIs; wide/compact split remains. Extended existing native Rentals smoke to require column alignment, actual 1024x660 stacked geometry, return-action focus reveal and screenshot capture without writes. New CI pending; no E1-04/05 credit.
+
+## Checkpoint 87 | Correct narrow focus reveal
+
+Checkpoint 87: checkpoint 86 both native builds succeeded, 148/150 tests each OS. Linux wide/compact PA Rentals tests passed alignment/stacked assertions then failed focus reveal (viewport y97..642, return y991..1035). Windows same two tests failed, exact GUI assertion detail absent. Existing page reveal helper ran only for custom focusEnabled routes, not ordinary focus changes. Added narrow-only page descendant focus connection with layout-settlement recheck; tests require genuine lookup-to-return focus event, reverse restore and repeated reveal, unchanged geometry and fixture bytes. New CI pending; no points.

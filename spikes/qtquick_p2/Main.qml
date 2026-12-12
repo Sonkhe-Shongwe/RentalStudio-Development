@@ -3056,6 +3056,33 @@ ApplicationWindow {
                         objectName: "rentalsPageScrollBar"
                         policy: ScrollBar.AlwaysOn
                     }
+                    // In the stacked layout, ordinary Tab focus and modal
+                    // focus restoration must reveal offscreen controls too.
+                    // Restrict this to descendants of the page, not sidebar
+                    // navigation or modal overlay items.
+                    function revealFocusedControl() {
+                        if (!narrowRentals || window.workspace !== 2 || !visible)
+                            return
+                        const focused = window.activeFocusItem
+                        let ancestor = focused
+                        while (ancestor && ancestor !== rentalPageContent)
+                            ancestor = ancestor.parent
+                        if (!focused || !ancestor || !focused.visible || !focused.enabled)
+                            return
+                        window.revealRentalFocus(focused)
+                    }
+                    Connections {
+                        target: window
+                        function onActiveFocusItemChanged() {
+                            rentalsPageScroll.revealFocusedControl()
+                            // Recheck after Qt settles layouts and focus scopes.
+                            Qt.callLater(rentalsPageScroll.revealFocusedControl)
+                        }
+                    }
+                    onNarrowRentalsChanged: {
+                        if (narrowRentals)
+                            Qt.callLater(revealFocusedControl)
+                    }
                     ColumnLayout {
                         id: rentalPageContent
                         width: Math.max(0, rentalsPageScroll.width - 18)

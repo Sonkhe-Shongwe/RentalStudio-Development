@@ -1,0 +1,27 @@
+{
+  "source": "f70ae86a3077bcb4ec953c60e6ef7e893ab77cc7",
+  "run": 48928959362,
+  "linux": {
+    "job": 150486230593,
+    "tests": 150,
+    "passed": 148,
+    "seconds": 203.63,
+    "error": "E1 minimum inspector focus reveal failed QRectF(198,97 808x545) QRectF(210,991 766x44)",
+    "both_sizes": true,
+    "alignment_and_stacking": "Passed preceding assertions in both tests."
+  },
+  "windows": {
+    "job": 150486230300,
+    "tests": 150,
+    "passed": 148,
+    "seconds": 246.45,
+    "detail": "Same two PA Rentals tests failed; GUI subsystem omitted assertion detail."
+  },
+  "failedTests": [
+    "rental_studio_pa_rentals_004_wide",
+    "rental_studio_pa_rentals_004_compact"
+  ],
+  "diagnosis": "revealRentalFocus was invoked only by explicit focusEnabled helper; normal focus changes did not reveal the offscreen stacked inspector. New narrow-only descendant-aware focus connection reuses the existing scroll helper and checks layout settlement.",
+  "correction": "Normal focus reveal, repeated return/register focus restoration checks, detailed geometry logs; all existing alignment, stacking, transaction and fixture assertions preserved.",
+  "verification": "Checkpoint 87 native CI pending; no earned credit."
+}

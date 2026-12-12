@@ -4799,7 +4799,14 @@ int runNativeUiSmoke(
             if(!window->grabWindow().save("e1-rentals-minimum-register-"+mode+".png","PNG")) {
                 app.exit(1122);return;
             }
-            // Actual keyboard focus reveal of the enabled return action.
+            // Actual focus reveal of the enabled return action. First
+            // focus the lookup field, ensuring the next focus event is real
+            // even if the resize retained the previous inspector focus.
+            auto *minimumLookup=get("rentalLookupField");
+            if(!minimumLookup) {app.exit(1123);return;}
+            minimumLookup->forceActiveFocus(Qt::TabFocusReason);
+            QTest::qWait(50);
+            if(!minimumLookup->hasActiveFocus()) {app.exit(1123);return;}
             returnAction->forceActiveFocus(Qt::TabFocusReason);
             QTest::qWait(180);
             const QRectF viewport=sceneRect(scroll);
@@ -4807,9 +4814,31 @@ int runNativeUiSmoke(
                !viewport.adjusted(-2,-2,2,2).contains(sceneRect(returnAction)) ||
                !window->grabWindow().save("e1-rentals-minimum-inspector-"+mode+".png","PNG")) {
                 qCritical()<<"E1 minimum inspector focus reveal failed"
-                           <<viewport<<sceneRect(returnAction);
+                           <<viewport<<sceneRect(returnAction)
+                           <<"focused"<<returnAction->hasActiveFocus()
+                           <<"contentY"<<scroll->property("contentY")
+                           <<"contentHeight"<<scroll->property("contentHeight");
+                window->grabWindow().save("e1-rentals-minimum-focus-failure-"+mode+".png","PNG");
                 app.exit(1123);return;
             }
+            // Revisit the register using normal focus restoration, then
+            // verify the lower inspector remains reachable a second time.
+            minimumLookup->forceActiveFocus(Qt::BacktabFocusReason);
+            QTest::qWait(100);
+            if(!minimumLookup->hasActiveFocus() ||
+               !viewport.adjusted(-2,-2,2,2).contains(sceneRect(minimumLookup))) {
+                qCritical()<<"E1 minimum register focus restore failed"
+                           <<viewport<<sceneRect(minimumLookup);
+                app.exit(1124);return;
+            }
+            returnAction->forceActiveFocus(Qt::TabFocusReason);
+            QTest::qWait(100);
+            if(!returnAction->hasActiveFocus() ||
+               !viewport.adjusted(-2,-2,2,2).contains(sceneRect(returnAction))) {
+                qCritical()<<"E1 minimum inspector repeat focus reveal failed";
+                app.exit(1125);return;
+            }
+            qInfo()<<"E1 RENTALS MINIMUM FOCUS PASS"<<mode;
             QByteArray afterFleet,afterRentals;
             if(!readFile(vehicles,&afterFleet)||!readFile(rentals,&afterRentals)||
                afterFleet!=beforeVehicles||afterRentals!=beforeRentals) {

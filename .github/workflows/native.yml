@@ -89,7 +89,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import re
-          pattern = re.compile(r'PRODUCTION REFERENCE COVERAGE|Approved reference resource absent|Approved model reference unavailable|Incomplete approved reference index|Production reference identity/attribution mismatch|Production reference decoded pixel mismatch|Actual Overview unavailable/multiple-overdue|E1 OVERVIEW')
+          pattern = re.compile(r'PRODUCTION REFERENCE COVERAGE|Approved reference resource absent|Approved model reference unavailable|Incomplete approved reference index|Production reference identity/attribution mismatch|Production reference decoded pixel mismatch|Actual Overview unavailable/multiple-overdue|E1 OVERVIEW|E1 minimum|E1 rental column|E1 RENTALS')
           for path in Path('build/ci').rglob('LastTest.log'):
               raw = path.read_bytes()
               encoding = 'utf-16' if raw.startswith((b'\xff\xfe', b'\xfe\xff')) else ('utf-16-le' if b'\x00' in raw[:100] else 'utf-8')
