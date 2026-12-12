@@ -180,6 +180,21 @@ ApplicationWindow {
         return saved
     }
 
+    // Explicit window ownership is necessary for a Qt Quick file dialog opened
+    // from another popup: QObject ancestry alone need not resolve a window.
+    FileDialog {
+        id: reportCsvPicker
+        objectName: "reportCsvPicker"
+        parentWindow: window
+        title: "Save reviewed fictional report to a new CSV"
+        options: FileDialog.DontUseNativeDialog | FileDialog.DontConfirmOverwrite
+        acceptLabel: "Save reviewed CSV"
+        fileMode: FileDialog.SaveFile
+        nameFilters: ["CSV files (*.csv)"]
+        defaultSuffix: "csv"
+        onAccepted: reportActions.exportReviewed(selectedFile)
+    }
+
     // Only explicitly chosen local media may override a fictional Fleet photo.
     // Cancel never mutates the prior photo or the rental business records.
     FileDialog {
@@ -3529,19 +3544,6 @@ ApplicationWindow {
                         onClosed: {
                             reportActions.invalidate()
                             Qt.callLater(function(){if(reportOpen.visible)reportOpen.forceActiveFocus(Qt.TabFocusReason)})
-                        }
-                        FileDialog {
-                            id: reportCsvPicker
-                            objectName: "reportCsvPicker"
-                            title: "Save reviewed fictional report to a new CSV"
-                            // Use the same Qt Quick chooser on both platforms. Existing files
-                            // are refused by the controller, never offered for replacement.
-                            options: FileDialog.DontUseNativeDialog | FileDialog.DontConfirmOverwrite
-                            acceptLabel: "Save reviewed CSV"
-                            fileMode: FileDialog.SaveFile
-                            nameFilters: ["CSV files (*.csv)"]
-                            defaultSuffix: "csv"
-                            onAccepted: reportActions.exportReviewed(selectedFile)
                         }
                         contentItem: ColumnLayout {
                             spacing: 10

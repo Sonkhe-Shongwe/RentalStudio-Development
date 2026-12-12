@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-reporting-chooser-121",
-  "last_verified_parent": "51ec5e661bf60a789623c596564af7b095f2199d",
+  "checkpoint": "e3-reporting-chooser-parent-fix-122",
+  "last_verified_parent": "92a95ed47eb45d8bade86294a3a4de847a877cae",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-04",
-    "action": "Reconcile checkpoint 121 automatic native CI. Confirm actual production Qt Quick chooser filename entry and Save, exact reviewed CSV bytes, no overwrite and unchanged ledger, independent settings restart and regression. If all required evidence passes accept E3-04 (+3) and begin E4-01; fix concrete failures first.",
+    "action": "Reconcile checkpoint 122 automatic CI. Verify explicit parent-window Qt Quick picker, actual visible filename entry and Save on its owning window, exact CSV bytes, unchanged ledger, existing-file refusal and independent preference restart. Fix remaining concrete failures before E3-04 acceptance; retain all 154 tests.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "Checkpoint 120 passed 154/154 each OS; checkpoint 119 Windows also failed with same missing member, resolved by 120. Checkpoint 121 uses the same production Qt Quick file chooser across OS and tests actual visible filename and Save controls. New CI pending; E3-04 unearned.",
+    "Checkpoint 121 compiled on both OS but native restart failed (153/154 each); Linux fresh-v3 failed visible chooser filename assertion, Windows child-level diagnostic absent. Checkpoint 122 explicitly parents the production picker and discovers visible popup controls across windows with bounded polling; new CI pending. E3-04 unearned.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -55,7 +55,8 @@
       "spikes/qtquick_p2/operations_controller.h",
       "spikes/qtquick_p2/report_controller.h",
       "spikes/qtquick_p2/CMakeLists.txt",
-      "docs/engineering/E3_VERIFICATION_120.json"
+      "docs/engineering/E3_VERIFICATION_120.json",
+      "docs/engineering/E3_VERIFICATION_121_FAILURE.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

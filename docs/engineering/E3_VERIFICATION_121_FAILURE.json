@@ -1,0 +1,40 @@
+{
+  "checkpoint": 121,
+  "source": "92a95ed47eb45d8bade86294a3a4de847a877cae",
+  "run_id": 48975403931,
+  "event": "push",
+  "status": "completed_failure",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact names",
+  "jobs": [
+    {
+      "id": 150635594300,
+      "os": "Linux",
+      "passed": 153,
+      "failed": 1,
+      "seconds": 239.78,
+      "native_restart_seconds": 24.15,
+      "commands_seconds": 0.4,
+      "diagnostic": "fresh-v3 exit 106 (874 modulo 256): E2 native stage: actual visible chooser filename field; prior five stages passed"
+    },
+    {
+      "id": 150635594449,
+      "os": "Windows",
+      "passed": 153,
+      "failed": 1,
+      "seconds": 275.2,
+      "native_restart_seconds": 27.84,
+      "commands_seconds": 2.96,
+      "diagnostic": "Same native restart test failed; hosted CTest output does not show child-level diagnostic."
+    }
+  ],
+  "failed_test": "rental_studio_e2_primary_native_restart",
+  "assessment": "The Linux compound assertion could not establish a visible enabled filename field and visible picker. Nested FileDialog omitted explicit parentWindow; Qt Quick backend refuses null parent. Test also searched only main content tree. These are source-supported hypotheses, not independently proven causes of both failures.",
+  "corrective_checkpoint": 122,
+  "accepted_checks": [],
+  "accepted_delta": 0,
+  "limitations": [
+    "No completed chooser export demonstrated. Prior checkpoint 120 remains latest successful application evidence."
+  ]
+}

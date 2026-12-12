@@ -1,6 +1,7 @@
 #pragma once
 // CI-only orchestration of the actual Cobalt executable. No real workspace path.
 #include <QCoreApplication>
+#include <QGuiApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -458,31 +459,58 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
             const auto original=readFileBytes(ledger);
             if(!check(picker&&!original.isEmpty()&&picker->setProperty("currentFolder",folder)&&
                       press("reportExport"),"open production CSV chooser"))return 873;
-            QTest::qWait(350);
-            auto *filename=control("fileNameTextField");
-            if(!check(filename&&filename->isEnabled()&&picker->property("visible").toBool(),
-                      "actual visible chooser filename field"))return 874;
+            // Qt 6.8 can host a popup in a distinct QQuickWindow. Search only
+            // visible windows in this process and deliver events to the actual
+            // control's window, rather than assuming the main content tree.
+            const auto locate=[&](const auto &predicate)->QQuickItem*{
+                const auto walk=[&](const auto &self,QQuickItem *item)->QQuickItem*{
+                    if(!item)return nullptr;
+                    if(item->isVisible()&&item->isEnabled()&&predicate(item))return item;
+                    for(auto *child:item->childItems())if(auto *hit=self(self,child))return hit;
+                    return nullptr;
+                };
+                const auto windows=QGuiApplication::allWindows();
+                for(auto *w:windows)if(w&&w->isVisible())
+                    if(auto *quick=qobject_cast<QQuickWindow*>(w))
+                        if(auto *hit=walk(walk,quick->contentItem()))return hit;
+                return nullptr;
+            };
+            const auto waitForControl=[&](const auto &predicate)->QQuickItem*{
+                for(int attempt=0;attempt<40;++attempt){
+                    if(auto *hit=locate(predicate))return hit;
+                    QTest::qWait(50);
+                }
+                return nullptr;
+            };
+            auto *filename=waitForControl([](QQuickItem *item){return item->objectName()=="fileNameTextField";});
+            if(!filename||!filename->window()||!picker->property("visible").toBool()){
+                qCritical()<<"CSV chooser diagnostic: visible"<<picker->property("visible")
+                           <<"parentWindow"<<picker->property("parentWindow")
+                           <<"filename found"<<bool(filename)
+                           <<"window count"<<QGuiApplication::allWindows().size();
+                for(auto *w:QGuiApplication::allWindows())
+                    qCritical()<<"CSV window"<<w->metaObject()->className()<<w->title()<<w->isVisible();
+                return 874;
+            }
+            auto *inputWindow=filename->window();
             filename->forceActiveFocus(Qt::TabFocusReason);
-            QTest::keyClick(&window,Qt::Key_A,Qt::ControlModifier);
+            QTest::keyClick(inputWindow,Qt::Key_A,Qt::ControlModifier);
             for(const auto key:{Qt::Key_R,Qt::Key_E,Qt::Key_P,Qt::Key_O,Qt::Key_R,Qt::Key_T,
                                 Qt::Key_Period,Qt::Key_C,Qt::Key_S,Qt::Key_V})
-                QTest::keyClick(&window,key);
+                QTest::keyClick(inputWindow,key);
             const auto entered=filename->property("text").toString();
             if(!check(entered.compare("report.csv",Qt::CaseInsensitive)==0,"typed new CSV filename"))return 875;
             const auto exportPath=QDir::current().filePath(entered);
-            const auto findSave=[](const auto &self,QQuickItem *item)->QQuickItem*{
-                if(!item)return nullptr;
-                if(item->isVisible()&&item->isEnabled()&&item->property("text").toString()=="Save reviewed CSV"&&
-                   item->metaObject()->indexOfSignal("clicked()")>=0)return item;
-                for(auto *child:item->childItems())if(auto *hit=self(self,child))return hit;
-                return nullptr;
-            };
-            auto *save=findSave(findSave,window.contentItem());
-            if(!check(save&&!QFileInfo::exists(exportPath),"actual chooser Save control and unused destination"))return 876;
+            auto *save=waitForControl([](QQuickItem *item){
+                return item->property("text").toString()=="Save reviewed CSV"&&
+                       item->metaObject()->indexOfSignal("clicked()")>=0;
+            });
+            if(!check(save&&save->window()&&!QFileInfo::exists(exportPath),"actual chooser Save control and unused destination"))return 876;
+            auto *saveWindow=save->window();
             save->forceActiveFocus(Qt::TabFocusReason);
             QTest::qWait(100);
-            QTest::keyClick(&window,Qt::Key_Space);
-            QTest::qWait(350);
+            QTest::keyClick(saveWindow,Qt::Key_Space);
+            for(int attempt=0;attempt<40&&picker->property("visible").toBool();++attempt)QTest::qWait(50);
             const auto exported=readFileBytes(exportPath);
             const QByteArray expected="dataset,id,vehicle_id,status,linked_rental_id,maintenance_reason,start_date,end_date,actual_return_date,daily_cents,booked_commitment_cents\r\n"+
                 QByteArray("\"MAINTENANCE\",\"1\",\"C003\",\"SCHEDULED\",\"\",\"SERVICE\",\"")+
