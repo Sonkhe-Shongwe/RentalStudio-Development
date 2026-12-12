@@ -60,3 +60,7 @@ E1 engineering acceptance does not grant primary persistence authority. [E2 prop
 Owner: "I approve the E2 primary SQLite persistence contract in checkpoint 89. Proceed with E2 implementation, preserving the fictional-data safeguards, existing functionality, R0 and separate approval boundaries."
 
 Approved exact contract at 649da3d75be33e260687d3b2b71fb4ba0115a7f6. E2-01 accepted +3; approval consumed, no wider scope or data-policy change. Native seed and command verification, actual primary controller integration and backup/restore remain separate engineering checks.
+
+## DEC-028 | Proposed E3 expanded operations (checkpoint 103; approval pending)
+
+E2 engineering acceptance completed from checkpoint 102 native evidence. The [bounded E3 proposal v0.1](E3_EXPANDED_OPERATIONS_PROPOSAL.md) is submitted for explicit owner approval. No expansion is adopted, no E3 points awarded, no real customer data authorized, and no separate performance, brand, product or release gate changed. DEC-007 remains consumed for E2.

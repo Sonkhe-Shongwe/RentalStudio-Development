@@ -4,7 +4,7 @@
 
 Plan: 0.1-provisional. As of: 2026-12-12.
 
-**66/100 accepted points (66%).** [Authoritative JSON](DEVELOPMENT_PROGRESS.json) · [Current execution state](../../CONTINUATION_STATE.json).
+**72/100 accepted points (72%).** [Authoritative JSON](DEVELOPMENT_PROGRESS.json) · [Current execution state](../../CONTINUATION_STATE.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -16,11 +16,11 @@ Plan: 0.1-provisional. As of: 2026-12-12.
 | D2 | Design system and motion | 10 | 10 | 100.0% |
 | E0 | Engineering foundation | 10 | 7 | 70.0% |
 | E1 | Core workspace redesign | 18 | 18 | 100.0% |
-| E2 | Unified SQLite persistence | 12 | 6 | 50.0% |
+| E2 | Unified SQLite persistence | 12 | 12 | 100.0% |
 | E3 | Expanded operations (provisional) | 12 | 0 | 0.0% |
 | E4 | Visual refinement and performance | 10 | 0 | 0.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 66 | 66.0% |
+| Total | | 100 | 72 | 72.0% |
 
 ## Rules
 
@@ -102,9 +102,9 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
 | E2-01 | 3 | Approved schema/repository and migration contract with fictional-only safety | accepted | Explicit owner adoption of checkpoint 89 contract, recorded at checkpoint 90 in DEC-007. P7 schema, exact bundled seed and repository interface reconciled; implementation/runtime gates separate. |
-| E2-02 | 3 | Exact money, IDs, transactional booking and history rules verified | pending | Checkpoint 98 run 48952149742: 153/153 per OS, actual shared SQL commands and exact-cent model aggregation passed. Full primary UI eligibility and decimal input evidence pending after checkpoint 99 child guard failure. E2_VERIFICATION_98.json. |
+| E2-02 | 3 | Exact money, IDs, transactional booking and history rules verified | accepted | Checkpoint 102 64eabdf883778a049081e0aaa84cc013c046b0cb, run 48955609530, 154/154 each OS. Same normalized SQL repository boundary/overflow, ID/rollback, stale/duplicate, history, return date, archive and consistent read tests; actual application command and QML exact-decimal refusal/addition, quote/commit, eligibility, exact overview totals and SQL lock/retry passed. E2_VERIFICATION_102.json. |
 | E2-03 | 3 | Safe migration/recovery with preserved records verified | accepted | Checkpoint 98 ade460fe0121d90e5ccf7cb0ca156c13f3241229, run 48952149742, 153/153 each OS. Verified 131-vehicle/2-contract seed, exact reconciliation, source hashes, malformed/duplicate/orphan/money refusal, interrupted publication, duplicate destinations, verified backup and independent restore with unchanged source bytes and counters. E2_VERIFICATION_98.json. Native photo recovery remains E2-04. |
-| E2-04 | 3 | Primary UI and persistent lifecycle integrated and regression-tested | pending | Primary SQLite mode implemented at 97, recovery at 98; checkpoint 99 passed existing 153 tests each OS, new native restart failed at initial child guard. Checkpoint 100 correction pending CI. |
+| E2-04 | 3 | Primary UI and persistent lifecycle integrated and regression-tested | accepted | Checkpoint 102 run 48955609530, Linux job 150572760311 / Windows 150572760536; actual three-process primary Cobalt SQLite operator journey passed (6.44s/7.88s), native QML add/search/quote/confirm/return/archive, persistent occupancy and exact totals, independent history/photo reopen and restored pixel/counter parity, real SQL read outage/retry, all 150 baseline + 4 E2 tests passed per OS. E2_VERIFICATION_102.json. File picker staged programmatically; physical visual quality separate. |
 
 ### E3 | Expanded operations (provisional)
 

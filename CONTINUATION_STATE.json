@@ -4,34 +4,37 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e2-unavailable-retry-102",
-  "last_verified_parent": "f0fd01f9f8b503eee01045c356b3312c89ff9afd",
+  "checkpoint": "e2-accepted-e3-owner-gate-103",
+  "last_verified_parent": "64eabdf883778a049081e0aaa84cc013c046b0cb",
   "updated": "2026-12-12",
   "next_task": {
-    "id": "E2-02",
-    "action": "Reconcile runs 101/102 and diagnose any remaining startup crash using new stage logs. Verify thread-safe photo identity snapshot, real operator/restart, SQL outage/retry, then E2-02/04 acceptance.",
-    "owner_action_required": false
+    "id": "E3-01",
+    "action": "Owner decision required: approve or revise bounded E3 proposal v0.1. On explicit approval, define schema/UX contracts and execute persistent fleet editing/retirement first; do not implement unapproved expansion.",
+    "owner_action_required": true
   },
   "subsequent_task": {
-    "id": "E2-04",
-    "action": "Complete native persistent QML restart parity and photo recovery.",
-    "owner_action_required": false
+    "id": "E3-02",
+    "action": "Only after corresponding explicit scope approval and E3-01 acceptance, implement generated fictional profiles and reservations.",
+    "owner_action_required": true
   },
   "blockers": [
-    "Checkpoint 100 passed 153/154 both OS; new restart test advanced past root guard but child crashed during seed startup (Linux signal 11). Checkpoint 102 removes SQL access from async image requests and adds startup diagnostics; candidate cause not stack-trace confirmed. Native tests pending. E2-03 accepted.",
-    "E0-03 physical requirements retained for E4, unearned."
+    "E3 expanded scope and bounded fictional data-policy change require explicit owner approval of E3_EXPANDED_OPERATIONS_PROPOSAL.md; no new E3 feature implementation authorized.",
+    "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
-    "overall_percentage_points": 0,
-    "phase_percentage_points": 0,
-    "accepted_checks": []
+    "overall_percentage_points": 6,
+    "phase_percentage_points": 50,
+    "accepted_checks": [
+      "E2-02",
+      "E2-04"
+    ]
   },
-  "latest_application_evidence": "docs/engineering/E2_VERIFICATION_98.json",
+  "latest_application_evidence": "docs/engineering/E2_VERIFICATION_102.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
-    "decision_id": "DEC-007",
-    "contract": "docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md"
+    "decision_id": "DEC-028",
+    "contract": "docs/engineering/E3_EXPANDED_OPERATIONS_PROPOSAL.md"
   },
   "governance": "AGENTS.md",
   "execution_directive": "docs/engineering/RAPID_DIRECTIVE.md",
@@ -42,38 +45,19 @@
       "docs/engineering/RAPID_DIRECTIVE.md"
     ],
     "current_task": [
-      "src/application/e2/fictional_workspace.h",
-      "tests/p7_sandbox/e2_primary_seed_tests.cpp",
-      "src/application/p7_sandbox/sqlite_repository.h",
-      "tests/p7_sandbox/CMakeLists.txt",
-      "tests/verify_ctest_inventory.py",
+      "docs/engineering/E3_EXPANDED_OPERATIONS_PROPOSAL.md",
+      "docs/product/MASTER_SPECIFICATION.md",
+      "docs/engineering/MASTER_ROADMAP.md",
       "docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md",
-      "src/application/p7_sandbox/sqlite_read_projection.h",
-      "rentalsystem.h",
-      "src/application/rental_quote_service.h",
-      "src/application/rental_confirm_service.h",
-      "src/application/rental_read_service.h",
-      "src/application/fleet_read_service.h",
-      "spikes/qtquick_p2/Main.qml",
+      "docs/engineering/E2_VERIFICATION_102.json",
+      "src/application/p7_sandbox/sqlite_repository.h",
       "src/application/e2/application_repository.h",
-      "src/application/e2/legacy_application_repository.h",
       "src/application/e2/sqlite_application_repository.h",
-      "src/application/rental_booking_controller.cpp",
-      "src/application/rental_list_model.cpp",
-      "src/application/rental_admin_commands.cpp",
-      "src/application/rental_return_controller.cpp",
-      "src/application/rental_archive_controller.cpp",
-      "spikes/qtquick_p2/fleet_add_controller.cpp",
-      "spikes/qtquick_p2/fleet_remove_controller.cpp",
-      "spikes/qtquick_p2/fleet_presentation.h",
-      "spikes/qtquick_p2/main.cpp",
-      "spikes/qtquick_p2/workspace_bindings.cpp",
-      "spikes/qtquick_p2/launch_options.cpp",
-      "spikes/qtquick_p2/CMakeLists.txt",
-      ".github/workflows/native.yml",
+      "src/application/e2/fictional_workspace.h",
       "src/application/e2/workspace_recovery.h",
-      "spikes/qtquick_p2/e2_native_restart.h",
-      "spikes/qtquick_p2/NativeTests.cmake"
+      "spikes/qtquick_p2/Main.qml",
+      "spikes/qtquick_p2/fleet_presentation.h",
+      "spikes/qtquick_p2/e2_native_restart.h"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

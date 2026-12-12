@@ -1,0 +1,81 @@
+{
+  "checkpoint": 102,
+  "source": "64eabdf883778a049081e0aaa84cc013c046b0cb",
+  "run_id": 48955609530,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "command": "ctest --test-dir build/ci -C Release --output-on-failure",
+  "inventory": "150 original baseline names + 4 E2 cases, exactly 154",
+  "jobs": [
+    {
+      "id": 150572760311,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 214.48,
+      "e2": {
+        "native_restart": 6.44,
+        "seed": 0.01,
+        "refusal": 0,
+        "commands": 0.03
+      }
+    },
+    {
+      "id": 150572760536,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 241.31,
+      "e2": {
+        "native_restart": 7.88,
+        "seed": 0.16,
+        "refusal": 0.02,
+        "commands": 0.38
+      }
+    }
+  ],
+  "criteria": {
+    "E2-02": [
+      "Actual shared normalized repository tests money_ids, money_upper_boundary, rollback, fleet_snapshot, invalid_return_date, lifecycle, issued_id_guard use the same sqlite_repository.h as the primary app.",
+      "Primary command test verifies 12345 cents/day, 37035 booked cents, stale and duplicate refusal, failed commit/ID rollback, history guard, independent reopen and aggregate totals.",
+      "Native primary restart test verifies actual QML rejection of 123.456, accepted 123.45, search, quote, fixed fictional contact, confirmation, return/archive eligibility, history guard and true SQLite lock/outage retry."
+    ],
+    "E2-04": [
+      "Native parent runs three separate actual Cobalt executable processes with disposable marker-constrained root using primary SQLite composition. QML keyboard button activation and search; some field/workspace setup uses property assignment.",
+      "Seed 131 vehicles, create C122, store PNG, book R003 with total R370.35, overview R1770.35; next process return and archive, occupancy reverts, overview R1400.00; final process reopens archived R003 and preserved custom photo.",
+      "Verified real SQLite exclusive lock revokes stale detail, fails quote/write, displays unavailable metrics, and retry restores exact data. Independent recovery candidate reopened with C/R counters, archived amount and image pixel parity.",
+      "All original 150 regression tests and additional 4 E2 tests pass on both OS."
+    ]
+  },
+  "prior_failures": [
+    {
+      "checkpoint": 99,
+      "run_id": 48952437113,
+      "issue": "Test child root guard refusal."
+    },
+    {
+      "checkpoint": 100,
+      "run_id": 48954452798,
+      "issue": "Seed startup crash after root correction."
+    },
+    {
+      "checkpoint": 101,
+      "run_id": 48955089290,
+      "issue": "Seed startup crash with image-provider errors on Linux."
+    }
+  ],
+  "correction": "Checkpoint 102 publishes copied lock-protected SQL vehicle identities to async image readers, avoiding cross-thread Qt SQL access. Full restart test now passes both OS. No stack trace establishing exclusive crash cause.",
+  "limitations": [
+    "File chooser uses production photo staging with generated PNG rather than automating native OS file dialog.",
+    "CTest output-on-failure suppresses successful internal stage logs; passing exact source assertions establish tested scope, not individually captured screenshots.",
+    "Restore publishes a separate verified candidate, no automatic active switch. No arbitrary customer data migration.",
+    "Hosted CI is not physical E0-03, E4 visual acceptance or release proof."
+  ],
+  "accepted_delta": 6,
+  "accepted_checks": [
+    "E2-02",
+    "E2-04"
+  ]
+}
