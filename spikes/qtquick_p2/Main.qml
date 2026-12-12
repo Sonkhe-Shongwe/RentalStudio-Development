@@ -3302,6 +3302,184 @@ ApplicationWindow {
                                       : bookingActions.lastMessage
                         }
                     }
+                    Button {
+                        id: reservationOpen
+                        objectName: "reservationOpen"
+                        visible: reservationActions.supported
+                        Layout.fillWidth: true
+                        text: "Customers and reservations"
+                        onClicked: reservationDialog.open()
+                    }
+                    Dialog {
+                        id: reservationDialog
+                        objectName: "reservationDialog"
+                        parent: Overlay.overlay
+                        anchors.centerIn: Overlay.overlay
+                        width: Math.min(760, window.width - 64)
+                        height: Math.min(640, window.height - 64)
+                        title: "Customers and reservations"
+                        modal: true
+                        focus: true
+                        standardButtons: Dialog.NoButton
+                        closePolicy: Popup.CloseOnEscape
+                        property string selectedId: ""
+                        property string pendingAction: ""
+                        readonly property var selectedRow: {
+                            const rows = reservationActions.rows
+                            for(let i=0;i<rows.length;i++) if(rows[i].id===selectedId) return rows[i]
+                            return ({})
+                        }
+                        onOpened: {
+                            reservationActions.refresh()
+                            selectedId = ""
+                            pendingAction = ""
+                            reservationVehicle.text = ""
+                            reservationStart.text = reservationActions.todayText
+                            reservationEnd.text = ""
+                            reservationProfile.currentIndex = 0
+                            reservationVehicle.forceActiveFocus(Qt.TabFocusReason)
+                        }
+                        onClosed: {
+                            reservationActions.discardReview()
+                            Qt.callLater(function(){if(reservationOpen.visible)reservationOpen.forceActiveFocus(Qt.TabFocusReason)})
+                        }
+                        contentItem: ScrollView {
+                            clip: true
+                            contentWidth: availableWidth
+                            ColumnLayout {
+                                width: parent.width
+                                spacing: 9
+                                Label {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
+                                    text: "Generated fictional profiles only. Dates include the start and exclude the return date. Values are commitments, not payments."
+                                    color: designTokens.cobaltMuted
+                                }
+                                Button {
+                                    objectName: "reservationRefresh"
+                                    text: "Refresh records"
+                                    onClicked: { reservationDialog.pendingAction="";reservationActions.refresh() }
+                                }
+                                Label { visible: !reservationActions.available; text: "Reservation records unavailable."; color: designTokens.cobaltMuted }
+                                ComboBox {
+                                    id: reservationProfile
+                                    objectName: "reservationProfile"
+                                    Layout.fillWidth: true
+                                    model: reservationActions.profiles
+                                    textRole: "name"
+                                    valueRole: "id"
+                                    enabled: reservationActions.available
+                                    Accessible.name: "Fictional customer"
+                                    onActivated: reservationActions.discardReview()
+                                }
+                                AccessibleTextField {
+                                    id: reservationVehicle
+                                    objectName: "reservationVehicle"
+                                    fieldPurpose: "Vehicle ID"
+                                    placeholderText: "Vehicle ID, e.g. C003"
+                                    Layout.fillWidth: true
+                                    onTextEdited: reservationActions.discardReview()
+                                }
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    AccessibleTextField {
+                                        id: reservationStart
+                                        objectName: "reservationStart"
+                                        fieldPurpose: "Reservation start date"
+                                        placeholderText: "Start YYYY-MM-DD"
+                                        Layout.fillWidth: true
+                                        onTextEdited: reservationActions.discardReview()
+                                    }
+                                    AccessibleTextField {
+                                        id: reservationEnd
+                                        objectName: "reservationEnd"
+                                        fieldPurpose: "Reservation return date"
+                                        placeholderText: "Return YYYY-MM-DD"
+                                        Layout.fillWidth: true
+                                        onTextEdited: reservationActions.discardReview()
+                                    }
+                                }
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    Button {
+                                        objectName: "reservationPreview"
+                                        text: "Review reservation"
+                                        enabled: reservationActions.available
+                                        onClicked: reservationActions.preview(reservationProfile.currentValue || 0,
+                                            reservationVehicle.text,reservationStart.text,reservationEnd.text)
+                                    }
+                                    Button {
+                                        objectName: "reservationConfirm"
+                                        text: "Save reservation"
+                                        enabled: reservationActions.canConfirm
+                                        onClicked: reservationActions.confirm()
+                                    }
+                                }
+                                Label {
+                                    Layout.fillWidth: true
+                                    text: reservationActions.quoteText
+                                    wrapMode: Text.WordWrap
+                                    color: designTokens.cobaltInk
+                                }
+                                DomainMessage { Layout.fillWidth: true; text: reservationActions.message }
+                                Label { text: "RESERVATION RECORDS"; font.weight: Font.DemiBold; color: designTokens.cobaltInk }
+                                ComboBox {
+                                    id: reservationPicker
+                                    objectName: "reservationPicker"
+                                    Layout.fillWidth: true
+                                    model: reservationActions.rows.map(function(r){
+                                        return {id:r.id, label:"#"+r.id+" · "+r.vehicle+" · "+r.start+" · "+r.status}
+                                    })
+                                    textRole: "label"
+                                    valueRole: "id"
+                                    currentIndex: indexOfValue(reservationDialog.selectedId)
+                                    Accessible.name: "Select reservation record"
+                                    onActivated: {reservationDialog.selectedId=currentValue;reservationDialog.pendingAction=""}
+                                }
+                                Label {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
+                                    text: reservationDialog.selectedRow.id ?
+                                        reservationDialog.selectedRow.profile+" · "+reservationDialog.selectedRow.vehicle+
+                                        " · "+reservationDialog.selectedRow.start+" to "+reservationDialog.selectedRow.end+
+                                        " · R "+reservationDialog.selectedRow.total+" · "+reservationDialog.selectedRow.status+
+                                        (reservationDialog.selectedRow.rental ? " · Rental "+reservationDialog.selectedRow.rental : "") :
+                                        "Select a reservation to review its details."
+                                    color: designTokens.cobaltInk
+                                }
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    Button {
+                                        objectName: "reservationCancel"
+                                        text: reservationDialog.pendingAction==="cancel"?"Confirm cancellation":"Cancel reservation"
+                                        enabled: reservationActions.available && reservationDialog.selectedRow.canCancel===true
+                                        onClicked: {
+                                            if(reservationDialog.pendingAction!=="cancel"){reservationDialog.pendingAction="cancel";return}
+                                            reservationDialog.pendingAction=""
+                                            reservationActions.cancel(reservationDialog.selectedId)
+                                        }
+                                    }
+                                    Button {
+                                        objectName: "reservationConvert"
+                                        text: reservationDialog.pendingAction==="convert"?"Confirm conversion":"Create rental"
+                                        enabled: reservationActions.available && reservationDialog.selectedRow.canConvert===true
+                                        onClicked: {
+                                            if(reservationDialog.pendingAction!=="convert"){reservationDialog.pendingAction="convert";return}
+                                            reservationDialog.pendingAction=""
+                                            reservationActions.convert(reservationDialog.selectedId)
+                                        }
+                                    }
+                                }
+                                Label {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
+                                    text: "Conversion is permitted on the scheduled start date only, if the vehicle is actually available."
+                                    color: designTokens.cobaltMuted
+                                }
+                                Button { text: "Close"; Layout.alignment: Qt.AlignRight; onClicked: reservationDialog.close() }
+                            }
+                        }
+                    }
                     Dialog {
                         id: bookingDialog
                         objectName: "rentalBookingDialog"

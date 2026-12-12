@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-reservation-seam-activation-109",
-  "last_verified_parent": "53b761794e9d5f0eac4d2534d151d906422871ce",
+  "checkpoint": "e3-cobalt-reservation-controls-110",
+  "last_verified_parent": "14cd4fae8c5dd7eadecdf750792da464fe1f50f6",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-02",
-    "action": "Reconcile 107–109 native CI, repair actual failures. Bind typed reservation commands to primary Cobalt controls, enable guarded v2 startup only after successful migration/command verification, extend native restart and actual profile/reservation operation test. E3-02 acceptance pending.",
+    "action": "Reconcile native 107–110. Fix actual failures; wire verified guarded activation to explicit primary mode and add real three-process reservation workflow, concurrency and backup parity tests. No E3-02 acceptance before actual proof.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "Typed reservation application boundary and guarded activation helper implemented/test source, not wired to live startup; all 107–109 native results required. Cobalt customer/reservation controls, concurrency proof, and real restart journey outstanding.",
+    "Cobalt reservation dialog and typed controller composed, but deliberately hidden until primary v2 activation. 107–110 native CI pending; real operator/restart and concurrent writer evidence outstanding.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -54,7 +54,9 @@
       "spikes/qtquick_p2/main.cpp",
       "spikes/qtquick_p2/Main.qml",
       "spikes/qtquick_p2/e2_native_restart.h",
-      "spikes/qtquick_p2/fleet_remove_controller.cpp"
+      "spikes/qtquick_p2/fleet_remove_controller.cpp",
+      "spikes/qtquick_p2/reservation_controller.h",
+      "spikes/qtquick_p2/CMakeLists.txt"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

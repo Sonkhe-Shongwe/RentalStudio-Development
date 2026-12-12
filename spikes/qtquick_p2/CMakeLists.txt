@@ -2,6 +2,7 @@
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 QuickDialogs2 Test Sql)
 qt_add_executable(rental_studio_qtquick_spike main.cpp
     fleet_presentation.h
+    reservation_controller.h
     launch_options.h launch_options.cpp
     portfolio_walkthrough.h portfolio_walkthrough.cpp
     process_test_harness.h process_test_harness.cpp
