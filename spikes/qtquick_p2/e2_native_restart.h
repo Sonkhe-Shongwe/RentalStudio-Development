@@ -438,10 +438,26 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
         if(!check(press("operationsOpen")&&operations.available()&&operations.inspections().isEmpty()&&
                   operations.extensions().isEmpty(),"fresh primary exposes real operations"))return 867;
         if(stage=="fresh-v3"){
+            auto *proxy=qobject_cast<QSortFilterProxyModel*>(fleet.visibleModel());
+            auto *source=proxy?proxy->sourceModel():nullptr;
+            if(!check(source!=nullptr,"Fleet source model available for refresh regression"))return 889;
+            QSignalSpy resets(source,&QAbstractItemModel::modelReset);
+            QSignalSpy changes(source,&QAbstractItemModel::dataChanged);
+            if(!check(resets.isValid()&&changes.isValid(),"observe Fleet refresh notifications"))return 890;
             if(!check(operations.maintenance().isEmpty()&&field("maintenanceVehicle",QString("C003"))&&
                       field("maintenanceReason",0,"currentIndex")&&field("maintenanceEnd",today.addDays(1).toString(Qt::ISODate))&&
                       press("maintenanceSchedule")&&press("maintenanceSchedule")&&fleet.maintenanceCount()==1&&
                       fleet.availableCount()==129&&press("operationsClose"),"fresh v3 primary can schedule maintenance"))return 868;
+            if(!check(resets.isEmpty()&&changes.size()==1,"maintenance refresh updates one Fleet row without reset"))return 891;
+            const auto changedIndex=qvariant_cast<QModelIndex>(changes.first().at(0));
+            if(!check(changedIndex.isValid()&&changedIndex.data(FleetModel::VehicleId).toString()=="C003"&&
+                      changedIndex.data(FleetModel::Maintenance).toBool()&&!changedIndex.data(FleetModel::Available).toBool(),
+                      "targeted Fleet notification reflects committed C003 state"))return 892;
+            fleet.setStatus("Maintenance");
+            if(!check(proxy->rowCount()==1&&proxy->index(0,0).data(FleetModel::VehicleId).toString()=="C003",
+                      "dynamic Fleet proxy reflects incremental maintenance state"))return 893;
+            fleet.setStatus("All");
+            if(!check(proxy->rowCount()==131,"Fleet proxy retains complete catalogue"))return 894;
             if(!check(press("reportOpen")&&reports.available()&&reports.rows().size()==2&&
                       reports.summary().contains("R 2300.00")&&
                       field("reportKind",2,"currentIndex")&&field("reportStatus",1,"currentIndex")&&

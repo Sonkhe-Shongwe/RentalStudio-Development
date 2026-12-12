@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-accepted-e4-timing-probe-125",
-  "last_verified_parent": "28922eb8c00921c3cf733e28f65bd485bec6699e",
+  "checkpoint": "e4-incremental-fleet-refresh-126",
+  "last_verified_parent": "2f43aaba50c033d70d5483834b79b8d87352a07d",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E4-01",
-    "action": "Reconcile checkpoint 125 automatic native CI and hosted runtime probe. Compare the current diagnostic to checkpoint 78 without claiming controlled A/B or physical acceptance. Investigate concrete motion/latency regressions, preserve existing thresholds and prepare representative physical input/presentation measurements under DEC-026/027.",
+    "action": "Reconcile checkpoint 125 and 126 automatic CI, including hosted runtime diagnostic. Verify incremental Fleet updates, structural reset and failed-snapshot regression; compare diagnostics with checkpoint 78/124 and investigate remaining latency. Retain representative physical requirements.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,16 +18,14 @@
     "owner_action_required": false
   },
   "blockers": [
-    "E3-04 accepted on checkpoint 124 both-OS native success. E4 timing probe addition awaiting automatic CI; physical presentation and representative hardware measurements are not available from hosted CI.",
+    "Checkpoint 125 native jobs still building at observation. Checkpoint 126 replaces unnecessary same-identity Fleet model resets with changed-row notifications and adds focused actual SQLite maintenance regression. New CI and measured benefit pending; physical acceptance unavailable from hosted CI.",
     "E0-03 transferred physical obligations remain unearned. Final visual, brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
-    "overall_percentage_points": 3,
-    "phase_percentage_points": 25,
-    "accepted_checks": [
-      "E3-04"
-    ]
+    "overall_percentage_points": 0,
+    "phase_percentage_points": 0,
+    "accepted_checks": []
   },
   "latest_application_evidence": "docs/engineering/E3_VERIFICATION_124.json",
   "approval_reference": {
@@ -54,7 +52,10 @@
       "spikes/qtquick_p2/motion_policy.h",
       "spikes/qtquick_p2/Main.qml",
       "tools/run_e0_baseline.py",
-      "docs/engineering/E3_VERIFICATION_124.json"
+      "docs/engineering/E3_VERIFICATION_124.json",
+      "spikes/qtquick_p2/fleet_presentation.h",
+      "spikes/qtquick_p2/e2_native_restart.h",
+      "docs/engineering/E4_DIAGNOSTIC_124.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

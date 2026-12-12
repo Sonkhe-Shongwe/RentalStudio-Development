@@ -1,0 +1,40 @@
+{
+  "source": "28922eb8c00921c3cf733e28f65bd485bec6699e",
+  "run_id": 48986279345,
+  "artifact": {
+    "id": 16622620619,
+    "bytes": 8803,
+    "sha256": "56a1d41619582a0c97da3b21c2e5b5cb0683058a6a06413ddd0f963761768079",
+    "checksum_verified": true
+  },
+  "environment": {
+    "cpu": "AMD EPYC 7763",
+    "cores": 2,
+    "logical": 4,
+    "gpu": "Microsoft Hyper-V Video",
+    "ram_bytes": 17174360064,
+    "reported_refresh_hz": 1
+  },
+  "diagnostic": {
+    "operations": 240,
+    "failures": 0,
+    "state_observed_p95_ms": {
+      "keyboard_workspace": 1.8298,
+      "keyboard_sidebar": 0.6284,
+      "controller_filter": 32.0368,
+      "controller_inspector": 90.8872,
+      "programmatic_gallery_scroll": 0.7207,
+      "controller_quote_valid": 1.3311,
+      "controller_booking_rejected": 1.0118,
+      "controller_booking_commit": 246.4288
+    },
+    "booking_command_p95_ms": 231.3608,
+    "startup_observed_qt_swap_ms": [
+      313.4013,
+      296.9133
+    ]
+  },
+  "limitations": [
+    "Hosted diagnostic only, not controlled comparison with checkpoint 78 Intel runner. No physical presentation, meaningful input-to-visible or measured optimization claim. Timing values from verified archive summary."
+  ]
+}

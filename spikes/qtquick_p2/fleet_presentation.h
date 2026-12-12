@@ -26,11 +26,35 @@ public:
     // Explicitly re-snapshot the authoritative domain only when the caller
     // knows its transaction has committed. No implicit polling or UI writes.
     void refresh() {
-        beginResetModel();
         auto snapshot=m_readService.snapshot();
-        m_available=snapshot.has_value();
-        m_vehicles=snapshot.value_or(QList<FleetVehicleSummary>{});
-        endResetModel();
+        // Reuse the existing model indexes when the authoritative snapshot
+        // keeps the same identities in the same order. A booking, return or
+        // maintenance operation normally changes only one row. Preserve reset
+        // behavior for additions, removals, reorder and unavailable snapshots.
+        bool sameRows=m_available&&snapshot.has_value()&&snapshot->size()==m_vehicles.size();
+        if(sameRows)for(qsizetype i=0;i<m_vehicles.size();++i){
+            if(m_vehicles.at(i).id!=snapshot->at(i).id){sameRows=false;break;}
+        }
+        if(!sameRows){
+            beginResetModel();
+            m_available=snapshot.has_value();
+            m_vehicles=snapshot.value_or(QList<FleetVehicleSummary>{});
+            endResetModel();
+            return;
+        }
+        QList<int> changed;
+        for(qsizetype i=0;i<m_vehicles.size();++i){
+            const auto &a=m_vehicles.at(i),&b=snapshot->at(i);
+            if(a.brand!=b.brand||a.model!=b.model||a.type!=b.type||a.details!=b.details||
+               a.legacyDailyRate!=b.legacyDailyRate||a.available!=b.available||
+               a.dailyCents!=b.dailyCents||a.retired!=b.retired||
+               a.specification!=b.specification||a.maintenance!=b.maintenance)
+                changed.append(int(i));
+        }
+        // Publish the complete coherent snapshot before notifying the proxy;
+        // its dynamic filtering and sorting can then read every updated row.
+        m_vehicles=std::move(*snapshot);
+        for(const int row:changed)emit dataChanged(index(row,0),index(row,0));
     }
     bool snapshotAvailable() const {return m_available;}
     const FleetVehicleSummary *findById(const QString &id) const {
