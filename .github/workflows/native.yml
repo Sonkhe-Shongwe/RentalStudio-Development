@@ -82,6 +82,13 @@ jobs:
         run: python tests/verify_ctest_inventory.py build/ci --config Release
       - name: Run native CTests
         run: ctest --test-dir build/ci -C Release --output-on-failure
+      - name: Report production reference test evidence
+        if: always()
+        shell: bash
+        run: |
+          if [ -f build/ci/Testing/Temporary/LastTest.log ]; then
+            grep -E 'PRODUCTION REFERENCE COVERAGE|Approved reference resource absent|Approved model reference unavailable|Incomplete approved reference index|Production reference identity/attribution mismatch|Production reference decoded pixel mismatch|Actual Overview unavailable/multiple-overdue' build/ci/Testing/Temporary/LastTest.log || true
+          fi
       - name: Run E0 diagnostic harness on hosted Windows (not physical acceptance)
         if: runner.os == 'Windows'
         shell: pwsh

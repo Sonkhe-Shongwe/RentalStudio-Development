@@ -33,16 +33,9 @@ target_link_libraries(rental_studio_qtquick_spike
 if(WIN32)
     target_link_libraries(rental_studio_qtquick_spike PRIVATE user32)
 endif()
-# Reuse existing rights-audited, illustrative repo JPEGs in the new
-# *fictional* Fleet gallery. They are candidates, not final model/year photos.
-# Honda/Yamaha retain a neutral silhouette pending source/owner approval.
-qt_add_resources(rental_studio_qtquick_spike "fleet_demo_photo_candidates"
-    PREFIX "/fleet-demo-photos"
-    BASE "${PROJECT_SOURCE_DIR}/assets"
-    FILES
-        "${PROJECT_SOURCE_DIR}/assets/toyota_corolla.jpg"
-        "${PROJECT_SOURCE_DIR}/assets/ford_ranger.jpg"
-        "${PROJECT_SOURCE_DIR}/assets/hyundai_i20.jpg")
+# The three original fixture images are part of approved_model_references below.
+# Do not register the same physical file with two BASE values: Qt's source
+# resource-alias property can retain the first group's relative path.
 # R2 deliberate Inter-vs-system typography trial (OFF in normal offline builds).
 # CI opts in to fetch verified pinned official bytes and bundle the TTF locally.
 option(BUILD_R2_INTER_FONT_TRIAL "Embed an opt-in source-verified Inter variable font for Qt screenshot comparison" OFF)

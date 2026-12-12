@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 46,
   "overall_percent": 46,
-  "source_revision": "404b6266ee1cac5fdbe8f87fd739d7030f5a7bc0",
+  "source_revision": "b530302ddbf9f27864f1d2604d2ee247552c2eec",
   "phases": [
     {
       "id": "BOOT",
@@ -234,14 +234,14 @@
           "weight": 4,
           "criterion": "Overview redesign accepted against approved visual and behavior criteria",
           "status": "pending",
-          "evidence": "Checkpoint 81 full native parity and verified Overview screenshots; checkpoint 82 adds actual main QML multiple-overdue/unavailable/restore tests, pending CI."
+          "evidence": "Checkpoint 82 portfolio tests stopped at first image assertion before new Overview state test; checkpoint 83 gates recent rows and active action on available snapshot. Pending native verification."
         },
         {
           "id": "E1-03",
           "weight": 4,
           "criterion": "Fleet gallery/table/inspector redesign accepted",
           "status": "pending",
-          "evidence": "Checkpoint 81 full native parity and actual gallery/table/inspector/minimum captures; uncovered old production photo gaps. Checkpoint 82 canonical 70-family/131-record source integrated with complete pixel/hash/credit regression, pending CI. E1_VERIFICATION_81.json."
+          "evidence": "Checkpoint 82 failed both portfolio tests on each OS, 148/150; C001 identity/attribution mismatch. Checkpoint 83 removes duplicate Qt photo resource registrations and adds exact-field diagnostics. Full 131/70 checks retained; E1_FAILURE_82.json."
         },
         {
           "id": "E1-04",

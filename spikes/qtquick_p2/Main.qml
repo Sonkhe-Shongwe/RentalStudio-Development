@@ -1377,6 +1377,7 @@ ApplicationWindow {
                         Button {
                             id: overviewActiveButton
                             objectName: "overviewOpenActive"
+                            enabled: rentalsModel.snapshotAvailable
                             text: "VIEW ACTIVE"
                             Layout.minimumHeight: 44
                             Layout.preferredWidth: 127
@@ -1445,7 +1446,7 @@ ApplicationWindow {
                             }
                             Repeater {
                                 id: overviewRecentRepeater
-                                model: rentalsModel.recentActivities
+                                model: rentalsModel.snapshotAvailable ? rentalsModel.recentActivities : []
                                 delegate: Button {
                                     required property var modelData
                                     required property int index

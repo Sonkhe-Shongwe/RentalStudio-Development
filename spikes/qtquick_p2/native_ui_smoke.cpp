@@ -134,6 +134,10 @@ int runNativeUiSmoke(
                 const auto asset=row.value("asset").toString();
                 const auto path=QStringLiteral(":/approved-references/")+asset;
                 const auto identity=livePhotoIdentity(id);
+                if(!QFile::exists(path)) {
+                    qCritical()<<"Approved reference resource absent"<<id<<path;
+                    app.exit(1112);return;
+                }
                 const auto credit=fleetPhotos.attributionFor(id);
                 if(coveredIds.contains(id)||identity.first+" "+identity.second!=row.value("name").toString() ||
                    !fleetPhotos.hasPhoto(id) || credit.value("kind").toString()!="reference" ||
@@ -142,7 +146,13 @@ int runNativeUiSmoke(
                    credit.value("sourcePage").toString()!=row.value("source").toString() ||
                    credit.value("licencePage").toString()!=row.value("licenceUrl").toString() ||
                    credit.value("sha256").toString()!=row.value("sha256").toString()) {
-                    qCritical()<<"Production reference identity/attribution mismatch"<<id<<asset;
+                    qCritical()<<"Production reference identity/attribution mismatch"<<id<<asset
+                               <<"live identity"<<identity<<"expected name"<<row.value("name").toString()
+                               <<"hasPhoto"<<fleetPhotos.hasPhoto(id)
+                               <<"actual credit"<<credit<<"expected credit"
+                               <<row.value("creator").toString()<<row.value("licence").toString()
+                               <<row.value("source").toString()<<row.value("licenceUrl").toString()
+                               <<row.value("sha256").toString();
                     app.exit(1111);return;
                 }
                 if(!checkedAssets.contains(asset)) {
@@ -420,6 +430,7 @@ int runNativeUiSmoke(
                 portfolioBooked->property("value").toString()=="Unavailable" &&
                 emptyRecent && emptyRecent->isVisible() &&
                 emptyRecent->property("text").toString()=="Rental records unavailable." &&
+                !findVisibleItem(findVisibleItem,startupWindow->contentItem(),"overviewRecentRow0") &&
                 overdueAction && !overdueAction->isEnabled() &&
                 savePortfolioShot(QStringLiteral("overview-unavailable"));
             engine.rootContext()->setContextProperty("rentalsModel",&rentalModel);
@@ -518,7 +529,7 @@ int runNativeUiSmoke(
             // Direct decoder is the pixel oracle; repeat full and scaled
             // requests to exercise the immutable resource cache without changing
             // the existing fixture, view or mutable-sidecar regressions.
-            QImageReader reference(QStringLiteral(":/fleet-demo-photos/toyota_corolla.jpg"));
+            QImageReader reference(QStringLiteral(":/approved-references/assets/toyota_corolla.jpg"));
             reference.setAutoTransform(true);
             const QImage expectedReference=reference.read();
             const QSize thumbnail(180,120);

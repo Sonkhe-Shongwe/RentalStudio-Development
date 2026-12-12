@@ -7,6 +7,7 @@
 #include <QFileInfo>
 #include <QFile>
 #include <QHash>
+#include <QDebug>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -59,10 +60,17 @@ const ApprovedReferences &approvedReferences() {
             const auto fields=line.trimmed().split('\t');
             if(fields.size()!=7 || !safePath.match(fields.at(5)).hasMatch())continue;
             const auto resource=QStringLiteral(":/approved-references/")+fields.at(5);
-            if(!result.credits.contains(resource)||!QFile::exists(resource))continue;
+            if(!result.credits.contains(resource)||!QFile::exists(resource)) {
+                qWarning()<<"Approved model reference unavailable"<<resource
+                          <<"credit"<<result.credits.contains(resource)
+                          <<"resource"<<QFile::exists(resource);
+                continue;
+            }
             result.byModel.insert(fields.at(1).trimmed().toCaseFolded()+
                 QLatin1Char('|')+fields.at(2).trimmed().toCaseFolded(),resource);
         }
+        if(result.byModel.size()!=70 || result.credits.size()!=70)
+            qWarning()<<"Incomplete approved reference index"<<result.byModel.size()<<result.credits.size();
         return result;
     }();
     return approved;
@@ -77,31 +85,31 @@ QString seed(const QString &id,const QPair<QString,QString> &identity,
             make.toCaseFolded()+QLatin1Char('|')+model.toCaseFolded());
     if(make.compare(QStringLiteral("Toyota"),Qt::CaseInsensitive)==0 &&
        model.compare(QStringLiteral("Corolla"),Qt::CaseInsensitive)==0)
-        return QStringLiteral(":/fleet-demo-photos/toyota_corolla.jpg");
+        return QStringLiteral(":/approved-references/assets/toyota_corolla.jpg");
     if(make.compare(QStringLiteral("Ford"),Qt::CaseInsensitive)==0 &&
        model.compare(QStringLiteral("Ranger"),Qt::CaseInsensitive)==0)
-        return QStringLiteral(":/fleet-demo-photos/ford_ranger.jpg");
+        return QStringLiteral(":/approved-references/assets/ford_ranger.jpg");
     if(make.compare(QStringLiteral("Hyundai"),Qt::CaseInsensitive)==0 &&
        model.compare(QStringLiteral("i20"),Qt::CaseInsensitive)==0)
-        return QStringLiteral(":/fleet-demo-photos/hyundai_i20.jpg");
+        return QStringLiteral(":/approved-references/assets/hyundai_i20.jpg");
     return {};
 }
-QVariantMap photoAttribution(const QString &resource) {
-    if(resource.startsWith(QStringLiteral(":/approved-references/")))
+QVariantMap photoAttribution(const QString &resource,bool portfolioShowcase) {
+    if(portfolioShowcase)
         return approvedReferences().credits.value(resource);
     // Existing non-portfolio references retain their historical exact credits.
     static const QHash<QString,QVariantMap> credits{
-        {QStringLiteral(":/fleet-demo-photos/toyota_corolla.jpg"),
+        {QStringLiteral(":/approved-references/assets/toyota_corolla.jpg"),
          {{"creator",QStringLiteral("01x07x2022000")},{"licence",QStringLiteral("CC0 1.0")},
           {"sourcePage",QStringLiteral("https://commons.wikimedia.org/wiki/File:Toyota_Corolla_IMG_6391.JPG")},
           {"licencePage",QStringLiteral("https://creativecommons.org/publicdomain/zero/1.0/")},
           {"kind",QStringLiteral("reference")}}},
-        {QStringLiteral(":/fleet-demo-photos/ford_ranger.jpg"),
+        {QStringLiteral(":/approved-references/assets/ford_ranger.jpg"),
          {{"creator",QStringLiteral("Hyins")},{"licence",QStringLiteral("CC0 1.0")},
           {"sourcePage",QStringLiteral("https://commons.wikimedia.org/wiki/File:2nd_Gen_2025_Ford_Ranger_T6_RA_XLT_4WD_P789_China_Front_Three_Quarter_View.jpg")},
           {"licencePage",QStringLiteral("https://creativecommons.org/publicdomain/zero/1.0/")},
           {"kind",QStringLiteral("reference")}}},
-        {QStringLiteral(":/fleet-demo-photos/hyundai_i20.jpg"),
+        {QStringLiteral(":/approved-references/assets/hyundai_i20.jpg"),
          {{"creator",QStringLiteral("Trop86")},{"licence",QStringLiteral("CC0 1.0")},
           {"sourcePage",QStringLiteral("https://commons.wikimedia.org/wiki/File:Hyundai_i20_133151.jpg")},
           {"licencePage",QStringLiteral("https://creativecommons.org/publicdomain/zero/1.0/")},
@@ -183,7 +191,7 @@ QVariantMap FleetPhotoStore::attributionFor(const QString &id) const {
     }
     const QString resource=seededResource(id);
     if(resource.isEmpty() || !QImageReader(resource).canRead())return {};
-    return photoAttribution(resource);
+    return photoAttribution(resource,m_portfolioShowcase);
 }
 bool FleetPhotoStore::hasPhoto(const QString &id) const {
     if(!hasLiveVehicle(id))return false;

@@ -1,0 +1,22 @@
+{
+  "source": "b530302ddbf9f27864f1d2604d2ee247552c2eec",
+  "run": 48923380199,
+  "windows": {
+    "job": 150467783798,
+    "passed": 148,
+    "failed": 2
+  },
+  "linux": {
+    "job": 150467783621,
+    "passed": 148,
+    "failed": 2
+  },
+  "failedTests": [
+    "rental_studio_portfolio_catalog_wide",
+    "rental_studio_portfolio_catalog_compact"
+  ],
+  "observedLinuxError": "Production reference identity/attribution mismatch \"C001\" \"assets/toyota_corolla.jpg\"",
+  "stage": "Native CTests after successful build; subsequent diagnostic/screenshot/relocation not verified.",
+  "sourceDiagnosis": "The same three assets were registered by fleet_demo_photo_candidates BASE assets and approved_model_references BASE repository root. Qt source-file resource alias reuse is the leading explanation; the logged combined assertion cannot distinguish path/credit/identity. Correct duplicate registration and explicitly log resource existence and compared metadata.",
+  "correction": "One approved resource set, shared canonical paths for historical fixture and portfolio; preserve historical CC0 labels for fixture mode, approved exact credits for portfolio. Hide stale recent rows on unavailable snapshot; maintain all 131 pixel and 70 hash assertions. New native verification pending."
+}
