@@ -246,3 +246,7 @@ Checkpoint 90 exact source 6b67af6, run 48945338851: 153/153 CTests on each OS, 
 ## Checkpoint 92 | Single-owner documentation architecture
 
 Owner requested elimination of overlapping live responsibilities. State schema v3 points to progress, decisions and native evidence rather than reproducing their facts; static navigation/roadmap/QA pages no longer carry current totals or CI counts. Readable progress is deterministic generated output. Prior checkpoint 91 state preserved exactly. No source, assets, workflows, criteria, weights, grants or showcase changes; accepted development remains 63/100. [Audit](DOCUMENT_AUDIT_92.md).
+
+## Checkpoint 93 | Compact launcher synchronised
+
+Owner requested the shortest effective continuation launcher, with detailed requirements retained in their authoritative documents. The [launcher](MASTER_CONTINUATION_PROMPT.md) delegates execution and policy to AGENTS/RAPID, and RAPID explicitly requires reconciliation of newer CI and documentation validation. Ownership map updated. No application, asset, workflow, approval, scope, criteria or progress change. Next task remains in live state.

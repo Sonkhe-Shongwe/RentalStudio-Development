@@ -4,6 +4,7 @@
 
 | Information category | Sole owner | Other documents |
 |---|---|---|
+| Reusable launch text | [Master continuation prompt](MASTER_CONTINUATION_PROMPT.md) | Short entry instruction, not a duplicate policy |
 | Engineering constraints, standing policy | [AGENTS](../../AGENTS.md) | Link |
 | Execution procedure | [RAPID](RAPID_DIRECTIVE.md) | Link |
 | Current checkpoint, next action, blockers, latest evidence pointer | [State](../../CONTINUATION_STATE.json) | Link |
