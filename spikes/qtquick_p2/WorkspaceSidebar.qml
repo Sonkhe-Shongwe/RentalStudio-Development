@@ -59,7 +59,7 @@ Rectangle {
             opacity: Math.max(0, 1 - 1.6 * appSidebar.shellProgress)
             Layout.fillWidth: true
             Layout.minimumWidth: 0
-            Layout.preferredHeight: Math.min(78, width * 445 / 1270)
+            Layout.preferredHeight: width * 500 / 1340
             clip: true
             Accessible.role: Accessible.Graphic
             Accessible.name: "RENTinMOTION, Precision in every mile"
@@ -67,10 +67,10 @@ Rectangle {
                 objectName: "originalBrandArtwork"
                 source: "qrc:/rim-brand/rent_in_motion_precision_in_every_mile.png"
                 // Exact 1448x1086 source; frame the lockup without changing bytes.
-                width: brandViewport.width * 1448 / 1270
+                width: brandViewport.width * 1448 / 1340
                 height: width * 1086 / 1448
-                x: -width * 95 / 1448
-                y: -height * 290 / 1086
+                x: -width * 54 / 1448
+                y: -height * 265 / 1086
                 fillMode: Image.Stretch
                 smooth: true
                 Accessible.ignored: true

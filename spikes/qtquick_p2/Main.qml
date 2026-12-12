@@ -1103,7 +1103,7 @@ ApplicationWindow {
                                ? fleet.availableHighlights[0].vehicleId : "")
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
-                        Layout.preferredHeight: window.height < 800 ? 204 : 250
+                        Layout.preferredHeight: overviewScroll.narrowOverview ? 204 : (window.height < 800 ? 184 : 224)
                         color: "#111318"
                         border.color: "#262D38"
                         border.width: 1
@@ -1119,8 +1119,8 @@ ApplicationWindow {
                             anchors.fill: parent
                             anchors.leftMargin: window.height < 800 ? 20 : 28
                             anchors.rightMargin: window.height < 800 ? 14 : 24
-                            anchors.topMargin: window.height < 800 ? 14 : 20
-                            anchors.bottomMargin: window.height < 800 ? 12 : 19
+                            anchors.topMargin: window.height < 800 ? 10 : 16
+                            anchors.bottomMargin: window.height < 800 ? 10 : 16
                             spacing: 20
                             ColumnLayout {
                                 Layout.fillWidth: true
@@ -1391,7 +1391,7 @@ ApplicationWindow {
                             objectName: "overviewAvailabilityPanel"
                             Layout.fillWidth: true
                             Layout.minimumWidth: 290
-                            Layout.preferredHeight: overviewScroll.narrowOverview ? 116 : 76
+                            Layout.preferredHeight: overviewScroll.narrowOverview ? 116 : 68
                             total: fleet.totalCount
                             available: fleet.availableCount
                             rented: fleet.rentedCount
@@ -1425,22 +1425,24 @@ ApplicationWindow {
                         Layout.minimumWidth: 0
                         Layout.preferredWidth: overviewScroll.narrowOverview ? overviewScroll.width : (overviewScroll.width - 12) * 0.60
                         Layout.maximumWidth: Layout.preferredWidth
-                        Layout.preferredHeight: window.height < 800 ? 236 : 258
+                        Layout.preferredHeight: Math.max(184, recentContent.implicitHeight + 24)
                         clip: true
                         radius: 10
                         color: "white"
                         border.color: designTokens.cobaltBorder
                         ColumnLayout {
                             id: recentContent
-                            anchors.fill: parent
-                            anchors.margins: 14
-                            spacing: 7
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.top: parent.top
+                            anchors.margins: 12
+                            spacing: 4
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 10
                                 Label {
                                     text: "Recent contracts"
-                                    font.pixelSize: 17
+                                    font.pixelSize: 20
                                     font.weight: Font.DemiBold
                                     color: designTokens.cobaltInk
                                     Layout.fillWidth: true
@@ -1529,11 +1531,11 @@ ApplicationWindow {
                                     Layout.minimumHeight: window.height < 800 ? 48 : 55
                                     hoverEnabled: true
                                     background: Rectangle {
-                                        radius: 6
+                                        radius: 4
                                         color: parent.activeFocus ? designTokens.cobaltSelection :
-                                               parent.hovered ? designTokens.cobaltSelection : "#FFFFFF"
-                                        border.color: parent.activeFocus ? designTokens.cobaltAccent : designTokens.cobaltBorder
-                                        border.width: parent.activeFocus ? 2 : 1
+                                               parent.hovered ? designTokens.cobaltSelection : designTokens.canvas
+                                        border.color: parent.activeFocus ? designTokens.cobaltAccent : "transparent"
+                                        border.width: parent.activeFocus ? 2 : 0
                                     }
                                     contentItem: RowLayout {
                                         spacing: 9
@@ -1640,15 +1642,16 @@ ApplicationWindow {
                         Layout.minimumWidth: 0
                         Layout.preferredWidth: overviewScroll.narrowOverview ? overviewScroll.width : (overviewScroll.width - 12) * 0.40
                         Layout.maximumWidth: Layout.preferredWidth
-                        Layout.preferredHeight: window.height < 800 ? 236 : 258
+                        Layout.preferredHeight: Math.max(184, readyContent.implicitHeight + 24)
                         radius: 10
                         color: "white"
                         border.color: designTokens.cobaltBorder
                         clip: true
                         ColumnLayout {
-                            anchors.fill: parent
-                            // Keep the 44px accessible button and both source-backed
-                            // vehicle previews inside the compact 1280 x 720 card.
+                            id: readyContent
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.top: parent.top
                             anchors.margins: 12
                             spacing: 3
                             RowLayout {
@@ -1656,9 +1659,8 @@ ApplicationWindow {
                                 spacing: 6
                                 Label {
                                     text: "Ready for the road"
-                                    font.pixelSize: 12
+                                    font.pixelSize: 20
                                     font.weight: Font.DemiBold
-                                    font.letterSpacing: 0.5
                                     color: designTokens.cobaltInk
                                     Layout.fillWidth: true
                                     elide: Text.ElideRight
@@ -3337,13 +3339,139 @@ ApplicationWindow {
                                       : bookingActions.lastMessage
                         }
                     }
-                    Button {
-                        id: reservationOpen
-                        objectName: "reservationOpen"
-                        visible: reservationActions.supported
+                    ColumnLayout {
+                        objectName: "rentalOperationsToolbar"
+                        visible: reservationActions.supported || reportActions.supported || operationsActions.supported
                         Layout.fillWidth: true
-                        text: "Customers and reservations"
-                        onClicked: reservationDialog.open()
+                        spacing: 6
+                        Label {
+                            text: "OPERATIONS  /  WORKSPACE TOOLS"
+                            color: designTokens.cobaltMuted
+                            font.pixelSize: 10
+                            font.weight: Font.DemiBold
+                            font.letterSpacing: 1.1
+                        }
+                        GridLayout {
+                            objectName: "rentalOperationsCommandGrid"
+                            Layout.fillWidth: true
+                            columns: rentalsPageScroll.narrowRentals ? 2 : 3
+                            columnSpacing: 8
+                            rowSpacing: 6
+                            Button {
+                                id: reservationOpen
+                                objectName: "reservationOpen"
+                                visible: reservationActions.supported
+                                Layout.fillWidth: true
+                                Layout.minimumWidth: 0
+                                Layout.minimumHeight: 44
+                                text: "Customers & reservations"
+                                Accessible.name: "Customers and reservations"
+                                activeFocusOnTab: true
+                                hoverEnabled: true
+                                background: Rectangle {
+                                    radius: 6
+                                    color: reservationOpen.down ? designTokens.cobaltSelection :
+                                           reservationOpen.hovered ? designTokens.canvas : designTokens.surface
+                                    border.color: reservationOpen.activeFocus ? designTokens.cobaltAccent : designTokens.cobaltBorder
+                                    border.width: reservationOpen.activeFocus ? 3 : 1
+                                }
+                                contentItem: RowLayout {
+                                    spacing: 6
+                                    Label {
+                                        text: reservationOpen.text
+                                        font.pixelSize: 13
+                                        font.weight: Font.DemiBold
+                                        color: designTokens.cobaltInk
+                                        Layout.fillWidth: true
+                                        elide: Text.ElideRight
+                                    }
+                                    R2LucideIcon {
+                                        iconName: "chevron-right"
+                                        tone: "emerald"
+                                        Layout.preferredWidth: 16
+                                        Layout.preferredHeight: 16
+                                        Accessible.ignored: true
+                                    }
+                                }
+                                onClicked: reservationDialog.open()
+                            }
+                            Button {
+                                id: reportOpen
+                                objectName: "reportOpen"
+                                visible: reportActions.supported
+                                Layout.fillWidth: true
+                                Layout.minimumWidth: 0
+                                Layout.minimumHeight: 44
+                                text: "Reports & settings"
+                                Accessible.name: "Reports and workspace settings"
+                                activeFocusOnTab: true
+                                hoverEnabled: true
+                                background: Rectangle {
+                                    radius: 6
+                                    color: reportOpen.down ? designTokens.cobaltSelection :
+                                           reportOpen.hovered ? designTokens.canvas : designTokens.surface
+                                    border.color: reportOpen.activeFocus ? designTokens.cobaltAccent : designTokens.cobaltBorder
+                                    border.width: reportOpen.activeFocus ? 3 : 1
+                                }
+                                contentItem: RowLayout {
+                                    spacing: 6
+                                    Label {
+                                        text: reportOpen.text
+                                        font.pixelSize: 13
+                                        font.weight: Font.DemiBold
+                                        color: designTokens.cobaltInk
+                                        Layout.fillWidth: true
+                                        elide: Text.ElideRight
+                                    }
+                                    R2LucideIcon {
+                                        iconName: "chevron-right"
+                                        tone: "emerald"
+                                        Layout.preferredWidth: 16
+                                        Layout.preferredHeight: 16
+                                        Accessible.ignored: true
+                                    }
+                                }
+                                onClicked: reportDialog.open()
+                            }
+                            Button {
+                                id: operationsOpen
+                                objectName: "operationsOpen"
+                                visible: operationsActions.supported
+                                Layout.fillWidth: true
+                                Layout.minimumWidth: 0
+                                Layout.minimumHeight: 44
+                                text: "Rental operations"
+                                Accessible.name: "Extensions, inspections and maintenance"
+                                activeFocusOnTab: true
+                                hoverEnabled: true
+                                background: Rectangle {
+                                    radius: 6
+                                    color: operationsOpen.down ? designTokens.cobaltSelection :
+                                           operationsOpen.hovered ? designTokens.canvas : designTokens.surface
+                                    border.color: operationsOpen.activeFocus ? designTokens.cobaltAccent : designTokens.cobaltBorder
+                                    border.width: operationsOpen.activeFocus ? 3 : 1
+                                }
+                                contentItem: RowLayout {
+                                    spacing: 6
+                                    Label {
+                                        text: operationsOpen.text
+                                        font.pixelSize: 13
+                                        font.weight: Font.DemiBold
+                                        color: designTokens.cobaltInk
+                                        Layout.fillWidth: true
+                                        elide: Text.ElideRight
+                                    }
+                                    R2LucideIcon {
+                                        iconName: "chevron-right"
+                                        tone: "emerald"
+                                        Layout.preferredWidth: 16
+                                        Layout.preferredHeight: 16
+                                        Accessible.ignored: true
+                                    }
+                                }
+                                onClicked: operationsDialog.open()
+                            }
+                        }
                     }
                     Dialog {
                         id: reservationDialog
@@ -3542,14 +3670,6 @@ ApplicationWindow {
                             }
                         }
                     }
-                    Button {
-                        id: reportOpen
-                        objectName: "reportOpen"
-                        visible: reportActions.supported
-                        Layout.fillWidth: true
-                        text: "Reports and workspace settings"
-                        onClicked: reportDialog.open()
-                    }
                     Dialog {
                         id: reportDialog
                         objectName: "reportDialog"
@@ -3683,14 +3803,6 @@ ApplicationWindow {
                                 }
                             }
                         }
-                    }
-                    Button {
-                        id: operationsOpen
-                        objectName: "operationsOpen"
-                        visible: operationsActions.supported
-                        Layout.fillWidth: true
-                        text: "Extensions, inspections and maintenance"
-                        onClicked: operationsDialog.open()
                     }
                     Dialog {
                         id: operationsDialog
@@ -4194,12 +4306,21 @@ ApplicationWindow {
                     // rental ID lookup have separate, predictable rows.
                     // This is presentation only. C++ still owns all filters,
                     // record selection, persisted operations and validation.
-                    GridLayout {
-                        objectName: "rentalEditorialSummary"
+                    Rectangle {
+                        objectName: "rentalSummaryStrip"
                         Layout.fillWidth: true
+                        implicitHeight: rentalSummaryGrid.implicitHeight + 2
+                        color: designTokens.cobaltBorder
+                        radius: 8
+                        clip: true
+                    GridLayout {
+                        id: rentalSummaryGrid
+                        objectName: "rentalEditorialSummary"
+                        anchors.fill: parent
+                        anchors.margins: 1
                         columns: rentalsPageScroll.narrowRentals ? 2 : 4
-                        rowSpacing: 8
-                        columnSpacing: 10
+                        rowSpacing: 1
+                        columnSpacing: 1
                         Repeater {
                             model: [
                                 { id: "rentalMetricActive", label: "ACTIVE CONTRACTS", count: rentalsModel.activeCount, tint: designTokens.cobaltAccent, money: false, icon: "key-round" },
@@ -4212,11 +4333,10 @@ ApplicationWindow {
                                 objectName: modelData.id
                                 readonly property double metricValue: modelData.count
                                 Layout.fillWidth: true
-                                Layout.preferredHeight: window.height < 800 ? 64 : 72
-                                radius: 6
+                                Layout.preferredHeight: window.height < 800 ? 70 : 82
+                                radius: 0
                                 color: designTokens.surface
-                                border.color: designTokens.cobaltBorder
-                                border.width: 1
+                                border.width: 0
                                 Accessible.role: Accessible.StaticText
                                 Accessible.name: modelData.label + ": " +
                                     (!rentalsModel.snapshotAvailable ? "Unavailable" :
@@ -4243,10 +4363,10 @@ ApplicationWindow {
                                         text: !rentalsModel.snapshotAvailable ? "Unavailable" :
                                             modelData.money
                                                 ? window.exactMoney(rentalsModel.activeBookedValueText)
-                                                : String(modelData.count).padStart(2, "0")
+                                                : String(modelData.count)
                                         color: modelData.tint
                                         font.family: designTokens.shellFontFamily
-                                        font.pixelSize: !rentalsModel.snapshotAvailable ? 14 : (window.height < 800 ? 22 : 27)
+                                        font.pixelSize: !rentalsModel.snapshotAvailable ? 14 : (window.height < 800 ? 26 : 32)
                                         font.weight: Font.DemiBold
                                         Layout.fillWidth: true
                                         elide: Text.ElideRight
@@ -4254,6 +4374,7 @@ ApplicationWindow {
                                 }
                             }
                         }
+                    }
                     }
                     GridLayout {
                         objectName: "rentalContractWorkspace"
@@ -4317,7 +4438,7 @@ ApplicationWindow {
                                     objectName: "rentalSectionHeading"
                                     text: "Contract Register"
                                     color: designTokens.cobaltInk
-                                    font.pixelSize: window.height < 800 ? 17 : 20
+                                    font.pixelSize: window.height < 800 ? 20 : 24
                                     font.weight: Font.DemiBold
                                 }
                                 Item { Layout.fillWidth: true }
@@ -4634,7 +4755,7 @@ ApplicationWindow {
                                         hovered: rentalRow.hovered
                                         objectName: "rentalRowFocus"
                                         cobaltStyle: true
-                                        cornerRadius: 10
+                                        cornerRadius: 4
                                         idleSurface: designTokens.surface
                                         keyboardFocused: rentalRow.activeFocus ||
                                                          (rentalList.activeFocus &&
@@ -4669,9 +4790,9 @@ ApplicationWindow {
                                             Label {
                                                 text: fleet.vehicleNames[rentalRow.vehicleId] ||
                                                       ("Vehicle " + rentalRow.vehicleId)
-                                                color: designTokens.cobaltMuted
-                                                font.pixelSize: 12
-                                                font.weight: Font.Medium
+                                                color: designTokens.cobaltInk
+                                                font.pixelSize: 14
+                                                font.weight: Font.DemiBold
                                                 elide: Text.ElideRight
                                                 Layout.fillWidth: true
                                             }
@@ -4867,7 +4988,7 @@ ApplicationWindow {
                                         objectName: "rentalInspectorId"
                                         text: rentalsModel.selectedContract.rentalId || "Select a contract"
                                         color: "#FFFFFF"
-                                        font.pixelSize: 24
+                                        font.pixelSize: rentalsModel.selectedContract.rentalId ? 30 : 22
                                         font.weight: Font.DemiBold
                                         Layout.fillWidth: true
                                         elide: Text.ElideRight
@@ -4957,6 +5078,7 @@ Button {
                                     id: showContractDetailsButton
                                     objectName: "rentalDetailsButton"
                                     text: "View contract details"
+                                    Layout.fillWidth: true
                                     Layout.minimumHeight: 44
                                     activeFocusOnTab: true
                                     hoverEnabled: true

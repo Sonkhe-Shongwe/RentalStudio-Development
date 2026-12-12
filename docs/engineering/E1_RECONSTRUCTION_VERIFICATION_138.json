@@ -1,0 +1,45 @@
+{
+  "checkpoint": 138,
+  "source": "2996c256fdc51d27c3b0e6c8db6875e3dbf897a8",
+  "run_id": 49003993594,
+  "status": "completed_success",
+  "jobs": [
+    {
+      "id": 150727126152,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 286.24
+    },
+    {
+      "id": 150727126389,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 248.71
+    }
+  ],
+  "artifact": {
+    "id": 16629691818,
+    "bytes": 11146938,
+    "sha256": "5dc7cf1e3f4a876f09b66c0e08ccb7856dcaed567122521766607031d1721ffb",
+    "crc": "pass",
+    "entries": 57
+  },
+  "reviewed": [
+    "catalogue-qt-overview-1500x860.png",
+    "catalogue-qt-overview-1280x720.png",
+    "catalogue-qt-rentals-1500x860.png"
+  ],
+  "findings": [
+    "Original provisional brand rendered; tagline crop tight",
+    "Hero-first native composition restored; source-backed Ford Ranger image",
+    "Metric caption bottom clipping and lower panels below initial viewport",
+    "Rentals retains inherited composition; expanded default Qt command bars visible in owner-local SQLite capture"
+  ],
+  "limitations": [
+    "Hosted native screenshot evidence, not physical acceptance",
+    "No owner visual approval inferred",
+    "Linux screenshot archive not independently reviewed this turn"
+  ]
+}

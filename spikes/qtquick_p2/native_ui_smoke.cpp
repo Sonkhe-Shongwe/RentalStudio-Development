@@ -5172,6 +5172,17 @@ int runNativeUiSmoke(
                     app.exit(1023);return;
                 }
             }
+            // Check actual caption containment, not only outer card geometry.
+            for (QQuickItem *card : {total,availableCard,active,value}) {
+                auto *note=card->findChild<QQuickItem*>("overviewMetricNote");
+                if(!note || !note->isVisible() ||
+                   !card->mapRectToScene(QRectF(0,0,card->width(),card->height()))
+                       .adjusted(-1,-1,1,1).contains(note->mapRectToScene(
+                           QRectF(0,0,note->width(),note->height())))) {
+                    qCritical()<<"Cobalt metric caption not contained"<<card->objectName();
+                    app.exit(1023);return;
+                }
+            }
             const QString size=compact?QStringLiteral("1280x720"):
                 QStringLiteral("1500x860");
             const QImage shot=window->grabWindow();

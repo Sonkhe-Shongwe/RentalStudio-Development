@@ -29,9 +29,9 @@ Rectangle {
         anchors.fill: parent
         anchors.leftMargin: card.compact ? 12 : 16
         anchors.rightMargin: 10
-        anchors.topMargin: card.compact ? 7 : 10
-        anchors.bottomMargin: card.compact ? 6 : 9
-        spacing: 2
+        anchors.topMargin: 5
+        anchors.bottomMargin: 5
+        spacing: 1
         Label {
             text: card.metricLabel.toUpperCase()
             color: colors.secondaryText
@@ -47,12 +47,13 @@ Rectangle {
             text: card.displayValue
             color: colors.pageHeading
             font.family: colors.shellFontFamily
-            font.pixelSize: card.value === "Unavailable" ? 14 : (card.displayValue.length > 10 ? (card.compact ? 25 : 29) : (card.compact ? 30 : 36))
+            font.pixelSize: card.value === "Unavailable" ? 14 : (card.displayValue.length > 10 ? (card.compact ? 24 : 28) : (card.compact ? 28 : 32))
             font.weight: Font.DemiBold
             Layout.fillWidth: true
             elide: Text.ElideRight
         }
         Label {
+            objectName: "overviewMetricNote"
             text: card.note
             color: colors.secondaryText
             font.family: colors.shellFontFamily

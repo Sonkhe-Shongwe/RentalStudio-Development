@@ -20,7 +20,7 @@ RowLayout {
         Layout.fillWidth: true
         spacing: 3
         Label {
-            visible: workspaceHeader.activeWorkspace === 0
+            visible: !workspaceHeader.sqlLab
             text: "RENTINMOTION  /  OPERATIONS"
             color: workspaceHeader.tokens.cobaltAccent
             font.pixelSize: 10
@@ -35,10 +35,9 @@ RowLayout {
                   workspaceHeader.activeWorkspace === 2 ? "Rentals" : "SQLite Lab"
             textFormat: Text.StyledText
             Accessible.name: text
-            font.pixelSize: workspaceHeader.activeWorkspace === 0
-                ? (workspaceHeader.viewportHeight < 800 ? 34 : 44)
-                : (workspaceHeader.viewportHeight < 800
-                   ? workspaceHeader.tokens.pageHeadingSizeCompact : workspaceHeader.tokens.pageHeadingSizeWide)
+            font.pixelSize: workspaceHeader.sqlLab
+                ? workspaceHeader.tokens.pageHeadingSizeCompact
+                : (workspaceHeader.viewportHeight < 800 ? 32 : 42)
             font.weight: Font.DemiBold
             font.family: workspaceHeader.tokens.shellFontFamily
             color: workspaceHeader.tokens.pageHeading

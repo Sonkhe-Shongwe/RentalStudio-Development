@@ -4,38 +4,30 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e1-visual-reconstruction-shell-overview-138",
-  "last_verified_parent": "228f697dbf8b780e39147100699c9bcc3ba9526a",
+  "checkpoint": "e1-visual-reconstruction-rentals-command-layout-139",
+  "last_verified_parent": "2996c256fdc51d27c3b0e6c8db6875e3dbf897a8",
   "updated": "2026-12-12",
   "next_task": {
-    "id": "E1-01",
-    "action": "Reconcile automatic native CI, compare real shell/Overview screenshots with recovered Cobalt v1.8, correct issues and continue Fleet, Rentals, booking and dialogs. No owner visual acceptance inferred.",
+    "id": "E1-04",
+    "action": "Verify native CI for 139 and inspect actual primary SQLite Rentals command toolbar, Overview captions and adaptive screens; correct defects, reconstruct Fleet/gallery and booking/dialogs against recovered Cobalt reference.",
     "owner_action_required": false
   },
   "subsequent_task": {
     "id": "E1-03",
-    "action": "Reconstruct Fleet/Rentals and booking/dialogs preserving existing C++ commands; review actual native captures.",
+    "action": "Reconstruct Fleet and booking presentation, verify real native screenshots and preserve all operational commands.",
     "owner_action_required": false
   },
   "blockers": [
-    "Owner rejected native Overview/Rentals; E1 and E4-03 reopened. New source needs native CI and visual review. Physical E0-03/E4-01/E4-02 deferred, not waived.",
-    "Final brand/product/release approvals separate."
+    "Visual acceptance reopened; 138 native regression passed but actual screenshots expose composition/clipping issues. 139 requires native verification and primary SQLite visual review.",
+    "Physical E0-03/E4-01/E4-02 deferred, not waived. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
-    "overall_percentage_points": -20,
-    "phase_percentage_points": -100,
-    "accepted_checks": [],
-    "reopened_checks": [
-      "E1-01",
-      "E1-02",
-      "E1-03",
-      "E1-04",
-      "E1-05",
-      "E4-03"
-    ]
+    "overall_percentage_points": 0,
+    "phase_percentage_points": 0,
+    "accepted_checks": []
   },
-  "latest_application_evidence": "docs/engineering/E4_VERIFICATION_133.json",
+  "latest_application_evidence": "docs/engineering/E1_RECONSTRUCTION_VERIFICATION_138.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
     "decision_id": "DEC-030",
@@ -66,7 +58,8 @@
       "spikes/qtquick_p2/OverviewMetricCard.qml",
       "spikes/qtquick_p2/OverviewAvailabilityPanel.qml",
       "spikes/qtquick_p2/EditorialVehiclePreview.qml",
-      "spikes/qtquick_p2/native_ui_smoke.cpp"
+      "spikes/qtquick_p2/native_ui_smoke.cpp",
+      "docs/engineering/E1_RECONSTRUCTION_VERIFICATION_138.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
