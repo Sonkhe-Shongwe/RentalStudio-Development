@@ -4,7 +4,7 @@
 
 Plan: 0.1-provisional. As of: 2026-12-12.
 
-**84/100 accepted points (84%).** [Authoritative JSON](DEVELOPMENT_PROGRESS.json) · [Current execution state](../../CONTINUATION_STATE.json).
+**86/100 accepted points (86%).** [Authoritative JSON](DEVELOPMENT_PROGRESS.json) · [Current execution state](../../CONTINUATION_STATE.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -18,9 +18,9 @@ Plan: 0.1-provisional. As of: 2026-12-12.
 | E1 | Core workspace redesign | 18 | 18 | 100.0% |
 | E2 | Unified SQLite persistence | 12 | 12 | 100.0% |
 | E3 | Expanded operations (provisional) | 12 | 12 | 100.0% |
-| E4 | Visual refinement and performance | 10 | 0 | 0.0% |
+| E4 | Visual refinement and performance | 10 | 2 | 20.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 84 | 84.0% |
+| Total | | 100 | 86 | 86.0% |
 
 ## Rules
 
@@ -121,7 +121,7 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 |---|---:|---|---|---|
 | E4-01 | 3 | Native motion/latency/frame pacing meets agreed measured targets | pending | Pending |
 | E4-02 | 3 | Accessibility, scaling, reduced motion and all state paths verified | pending | Pending |
-| E4-03 | 2 | Visual consistency and regression captures approved | pending | Pending |
+| E4-03 | 2 | Visual consistency and regression captures approved | accepted | DEC-029 explicit owner approval 2026-12-12, limited to checkpoint 133 696957b6e6e05fc79b869334f03bd0b3e8f7d71f, run 48997112804, 154/154 CTests per OS, 35 sampled native captures reviewed; E4_VERIFICATION_133.json. E0-03, E4-01, E4-02, E4-04 and release unchanged. |
 | E4-04 | 2 | Owner final visual/interaction quality acceptance and integrated regression | pending | Pending |
 
 ### REL | Release

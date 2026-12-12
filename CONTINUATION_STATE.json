@@ -4,28 +4,30 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e4-owner-visual-review-handoff-134",
-  "last_verified_parent": "696957b6e6e05fc79b869334f03bd0b3e8f7d71f",
+  "checkpoint": "e4-visual-accepted-physical-handoff-135",
+  "last_verified_parent": "2f9a6b7f93ae7d66378c3c394e180f173451c10f",
   "updated": "2026-12-12",
   "next_task": {
-    "id": "E4-03",
-    "action": "Owner review of exact checkpoint 133 native visual evidence: approve visual consistency and regression captures for E4-03 or identify concrete revisions. No implicit approval from next/pass or CI. Review package and artifact digests documented in E4_VERIFICATION_133.json. Preserve all other gates.",
+    "id": "E0-03",
+    "action": "Collect representative physical Windows baseline evidence under DEC-027 and E4_PHYSICAL_OWNER_RUNBOOK.md; owner-local execution required. Verify baseline and repeated E4-01 performance plus E4-02 actual scaling, accessibility and state evidence without substituting hosted measurements.",
     "owner_action_required": true
   },
   "subsequent_task": {
-    "id": "E4-02",
-    "action": "Obtain physical Windows 100/125/150% scaling and screen-reader evidence, and E0-03/E4-01 actual timing/presentation on representative hardware using existing protocol; E4-04 integrated final owner acceptance and release remain separate.",
+    "id": "E4-01",
+    "action": "Reconcile actual physical E0-03/E4-01 samples and E4-02 scaling/screen-reader results against original targets, correct observed defects; E4-04 integrated final owner acceptance and release remain separate.",
     "owner_action_required": true
   },
   "blockers": [
-    "Checkpoint 133 native regression and sampled engineering visual review complete. E4-03 awaits explicit owner approval or requested revisions. Physical Windows timing/presentation, actual OS scaling and screen-reader evidence outstanding; E0-03/E4-01/E4-02 unearned.",
+    "E4-03 accepted under DEC-029. Physical representative Windows baseline, actual presentation/input-to-visible, real OS scaling and screen-reader evidence outstanding; E0-03/E4-01/E4-02 unearned. Checkpoint 134 documentation-only automatic run 48998945233 building at preflight; application source unchanged from verified 133.",
     "Final visual, brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
-    "overall_percentage_points": 0,
-    "phase_percentage_points": 0,
-    "accepted_checks": []
+    "overall_percentage_points": 2,
+    "phase_percentage_points": 20,
+    "accepted_checks": [
+      "E4-03"
+    ]
   },
   "latest_application_evidence": "docs/engineering/E4_VERIFICATION_133.json",
   "approval_reference": {
@@ -69,7 +71,8 @@
       "docs/engineering/E4_VISUAL_REVIEW_131_LINUX.json",
       "docs/engineering/E4_VERIFICATION_131.json",
       "docs/engineering/E4_VERIFICATION_132.json",
-      "docs/engineering/E4_VERIFICATION_133.json"
+      "docs/engineering/E4_VERIFICATION_133.json",
+      "docs/engineering/E4_PHYSICAL_OWNER_RUNBOOK.md"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

@@ -4,9 +4,9 @@
   "as_of": "2026-12-12",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 84,
-  "overall_percent": 84,
-  "source_revision": "a007e7c1473a94eb32c26e1ba033ef3eb118c569",
+  "earned_points": 86,
+  "overall_percent": 86,
+  "source_revision": "696957b6e6e05fc79b869334f03bd0b3e8f7d71f",
   "phases": [
     {
       "id": "BOOT",
@@ -349,8 +349,8 @@
           "id": "E4-03",
           "weight": 2,
           "criterion": "Visual consistency and regression captures approved",
-          "status": "pending",
-          "evidence": null
+          "status": "accepted",
+          "evidence": "DEC-029 explicit owner approval 2026-12-12, limited to checkpoint 133 696957b6e6e05fc79b869334f03bd0b3e8f7d71f, run 48997112804, 154/154 CTests per OS, 35 sampled native captures reviewed; E4_VERIFICATION_133.json. E0-03, E4-01, E4-02, E4-04 and release unchanged."
         },
         {
           "id": "E4-04",

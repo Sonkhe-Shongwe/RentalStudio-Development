@@ -72,3 +72,11 @@ Owner approval, 2026-12-12, of proposal v0.1 at `c2dbd97a80ba92ce6f624f38efdca78
 > I approve the bounded fictional E3 expanded operations proposal v0.1 and authorize implementation of E3-01 through E3-04 in sequence, starting with fleet editing and retirement. Preserve existing E2 behavior, R0, fictional-data restrictions, weights and separate final acceptance/release gates.
 
 Approval adopted and recorded. Existing proposal bytes retained at the approved revision. No E3 implementation credit from approval alone; the scope is local fictional profiles/operations only, no real customer data, commercial expansion, spending or publication. All separate E0-03/E4 and release gates retained.
+
+## DEC-029 | E4-03 visual consistency approval (checkpoint 135)
+
+Owner explicit approval, 2026-12-12:
+
+> I approve the visual consistency and regression captures of checkpoint 133 for E4-03 only. Record acceptance and continue.
+
+Reviewed application source `696957b6e6e05fc79b869334f03bd0b3e8f7d71f`; [checkpoint 133 native evidence](E4_VERIFICATION_133.json), run 48997112804, 154/154 tests per OS and 35 sampled native captures reviewed. Approval recorded and consumed for E4-03 only (+2 points). The 134 handoff changed records only. No waiver, final brand/product approval, physical performance/scaling/accessibility acceptance, final integrated acceptance, release, manual CI dispatch, cost or weight change authorized. DEC-027 continues to govern physical E0-03 sequencing.

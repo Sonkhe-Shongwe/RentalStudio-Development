@@ -1,0 +1,40 @@
+# E4 | Remaining physical Windows verification
+
+This is an operator checklist implementing the existing [runtime probe protocol](E0_RUNTIME_PROBE.md), [E0 contract](E0_FOUNDATION.md) and approved [design brief](../design/MASTER_DESIGN_BRIEF.md), not a new acceptance contract. [DEC-029](DECISION_REGISTER.md) accepts visual consistency only. No physical test results are recorded here.
+
+## 1. Obtain the exact application build
+
+Use a representative physical Windows system (integrated GPU, approximately 8 GB RAM, suitable actual display) and a Release build of source `696957b6e6e05fc79b869334f03bd0b3e8f7d71f` (checkpoint 133). Checkpoints 134–135 are evidence/approval records only. If using an existing checkout, first preserve any local work; do not reset or overwrite it. Use a separate checkout/build directory if necessary. Confirm Qt 6.8.3 and the native renderer. The existing [README](../../README.md) and [native workflow](../../.github/workflows/native.yml) specify the Qt kit and build configuration. No new purchase or paid tooling is required or authorized. If the existing hardware/tools are unsuitable, record that blocker rather than silently weakening targets.
+
+From the repository root, check the source and ensure the existing Release executable is available. For an existing Qt 6.8.3 MSVC kit with Visual Studio 2022 and QT_ROOT_DIR configured, the CI-equivalent configure/build commands are:
+
+```powershell
+git rev-parse HEAD
+cmake -S . -B build/ci -G "Visual Studio 17 2022" -A x64 "-DCMAKE_PREFIX_PATH=$env:QT_ROOT_DIR" -DBUILD_TESTING=ON -DBUILD_QTQUICK_P2_SPIKE=ON -DBUILD_P7_SQLITE_SANDBOX=ON -DBUILD_R2_INTER_FONT_TRIAL=ON
+cmake --build build/ci --config Release --parallel 2
+````
+
+Use the actual local executable path if different. Do not proceed with a failed build. For physical measurements, use a shell without QT_QUICK_BACKEND=software or synthetic QT_SCALE_FACTOR overrides; do not change permanent system settings via scripts.
+
+## 2. Run existing safe diagnostics
+
+```powershell
+python tools/run_e0_baseline.py --exe build/ci/spikes/qtquick_p2/Release/rental_studio_qtquick_spike.exe --output build/e4-local-runtime --mode runtime
+python tools/run_e0_baseline.py --exe build/ci/spikes/qtquick_p2/Release/rental_studio_qtquick_spike.exe --output build/e4-local-warm --mode startup --count 5 --condition warm
+````
+
+The runner uses separate disposable fictional workspaces and refuses an existing output directory. For five fresh-boot candidates, run one startup sample per actual fresh boot with --count 1 --condition fresh-boot-candidate and distinct output directory names. Record actual boot/cache conditions. Qt swap and controller-state observations are diagnostic only, not actual displayed-frame/input-to-visible measurements. Preserve raw JSON and logs. Never use a real customer workspace.
+
+## 3. Collect physical evidence against the approved criteria
+
+| Check | Evidence to return |
+|---|---|
+| E0-03 | Exact machine CPU/GPU/driver/RAM/OS, Qt version, renderer, build, fixture, logical and physical work area, DPI/refresh, measurement tool; at least five cold and warm launch samples, baseline and limitations. |
+| E4-01 | Repeat comparable baseline operations on representative hardware. At least 30 actual input repetitions per representative operation after warm-up (scroll, navigation, filter, inspector, sidebar, booking success/failure); input-to-first meaningful visible response p50/p95 and failures, target p95 <=100 ms. Separate durable command completion. Actual presented-frame samples during steady movement, p95 <=16.7 ms at 60 Hz (approved 0.5 ms timing tolerance where applicable), <=1% intervals >25 ms, report stalls >50 ms. Use available presentation instrumentation (e.g. PresentMon/ETW if supported) and a defensible input-to-visible instrument; record method limitations. No Qt-swap substitution. |
+| E4-02 | At actual Windows 100/125/150% scaling, record available work area, physical/logical window dimensions including 1500x860, 1280x720, 1024x660 as required; exercise expanded/collapsed rail, resize, long content and reachable controls. Check real rendered foreground/background contrast (normal >=4.5:1, large >=3:1, active nontext/focus >=3:1), disabled separately. Verify keyboard journeys, visible focus, modal containment/return, Escape and actual Windows screen reader, ordinary/reduced-motion preference and the required empty/no result/loading/unavailable/failure/disabled/selected/focused/pressed/success states. No synthetic scaling substitution. |
+
+Use only fictional records, preferably a disposable separate working directory for interactive primary SQLite launch. The app's existing explicit --persistent-sqlite-demo mode writes its own local fictional workspace; do not launch against a real-data directory. Keep all raw results locally and review before sharing; exclude machine/account names or unrelated data. If a size, instrument, screen-reader path or trial cannot be verified, record exactly what is missing. A normal CI pass or a user statement alone does not certify physical measurements.
+
+## 4. Return evidence
+
+Return the raw diagnostic output directories, actual presentation/input/startup samples and measurement method, and a short per-scaling/state/keyboard/screen-reader results record with screenshots where useful. State tested source, date, actual environment, pass/fail/blocked per criterion, failures and limitations. Compare like-for-like baseline and final samples; report any missing historical physical baseline explicitly. The [latest application evidence](E4_VERIFICATION_133.json) is hosted only. E0-03/E4-01/E4-02 remain unearned until the original criteria are satisfied; E4-04 final integrated owner approval and release are separate. No automatic upload.
