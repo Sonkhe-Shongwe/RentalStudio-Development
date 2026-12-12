@@ -3547,6 +3547,7 @@ ApplicationWindow {
                             reportTo.clear()
                             reportFleetView.currentIndex = window.gallery ? 0 : 1
                             reportActions.refresh(reportKind.currentText,reportStatus.currentText,reportFrom.text,reportTo.text)
+                            reportKind.forceActiveFocus(Qt.TabFocusReason)
                         }
                         onClosed: {
                             reportActions.invalidate()
@@ -3699,6 +3700,7 @@ ApplicationWindow {
                             maintenanceReason.currentIndex=-1
                             maintenancePicker.currentIndex=-1
                             pending=""
+                            operationsRefreshButton.forceActiveFocus(Qt.TabFocusReason)
                         }
                         onClosed: {
                             operationsActions.discardReview()
@@ -3711,7 +3713,13 @@ ApplicationWindow {
                                 width: parent.width
                                 spacing: 9
                                 Label { Layout.fillWidth: true; wrapMode: Text.WordWrap; color: designTokens.cobaltMuted; text: "Fictional operations only. Charges are booked commitments, not payments. Maintenance dates include the start and exclude the end." }
-                                Button { text: "Refresh records"; objectName: "operationsRefresh"; onClicked: {operationsDialog.pending="";operationsActions.refresh()} }
+                                Button {
+                                    id: operationsRefreshButton
+                                    text: "Refresh records"
+                                    objectName: "operationsRefresh"
+                                    Accessible.name: "Refresh rental operations records"
+                                    onClicked: {operationsDialog.pending="";operationsActions.refresh()}
+                                }
                                 Label { visible: !operationsActions.available; text: "Operations data unavailable."; color: designTokens.cobaltWarning }
                                 Label { text: "RENTAL EXTENSION"; font.weight: Font.DemiBold; color: designTokens.cobaltInk }
                                 ComboBox {

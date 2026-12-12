@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e4-fleet-accessibility-parity-129",
-  "last_verified_parent": "d313c503c13fb1ddf6be4fd48ac2f38246b92305",
+  "checkpoint": "e4-operational-modal-keyboard-focus-130",
+  "last_verified_parent": "07b619206dbd191f1a5cadf808aaf9e8f0aab0d1",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E4-02",
-    "action": "Reconcile checkpoint 129 automatic CI, verify native gallery/table accessible announcements and continue keyboard/state/reduced-motion coverage; obtain actual OS scaling and Windows screen-reader evidence when available. E0-03 and E4-01 physical timing remain open independently.",
+    "action": "Reconcile automatic CI for checkpoints 129 and 130; verify Fleet announcements and native modal initial focus/Escape/opener restoration with unchanged fictional state. Continue remaining E4 keyboard/state and rendered visual evidence; physical Windows scaling/screen-reader and performance gates stay open.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": true
   },
   "blockers": [
-    "Physical Windows input-to-visible, frame presentation, real OS scaling and screen-reader verification remain unavailable from hosted CI; E0-03, E4-01 and E4-02 unearned. Checkpoint 129 native accessibility assertions await CI.",
+    "Physical Windows input-to-visible, frame presentation, real OS scaling and screen-reader verification unavailable from hosted CI; E0-03, E4-01 and E4-02 unearned. Checkpoint 129 run 48993997763 in progress at preflight; checkpoint 130 modal keyboard assertions await native CI.",
     "Final visual, brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",

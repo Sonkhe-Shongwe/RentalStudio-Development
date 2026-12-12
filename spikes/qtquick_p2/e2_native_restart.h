@@ -448,6 +448,53 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                   metric("overviewValueCard","R 1400.00"),"fresh primary retains original catalogue and commitments"))return 866;
         workspace(2);
         const auto today=QDate::fromString(operations.todayText(),Qt::ISODate);
+        if(stage=="fresh-v3"){
+            // Exercise actual keyboard opening and Escape for all three
+            // operational modals before the normal durable workflows.
+            const auto focusRoundTrip=[&](const QString &openerName,const QString &dialogName,
+                                          const QString &initialName){
+                auto *opener=control(openerName);
+                auto *dialog=window.findChild<QObject*>(dialogName);
+                if(!opener||!dialog||!press(openerName))return false;
+                QQuickItem *initial=nullptr;
+                for(int attempt=0;attempt<40;++attempt){
+                    initial=control(initialName);
+                    if(dialog->property("visible").toBool()&&initial&&initial->hasActiveFocus())break;
+                    QTest::qWait(25);
+                }
+                if(!dialog->property("visible").toBool()||!initial||!initial->hasActiveFocus()||!initial->window()){
+                    qCritical()<<"E4 modal initial focus"<<dialogName<<initialName
+                               <<dialog->property("visible")<<bool(initial)
+                               <<(initial&&initial->hasActiveFocus());
+                    return false;
+                }
+                QTest::keyClick(initial->window(),Qt::Key_Escape);
+                for(int attempt=0;attempt<40;++attempt){
+                    if(!dialog->property("visible").toBool()&&opener->hasActiveFocus())return true;
+                    QTest::qWait(25);
+                }
+                qCritical()<<"E4 modal Escape/focus return"<<dialogName
+                           <<dialog->property("visible")<<opener->hasActiveFocus();
+                return false;
+            };
+            const auto beforeReservations=reservations.rows();
+            const auto beforeMaintenance=operations.maintenance();
+            const auto beforeExtensions=operations.extensions();
+            const auto beforeInspections=operations.inspections();
+            const auto beforeFleetCount=fleet.totalCount();
+            const auto beforeRented=fleet.rentedCount();
+            const auto beforeKind=reports.kind(),beforeStatus=reports.status(),beforeView=reports.fleetView();
+            if(!check(focusRoundTrip("reservationOpen","reservationDialog","reservationVehicle")&&
+                      focusRoundTrip("operationsOpen","operationsDialog","operationsRefresh")&&
+                      focusRoundTrip("reportOpen","reportDialog","reportKind"),
+                      "E4 actual keyboard modal open, initial focus, Escape and opener focus return"))return 895;
+            if(!check(reservations.rows()==beforeReservations&&operations.maintenance()==beforeMaintenance&&
+                      operations.extensions()==beforeExtensions&&operations.inspections()==beforeInspections&&
+                      fleet.totalCount()==beforeFleetCount&&fleet.rentedCount()==beforeRented&&
+                      reports.kind()==beforeKind&&reports.status()==beforeStatus&&reports.fleetView()==beforeView&&
+                      !reservations.canConfirm()&&!operations.canConfirm()&&!reports.available(),
+                      "E4 Escape leaves reviewed data and preferences unchanged, clears reviews"))return 896;
+        }
         if(!check(press("operationsOpen")&&operations.available()&&operations.inspections().isEmpty()&&
                   operations.extensions().isEmpty(),"fresh primary exposes real operations"))return 867;
         if(stage=="fresh-v3"){
