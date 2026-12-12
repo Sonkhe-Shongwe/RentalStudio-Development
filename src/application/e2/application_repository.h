@@ -6,6 +6,13 @@
 #include "src/application/rental_confirm_service.h"
 #include "src/application/rental_admin_commands.h"
 
+enum class FleetLifecycleResult { Saved, Invalid, Unavailable, Stale, Failed, Unsupported };
+struct FleetEditRequest {
+    FleetVehicleSummary reviewed;
+    QString brand, model;
+    int specification=0;
+    qint64 dailyCents=0;
+};
 class ApplicationRepository {
 public:
     virtual ~ApplicationRepository() = default;
@@ -16,6 +23,9 @@ public:
     virtual RentalConfirmationResult confirm(const RentalConfirmationRequest &) = 0;
     virtual FleetWriteResult add(const FleetAddRequest &) = 0;
     virtual FleetWriteResult remove(const QString &) = 0;
+    // E3 operations are opt-in in the primary SQLite adapter only.
+    virtual FleetLifecycleResult editVehicle(const FleetEditRequest &) {return FleetLifecycleResult::Unsupported;}
+    virtual FleetLifecycleResult setRetired(const QString &,bool) {return FleetLifecycleResult::Unsupported;}
     virtual bool completeRental(const QString &, const QDate &) = 0;
     virtual bool archiveRental(const QString &) = 0;
 };

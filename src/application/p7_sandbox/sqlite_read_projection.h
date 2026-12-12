@@ -28,7 +28,9 @@ public:
             // remains authoritative int64 cents; this is display-only.
             row.dailyCents=v.rateCents;
             row.legacyDailyRate=static_cast<double>(v.rateCents)/100.0;
-            row.available=v.state=="ACTIVE"&&!occupied.contains(v.id.toUpper());
+            row.retired=v.state=="RETIRED";
+            row.specification=v.spec;
+            row.available=!row.retired&&!occupied.contains(v.id.toUpper());
             out.append(row);
         }
         return out;

@@ -4,31 +4,28 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e2-accepted-e3-owner-gate-103",
-  "last_verified_parent": "64eabdf883778a049081e0aaa84cc013c046b0cb",
+  "checkpoint": "e3-approved-fleet-domain-104",
+  "last_verified_parent": "c2dbd97a80ba92ce6f624f38efdca7830b162879",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-01",
-    "action": "Owner decision required: approve or revise bounded E3 proposal v0.1. On explicit approval, define schema/UX contracts and execute persistent fleet editing/retirement first; do not implement unapproved expansion.",
-    "owner_action_required": true
+    "action": "Reconcile automatic native CI for transactional edit/retire/reactivate. Integrate typed reviewed edit dialog, retired status/filter/counts and explicit image-identity protection in primary Cobalt mode; verify real QML lifecycle and restart before E3-01 acceptance.",
+    "owner_action_required": false
   },
   "subsequent_task": {
     "id": "E3-02",
-    "action": "Only after corresponding explicit scope approval and E3-01 acceptance, implement generated fictional profiles and reservations.",
-    "owner_action_required": true
+    "action": "After E3-01 acceptance, implement the approved bounded fictional profiles and reservations with verified schema evolution.",
+    "owner_action_required": false
   },
   "blockers": [
-    "E3 expanded scope and bounded fictional data-policy change require explicit owner approval of E3_EXPANDED_OPERATIONS_PROPOSAL.md; no new E3 feature implementation authorized.",
+    "E3-01 domain source and tests implemented, native CI pending. Real Cobalt edit/retire/reactivate controls, retired projections in UI and custom-photo identity guard pending; no retirement command exposed in UI yet.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
-    "overall_percentage_points": 6,
-    "phase_percentage_points": 50,
-    "accepted_checks": [
-      "E2-02",
-      "E2-04"
-    ]
+    "overall_percentage_points": 0,
+    "phase_percentage_points": 0,
+    "accepted_checks": []
   },
   "latest_application_evidence": "docs/engineering/E2_VERIFICATION_102.json",
   "approval_reference": {
@@ -57,7 +54,12 @@
       "src/application/e2/workspace_recovery.h",
       "spikes/qtquick_p2/Main.qml",
       "spikes/qtquick_p2/fleet_presentation.h",
-      "spikes/qtquick_p2/e2_native_restart.h"
+      "spikes/qtquick_p2/e2_native_restart.h",
+      "src/application/fleet_read_service.h",
+      "src/application/p7_sandbox/sqlite_read_projection.h",
+      "tests/p7_sandbox/e2_primary_seed_tests.cpp",
+      "spikes/qtquick_p2/fleet_photo_store.cpp",
+      "spikes/qtquick_p2/FleetStatusPill.qml"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

@@ -390,6 +390,51 @@ public:
         }
         return commit()?Status::Ok:Status::Failed;
     }
+    // E3-01: immutable ID/kind and booked rental amounts. The reviewed
+    // record must still match inside the same writer transaction.
+    Status editVehicle(const VehicleRow &reviewed,const QString &brand,
+                       const QString &model,int spec,qint64 rateCents) {
+        if(!live||reviewed.id.trimmed().isEmpty()||brand.trimmed().isEmpty()||
+           model.trimmed().isEmpty()||brand.contains('|')||model.contains('|')||
+           brand.contains('\n')||model.contains('\n')||brand.contains('\r')||model.contains('\r')||
+           rateCents<=0||rateCents>100000000||
+           (reviewed.kind=="Car"?(spec<2||spec>8):
+            reviewed.kind=="Motorcycle"?(spec<50||spec>3000):true))return Status::Invalid;
+        if(!begin())return Status::Failed;
+        QSqlQuery current(db);
+        if(!current.prepare("SELECT kind,brand,model,state,spec,rate_cents FROM vehicles WHERE id=?")) {
+            rollback();return Status::Failed;
+        }
+        current.addBindValue(reviewed.id);
+        if(!current.exec()){rollback();return Status::Failed;}
+        if(!current.next()){current.finish();rollback();return Status::Unavailable;}
+        const bool matches=current.value(0).toString()==reviewed.kind&&
+            current.value(1).toString()==reviewed.brand&&current.value(2).toString()==reviewed.model&&
+            current.value(3).toString()==reviewed.state&&current.value(4).toInt()==reviewed.spec&&
+            current.value(5).toLongLong()==reviewed.rateCents;
+        current.finish();
+        if(!matches){rollback();return Status::Stale;}
+        if(one("SELECT 1 FROM rentals WHERE vehicle_id=? AND status='ACTIVE'",{reviewed.id}).isValid()){
+            rollback();return Status::Unavailable;
+        }
+        if(!run("UPDATE vehicles SET brand=?,model=?,spec=?,rate_cents=? WHERE id=?",
+                {brand.trimmed(),model.trimmed(),spec,rateCents,reviewed.id})){
+            rollback();return Status::Failed;
+        }
+        return commit()?Status::Ok:Status::Failed;
+    }
+    Status reactivate(const QString &id) {
+        if(!live)return Status::Invalid;
+        if(!begin())return Status::Failed;
+        if(one("SELECT state FROM vehicles WHERE id=?",{id}).toString()!="RETIRED"||
+           one("SELECT 1 FROM rentals WHERE vehicle_id=? AND status='ACTIVE'",{id}).isValid()){
+            rollback();return Status::Unavailable;
+        }
+        if(!run("UPDATE vehicles SET state='ACTIVE' WHERE id=? AND state='RETIRED'",{id})){
+            rollback();return Status::Failed;
+        }
+        return commit()?Status::Ok:Status::Failed;
+    }
     std::optional<RentalView> rental(const QString &id)const {
         if(!live)return {};
         QSqlQuery q(db);q.prepare("SELECT id,vehicle_id,status,total_cents FROM rentals WHERE id=?");

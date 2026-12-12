@@ -64,3 +64,11 @@ Approved exact contract at 649da3d75be33e260687d3b2b71fb4ba0115a7f6. E2-01 accep
 ## DEC-028 | Proposed E3 expanded operations (checkpoint 103; approval pending)
 
 E2 engineering acceptance completed from checkpoint 102 native evidence. The [bounded E3 proposal v0.1](E3_EXPANDED_OPERATIONS_PROPOSAL.md) is submitted for explicit owner approval. No expansion is adopted, no E3 points awarded, no real customer data authorized, and no separate performance, brand, product or release gate changed. DEC-007 remains consumed for E2.
+
+## DEC-028 | Explicit E3 bounded scope approval (checkpoint 104)
+
+Owner approval, 2026-12-12, of proposal v0.1 at `c2dbd97a80ba92ce6f624f38efdca7830b162879`:
+
+> I approve the bounded fictional E3 expanded operations proposal v0.1 and authorize implementation of E3-01 through E3-04 in sequence, starting with fleet editing and retirement. Preserve existing E2 behavior, R0, fictional-data restrictions, weights and separate final acceptance/release gates.
+
+Approval adopted and recorded. Existing proposal bytes retained at the approved revision. No E3 implementation credit from approval alone; the scope is local fictional profiles/operations only, no real customer data, commercial expansion, spending or publication. All separate E0-03/E4 and release gates retained.

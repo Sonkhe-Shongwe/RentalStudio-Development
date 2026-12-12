@@ -48,6 +48,26 @@ public:
         }
         return {FleetWriteError::VehicleNotFound,{}};
     }
+    static FleetLifecycleResult lifecycleResult(p7fiction::Status status) {
+        switch(status) {
+        case p7fiction::Status::Ok:return FleetLifecycleResult::Saved;
+        case p7fiction::Status::Invalid:return FleetLifecycleResult::Invalid;
+        case p7fiction::Status::Unavailable:return FleetLifecycleResult::Unavailable;
+        case p7fiction::Status::Stale:return FleetLifecycleResult::Stale;
+        case p7fiction::Status::Failed:return FleetLifecycleResult::Failed;
+        }
+        return FleetLifecycleResult::Failed;
+    }
+    FleetLifecycleResult editVehicle(const FleetEditRequest &req) override {
+        const auto &v=req.reviewed;
+        const p7fiction::VehicleRow row{v.id,v.type,v.brand,v.model,
+            v.retired?QString("RETIRED"):QString("ACTIVE"),v.specification,v.dailyCents};
+        return lifecycleResult(m_repo.editVehicle(row,req.brand,req.model,req.specification,req.dailyCents));
+    }
+    FleetLifecycleResult setRetired(const QString &id,bool retired) override {
+        const auto canonical=id.trimmed().toUpper();
+        return lifecycleResult(retired?m_repo.retire(canonical):m_repo.reactivate(canonical));
+    }
     bool completeRental(const QString &id,const QDate &date) override {
         return m_repo.returnRental(id,date,today())==p7fiction::Status::Ok;
     }

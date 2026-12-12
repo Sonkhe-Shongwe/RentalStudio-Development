@@ -52,6 +52,73 @@ bool refusal(){
                  !e2::parseSeed(dup,r)&&!e2::parseSeed(v,dupRental)&&
                  !e2::parseSeed(v,activeDuplicate),"reject malformed fictional seed");
 }
+// E3-01 commands are exercised on an independent copy, retaining the E2
+// test inventory and avoiding changes to its known ID/amount expectations.
+bool fleetLifecycle(){
+    QTemporaryDir root;
+    if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path()),"E3 seed"))return false;
+    const auto path=e2::SeedWorkspace::location(root.path());
+    const QDate today(2026,12,12);
+    {
+        Repository db(path);
+        e2::SqliteApplicationRepository adapter(db,[today]{return today;});
+        FleetReadService reads(adapter);
+        using Result=FleetLifecycleResult;
+        const auto active=reads.vehicleById("C002");
+        const auto historic=reads.vehicleById("C001");
+        if(!check(active&&historic&&historic->available&&historic->specification>0,
+                  "typed reviewed vehicle rows"))return false;
+        const FleetEditRequest edit{*historic,"Fictional","Edited",4,12345};
+        const FleetEditRequest blocked{*active,"Fictional","Blocked",4,12345};
+        if(!check(adapter.editVehicle(blocked)==Result::Unavailable&&
+                  adapter.setRetired("C002",true)==Result::Unavailable,
+                  "active rental blocks editing and retirement"))return false;
+        auto invalid=edit;invalid.dailyCents=100000001;
+        auto invalidSpec=edit;invalidSpec.specification=1;
+        if(!check(adapter.editVehicle(invalid)==Result::Invalid&&
+                  adapter.editVehicle(invalidSpec)==Result::Invalid,
+                  "rate and specification bounds"))return false;
+        db.failNextCommitForTest();
+        if(!check(adapter.editVehicle(edit)==Result::Failed&&
+                  reads.vehicleById("C001")->brand==historic->brand,
+                  "edit transaction rollback"))return false;
+        const auto oldQuote=adapter.preview("C001",3,today);
+        if(!check(oldQuote.ok()&&adapter.editVehicle(edit)==Result::Saved&&
+                  adapter.editVehicle(edit)==Result::Stale&&
+                  adapter.confirm({*oldQuote.quote,"Fictional Demo Session","0000000000"}).error==
+                      RentalConfirmationError::QuoteStale&&
+                  db.rental("R002")->totalCents==90000&&db.next("C")==122&&db.next("R")==3,
+                  "edit preserves ID, immutable booked total, stale review and quote"))return false;
+        const auto changed=reads.vehicleById("C001");
+        if(!check(changed&&changed->dailyCents==12345&&changed->model=="Edited"&&
+                  changed->available&&adapter.preview("C001",3,today).quote->totalCents==37035,
+                  "new exact rate only affects future quote"))return false;
+        db.failNextCommitForTest();
+        if(!check(adapter.setRetired("C001",true)==Result::Failed&&
+                  reads.vehicleById("C001")->available&&
+                  adapter.setRetired("C001",true)==Result::Saved&&
+                  reads.vehicleById("C001")->retired&&!reads.vehicleById("C001")->available&&
+                  adapter.preview("C001",3,today).error==RentalQuoteError::VehicleUnavailable&&
+                  adapter.setRetired("C001",true)==Result::Unavailable&&
+                  adapter.remove("C001").error==FleetWriteError::VehicleReferencedByRental,
+                  "retirement rollback, history and booking guard"))return false;
+    }
+    {
+        Repository db(path);
+        e2::SqliteApplicationRepository adapter(db,[today]{return today;});
+        FleetReadService reads(adapter);
+        const auto retired=reads.vehicleById("C001");
+        if(!check(retired&&retired->retired&&retired->dailyCents==12345&&
+                  adapter.setRetired("C001",false)==FleetLifecycleResult::Saved&&
+                  adapter.setRetired("C001",false)==FleetLifecycleResult::Unavailable&&
+                  reads.vehicleById("C001")->available&&
+                  db.rental("R002")->totalCents==90000&&db.next("C")==122,
+                  "independent restart and reactivation"))return false;
+    }
+    Repository db(path);
+    return check(db.ready()&&db.state("C001")=="ACTIVE"&&db.count("vehicles")==131&&
+                 db.count("rentals")==2&&db.next("R")==3,"reactivation durable");
+}
 bool commands(){
     QTemporaryDir root;
     if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path()),"initialize real seed"))return false;
@@ -145,7 +212,7 @@ int main(int argc,char **argv){
     const auto args=app.arguments();
     if(args.size()!=2)return 2;
     const auto mode=args[1];
-    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?commands():false;
+    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()):false;
     if(ok)qInfo()<<"E2 PRIMARY SEED PASS"<<mode;
     return ok?0:1;
 }
