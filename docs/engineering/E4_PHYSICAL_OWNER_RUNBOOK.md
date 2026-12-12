@@ -2,6 +2,28 @@
 
 This is an operator checklist implementing the existing [runtime probe protocol](E0_RUNTIME_PROBE.md), [E0 contract](E0_FOUNDATION.md) and approved [design brief](../design/MASTER_DESIGN_BRIEF.md), not a new acceptance contract. [DEC-029](DECISION_REGISTER.md) accepts visual consistency only. No physical test results are recorded here.
 
+## Optional prebuilt development QA kit
+
+The one-time normal Windows CI run at checkpoint 136 stages the already relocated/tested executable as a temporary artifact named `rental-studio-e4-physical-qa-kit`, with three-day retention. This avoids installing Qt or compiling locally if the artifact is produced and a compatible x64 Microsoft Visual C++ runtime is already installed. It is not an installer, public release, signed package, or physical acceptance result. The source commit in the kit identifies the exact build; application source remains the checkpoint 133 version. Check the completed run, artifact digest and executable hash before use. Do not assume the artifact exists until CI confirms it. No recurring upload or manual dispatch authorized.
+
+Extract the entire verified ZIP into a new folder. Run `Launch-Rental-Studio.cmd` for the temporary fictional demo. For the primary SQLite workflow, open PowerShell in the extracted folder and run:
+
+```powershell
+$exe = (Resolve-Path .\RentalStudioP2Review.exe).Path
+$work = Join-Path $env:TEMP ("rental-e4-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $work | Out-Null
+Start-Process -FilePath $exe -ArgumentList "--persistent-sqlite-demo" -WorkingDirectory $work
+```
+
+For the existing diagnostic harness from the extracted folder (Python 3 required, distinct output directories):
+
+```powershell
+python .\run_e0_baseline.py --exe .\RentalStudioP2Review.exe --output .\e4-local-runtime --mode runtime
+python .\run_e0_baseline.py --exe .\RentalStudioP2Review.exe --output .\e4-local-warm --mode startup --count 5 --condition warm
+```
+
+Use a shell without developer software-rendering or synthetic scaling overrides. The actual physical test requirements below remain unchanged. If the kit expires or prerequisites are unavailable, use the existing local build instructions. No download or test completion claimed yet.
+
 ## 1. Obtain the exact application build
 
 Use a representative physical Windows system (integrated GPU, approximately 8 GB RAM, suitable actual display) and a Release build of source `696957b6e6e05fc79b869334f03bd0b3e8f7d71f` (checkpoint 133). Checkpoints 134–135 are evidence/approval records only. If using an existing checkout, first preserve any local work; do not reset or overwrite it. Use a separate checkout/build directory if necessary. Confirm Qt 6.8.3 and the native renderer. The existing [README](../../README.md) and [native workflow](../../.github/workflows/native.yml) specify the Qt kit and build configuration. No new purchase or paid tooling is required or authorized. If the existing hardware/tools are unsuitable, record that blocker rather than silently weakening targets.

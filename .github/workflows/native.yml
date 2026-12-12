@@ -188,3 +188,50 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & "$kit/Check-Rental-Studio.cmd"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      # One-time owner-local QA handoff, not a release or recurring package job.
+      # The already relocated/tested executable is reused; no second build.
+      - name: Stage one-time E4 fictional Windows QA kit
+        if: runner.os == 'Windows' && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '02654d4be2513831bd8dc604c55668fd976df544'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $kit = Join-Path $env:RUNNER_TEMP "rental-studio-fictional-qa"
+          $stage = Join-Path $env:RUNNER_TEMP "e4-physical-qa-kit"
+          New-Item -ItemType Directory -Path $stage | Out-Null
+          Get-ChildItem -LiteralPath $kit | Where-Object {
+            $_.Name -notlike 'functional-check-evidence-*'
+          } | ForEach-Object {
+            Copy-Item -LiteralPath $_.FullName -Destination $stage -Recurse
+          }
+          Copy-Item "tools/run_e0_baseline.py", "spikes/qtquick_p2/Launch-Rental-Studio.cmd" -Destination $stage
+          New-Item -ItemType Directory -Path "$stage/notices" | Out-Null
+          Copy-Item "docs/ASSET_CREDITS.md", "spikes/cobalt_d2/catalogue.json", "spikes/qtquick_p2/assets/r2_icons/LICENSE-LUCIDE.txt", "spikes/qtquick_p2/assets/r2_fonts/INTER_OFL.txt" -Destination "$stage/notices"
+          @'
+          Development QA only: fictional records; not an installer, final release or clean/offline acceptance.
+          SOURCE_COMMIT.txt records this build's exact Git revision.
+          Application source unchanged from approved checkpoint 133: 696957b6e6e05fc79b869334f03bd0b3e8f7d71f
+          Source and asset references: https://github.com/Sonkhe-Shongwe/RentalStudio-Development
+          Qt 6.8.3 dynamically linked; upstream Qt source: https://code.qt.io/cgit/qt/
+          Requires existing compatible x64 Microsoft Visual C++ runtime; no runtime installer bundled.
+          Extract the full archive. Verify the SHA-256 supplied in the GitHub Actions artifact record.
+          Open Launch-Rental-Studio.cmd for the temporary fictional demo; Check-Rental-Studio.cmd runs eight functional checks.
+          For primary SQLite use the explicit --persistent-sqlite-demo flag only from a new disposable working directory.
+          For local diagnostic commands and actual physical verification see:
+          https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/main/docs/engineering/E4_PHYSICAL_OWNER_RUNBOOK.md
+          Qt diagnostic samples do not prove physical frame presentation or screen-reader acceptance.
+          '@ | Set-Content -LiteralPath "$stage/START_HERE_QA.txt" -Encoding UTF8
+          foreach ($name in @('RentalStudioP2Review.exe','SOURCE_COMMIT.txt','Launch-Rental-Studio.cmd','Check-Rental-Studio.cmd','run_e0_baseline.py','demo/vehicles.txt','demo/rentals.txt','platforms/qwindows.dll','Qt6Core.dll')) {
+            if (-not (Test-Path -LiteralPath (Join-Path $stage $name) -PathType Leaf)) { throw "Incomplete QA kit: $name" }
+          }
+          $originalHash = (Get-FileHash -LiteralPath "$kit/RentalStudioP2Review.exe" -Algorithm SHA256).Hash
+          $stagedHash = (Get-FileHash -LiteralPath "$stage/RentalStudioP2Review.exe" -Algorithm SHA256).Hash
+          if ($originalHash -ne $stagedHash) { throw "QA staging changed the tested executable" }
+          Write-Host "QA executable SHA-256: $stagedHash"
+      - name: Upload one-time fictional Windows QA kit
+        if: runner.os == 'Windows' && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '02654d4be2513831bd8dc604c55668fd976df544'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rental-studio-e4-physical-qa-kit
+          path: ${{ runner.temp }}/e4-physical-qa-kit/
+          if-no-files-found: error
+          retention-days: 3

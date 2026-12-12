@@ -4,13 +4,13 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e4-visual-accepted-physical-handoff-135",
-  "last_verified_parent": "2f9a6b7f93ae7d66378c3c394e180f173451c10f",
+  "checkpoint": "e4-one-time-windows-qa-handoff-136",
+  "last_verified_parent": "02654d4be2513831bd8dc604c55668fd976df544",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E0-03",
-    "action": "Collect representative physical Windows baseline evidence under DEC-027 and E4_PHYSICAL_OWNER_RUNBOOK.md; owner-local execution required. Verify baseline and repeated E4-01 performance plus E4-02 actual scaling, accessibility and state evidence without substituting hosted measurements.",
-    "owner_action_required": true
+    "action": "Reconcile one-time automatic Windows QA kit upload from checkpoint 136; verify run, artifact digest and staged executable provenance; deliver temporary prebuilt kit if verified, then collect physical E0-03/E4-01/E4-02 evidence locally under existing protocol.",
+    "owner_action_required": false
   },
   "subsequent_task": {
     "id": "E4-01",
@@ -18,16 +18,14 @@
     "owner_action_required": true
   },
   "blockers": [
-    "E4-03 accepted under DEC-029. Physical representative Windows baseline, actual presentation/input-to-visible, real OS scaling and screen-reader evidence outstanding; E0-03/E4-01/E4-02 unearned. Checkpoint 134 documentation-only automatic run 48998945233 building at preflight; application source unchanged from verified 133.",
+    "E4-03 accepted. Physical Windows evidence still requires owner-local execution. Existing 134 and 135 documentation-only CI runs in progress at preflight; one-time 136 Windows QA kit staging/upload pending. Application source unchanged from verified 133.",
     "Final visual, brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
-    "overall_percentage_points": 2,
-    "phase_percentage_points": 20,
-    "accepted_checks": [
-      "E4-03"
-    ]
+    "overall_percentage_points": 0,
+    "phase_percentage_points": 0,
+    "accepted_checks": []
   },
   "latest_application_evidence": "docs/engineering/E4_VERIFICATION_133.json",
   "approval_reference": {
