@@ -2148,6 +2148,7 @@ ApplicationWindow {
                                 }
                                 delegate: Button {
                                     id: vehicleCard
+                                    objectName: "fleetGalleryCard"
                                     required property int index
                                     required property string vehicleId
                                     required property string displayName
@@ -2161,8 +2162,10 @@ ApplicationWindow {
                                     height: window.height < 800 ? 219 : 257
                                     activeFocusOnTab: false
                                     Accessible.role: Accessible.ListItem
-                                    Accessible.name: displayName + ", " + vehicleId
+                                    Accessible.name: (fleet.selectedId === vehicleId ? "Selected vehicle " : "Vehicle ")
+                                                    + displayName + ", " + vehicleId
                                                     + (retired ? ", retired" : maintenance ? ", maintenance" : available ? ", available" : ", rented")
+                                                    + ", daily rate R " + dailyRateText
                                     hoverEnabled: true
                                     onClicked: {
                                         galleryView.currentIndex = index
@@ -2443,7 +2446,10 @@ ApplicationWindow {
                                         tableView.forceActiveFocus(Qt.MouseFocusReason)
                                     }
                                     Accessible.role: Accessible.ListItem
-                                    Accessible.name: "Select " + displayName + ", " + vehicleId
+                                    Accessible.name: (fleet.selectedId === vehicleId ? "Selected vehicle " : "Vehicle ")
+                                                    + displayName + ", " + vehicleId
+                                                    + (retired ? ", retired" : maintenance ? ", maintenance" : available ? ", available" : ", rented")
+                                                    + ", daily rate R " + dailyRateText
                                     background: FocusFrame {
                                         hovered: vehicleRow.hovered
                                         objectName: "fleetTableFocus"

@@ -1,0 +1,108 @@
+{
+  "checkpoint": 128,
+  "source": "d313c503c13fb1ddf6be4fd48ac2f38246b92305",
+  "run_id": 48992665189,
+  "event": "push",
+  "status": "completed_success",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact CTests each OS",
+  "jobs": [
+    {
+      "id": 150690564925,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 235.39,
+      "native_restart_seconds": 25.5
+    },
+    {
+      "id": 150690565215,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 266.02,
+      "native_restart_seconds": 33.03,
+      "commands_seconds": 2.07
+    }
+  ],
+  "artifact": {
+    "id": 16624732397,
+    "bytes": 9779,
+    "sha256": "df0955a96f4463a6c6c5756824e3ea385eb038c158095a604cf6dbdaae9ca615",
+    "checksum_verified": true,
+    "archive_storage": "Temporary CI artifact; archive not committed"
+  },
+  "diagnostic": {
+    "operations": 240,
+    "failures": 0,
+    "trials_per_operation": 30,
+    "environment": {
+      "cpu": "AMD EPYC 9V45",
+      "cores": 2,
+      "logical_processors": 4,
+      "ram_bytes": 17174360064,
+      "gpu": "Microsoft Hyper-V Video",
+      "reported_gpu_refresh_hz": 1,
+      "qt_reported_refresh_hz": 64,
+      "qt_quick_backend": "software",
+      "reduced_motion": true,
+      "window": [
+        1500,
+        860
+      ],
+      "device_pixel_ratio": 1,
+      "fixture_vehicles": 131
+    },
+    "operation_p95_ms": {
+      "keyboard_workspace": {
+        "command_ms": 1.8079,
+        "state_observed_ms": 1.8125,
+        "action_to_first_observed_qt_swap_ms": 13.966
+      },
+      "keyboard_sidebar": {
+        "command_ms": 0.671,
+        "state_observed_ms": 0.6812,
+        "action_to_first_observed_qt_swap_ms": 12.9495
+      },
+      "controller_filter": {
+        "command_ms": 1.0867,
+        "state_observed_ms": 30.7519,
+        "action_to_first_observed_qt_swap_ms": 37.2014
+      },
+      "controller_inspector": {
+        "command_ms": 28.4444,
+        "state_observed_ms": 47.6626,
+        "action_to_first_observed_qt_swap_ms": 40.8069
+      },
+      "programmatic_gallery_scroll": {
+        "command_ms": 0.7274,
+        "state_observed_ms": 0.7924,
+        "action_to_first_observed_qt_swap_ms": 10.3129
+      },
+      "controller_quote_valid": {
+        "command_ms": 0.914,
+        "state_observed_ms": 1.7421
+      },
+      "controller_booking_rejected": {
+        "command_ms": 0.101,
+        "state_observed_ms": 0.103
+      },
+      "controller_booking_commit": {
+        "command_ms": 82.4456,
+        "state_observed_ms": 91.6513
+      }
+    },
+    "startup_observed_qt_swap_ms": [
+      240.6411,
+      224.0571
+    ]
+  },
+  "verified_scope": "Native inventory and regression, consolidated photo details and identity changes, screenshot checks, Windows walkthrough and relocation passed. Hosted archive checksum and summary inspected.",
+  "accepted_checks": [],
+  "accepted_delta": 0,
+  "limitations": [
+    "Different hosted CPU and virtualized software renderer; no controlled speedup or physical presentation claim.",
+    "Quantiles transcribed from verified archive summary; not independently recomputed.",
+    "Physical E0-03 and E4 criteria remain open."
+  ]
+}

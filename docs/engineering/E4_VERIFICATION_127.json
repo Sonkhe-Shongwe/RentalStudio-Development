@@ -1,0 +1,37 @@
+{
+  "checkpoint": 127,
+  "source": "4fa1d05dd3963c4a9ede7ff03afa05ae50eb6936",
+  "run_id": 48991882973,
+  "event": "push",
+  "status": "completed_success",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact CTests each OS",
+  "jobs": [
+    {
+      "id": 150688103418,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 233.84,
+      "native_restart_seconds": 25.33
+    },
+    {
+      "id": 150688103157,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 275.05,
+      "native_restart_seconds": 29.48
+    }
+  ],
+  "artifact": {
+    "id": 16623849593,
+    "bytes": 9818,
+    "sha256": "3cc1a84e7fcdaec55bd48aaa77f79958c48dd706603b247bd305279fe02fac9c",
+    "checksum_verified": false,
+    "limitation": "GitHub reported digest; archive not independently read in this checkpoint"
+  },
+  "verified_scope": "Both native jobs, exact inventory step, hosted diagnostic execution, screenshot verification, Windows walkthrough and relocated application succeeded; documentation-only source changes.",
+  "accepted_checks": [],
+  "accepted_delta": 0
+}

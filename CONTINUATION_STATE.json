@@ -4,21 +4,21 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e4-inspector-photo-resolution-128",
-  "last_verified_parent": "4fa1d05dd3963c4a9ede7ff03afa05ae50eb6936",
+  "checkpoint": "e4-fleet-accessibility-parity-129",
+  "last_verified_parent": "d313c503c13fb1ddf6be4fd48ac2f38246b92305",
   "updated": "2026-12-12",
   "next_task": {
-    "id": "E4-01",
-    "action": "Reconcile automatic runs for checkpoints 127 and 128; verify consolidated inspector photo metadata, live identity changes and native regression. Compare hosted inspector diagnostics without controlled A/B or physical claims; proceed with remaining authorised E4 responsiveness/accessibility work while physical evidence is unavailable.",
+    "id": "E4-02",
+    "action": "Reconcile checkpoint 129 automatic CI, verify native gallery/table accessible announcements and continue keyboard/state/reduced-motion coverage; obtain actual OS scaling and Windows screen-reader evidence when available. E0-03 and E4-01 physical timing remain open independently.",
     "owner_action_required": false
   },
   "subsequent_task": {
-    "id": "E4-02",
-    "action": "Verify accessibility, actual scaling, reduced motion and required state paths, preserving outstanding physical E0-03 and separate final visual/owner acceptance gates.",
-    "owner_action_required": false
+    "id": "E4-01",
+    "action": "Execute representative physical Windows timing/presentation protocol and real display scaling when available; compare with hosted diagnostics only descriptively.",
+    "owner_action_required": true
   },
   "blockers": [
-    "Representative physical Windows hardware/input-to-visible and actual presentation measurement unavailable from hosted CI; E0-03 and E4-01 unearned. Checkpoint 128 inspector photo resolution source change awaits native compilation and hosted diagnostic; checkpoint 127 run 48991882973 in progress at preflight.",
+    "Physical Windows input-to-visible, frame presentation, real OS scaling and screen-reader verification remain unavailable from hosted CI; E0-03, E4-01 and E4-02 unearned. Checkpoint 129 native accessibility assertions await CI.",
     "Final visual, brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -27,7 +27,7 @@
     "phase_percentage_points": 0,
     "accepted_checks": []
   },
-  "latest_application_evidence": "docs/engineering/E4_VERIFICATION_126.json",
+  "latest_application_evidence": "docs/engineering/E4_VERIFICATION_128.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
     "decision_id": "DEC-027",
@@ -56,7 +56,11 @@
       "spikes/qtquick_p2/fleet_presentation.h",
       "spikes/qtquick_p2/e2_native_restart.h",
       "tools/run_e0_baseline.py",
-      "spikes/qtquick_p2/fleet_photo_store.h"
+      "spikes/qtquick_p2/fleet_photo_store.h",
+      "docs/engineering/E4_VERIFICATION_127.json",
+      "docs/engineering/E4_VERIFICATION_128.json",
+      "spikes/qtquick_p2/native_ui_smoke.cpp",
+      "spikes/qtquick_p2/NativeTests.cmake"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

@@ -7847,6 +7847,35 @@ int runNativeUiSmoke(
                 qCritical()<<"P4 native Fleet input accessible names absent";
                 app.exit(272);return;
             }
+            // Both Fleet views expose the same live identity, status, exact
+            // daily rate and selected/unselected announcement.
+            const auto checkFleetItem=[&](const QString &objectName)->bool {
+                QTest::qWait(130);
+                auto *item=find(find,root,objectName);
+                auto *iface=item ? QAccessible::queryAccessibleInterface(item) : nullptr;
+                if(!iface || !iface->isValid() || iface->role()!=QAccessible::ListItem)
+                    return false;
+                const auto id=item->property("vehicleId").toString();
+                const auto name=item->property("displayName").toString();
+                const auto rate=item->property("dailyRateText").toString();
+                const QString status=item->property("retired").toBool()?"retired":
+                    item->property("maintenance").toBool()?"maintenance":
+                    item->property("available").toBool()?"available":"rented";
+                const QString suffix=name+", "+id+", "+status+", daily rate R "+rate;
+                if(id.isEmpty()||name.isEmpty()||rate.isEmpty())return false;
+                fleet.selectById(id);
+                QCoreApplication::processEvents();
+                if(fleet.selectedId()!=id || iface->text(QAccessible::Name)!="Selected vehicle "+suffix)
+                    return false;
+                fleet.clearSelection();
+                QCoreApplication::processEvents();
+                return fleet.selectedId().isEmpty() &&
+                    iface->text(QAccessible::Name)=="Vehicle "+suffix;
+            };
+            if(!checkFleetItem("fleetGalleryCard")) {
+                qCritical()<<"E4 Fleet gallery accessible identity/status/rate/selection mismatch";
+                app.exit(272);return;
+            }
             auto *table=find(find,root,"fleetTableToggle");
             table->forceActiveFocus(Qt::TabFocusReason);
             QTest::keyClick(window,Qt::Key_Space);
@@ -7855,6 +7884,10 @@ int runNativeUiSmoke(
                 !checkRadio("fleetGalleryToggle","Fleet gallery view",false) ||
                 !checkRadio("fleetTableToggle","Fleet table view",true)) {
                 qCritical()<<"P4 native Fleet view selection inaccessible after keyboard";
+                app.exit(273);return;
+            }
+            if(!checkFleetItem("fleetTableRow")) {
+                qCritical()<<"E4 Fleet table accessible identity/status/rate/selection mismatch";
                 app.exit(273);return;
             }
             window->setProperty("workspace",2);
