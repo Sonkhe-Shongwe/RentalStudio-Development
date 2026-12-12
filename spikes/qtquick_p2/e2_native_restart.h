@@ -446,13 +446,53 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                       field("reportFrom",today.toString(Qt::ISODate))&&field("reportTo",today.toString(Qt::ISODate))&&
                       !reports.available()&&press("reportRefresh")&&reports.available()&&reports.rows().size()==1&&
                       reports.summary().contains("Scheduled 1"),"actual report filters and summary"))return 870;
-            const auto exportPath=QDir::current().filePath("reviewed-maintenance.csv");
-            if(!check(reports.exportReviewed(QUrl::fromLocalFile(exportPath))&&
-                      !reports.exportReviewed(QUrl::fromLocalFile(exportPath))&&
-                      ([&]{QFile f(exportPath);return f.open(QIODevice::ReadOnly)?f.readAll():QByteArray{};}()).contains("\"MAINTENANCE\",\"1\",\"C003\",\"SCHEDULED\"")&&
+            // Exercise the production Qt Quick chooser, not a synthetic accepted signal.
+            // Folder selection is initialized to the marked disposable root; the
+            // actual filename field and Save control receive real keyboard input.
+            auto *picker=window.findChild<QObject*>("reportCsvPicker");
+            const auto folder=QUrl::fromLocalFile(QDir::currentPath());
+            const auto readFileBytes=[](const QString &path){
+                QFile f(path);return f.open(QIODevice::ReadOnly)?f.readAll():QByteArray{};
+            };
+            const auto ledger=QDir(SeedWorkspace::location(QDir::currentPath())).filePath("fictional.sqlite");
+            const auto original=readFileBytes(ledger);
+            if(!check(picker&&!original.isEmpty()&&picker->setProperty("currentFolder",folder)&&
+                      press("reportExport"),"open production CSV chooser"))return 873;
+            QTest::qWait(350);
+            auto *filename=control("fileNameTextField");
+            if(!check(filename&&filename->isEnabled()&&picker->property("visible").toBool(),
+                      "actual visible chooser filename field"))return 874;
+            filename->forceActiveFocus(Qt::TabFocusReason);
+            QTest::keyClick(&window,Qt::Key_A,Qt::ControlModifier);
+            for(const auto key:{Qt::Key_R,Qt::Key_E,Qt::Key_P,Qt::Key_O,Qt::Key_R,Qt::Key_T,
+                                Qt::Key_Period,Qt::Key_C,Qt::Key_S,Qt::Key_V})
+                QTest::keyClick(&window,key);
+            const auto entered=filename->property("text").toString();
+            if(!check(entered.compare("report.csv",Qt::CaseInsensitive)==0,"typed new CSV filename"))return 875;
+            const auto exportPath=QDir::current().filePath(entered);
+            const auto findSave=[](const auto &self,QQuickItem *item)->QQuickItem*{
+                if(!item)return nullptr;
+                if(item->isVisible()&&item->isEnabled()&&item->property("text").toString()=="Save reviewed CSV"&&
+                   item->metaObject()->indexOfSignal("clicked()")>=0)return item;
+                for(auto *child:item->childItems())if(auto *hit=self(self,child))return hit;
+                return nullptr;
+            };
+            auto *save=findSave(findSave,window.contentItem());
+            if(!check(save&&!QFileInfo::exists(exportPath),"actual chooser Save control and unused destination"))return 876;
+            save->forceActiveFocus(Qt::TabFocusReason);
+            QTest::qWait(100);
+            QTest::keyClick(&window,Qt::Key_Space);
+            QTest::qWait(350);
+            const auto exported=readFileBytes(exportPath);
+            const QByteArray expected="dataset,id,vehicle_id,status,linked_rental_id,maintenance_reason,start_date,end_date,actual_return_date,daily_cents,booked_commitment_cents\r\n"+
+                QByteArray("\"MAINTENANCE\",\"1\",\"C003\",\"SCHEDULED\",\"\",\"SERVICE\",\"")+
+                today.toString(Qt::ISODate).toUtf8()+"\",\""+today.addDays(1).toString(Qt::ISODate).toUtf8()+"\",\"\",\"\",\"\"\r\n";
+            if(!check(!picker->property("visible").toBool()&&reports.message().contains("CSV saved")&&
+                      exported==expected&&readFileBytes(ledger)==original&&
+                      !reports.exportReviewed(QUrl::fromLocalFile(exportPath))&&readFileBytes(exportPath)==exported&&
                       field("reportFleetView",1,"currentIndex")&&press("reportSavePreferences")&&
                       reports.fleetView()=="Table"&&!window.property("gallery").toBool()&&press("reportClose"),
-                      "reviewed CSV controller, no overwrite and actual saved preferences"))return 871;
+                      "chooser Save exports exact reviewed bytes, no overwrite, unchanged ledger and saved preferences"))return 871;
         }else{
             if(!check(fleet.maintenanceCount()==1&&operations.maintenance().size()==1&&
                       field("maintenancePicker",0,"currentIndex")&&press("maintenanceComplete")&&press("maintenanceComplete")&&

@@ -1,0 +1,47 @@
+{
+  "checkpoint": 120,
+  "source": "51ec5e661bf60a789623c596564af7b095f2199d",
+  "run_id": 48973821977,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact names",
+  "jobs": [
+    {
+      "id": 150630507784,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 243.77,
+      "native_restart_seconds": 26.1,
+      "commands_seconds": 0.49
+    },
+    {
+      "id": 150630507570,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 257.73,
+      "native_restart_seconds": 28.39,
+      "commands_seconds": 2.37
+    }
+  ],
+  "prior_failure_reconciliation": {
+    "checkpoint": 119,
+    "source": "5cd381c4da118a8de12f2f8217bbedd2b4838866",
+    "run_id": 48973497547,
+    "windows_job": 150629465050,
+    "conclusion": "failure",
+    "diagnostic": "MSVC C2065 undeclared m_message at lines 31, 52, 77; native tests not reached",
+    "linux_already_recorded": "E3_VERIFICATION_119_FAILURE.json"
+  },
+  "accepted_checks": [],
+  "accepted_delta": 0,
+  "verified_scope": [
+    "Native actual QML report filter and exact summary assertions, controller export and no overwrite, independent startup with saved report/Fleet preferences, all existing regressions."
+  ],
+  "limitations": [
+    "Previous native test called CSV controller directly. Actual chooser Save interaction not yet verified. Hosted native verification is not physical acceptance."
+  ]
+}

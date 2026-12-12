@@ -3534,6 +3534,10 @@ ApplicationWindow {
                             id: reportCsvPicker
                             objectName: "reportCsvPicker"
                             title: "Save reviewed fictional report to a new CSV"
+                            // Use the same Qt Quick chooser on both platforms. Existing files
+                            // are refused by the controller, never offered for replacement.
+                            options: FileDialog.DontUseNativeDialog | FileDialog.DontConfirmOverwrite
+                            acceptLabel: "Save reviewed CSV"
                             fileMode: FileDialog.SaveFile
                             nameFilters: ["CSV files (*.csv)"]
                             defaultSuffix: "csv"

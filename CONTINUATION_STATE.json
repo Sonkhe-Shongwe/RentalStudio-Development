@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-reporting-build-fix-120",
-  "last_verified_parent": "5cd381c4da118a8de12f2f8217bbedd2b4838866",
+  "checkpoint": "e3-reporting-chooser-121",
+  "last_verified_parent": "51ec5e661bf60a789623c596564af7b095f2199d",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-04",
-    "action": "Reconcile checkpoint 120 native CI after the missing report message member fix. Reconcile any remaining checkpoint 119 Windows evidence; fix concrete failures, then verify actual chooser export, report filters/summaries and independent preference restart before E3-04 acceptance.",
+    "action": "Reconcile checkpoint 121 automatic native CI. Confirm actual production Qt Quick chooser filename entry and Save, exact reviewed CSV bytes, no overwrite and unchanged ledger, independent settings restart and regression. If all required evidence passes accept E3-04 (+3) and begin E4-01; fix concrete failures first.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "Checkpoint 119 Linux compilation failed because ReportController omitted m_message. Checkpoint 120 adds the missing declaration. Windows result from 119 was still in progress at reconciliation; new native CI and chooser proof pending. E3-04 unearned.",
+    "Checkpoint 120 passed 154/154 each OS; checkpoint 119 Windows also failed with same missing member, resolved by 120. Checkpoint 121 uses the same production Qt Quick file chooser across OS and tests actual visible filename and Save controls. New CI pending; E3-04 unearned.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -27,7 +27,7 @@
     "phase_percentage_points": 0,
     "accepted_checks": []
   },
-  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_118.json",
+  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_120.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
     "decision_id": "DEC-028",
@@ -53,10 +53,9 @@
       "spikes/qtquick_p2/e2_native_restart.h",
       "spikes/qtquick_p2/fleet_presentation.h",
       "spikes/qtquick_p2/operations_controller.h",
-      "docs/engineering/E3_VERIFICATION_118.json",
       "spikes/qtquick_p2/report_controller.h",
       "spikes/qtquick_p2/CMakeLists.txt",
-      "docs/engineering/E3_VERIFICATION_119_FAILURE.json"
+      "docs/engineering/E3_VERIFICATION_120.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
