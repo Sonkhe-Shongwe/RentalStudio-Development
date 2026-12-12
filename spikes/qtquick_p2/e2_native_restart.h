@@ -9,6 +9,7 @@
 #include <QTemporaryDir>
 #include <QDebug>
 #include <QTest>
+#include <QSignalSpy>
 #include <QQuickWindow>
 #include <QQuickItem>
 #include <QImage>
@@ -493,6 +494,11 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                 return 874;
             }
             auto *inputWindow=filename->window();
+            QSignalSpy accepted(picker,SIGNAL(accepted()));
+            QSignalSpy rejected(picker,SIGNAL(rejected()));
+            if(!check(accepted.isValid()&&rejected.isValid(),"observe actual chooser completion signals"))return 877;
+            // Allow the directory model and opening transition to settle before typing.
+            QTest::qWait(300);
             filename->forceActiveFocus(Qt::TabFocusReason);
             QTest::keyClick(inputWindow,Qt::Key_A,Qt::ControlModifier);
             for(const auto key:{Qt::Key_R,Qt::Key_E,Qt::Key_P,Qt::Key_O,Qt::Key_R,Qt::Key_T,
@@ -507,20 +513,46 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
             });
             if(!check(save&&save->window()&&!QFileInfo::exists(exportPath),"actual chooser Save control and unused destination"))return 876;
             auto *saveWindow=save->window();
-            save->forceActiveFocus(Qt::TabFocusReason);
-            QTest::qWait(100);
-            QTest::keyClick(saveWindow,Qt::Key_Space);
-            for(int attempt=0;attempt<40&&picker->property("visible").toBool();++attempt)QTest::qWait(50);
+            // Clicking the actual button also finishes filename editing. Do not
+            // rely on a platform-specific keyboard focus transfer to accept.
+            const auto saveCenter=save->mapToScene(QPointF(save->width()/2,save->height()/2)).toPoint();
+            QTest::mouseClick(saveWindow,Qt::LeftButton,Qt::NoModifier,saveCenter);
+            for(int attempt=0;attempt<60&&(accepted.isEmpty()||picker->property("visible").toBool());++attempt)QTest::qWait(50);
+            if(!check(accepted.size()==1&&rejected.isEmpty()&&!picker->property("visible").toBool(),
+                      "chooser must emit exactly one accepted and close")){
+                qCritical()<<"CSV completion diagnostic"<<accepted.size()<<rejected.size()<<picker->property("visible")
+                           <<picker->property("selectedFile")<<reports.message();
+                return 878;
+            }
+            const auto chosen=picker->property("selectedFile").toUrl();
+            if(!check(chosen.isLocalFile()&&QFileInfo(chosen.toLocalFile()).absoluteFilePath()==QFileInfo(exportPath).absoluteFilePath(),
+                      "chooser must select the typed local destination")){
+                qCritical()<<"CSV selected destination"<<chosen<<"expected"<<exportPath;
+                return 879;
+            }
+            for(int attempt=0;attempt<40&&!QFileInfo::exists(exportPath);++attempt)QTest::qWait(50);
+            if(!check(reports.message().contains("CSV saved")&&QFileInfo::exists(exportPath),"accepted chooser must save the reviewed report")){
+                qCritical()<<"CSV save diagnostic"<<reports.message()<<"snapshot available"<<reports.available()<<"file exists"<<QFileInfo::exists(exportPath);
+                return 880;
+            }
             const auto exported=readFileBytes(exportPath);
             const QByteArray expected="dataset,id,vehicle_id,status,linked_rental_id,maintenance_reason,start_date,end_date,actual_return_date,daily_cents,booked_commitment_cents\r\n"+
                 QByteArray("\"MAINTENANCE\",\"1\",\"C003\",\"SCHEDULED\",\"\",\"SERVICE\",\"")+
                 today.toString(Qt::ISODate).toUtf8()+"\",\""+today.addDays(1).toString(Qt::ISODate).toUtf8()+"\",\"\",\"\",\"\"\r\n";
-            if(!check(!picker->property("visible").toBool()&&reports.message().contains("CSV saved")&&
-                      exported==expected&&readFileBytes(ledger)==original&&
-                      !reports.exportReviewed(QUrl::fromLocalFile(exportPath))&&readFileBytes(exportPath)==exported&&
-                      field("reportFleetView",1,"currentIndex")&&press("reportSavePreferences")&&
-                      reports.fleetView()=="Table"&&!window.property("gallery").toBool()&&press("reportClose"),
-                      "chooser Save exports exact reviewed bytes, no overwrite, unchanged ledger and saved preferences"))return 871;
+            if(!check(exported==expected,"chooser CSV exact byte parity")){
+                qCritical()<<"CSV actual"<<exported.toHex()<<"expected"<<expected.toHex();return 881;
+            }
+            if(!check(readFileBytes(ledger)==original,"chooser export must leave ledger bytes unchanged"))return 882;
+            if(!check(!reports.exportReviewed(QUrl::fromLocalFile(exportPath))&&readFileBytes(exportPath)==exported,
+                      "existing CSV must not be overwritten"))return 883;
+            if(!check(field("reportFleetView",1,"currentIndex")&&press("reportSavePreferences"),
+                      "actual preference controls reachable after chooser closes"))return 884;
+            if(!check(reports.fleetView()=="Table"&&!window.property("gallery").toBool(),
+                      "saved preferences must update Fleet view")){
+                qCritical()<<"CSV preferences diagnostic"<<reports.message()<<reports.fleetView()<<window.property("gallery");return 885;
+            }
+            if(!check(press("reportClose"),"close reviewed report"))return 886;
+            qInfo()<<"E3 actual chooser export and preferences PASS";
         }else{
             if(!check(fleet.maintenanceCount()==1&&operations.maintenance().size()==1&&
                       field("maintenancePicker",0,"currentIndex")&&press("maintenanceComplete")&&press("maintenanceComplete")&&

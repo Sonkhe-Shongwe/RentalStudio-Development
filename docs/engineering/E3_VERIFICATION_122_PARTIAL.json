@@ -1,0 +1,39 @@
+{
+  "checkpoint": 122,
+  "source": "868f31ef74e4ff949e4206fade78dbcd228c7fdb",
+  "run_id": 48976701762,
+  "event": "push",
+  "status": "completed_mixed",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact names",
+  "jobs": [
+    {
+      "id": 150639719950,
+      "os": "Linux",
+      "passed": 153,
+      "failed": 1,
+      "seconds": 234.38,
+      "native_restart_seconds": 23.78,
+      "commands_seconds": 0.34,
+      "diagnostic": "fresh-v3 exit 103 (871 modulo 256): chooser Save exports exact reviewed bytes, no overwrite, unchanged ledger and saved preferences; filename discovery and entry passed"
+    },
+    {
+      "id": 150639720224,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 282.05,
+      "native_restart_seconds": 30.75,
+      "commands_seconds": 2.91
+    }
+  ],
+  "failed_test": "rental_studio_e2_primary_native_restart (Linux only)",
+  "assessment": "Both platforms reached actual chooser filename entry; Windows full journey passed. Linux failed a compound export/preferences assertion, exact failing subcondition not recorded. Focus/edit completion timing is a hypothesis, not proven.",
+  "corrective_checkpoint": 123,
+  "accepted_checks": [],
+  "accepted_delta": 0,
+  "limitations": [
+    "No cross-platform acceptance; checkpoint 120 remains latest both-OS successful source."
+  ]
+}

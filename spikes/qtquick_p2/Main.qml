@@ -192,7 +192,11 @@ ApplicationWindow {
         fileMode: FileDialog.SaveFile
         nameFilters: ["CSV files (*.csv)"]
         defaultSuffix: "csv"
-        onAccepted: reportActions.exportReviewed(selectedFile)
+        onAccepted: {
+            reportActions.exportReviewed(selectedFile)
+            Qt.callLater(function(){if(reportDialog.visible && reportExportButton.enabled)reportExportButton.forceActiveFocus(Qt.TabFocusReason)})
+        }
+        onRejected: Qt.callLater(function(){if(reportDialog.visible && reportExportButton.enabled)reportExportButton.forceActiveFocus(Qt.TabFocusReason)})
     }
 
     // Only explicitly chosen local media may override a fictional Fleet photo.
@@ -3622,6 +3626,7 @@ ApplicationWindow {
                             RowLayout {
                                 Layout.fillWidth: true
                                 Button {
+                                    id: reportExportButton
                                     objectName: "reportExport"; text: "Save CSV"
                                     enabled: reportActions.available
                                     onClicked: reportCsvPicker.open()
