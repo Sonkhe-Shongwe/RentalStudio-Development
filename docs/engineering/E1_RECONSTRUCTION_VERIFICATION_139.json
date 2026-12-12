@@ -1,0 +1,42 @@
+{
+  "checkpoint": 139,
+  "source": "7be2aa45afdbf83a1dde46fb724dd7419f10f038",
+  "run_id": 49005886508,
+  "status": "completed_success",
+  "jobs": [
+    {
+      "id": 150733240344,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 287.42
+    },
+    {
+      "id": 150733240635,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 250.07
+    }
+  ],
+  "artifact": {
+    "id": 16631075838,
+    "bytes": 11008150,
+    "sha256": "0fe81293783c67ee621889a66e8ce20245d8306d4d8dd99cd2d157b62f934c56",
+    "crc": "pass",
+    "entries": 57
+  },
+  "reviewed": [
+    "catalogue-qt-overview-1500x860.png",
+    "catalogue-qt-fleet-all-1500x860.png"
+  ],
+  "findings": [
+    "Original logo visible; metric captions now fit; lower Overview cards top alignment inconsistent",
+    "Fleet remains white inspector with generic empty state and wide unused space compared with Cobalt v1.8 reference"
+  ],
+  "limitations": [
+    "Hosted screenshot evidence only",
+    "Primary SQLite Rentals command toolbar not directly reviewed in a captured screenshot",
+    "No final owner visual acceptance"
+  ]
+}

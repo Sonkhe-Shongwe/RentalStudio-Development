@@ -646,7 +646,7 @@ int runNativeUiSmoke(
                 qCritical()<<"Fleet photo disclaimer overflowed the Inspector";
                 app.exit(728);return;
             }
-            // R2 white details credit is no longer placed over photography.
+            // Cobalt details credit is separate from photography.
             // Native test must enforce the new truthful credit placement
             // while retaining the original source, View full and badge checks.
             auto *creditBadge=find(find,window->contentItem(),
@@ -672,7 +672,7 @@ int runNativeUiSmoke(
                creditRect.top()<artRect.bottom()-2 ||
                creditRect.intersects(mediaRect(photoDisclaimer)) ||
                creditRect.intersects(mediaRect(creditView))) {
-                qCritical()<<"R2 Fleet attribution not in white inspector below photograph";
+                qCritical()<<"Cobalt Fleet attribution not in inspector below photograph";
                 app.exit(775);return;
             }
             if(!compact) {
@@ -4440,7 +4440,7 @@ int runNativeUiSmoke(
                 app.exit(1064);return;
             }
             // Verify dark C++-selected identity, truthful booking gating and
-            // the R2 60/40 gallery-to-inspector split at both desktop sizes.
+            // the Cobalt 66/34 gallery-to-inspector split at both desktop sizes.
             // Native evidence: a local licensed SVG replaces the old
             // Unicode close glyph, with the real C++ credit still legible.
             if(!closeButton || !closeIcon || !photoCredit ||
@@ -4471,10 +4471,12 @@ int runNativeUiSmoke(
             QTest::qWait(80);
             const qreal inspectorShare=inspector->width()/
                 (gallery->width()+inspector->width());
-            if(qAbs(inspectorShare-0.40)>0.045 ||
+            if(qAbs(inspectorShare-0.34)>0.045 ||
+               inspector->property("color").value<QColor>()!=QColor("#111318") ||
+               rate->property("color").value<QColor>()!=QColor("#F1F5F9") ||
                hero->width()<inspector->width()-45 ||
                !hero->isVisible() || !detailsHeading->isVisible()) {
-                qCritical()<<"R2 Fleet 60/40 geometry or contextual inspector missing"
+                qCritical()<<"Cobalt Fleet gallery-first geometry or graphite inspector missing"
                            <<inspectorShare<<hero->width()<<inspector->width();
                 app.exit(1071);return;
             }

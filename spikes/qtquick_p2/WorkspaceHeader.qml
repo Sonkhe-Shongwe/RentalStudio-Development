@@ -31,7 +31,7 @@ RowLayout {
         Label {
             objectName: "workspacePageHeading"
             text: workspaceHeader.activeWorkspace === 0 ? "Fleet overview" :
-                  workspaceHeader.activeWorkspace === 1 ? "Vehicle Management" :
+                  workspaceHeader.activeWorkspace === 1 ? "Vehicle collection" :
                   workspaceHeader.activeWorkspace === 2 ? "Rentals" : "SQLite Lab"
             textFormat: Text.StyledText
             Accessible.name: text
