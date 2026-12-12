@@ -64,7 +64,7 @@ Rectangle {
             text: card.displayValue
             color: colors.pageHeading
             font.family: colors.shellFontFamily
-            font.pixelSize: card.compact ? 24 : 27
+            font.pixelSize: card.value === "Unavailable" ? 14 : (card.compact ? 24 : 27)
             font.weight: Font.DemiBold
             Layout.fillWidth: true
             elide: Text.ElideRight

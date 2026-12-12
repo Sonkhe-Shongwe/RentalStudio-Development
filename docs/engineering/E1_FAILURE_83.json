@@ -1,0 +1,30 @@
+{
+  "source": "8a47cdd021e89441a5bf6f9c62d96915674d2eff",
+  "run": 48925114041,
+  "linux": {
+    "job": 150473596731,
+    "tests": 150,
+    "passed": 148,
+    "failed": 2,
+    "seconds": 208.5,
+    "verified_reference_records": 131,
+    "verified_reference_families": 70,
+    "overdue_multiple": true,
+    "unavailable": false
+  },
+  "windows": {
+    "job": 150473597011,
+    "tests": 150,
+    "passed": 148,
+    "failed": 2,
+    "seconds": 230.82,
+    "reference_detail": "Windows output lacks individual assertion lines; exact image and state results not independently confirmed."
+  },
+  "failedTests": [
+    "rental_studio_portfolio_catalog_wide",
+    "rental_studio_portfolio_catalog_compact"
+  ],
+  "linuxError": "Actual Overview unavailable/multiple-overdue binding or restoration failed true false",
+  "diagnosis": "Image-resource consolidation resolved Linux C001 mismatch and both portfolio runs reached 131/70 coverage. Overview overdue action enabled/text bindings depended on oldestOverdueRentalId (metricsChanged) alone; failed read emits snapshotAvailabilityChanged, not metricsChanged. Stale button could remain enabled despite unavailable snapshot. This is a concrete source defect; combined assertion does not independently identify every failed predicate.",
+  "correction": "Explicit snapshot-aware needsAttention binding; actual state/recovery predicate logging; independent data restoration and disabled active action checks; compact unavailable label; preserve CTest failure logs on both hosts. New CI pending."
+}

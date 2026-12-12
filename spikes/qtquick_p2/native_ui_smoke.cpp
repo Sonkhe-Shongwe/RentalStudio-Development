@@ -424,28 +424,62 @@ int runNativeUiSmoke(
             refuseRead=true;
             reviewModel.refresh();
             QTest::qWait(180);
+            const auto textOf=[](QQuickItem *item,const char *name) {
+                return item ? item->property(name).toString() : QStringLiteral("<missing>");
+            };
+            auto *activeAction=findVisibleItem(findVisibleItem,startupWindow->contentItem(),"overviewOpenActive");
+            auto *recentRow=findVisibleItem(findVisibleItem,startupWindow->contentItem(),"overviewRecentRow0");
             const bool unavailableOk=!reviewModel.snapshotAvailable() && priorityTitle &&
-                priorityTitle->property("text").toString().startsWith("Rental records cannot") &&
-                portfolioActive->property("value").toString()=="Unavailable" &&
-                portfolioBooked->property("value").toString()=="Unavailable" &&
+                textOf(priorityTitle,"text").startsWith("Rental records cannot") &&
+                textOf(portfolioActive,"value")=="Unavailable" &&
+                textOf(portfolioBooked,"value")=="Unavailable" &&
                 emptyRecent && emptyRecent->isVisible() &&
-                emptyRecent->property("text").toString()=="Rental records unavailable." &&
-                !findVisibleItem(findVisibleItem,startupWindow->contentItem(),"overviewRecentRow0") &&
-                overdueAction && !overdueAction->isEnabled() &&
+                textOf(emptyRecent,"text")=="Rental records unavailable." &&
+                !recentRow &&
+                overdueAction && !overdueAction->isEnabled() && !overdueAction->isVisible() &&
+                activeAction && !activeAction->isEnabled() &&
                 savePortfolioShot(QStringLiteral("overview-unavailable"));
+            qInfo()<<"E1 OVERVIEW UNAVAILABLE"
+                   <<"snapshot"<<reviewModel.snapshotAvailable()
+                   <<"priority"<<textOf(priorityTitle,"text")
+                   <<"active"<<textOf(portfolioActive,"value")
+                   <<"booked"<<textOf(portfolioBooked,"value")
+                   <<"empty"<<textOf(emptyRecent,"text")
+                   <<"empty visible"<<(emptyRecent&&emptyRecent->isVisible())
+                   <<"recent row exists"<<bool(recentRow)
+                   <<"overdue enabled"<<(overdueAction&&overdueAction->isEnabled())
+                   <<"overdue visible"<<(overdueAction&&overdueAction->isVisible())
+                   <<"active enabled"<<(activeAction&&activeAction->isEnabled())
+                   <<"pass"<<unavailableOk;
+            // Same snapshot provider must recover both data and actions, rather
+            // than masking a failed binding by replacing the entire model.
+            refuseRead=false;
+            reviewModel.refresh();
+            QTest::qWait(180);
+            const bool recoveryOk=reviewModel.snapshotAvailable() &&
+                textOf(priorityTitle,"text").startsWith("2 rentals need") &&
+                textOf(portfolioActive,"value")=="2" &&
+                overdueAction && overdueAction->isEnabled() && overdueAction->isVisible() &&
+                activeAction && activeAction->isEnabled() &&
+                emptyRecent && !emptyRecent->isVisible() &&
+                findVisibleItem(findVisibleItem,startupWindow->contentItem(),"overviewRecentRow0");
+            qInfo()<<"E1 OVERVIEW RECOVERY"<<recoveryOk;
             engine.rootContext()->setContextProperty("rentalsModel",&rentalModel);
             QTest::qWait(100);
             QByteArray finalVehicles,finalRentals;
-            if(!multiOk||!unavailableOk||
+            if(!multiOk||!unavailableOk||!recoveryOk||
                portfolioActive->property("value").toString()!="1" ||
                portfolioBooked->property("value").toString()!="R 1400.00" ||
                !readFile(vehicles,&finalVehicles)||!readFile(rentals,&finalRentals)||
                finalVehicles!=originalVehicles||finalRentals!=originalRentals) {
                 qCritical()<<"Actual Overview unavailable/multiple-overdue binding or restoration failed"
-                           <<multiOk<<unavailableOk;
+                           <<multiOk<<unavailableOk<<recoveryOk
+                           <<"restored active"<<textOf(portfolioActive,"value")
+                           <<"restored booked"<<textOf(portfolioBooked,"value");
                 app.exit(1116);return;
             }
-            qInfo()<<"PORTFOLIO fictional 131-vehicle model-photo Fleet PASS"
+            qInfo()<<"E1 OVERVIEW STATE COVERAGE PASS"<<portfolioSize;
+                        qInfo()<<"PORTFOLIO fictional 131-vehicle model-photo Fleet PASS"
                    <<(parser.isSet("compact")?"1280x720":"1500x860");
             app.exit(0);
         });

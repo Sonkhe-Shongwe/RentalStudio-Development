@@ -86,9 +86,25 @@ jobs:
         if: always()
         shell: bash
         run: |
-          if [ -f build/ci/Testing/Temporary/LastTest.log ]; then
-            grep -E 'PRODUCTION REFERENCE COVERAGE|Approved reference resource absent|Approved model reference unavailable|Incomplete approved reference index|Production reference identity/attribution mismatch|Production reference decoded pixel mismatch|Actual Overview unavailable/multiple-overdue' build/ci/Testing/Temporary/LastTest.log || true
-          fi
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          pattern = re.compile(r'PRODUCTION REFERENCE COVERAGE|Approved reference resource absent|Approved model reference unavailable|Incomplete approved reference index|Production reference identity/attribution mismatch|Production reference decoded pixel mismatch|Actual Overview unavailable/multiple-overdue|E1 OVERVIEW')
+          for path in Path('build/ci').rglob('LastTest.log'):
+              raw = path.read_bytes()
+              encoding = 'utf-16' if raw.startswith((b'\xff\xfe', b'\xfe\xff')) else ('utf-16-le' if b'\x00' in raw[:100] else 'utf-8')
+              print('CTest evidence:', path)
+              for line in raw.decode(encoding, errors='replace').splitlines():
+                  if pattern.search(line):
+                      print(line.encode('ascii', 'backslashreplace').decode('ascii'))
+          PY
+      - name: Preserve CTest failure logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rental-studio-${{ matrix.host }}-ctest-failure
+          path: build/ci/Testing/Temporary/LastTest*.log
+          if-no-files-found: warn
       - name: Run E0 diagnostic harness on hosted Windows (not physical acceptance)
         if: runner.os == 'Windows'
         shell: pwsh

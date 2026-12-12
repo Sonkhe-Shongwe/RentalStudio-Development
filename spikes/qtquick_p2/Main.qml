@@ -1159,7 +1159,9 @@ ApplicationWindow {
                                     elide: Text.ElideRight
                                 }
                                 Label {
-                                    text: editorialOverviewHero.needsAttention
+                                    text: !rentalsModel.snapshotAvailable
+                                        ? "Fleet availability remains independently readable"
+                                        : editorialOverviewHero.needsAttention
                                         ? "Expected return: " +
                                           editorialOverviewHero.overduePreview.expectedReturnDate
                                         : "Current fleet and confirmed rental records"
@@ -1175,11 +1177,12 @@ ApplicationWindow {
                         Button {
                             id: overviewOverdueAction
                             objectName: "overviewReviewOverdue"
-                            text: rentalsModel.oldestOverdueRentalId !== ""
+                            text: !rentalsModel.snapshotAvailable ? "Rental records unavailable"
+                                : rentalsModel.oldestOverdueRentalId !== ""
                                 ? "Review rental " + rentalsModel.oldestOverdueRentalId
                                 : "No overdue returns"
                             Layout.minimumHeight: 44
-                            enabled: rentalsModel.oldestOverdueRentalId !== ""
+                            enabled: editorialOverviewHero.needsAttention
                             visible: enabled
                             hoverEnabled: true
                             background: Rectangle {
@@ -1394,7 +1397,7 @@ ApplicationWindow {
                                 Item { Layout.fillWidth: true }
                                 Text {
                                     text: overviewActiveButton.text
-                                    color: designTokens.cobaltAccent
+                                    color: overviewActiveButton.enabled ? designTokens.cobaltAccent : designTokens.cobaltMuted
                                     font.pixelSize: 11
                                     font.weight: Font.DemiBold
                                     Layout.alignment: Qt.AlignVCenter

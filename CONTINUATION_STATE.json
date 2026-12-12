@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E1-production-reference-resource-fix-83",
-  "status": "E1_checkpoint82_failed_reference_alias_correction_pending",
-  "last_verified_parent": "404b6266ee1cac5fdbe8f87fd739d7030f5a7bc0",
+  "checkpoint": "E1-overview-unavailable-binding-fix-84",
+  "status": "E1_checkpoint83_linux_photo_pass_overview_state_fix_pending",
+  "last_verified_parent": "8a47cdd021e89441a5bf6f9c62d96915674d2eff",
   "next_task": {
     "id": "E1-02/E1-03",
-    "action": "Verify checkpoint 83 CI. Recover detailed reference evidence and exact 150-test inventory, 131/131 live reference pixel/identity/credit and 70/70 hashes, verify Overview state captures, correct any remaining failure before accepting E1-02/03 and moving into Rentals. Physical E0-03 remains deferred to E4.",
+    "action": "Verify checkpoint 84 native CI. Require 150/150 per OS, 131/70 full production reference evidence on both hosts, actual unavailable and same-provider recovery assertions, screenshots and original model restoration. Correct any failures before accepting E1-02/03 and continuing Rentals.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -27,10 +27,10 @@
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
-    "engineering": "Checkpoint 83: checkpoint 82 native builds succeeded; 148/150 tests per OS. Both portfolio catalogue sizes failed (Linux exact C001 identity/attribution mismatch). Leading source diagnosis: three original JPEGs registered twice with different BASE values, risking Qt resource alias collision. Removed duplicate resource group; historical fixture and portfolio share canonical resource paths while retaining respective credits and fixture fallback behavior. Added direct missing-resource check and detailed mismatch evidence. Corrected stale recent-row binding to snapshotAvailable and disabled active navigation when unavailable. Existing 131/131 identity/pixel/credit, 70/70 raw hash and all 150 test names retained. New CI pending; cause not runtime-confirmed. No acceptance points.",
+    "engineering": "Checkpoint 84: checkpoint 83 both builds and 150-name inventories passed, 148/150 tests each OS. Linux both portfolio tests verified 131/131 identity/credit/decoded pixels and 70/70 raw hashes, multiple-overdue passed; unavailable state failed (true false). Windows same two tests failed but detailed assertion output absent, so no Windows image credit claimed. Source defect: overdue button relied on oldest ID metrics signal, which intentionally does not fire on failed read. Explicit snapshot-aware gating and truthful copy, compact unavailable label, per-predicate logs and same-provider recovery verification implemented. Portable CTest log extraction and failure artifact added. Full criteria retained. New CI pending; no points.",
     "aesthetic": "D2 design and motion system explicitly approved; production E1 and final visual acceptance remain pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 83: checkpoint 82 native builds succeeded; 148/150 tests per OS. Both portfolio catalogue sizes failed (Linux exact C001 identity/attribution mismatch). Leading source diagnosis: three original JPEGs registered twice with different BASE values, risking Qt resource alias collision. Removed duplicate resource group; historical fixture and portfolio share canonical resource paths while retaining respective credits and fixture fallback behavior. Added direct missing-resource check and detailed mismatch evidence. Corrected stale recent-row binding to snapshotAvailable and disabled active navigation when unavailable. Existing 131/131 identity/pixel/credit, 70/70 raw hash and all 150 test names retained. New CI pending; cause not runtime-confirmed. No acceptance points.",
+    "verification": "Checkpoint 84: checkpoint 83 both builds and 150-name inventories passed, 148/150 tests each OS. Linux both portfolio tests verified 131/131 identity/credit/decoded pixels and 70/70 raw hashes, multiple-overdue passed; unavailable state failed (true false). Windows same two tests failed but detailed assertion output absent, so no Windows image credit claimed. Source defect: overdue button relied on oldest ID metrics signal, which intentionally does not fire on failed read. Explicit snapshot-aware gating and truthful copy, compact unavailable label, per-predicate logs and same-provider recovery verification implemented. Portable CTest log extraction and failure artifact added. Full criteria retained. New CI pending; no points.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -313,11 +313,12 @@
     "spikes/qtquick_p2/CMakeLists.txt",
     "spikes/qtquick_p2/fleet_photo_store.h",
     "portfolio/vehicles.txt",
-    "docs/engineering/E1_FAILURE_82.json"
+    "docs/engineering/E1_FAILURE_82.json",
+    "docs/engineering/E1_FAILURE_83.json"
   ],
   "blockers": [
     "E0-03 physical requirements retained for E4, unearned.",
-    "E1-02/03 checkpoint 82 failed portfolio catalogue tests; checkpoint 83 correction pending CI."
+    "E1-02/03 checkpoint 83 failed portfolio tests; checkpoint 84 correction pending CI."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -330,11 +331,11 @@
     "showcase_unchanged": true
   },
   "destination_ci": {
-    "source": "b530302ddbf9f27864f1d2604d2ee247552c2eec",
-    "run_id": 48923380199,
+    "source": "8a47cdd021e89441a5bf6f9c62d96915674d2eff",
+    "run_id": 48925114041,
     "status_at_checkpoint": "completed_failure",
     "logs_verified": true,
-    "evidence": "148/150 each OS; catalogue wide/compact fail; E1_FAILURE_82.json"
+    "evidence": "148/150 each OS, Linux 131/70 photo pass, multiple-overdue pass/unavailable fail; Windows detailed assertions unavailable. E1_FAILURE_83.json"
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
@@ -852,7 +853,8 @@
       "docs/design/VEHICLE_IMAGE_COVERAGE.tsv",
       "spikes/cobalt_d2/catalogue.json",
       "portfolio/vehicles.txt",
-      "docs/engineering/E1_FAILURE_82.json"
+      "docs/engineering/E1_FAILURE_82.json",
+      "docs/engineering/E1_FAILURE_83.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -992,7 +994,7 @@
     },
     "v18_evidence": "docs/design/concepts/d1-cobalt-photo-v18/evidence/verification-57.json",
     "production": {
-      "status": "checkpoint82_runtime_failed_checkpoint83_resource_fix_pending",
+      "status": "checkpoint83_linux_verified_131_70_windows_detail_pending",
       "source": "404b6266ee1cac5fdbe8f87fd739d7030f5a7bc0",
       "expected_records": 131,
       "expected_families": 70,
