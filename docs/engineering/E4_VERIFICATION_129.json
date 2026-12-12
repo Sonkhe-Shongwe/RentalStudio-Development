@@ -1,0 +1,40 @@
+{
+  "checkpoint": 129,
+  "source": "07b619206dbd191f1a5cadf808aaf9e8f0aab0d1",
+  "run_id": 48993997763,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact CTests each OS",
+  "jobs": [
+    {
+      "id": 150694785685,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 244.26,
+      "native_restart_seconds": 26.01,
+      "commands_seconds": 0.48
+    },
+    {
+      "id": 150694786084,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 284.91,
+      "native_restart_seconds": 29.79,
+      "commands_seconds": 3.75
+    }
+  ],
+  "artifact": {
+    "id": 16624549325,
+    "bytes": 9729,
+    "sha256": "12bb170097d7018f3f0096486218a522386606a4d4e56bb8ed1c3ca388714d41",
+    "checksum_verified": false,
+    "limitation": "GitHub-reported digest; archive not independently opened"
+  },
+  "verified_scope": "Native accessible gallery/table names and selection regression, screenshot checks, hosted diagnostic execution, walkthrough and relocation passed.",
+  "accepted_checks": [],
+  "accepted_delta": 0
+}

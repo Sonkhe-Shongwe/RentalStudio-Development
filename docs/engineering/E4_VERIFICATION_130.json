@@ -1,0 +1,123 @@
+{
+  "checkpoint": 130,
+  "source": "494186903c441c1ff9c9df3c7126014701f0c543",
+  "run_id": 48994293383,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact CTests each OS",
+  "jobs": [
+    {
+      "id": 150695739502,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 235.92,
+      "native_restart_seconds": 25.9,
+      "commands_seconds": 0.33
+    },
+    {
+      "id": 150695739774,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 257.52,
+      "native_restart_seconds": 28.23,
+      "commands_seconds": 2.25
+    }
+  ],
+  "artifact": {
+    "id": 16625209357,
+    "bytes": 9680,
+    "sha256": "8ce144e85a3cc1cc64b4e490ba19f753746f38d04b540b6a75025d73f37cf367",
+    "checksum_verified": true,
+    "archive_storage": "Temporary CI artifact; archive not committed"
+  },
+  "verified_scope": "Native modal opening, initial focus, Escape, focus restoration and unchanged fictional records/preferences passed; screenshot checks, walkthrough, relocation and hosted diagnostics passed.",
+  "accepted_checks": [],
+  "accepted_delta": 0,
+  "diagnostic": {
+    "operations": 240,
+    "failures": 0,
+    "trials_per_operation": 30,
+    "raw_p95_independently_recomputed": true,
+    "environment": {
+      "cpu": "AMD EPYC 9V45",
+      "cores": 2,
+      "logical_processors": 4,
+      "ram_bytes": 17174360064,
+      "gpu": "Microsoft Hyper-V Video",
+      "reported_gpu_refresh_hz": 1,
+      "qt_reported_refresh_hz": 64,
+      "qt_quick_backend": "software",
+      "reduced_motion": true,
+      "window": [
+        1500,
+        860
+      ],
+      "device_pixel_ratio": 1,
+      "fixture_vehicles": 131
+    },
+    "operation_p95_ms": {
+      "keyboard_workspace": {
+        "command_ms": 1.4509,
+        "state_observed_ms": 1.4553,
+        "action_to_first_observed_qt_swap_ms": 12.287
+      },
+      "keyboard_sidebar": {
+        "command_ms": 0.6077,
+        "state_observed_ms": 0.6149,
+        "action_to_first_observed_qt_swap_ms": 12.24
+      },
+      "controller_filter": {
+        "command_ms": 0.6732,
+        "state_observed_ms": 23.2828,
+        "action_to_first_observed_qt_swap_ms": 27.2641
+      },
+      "controller_inspector": {
+        "command_ms": 27.7537,
+        "state_observed_ms": 56.0598,
+        "action_to_first_observed_qt_swap_ms": 36.5936
+      },
+      "programmatic_gallery_scroll": {
+        "command_ms": 1.2334,
+        "state_observed_ms": 1.2661,
+        "action_to_first_observed_qt_swap_ms": 17.3306
+      },
+      "controller_quote_valid": {
+        "command_ms": 0.4089,
+        "state_observed_ms": 1.2121,
+        "action_to_first_observed_qt_swap_ms": null
+      },
+      "controller_booking_rejected": {
+        "command_ms": 0.0903,
+        "state_observed_ms": 0.0924,
+        "action_to_first_observed_qt_swap_ms": null
+      },
+      "controller_booking_commit": {
+        "command_ms": 530.5524,
+        "state_observed_ms": 537.4485,
+        "action_to_first_observed_qt_swap_ms": null
+      }
+    },
+    "startup_observed_qt_swap_ms": [
+      186.7145,
+      195.1197
+    ]
+  },
+  "visual_review": {
+    "artifact_id": 16625014884,
+    "bytes": 7686236,
+    "sha256": "57c8fd5a1db0ed465b47bb3373b65bdbb5f22192ad7dda561b4006268cd1d988",
+    "checksum_verified": true,
+    "archive_frames": 54,
+    "reviewed": "Nine terminal stage frames (-5.jpg) at 1280x720 inspected in a contact sheet: overview, fleet, available, quote, booked, return, returned, history, available again.",
+    "finding": "Coherent overall hierarchy and state transitions in reviewed compact journey. No obvious gross layout overlap in contact sheet. Not a full-size contrast, primary SQLite operations, all frame or owner acceptance review.",
+    "archive_storage": "Temporary CI artifact; archive not committed"
+  },
+  "limitations": [
+    "Hosted software renderer is not physical timing/presentation or actual scaling evidence. Inspector observations remain descriptive; durable booking p95 537.45 ms merits investigation, not a UI feedback threshold verdict.",
+    "No screen-reader or final owner visual acceptance. No E4 credit."
+  ]
+}

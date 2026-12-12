@@ -152,6 +152,18 @@ inline int nativeRestartParent() {
        !freshRows||freshRows->vehicles.size()!=131||freshRows->rentals.size()!=2||
        !freshRows->extensions.isEmpty()||!freshRows->inspections.isEmpty()||
        freshRows->maintenance.size()!=1||freshRows->maintenance.first().status!="COMPLETED")return 865;
+    // Export only the five explicitly named synthetic UI captures from the
+    // independently verified disposable root into the existing CTest output
+    // directory. The ledger and other temporary files never leave the root.
+    for(const QString &name:{QString("reservationDialog"),QString("operationsDialog"),
+                             QString("reportDialog"),QString("report-reviewed"),QString("report-empty")}){
+        const QString filename="e4-primary-"+name+".png";
+        const QImage image(fresh.filePath(filename));
+        if(image.isNull()||image.width()<1024||image.height()<660||!image.save(QDir::current().filePath(filename),"PNG")){
+            qCritical()<<"E4 primary capture missing or invalid"<<filename<<image.size();return 897;
+        }
+        qInfo()<<"E4 primary capture"<<filename<<image.size();
+    }
     qInfo()<<"E3 FRESH PRIMARY V1/V2 BACKUPS AND V3 REOPEN PASS";
     return 0;
 }
@@ -187,6 +199,17 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
         return item&&item->setProperty(property,value);
     };
     const auto workspace=[&](int value){window.setProperty("workspace",value);QTest::qWait(185);};
+    const auto capturePrimary=[&](const QString &name){
+        // The existing test launch is confined to a validated marked root.
+        // Capture actual pixels after the modal state has settled.
+        QTest::qWait(150);
+        const QImage image=window.grabWindow();
+        if(image.isNull()||!image.save(QDir::current().filePath("e4-primary-"+name+".png"),"PNG")){
+            qCritical()<<"E4 could not capture primary UI"<<name<<image.size();
+            return false;
+        }
+        return true;
+    };
     QTest::qWait(650);
     auto *mode=window.findChild<QObject*>("sessionModeNotice");
     if(!check(window.isVisible()&&mode&&mode->property("text").toString().contains("SQLITE")&&
@@ -468,6 +491,7 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                                <<(initial&&initial->hasActiveFocus());
                     return false;
                 }
+                if(!capturePrimary(dialogName))return false;
                 QTest::keyClick(initial->window(),Qt::Key_Escape);
                 for(int attempt=0;attempt<40;++attempt){
                     if(!dialog->property("visible").toBool()&&opener->hasActiveFocus())return true;
@@ -524,6 +548,7 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                       field("reportFrom",today.toString(Qt::ISODate))&&field("reportTo",today.toString(Qt::ISODate))&&
                       !reports.available()&&press("reportRefresh")&&reports.available()&&reports.rows().size()==1&&
                       reports.summary().contains("Scheduled 1"),"actual report filters and summary"))return 870;
+            if(!capturePrimary("report-reviewed"))return 897;
             // Exercise the production Qt Quick chooser, not a synthetic accepted signal.
             // Folder selection is initialized to the marked disposable root; the
             // actual filename field and Save control receive real keyboard input.
@@ -671,8 +696,9 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                       "fresh v3 independent reopen and completion"))return 869;
             if(!check(!window.property("gallery").toBool()&&reports.kind()=="MAINTENANCE"&&
                       reports.status()=="SCHEDULED"&&press("reportOpen")&&reports.available()&&
-                      reports.rows().isEmpty()&&press("reportClose"),
+                      reports.rows().isEmpty(),
                       "independent restart applies Fleet and report preferences; empty filtered result"))return 872;
+            if(!capturePrimary("report-empty")||!press("reportClose"))return 897;
         }
     } else return 836;
     qInfo()<<"E2 actual Cobalt QML operator controls and bound Overview PASS"<<stage;

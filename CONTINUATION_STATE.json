@@ -4,21 +4,21 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e4-operational-modal-keyboard-focus-130",
-  "last_verified_parent": "07b619206dbd191f1a5cadf808aaf9e8f0aab0d1",
+  "checkpoint": "e4-primary-native-visual-coverage-131",
+  "last_verified_parent": "494186903c441c1ff9c9df3c7126014701f0c543",
   "updated": "2026-12-12",
   "next_task": {
-    "id": "E4-02",
-    "action": "Reconcile automatic CI for checkpoints 129 and 130; verify Fleet announcements and native modal initial focus/Escape/opener restoration with unchanged fictional state. Continue remaining E4 keyboard/state and rendered visual evidence; physical Windows scaling/screen-reader and performance gates stay open.",
+    "id": "E4-03",
+    "action": "Reconcile checkpoint 131 automatic CI and inspect five newly captured primary SQLite operational screens on both OS; compare to approved visual requirements, correct concrete visible defects and prepare owner visual review. E4-02 physical scaling/screen-reader and E0-03/E4-01 physical timing remain separate open checks.",
     "owner_action_required": false
   },
   "subsequent_task": {
-    "id": "E4-01",
-    "action": "Execute representative physical Windows timing/presentation protocol and real display scaling when available; compare with hosted diagnostics only descriptively.",
+    "id": "E4-02",
+    "action": "Obtain representative Windows actual scaling/screen-reader and physical E0-03/E4-01 timing/presentation evidence; retain owner-only visual/brand/release decisions.",
     "owner_action_required": true
   },
   "blockers": [
-    "Physical Windows input-to-visible, frame presentation, real OS scaling and screen-reader verification unavailable from hosted CI; E0-03, E4-01 and E4-02 unearned. Checkpoint 129 run 48993997763 in progress at preflight; checkpoint 130 modal keyboard assertions await native CI.",
+    "Physical Windows input-to-visible, frame presentation, actual OS scaling and screen-reader verification unavailable from hosted CI; E0-03, E4-01 and E4-02 unearned. E4-03 awaits primary screen captures, visual review and approval. Checkpoint 131 native capture execution pending.",
     "Final visual, brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -27,7 +27,7 @@
     "phase_percentage_points": 0,
     "accepted_checks": []
   },
-  "latest_application_evidence": "docs/engineering/E4_VERIFICATION_128.json",
+  "latest_application_evidence": "docs/engineering/E4_VERIFICATION_130.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
     "decision_id": "DEC-027",
@@ -60,7 +60,10 @@
       "docs/engineering/E4_VERIFICATION_127.json",
       "docs/engineering/E4_VERIFICATION_128.json",
       "spikes/qtquick_p2/native_ui_smoke.cpp",
-      "spikes/qtquick_p2/NativeTests.cmake"
+      "spikes/qtquick_p2/NativeTests.cmake",
+      "docs/engineering/E4_VERIFICATION_129.json",
+      "docs/engineering/E4_VERIFICATION_130.json",
+      ".github/workflows/native.yml"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

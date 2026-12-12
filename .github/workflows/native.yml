@@ -154,6 +154,7 @@ jobs:
             build/ci/spikes/qtquick_p2/catalogue-qt-M001-*.png
             build/ci/spikes/qtquick_p2/catalogue-qt-rentals-*.png
             build/ci/spikes/qtquick_p2/p7-real-app-fictional-sql-lab-*.png
+            build/ci/spikes/qtquick_p2/e4-primary-*.png
           if-no-files-found: error
       - name: Capture the rental walkthrough
         if: runner.os == 'Windows'
