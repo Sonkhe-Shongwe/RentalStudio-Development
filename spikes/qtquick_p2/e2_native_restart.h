@@ -545,13 +545,48 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
             if(!check(readFileBytes(ledger)==original,"chooser export must leave ledger bytes unchanged"))return 882;
             if(!check(!reports.exportReviewed(QUrl::fromLocalFile(exportPath))&&readFileBytes(exportPath)==exported,
                       "existing CSV must not be overwritten"))return 883;
-            if(!check(field("reportFleetView",1,"currentIndex")&&press("reportSavePreferences"),
-                      "actual preference controls reachable after chooser closes"))return 884;
-            if(!check(reports.fleetView()=="Table"&&!window.property("gallery").toBool(),
+            // The picker has emitted accepted, but its popup exit/focus transfer
+            // can still be in flight. The old press() helper targeted the main
+            // window with Space and could return true without any clicked signal.
+            // Wait for popup transitions, then use actual pointer input on the
+            // visible report controls and observe their own clicked signals.
+            QTest::qWait(350);
+            auto *view=waitForControl([](QQuickItem *item){return item->objectName()=="reportFleetView";});
+            if(!check(view&&view->setProperty("currentIndex",1)&&view->property("currentText").toString()=="Table",
+                      "actual preference selector must show Table after chooser closes"))return 884;
+            const auto clickReportControl=[&](const QString &name){
+                auto *button=waitForControl([&](QQuickItem *item){return item->objectName()==name;});
+                if(!button||!button->window())return false;
+                QSignalSpy clicked(button,SIGNAL(clicked()));
+                if(!clicked.isValid())return false;
+                auto *owner=button->window();
+                const auto center=button->mapToScene(QPointF(button->width()/2,button->height()/2)).toPoint();
+                if(!QRect(QPoint(0,0),owner->size()).contains(center)){
+                    qCritical()<<"Report control outside window"<<name<<center<<owner->size();return false;
+                }
+                QTest::mouseClick(owner,Qt::LeftButton,Qt::NoModifier,center);
+                for(int attempt=0;attempt<40&&clicked.isEmpty();++attempt)QTest::qWait(50);
+                if(clicked.size()!=1){
+                    qCritical()<<"Report control click diagnostic"<<name<<clicked.size()<<center
+                               <<owner->isActive()<<owner->activeFocusItem()<<button->hasActiveFocus()
+                               <<picker->property("visible");
+                    return false;
+                }
+                return true;
+            };
+            if(!check(clickReportControl("reportSavePreferences"),
+                      "actual preference Save button must emit clicked"))return 887;
+            for(int attempt=0;attempt<40&&reports.fleetView()!="Table";++attempt)QTest::qWait(50);
+            if(!check(reports.message()=="Workspace preferences saved."&&reports.kind()=="MAINTENANCE"&&
+                      reports.status()=="SCHEDULED"&&reports.fleetView()=="Table"&&!window.property("gallery").toBool(),
                       "saved preferences must update Fleet view")){
-                qCritical()<<"CSV preferences diagnostic"<<reports.message()<<reports.fleetView()<<window.property("gallery");return 885;
+                qCritical()<<"CSV preferences diagnostic"<<reports.message()<<reports.kind()<<reports.status()
+                           <<reports.fleetView()<<window.property("gallery");return 885;
             }
-            if(!check(press("reportClose"),"close reviewed report"))return 886;
+            if(!check(clickReportControl("reportClose"),"actual report Close button must emit clicked"))return 886;
+            auto *dialog=window.findChild<QObject*>("reportDialog");
+            for(int attempt=0;attempt<40&&dialog&&dialog->property("visible").toBool();++attempt)QTest::qWait(50);
+            if(!check(dialog&&!dialog->property("visible").toBool(),"report must close after actual click"))return 888;
             qInfo()<<"E3 actual chooser export and preferences PASS";
         }else{
             if(!check(fleet.maintenanceCount()==1&&operations.maintenance().size()==1&&

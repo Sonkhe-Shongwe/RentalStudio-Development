@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-reporting-chooser-diagnostic-123",
-  "last_verified_parent": "868f31ef74e4ff949e4206fade78dbcd228c7fdb",
+  "checkpoint": "e3-reporting-preference-click-124",
+  "last_verified_parent": "f9a4377520cbe410e289ac0638040a079642ff24",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-04",
-    "action": "Reconcile checkpoint 123 automatic CI. Use split chooser completion, selected destination, export outcome, CSV byte parity, ledger parity, overwrite and preference diagnostics to resolve any remaining concrete Linux failure. Accept E3-04 only on all required evidence; then E4-01.",
+    "action": "Reconcile checkpoint 124 native CI. Confirm real report preference Save click, persisted dataset/status/Fleet view, report close and independent restart on both OS after already demonstrated chooser CSV parity. If all 154 tests each OS pass accept E3-04 (+3) and begin E4-01; use precise diagnostics for remaining failures.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "Checkpoint 122 Windows passed 154/154; Linux 153/154 at compound chooser export/preferences assertion after visible filename discovery. Exact failed subcondition unknown. Checkpoint 123 uses visible Save pointer input, explicit focus restoration, bounded completion signal checks and independent assertions; new CI pending.",
+    "Checkpoint 123 Windows 154/154; Linux 153/154. Both verified real chooser export, exact CSV, unchanged ledger and overwrite refusal. Linux preference action left previous controller message and Gallery unchanged, suggesting no clicked activation. Checkpoint 124 targets actual visible report controls with pointer input and verifies clicked, saved message, view and closure; CI pending.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -57,7 +57,8 @@
       "spikes/qtquick_p2/CMakeLists.txt",
       "docs/engineering/E3_VERIFICATION_120.json",
       "docs/engineering/E3_VERIFICATION_121_FAILURE.json",
-      "docs/engineering/E3_VERIFICATION_122_PARTIAL.json"
+      "docs/engineering/E3_VERIFICATION_122_PARTIAL.json",
+      "docs/engineering/E3_VERIFICATION_123_PARTIAL.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

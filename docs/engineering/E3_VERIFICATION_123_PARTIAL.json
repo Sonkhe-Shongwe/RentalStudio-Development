@@ -1,0 +1,39 @@
+{
+  "checkpoint": 123,
+  "source": "f9a4377520cbe410e289ac0638040a079642ff24",
+  "run_id": 48980295623,
+  "event": "push",
+  "status": "completed_mixed",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact names",
+  "jobs": [
+    {
+      "id": 150651326942,
+      "os": "Linux",
+      "passed": 153,
+      "failed": 1,
+      "seconds": 232.92,
+      "native_restart_seconds": 23.65,
+      "commands_seconds": 0.27,
+      "diagnostic": "fresh-v3 exit 117 (885 modulo 256): saved preferences must update Fleet view; controller message still CSV not saved. Choose a new .csv file; existing files are never replaced.; Fleet view Gallery; window.gallery true. Completion, destination, export, exact bytes, ledger and overwrite assertions all passed."
+    },
+    {
+      "id": 150651326894,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 275.71,
+      "native_restart_seconds": 32.8,
+      "commands_seconds": 2.98
+    }
+  ],
+  "failed_test": "rental_studio_e2_primary_native_restart (Linux only)",
+  "assessment": "Previous message unchanged suggests preference command not invoked. Existing press helper reports successful dispatch without observing clicked and always uses main window. Actual cause of absent invocation not independently proven. Export acceptance subconditions verified both OS.",
+  "corrective_checkpoint": 124,
+  "accepted_checks": [],
+  "accepted_delta": 0,
+  "limitations": [
+    "Linux independent restart not reached; cross-platform E3-04 acceptance pending."
+  ]
+}
