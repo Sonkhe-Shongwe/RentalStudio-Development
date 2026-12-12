@@ -1,0 +1,57 @@
+{
+  "checkpoint": 131,
+  "source": "79def8509f955ebba258ab2dcd5e400b46d67994",
+  "run_id": 48995917173,
+  "job_id": 150700946701,
+  "environment": "Qt 6.8.3 Linux GCC hosted",
+  "scope": "Linux job completed successfully; Windows and checkpoint 132 pending at observation",
+  "native": {
+    "passed": 154,
+    "failed": 0,
+    "seconds": 245.07,
+    "restart_seconds": 27.58
+  },
+  "artifact": {
+    "id": 16626246461,
+    "bytes": 10654404,
+    "sha256": "6412c7dbfbb4de4b3808b8b19f4e680e0a59e537ce3d62a6c8397ac6e30c43fd",
+    "checksum_verified": true,
+    "storage": "Temporary GitHub artifact; PNG bytes not committed"
+  },
+  "reviewed_dimensions": [
+    1024,
+    788
+  ],
+  "captures": [
+    {
+      "file": "e4-primary-operationsDialog.png",
+      "sha256": "c4059ed81157d9939de63f46c89dbe390bcff619440f41d5cb2a9c5d37ce7129",
+      "finding": "Blank unselected rental/reason/maintenance selectors; Close below scroll viewport."
+    },
+    {
+      "file": "e4-primary-report-empty.png",
+      "sha256": "7d09936092f5f01442f6c5480644c93fb919a7ae770253d0d51b3f4d9f1cffe9",
+      "finding": "Explicit empty status and preferences visible."
+    },
+    {
+      "file": "e4-primary-report-reviewed.png",
+      "sha256": "2c14a37fdf7f3d78d2fddbfaecfa27c19d282887784a8e89d5404e4abf91617f",
+      "finding": "Filtered result and totals visible; footer commands visible."
+    },
+    {
+      "file": "e4-primary-reportDialog.png",
+      "sha256": "f2443959e31eb4fc5be4dda783601fd23780b199ed1979104d45f7317273a45d",
+      "finding": "Default rental rows, totals and preferences visible."
+    },
+    {
+      "file": "e4-primary-reservationDialog.png",
+      "sha256": "8b96e4f928d2f6540c9e64892e856f000528ceca3156d2dde43d2a11f6254e72",
+      "finding": "Blank reservation/condition selectors; Close partly clipped at viewport bottom."
+    }
+  ],
+  "limitations": [
+    "Hosted Linux captures only; not actual Windows scaling or screen-reader acceptance.",
+    "Visual review of five exact PNGs; no owner approval or claim of all states."
+  ],
+  "accepted_delta": 0
+}

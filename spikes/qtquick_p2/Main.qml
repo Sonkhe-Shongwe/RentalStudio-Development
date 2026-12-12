@@ -3373,6 +3373,20 @@ ApplicationWindow {
                             reservationActions.discardReview()
                             Qt.callLater(function(){if(reservationOpen.visible)reservationOpen.forceActiveFocus(Qt.TabFocusReason)})
                         }
+                        // Keep cancellation reachable while the form scrolls.
+                        footer: Item {
+                            implicitHeight: 52
+                            Button {
+                                objectName: "reservationClose"
+                                text: "Close"
+                                Accessible.name: "Close reservations"
+                                anchors.right: parent.right
+                                anchors.rightMargin: 12
+                                anchors.verticalCenter: parent.verticalCenter
+                                height: 44
+                                onClicked: reservationDialog.close()
+                            }
+                        }
                         contentItem: ScrollView {
                             clip: true
                             contentWidth: availableWidth
@@ -3455,6 +3469,7 @@ ApplicationWindow {
                                 Label { text: "RESERVATION RECORDS"; font.weight: Font.DemiBold; color: designTokens.cobaltInk }
                                 ComboBox {
                                     id: reservationPicker
+                                    displayText: currentIndex >= 0 ? currentText : "Select reservation"
                                     objectName: "reservationPicker"
                                     Layout.fillWidth: true
                                     model: reservationActions.rows.map(function(r){
@@ -3478,6 +3493,7 @@ ApplicationWindow {
                                 }
                                 ComboBox {
                                     id: reservationCondition
+                                    displayText: currentIndex >= 0 ? currentText : "Select checkout condition"
                                     objectName: "reservationInspectionCondition"
                                     visible: operationsActions.supported
                                     Layout.fillWidth: true
@@ -3516,7 +3532,6 @@ ApplicationWindow {
                                     text: "Conversion is permitted on the scheduled start date only, if the vehicle is actually available."
                                     color: designTokens.cobaltMuted
                                 }
-                                Button { objectName: "reservationClose"; text: "Close"; Layout.alignment: Qt.AlignRight; onClicked: reservationDialog.close() }
                             }
                         }
                     }
@@ -3706,6 +3721,20 @@ ApplicationWindow {
                             operationsActions.discardReview()
                             Qt.callLater(function(){if(operationsOpen.visible)operationsOpen.forceActiveFocus(Qt.TabFocusReason)})
                         }
+                        // Keep cancellation reachable while the form scrolls.
+                        footer: Item {
+                            implicitHeight: 52
+                            Button {
+                                objectName: "operationsClose"
+                                text: "Close"
+                                Accessible.name: "Close rental operations"
+                                anchors.right: parent.right
+                                anchors.rightMargin: 12
+                                anchors.verticalCenter: parent.verticalCenter
+                                height: 44
+                                onClicked: operationsDialog.close()
+                            }
+                        }
                         contentItem: ScrollView {
                             clip: true
                             contentWidth: availableWidth
@@ -3724,6 +3753,7 @@ ApplicationWindow {
                                 Label { text: "RENTAL EXTENSION"; font.weight: Font.DemiBold; color: designTokens.cobaltInk }
                                 ComboBox {
                                     id: extensionRental
+                                    displayText: currentIndex >= 0 ? currentText : "Select active rental"
                                     objectName: "extensionRental"
                                     Layout.fillWidth: true
                                     model: operationsActions.activeRentals
@@ -3765,6 +3795,7 @@ ApplicationWindow {
                                 }
                                 ComboBox {
                                     id: maintenanceReason
+                                    displayText: currentIndex >= 0 ? currentText : "Select maintenance reason"
                                     objectName: "maintenanceReason"
                                     Layout.fillWidth: true
                                     model: ["Service","Tyres","Repair"]
@@ -3804,6 +3835,7 @@ ApplicationWindow {
                                 Label { text: "MAINTENANCE RECORDS"; font.weight: Font.DemiBold; color: designTokens.cobaltInk }
                                 ComboBox {
                                     id: maintenancePicker
+                                    displayText: currentIndex >= 0 ? currentText : "Select maintenance record"
                                     objectName: "maintenancePicker"
                                     Layout.fillWidth: true
                                     model: operationsActions.maintenance.map(function(m){return {id:m.id,label:"#"+m.id+" · "+m.vehicle+" · "+m.reason+" · "+m.status}})
@@ -3839,7 +3871,6 @@ ApplicationWindow {
                                     Layout.fillWidth: true; wrapMode: Text.WordWrap; color: designTokens.cobaltMuted
                                     text: operationsActions.inspections.length ? operationsActions.inspections.map(function(i){return i.rental+" · "+i.phase+" · "+i.condition+" · "+i.date}).join("\n") : "No recorded inspections. Earlier contracts have no fabricated condition."
                                 }
-                                Button { objectName: "operationsClose"; text: "Close"; Layout.alignment: Qt.AlignRight; onClicked: operationsDialog.close() }
                             }
                         }
                     }

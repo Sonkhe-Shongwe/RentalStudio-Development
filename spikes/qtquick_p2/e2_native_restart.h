@@ -491,6 +491,27 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                                <<(initial&&initial->hasActiveFocus());
                     return false;
                 }
+                if(dialogName!="reportDialog"){
+                    const bool isReservation=dialogName=="reservationDialog";
+                    auto *close=control(isReservation?"reservationClose":"operationsClose");
+                    auto *footer=qobject_cast<QQuickItem*>(dialog->property("footer").value<QObject*>());
+                    if(!close||!footer||close->parentItem()!=footer||!close->isEnabled()||
+                       close->height()<43||close->y()<0||close->y()+close->height()>footer->height()+1){
+                        qCritical()<<"E4 persistent modal footer missing or clipped"<<dialogName;
+                        return false;
+                    }
+                    const auto placeholder=[&](const QString &id,const QString &expected){
+                        auto *item=control(id);
+                        return item&&item->property("currentIndex").toInt()==-1&&
+                               item->property("displayText").toString()==expected;
+                    };
+                    if(isReservation){
+                        if(!placeholder("reservationPicker","Select reservation")||
+                           !placeholder("reservationInspectionCondition","Select checkout condition"))return false;
+                    }else if(!placeholder("extensionRental","Select active rental")||
+                             !placeholder("maintenanceReason","Select maintenance reason")||
+                             !placeholder("maintenancePicker","Select maintenance record"))return false;
+                }
                 if(!capturePrimary(dialogName))return false;
                 QTest::keyClick(initial->window(),Qt::Key_Escape);
                 for(int attempt=0;attempt<40;++attempt){
