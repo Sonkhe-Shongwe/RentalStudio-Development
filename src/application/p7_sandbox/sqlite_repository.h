@@ -65,6 +65,7 @@ class Repository final {
     QString m_root, m_connection;
     QSqlDatabase db;
     bool live=false, rejectNext=false;
+    bool m_allowV2=false; // Explicit opt-in; original P7 laboratory remains strict v1.
     // P7-AC: one authoritative, fixed fictional v1 table contract is used
     // for both schema creation and read-only reopen verification.
     static QString countersDdl(){
@@ -92,6 +93,22 @@ class Repository final {
             "status TEXT NOT NULL CHECK(status IN ('ACTIVE','RETURNED','ARCHIVED')),"
             "CHECK((status='ACTIVE' AND actual_date IS NULL) OR "
             "(status!='ACTIVE' AND actual_date IS NOT NULL)))");
+    }
+    static QString profilesDdl(){
+        return QStringLiteral("CREATE TABLE fictional_profiles(id INTEGER PRIMARY KEY CHECK(id BETWEEN 1 AND 8),"
+            "name TEXT NOT NULL UNIQUE CHECK(length(name)>0))");
+    }
+    static QString reservationsDdl(){
+        return QStringLiteral("CREATE TABLE reservations(id INTEGER PRIMARY KEY CHECK(id>0),"
+            "profile_id INTEGER NOT NULL REFERENCES fictional_profiles(id) ON DELETE RESTRICT,"
+            "vehicle_id TEXT NOT NULL REFERENCES vehicles(id) ON DELETE RESTRICT,"
+            "start_date TEXT NOT NULL,end_date TEXT NOT NULL,"
+            "daily_cents INTEGER NOT NULL CHECK(daily_cents>0),"
+            "total_cents INTEGER NOT NULL CHECK(total_cents>0),"
+            "status TEXT NOT NULL CHECK(status IN ('RESERVED','CANCELLED','CONVERTED')),"
+            "rental_id TEXT UNIQUE REFERENCES rentals(id) ON DELETE RESTRICT,"
+            "CHECK(start_date<end_date),CHECK((status='CONVERTED' AND rental_id IS NOT NULL) OR "
+            "(status!='CONVERTED' AND rental_id IS NULL)))");
     }
     static QString occupancyIndexDdl(){
         return QStringLiteral(
@@ -161,9 +178,10 @@ class Repository final {
         return commit();
     }
 public:
-    explicit Repository(const QString &root)
+    explicit Repository(const QString &root,bool allowV2=false)
        : m_root(QDir::cleanPath(root)),
-         m_connection("p7h-"+QUuid::createUuid().toString(QUuid::WithoutBraces)) {
+         m_connection("p7h-"+QUuid::createUuid().toString(QUuid::WithoutBraces)),
+         m_allowV2(allowV2) {
         QFileInfo folder(m_root),flag(QDir(m_root).filePath(".fictional-only"));
         if(!folder.isDir()||folder.isSymLink()||flag.isSymLink())return;
         QFile file(flag.filePath());
@@ -176,7 +194,7 @@ public:
         db.setDatabaseName(path.filePath());
         if(!db.open()||!sql("PRAGMA foreign_keys=ON")||
            !sql("PRAGMA busy_timeout=0")||!sql("PRAGMA synchronous=FULL"))return;
-        if(one("PRAGMA user_version").toInt()==1&&integrity())live=true;
+        if(integrity())live=true;
     }
     ~Repository() {
         db.close();db=QSqlDatabase();
@@ -185,8 +203,10 @@ public:
     Repository(const Repository&)=delete;
     Repository& operator=(const Repository&)=delete;
     bool ready()const{return live;}
+    int schemaVersion()const{return db.isOpen()?one("PRAGMA user_version").toInt():0;}
     bool integrity()const {
-        if(!db.isOpen()||one("PRAGMA user_version").toInt()!=1||
+        const int version=schemaVersion();
+        if(!db.isOpen()||(version!=1&&!(m_allowV2&&version==2))||
            one("PRAGMA foreign_keys").toInt()!=1||
            one("PRAGMA integrity_check").toString()!="ok")return false;
         // P7-AC: an unchanged user_version and SQLite integrity_check=ok
@@ -201,6 +221,14 @@ public:
         if(!exactTable("counters",countersDdl())||
            !exactTable("vehicles",vehiclesDdl())||
            !exactTable("rentals",rentalsDdl()))return false;
+        if(version==2) {
+            if(!exactTable("fictional_profiles",profilesDdl())||
+               !exactTable("reservations",reservationsDdl())||
+               one("SELECT count(*) FROM fictional_profiles").toInt()!=8)return false;
+            for(int i=1;i<=8;++i)
+                if(one("SELECT name FROM fictional_profiles WHERE id=?",{i}).toString()!=
+                    QString("Fictional Customer %1").arg(i,2,10,QChar('0')))return false;
+        }
         // P7-V: also require the exact v1 partial UNIQUE occupancy index.
         const QVariant activeIndex=one(
             "SELECT sql FROM sqlite_master WHERE type='index' AND name='one_active'"
@@ -252,6 +280,32 @@ public:
         return q.exec("PRAGMA foreign_key_check")&&!q.next()&&
             one("SELECT count(*) FROM vehicles").isValid()&&
             one("SELECT count(*) FROM rentals").isValid();
+    }
+    // Additive migration on a verified disposable candidate only at this stage.
+    bool upgradeToV2() {
+        if(!m_allowV2||!live||schemaVersion()!=1||!integrity()||!fleetRows()||!begin())return false;
+        if(!sql(profilesDdl())||!sql(reservationsDdl())){rollback();return false;}
+        for(int i=1;i<=8;++i)
+            if(!run("INSERT INTO fictional_profiles VALUES(?,?)",
+                {i,QString("Fictional Customer %1").arg(i,2,10,QChar('0'))})){
+                rollback();return false;
+            }
+        if(!sql("PRAGMA user_version=2")||!integrity()){rollback();return false;}
+        return commit();
+    }
+    std::optional<QList<QPair<int,QString>>> fictionalProfiles() const {
+        if(!live||schemaVersion()!=2)return {};
+        QSqlQuery q(db);
+        if(!q.exec("SELECT id,name FROM fictional_profiles ORDER BY id"))return {};
+        QList<QPair<int,QString>> rows;
+        while(q.next()){
+            const int id=q.value(0).toInt();
+            const auto name=q.value(1).toString();
+            if(id!=rows.size()+1||id>8||name!=QString("Fictional Customer %1").arg(id,2,10,QChar('0')))return {};
+            rows.append({id,name});
+        }
+        if(rows.size()!=8)return {};
+        return rows;
     }
     bool createNew() {
         if(live||!db.isOpen()||one("PRAGMA user_version").toInt()!=0||

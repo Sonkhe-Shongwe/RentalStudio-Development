@@ -4,30 +4,32 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-reference-identity-proof-106",
-  "last_verified_parent": "e026b6a80272ee921f779c8b1abf6ead4bf5b341",
+  "checkpoint": "e3-fleet-accepted-v2-candidate-107",
+  "last_verified_parent": "3e3a09a7fafefa69ca92c75f9915d41ea7642a9a",
   "updated": "2026-12-12",
   "next_task": {
-    "id": "E3-01",
-    "action": "Reconcile automatic CI 104–106 and fix actual failures. Verify E3-01 lifecycle and reference identity evidence before acceptance; proceed to approved E3-02 only once accepted.",
+    "id": "E3-02",
+    "action": "Reconcile native CI for candidate v2 migration. Implement transactional reservation create/cancel/convert, overlap and future-booking guards, semantic snapshots and v2 recovery fingerprint, then guarded primary activation and real Cobalt controls per E3_RESERVATION_CONTRACT.md.",
     "owner_action_required": false
   },
   "subsequent_task": {
-    "id": "E3-02",
-    "action": "After E3-01 acceptance, implement the approved bounded fictional profiles and reservations with verified schema evolution.",
+    "id": "E3-03",
+    "action": "After E3-02 acceptance implement approved extensions, inspections and maintenance.",
     "owner_action_required": false
   },
   "blockers": [
-    "E3-01 real Cobalt lifecycle and reference-image identity-change test source complete. New test covers wrong-model refusal, correct mapped pixels/credits, unknown-model fallback and restart/restore; runtime CI pending. Reservation guard required when E3-02 schema adds reservations.",
+    "E3-02 v2 schema and generated profiles candidate migration implemented, CI pending; reservation operations, v2 recovery verification and primary activation not yet implemented. Live application remains v1.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
-    "overall_percentage_points": 0,
-    "phase_percentage_points": 0,
-    "accepted_checks": []
+    "overall_percentage_points": 3,
+    "phase_percentage_points": 25,
+    "accepted_checks": [
+      "E3-01"
+    ]
   },
-  "latest_application_evidence": "docs/engineering/E2_VERIFICATION_102.json",
+  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_106.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
     "decision_id": "DEC-028",
@@ -43,26 +45,17 @@
     ],
     "current_task": [
       "docs/engineering/E3_EXPANDED_OPERATIONS_PROPOSAL.md",
-      "docs/product/MASTER_SPECIFICATION.md",
-      "docs/engineering/MASTER_ROADMAP.md",
-      "docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md",
-      "docs/engineering/E2_VERIFICATION_102.json",
+      "docs/engineering/E3_RESERVATION_CONTRACT.md",
+      "docs/engineering/E3_VERIFICATION_106.json",
       "src/application/p7_sandbox/sqlite_repository.h",
+      "src/application/e2/workspace_recovery.h",
+      "src/application/e2/fictional_workspace.h",
       "src/application/e2/application_repository.h",
       "src/application/e2/sqlite_application_repository.h",
-      "src/application/e2/fictional_workspace.h",
-      "src/application/e2/workspace_recovery.h",
-      "spikes/qtquick_p2/Main.qml",
-      "spikes/qtquick_p2/fleet_presentation.h",
-      "spikes/qtquick_p2/e2_native_restart.h",
-      "src/application/fleet_read_service.h",
-      "src/application/p7_sandbox/sqlite_read_projection.h",
       "tests/p7_sandbox/e2_primary_seed_tests.cpp",
-      "spikes/qtquick_p2/fleet_photo_store.cpp",
-      "spikes/qtquick_p2/FleetStatusPill.qml",
-      "spikes/qtquick_p2/OverviewAvailabilityPanel.qml",
       "spikes/qtquick_p2/main.cpp",
-      "spikes/qtquick_p2/fleet_photo_store.h"
+      "spikes/qtquick_p2/Main.qml",
+      "spikes/qtquick_p2/e2_native_restart.h"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

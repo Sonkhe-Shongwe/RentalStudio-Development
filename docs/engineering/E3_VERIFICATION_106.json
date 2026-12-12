@@ -1,0 +1,55 @@
+{
+  "checkpoint": 106,
+  "source": "3e3a09a7fafefa69ca92c75f9915d41ea7642a9a",
+  "run_id": 48957882984,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact names",
+  "jobs": [
+    {
+      "id": 150580049847,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 227.14,
+      "native_restart_seconds": 10.16,
+      "commands_seconds": 0.07
+    },
+    {
+      "id": 150580050039,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 256.74,
+      "native_restart_seconds": 12.02,
+      "commands_seconds": 0.41
+    }
+  ],
+  "prior_runs": [
+    {
+      "checkpoint": 104,
+      "run_id": 48957148976,
+      "passed_per_os": 154
+    },
+    {
+      "checkpoint": 105,
+      "run_id": 48957518484,
+      "passed_per_os": 154
+    }
+  ],
+  "accepted_checks": [
+    "E3-01"
+  ],
+  "accepted_delta": 3,
+  "criteria": [
+    "Actual reviewed edit and lifecycle rollback, stale quote, active guard, exact cents, stable IDs and history; real QML edit and retirement/reactivation across independent processes.",
+    "Known/unknown model reference pixel and attribution checks across restart and recovered candidate; custom override identity refusal, retained custom image and immutable rental totals.",
+    "All 154 tests on both platforms, original E2 and baseline regression preserved."
+  ],
+  "limitations": [
+    "Future reservations do not exist in accepted v1; overlap and future-booking guards mandatory before v2 operations enabled.",
+    "Hosted native verification not physical visual or performance acceptance; some QML field setup uses property assignment."
+  ]
+}

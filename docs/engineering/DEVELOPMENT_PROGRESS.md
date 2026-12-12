@@ -4,7 +4,7 @@
 
 Plan: 0.1-provisional. As of: 2026-12-12.
 
-**72/100 accepted points (72%).** [Authoritative JSON](DEVELOPMENT_PROGRESS.json) · [Current execution state](../../CONTINUATION_STATE.json).
+**75/100 accepted points (75%).** [Authoritative JSON](DEVELOPMENT_PROGRESS.json) · [Current execution state](../../CONTINUATION_STATE.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -17,10 +17,10 @@ Plan: 0.1-provisional. As of: 2026-12-12.
 | E0 | Engineering foundation | 10 | 7 | 70.0% |
 | E1 | Core workspace redesign | 18 | 18 | 100.0% |
 | E2 | Unified SQLite persistence | 12 | 12 | 100.0% |
-| E3 | Expanded operations (provisional) | 12 | 0 | 0.0% |
+| E3 | Expanded operations (provisional) | 12 | 3 | 25.0% |
 | E4 | Visual refinement and performance | 10 | 0 | 0.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 72 | 72.0% |
+| Total | | 100 | 75 | 75.0% |
 
 ## Rules
 
@@ -110,7 +110,7 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
-| E3-01 | 3 | Approved persistent fleet management scope implemented and accepted | pending | Pending |
+| E3-01 | 3 | Approved persistent fleet management scope implemented and accepted | accepted | Checkpoints 104–106 passed 154/154 on each OS; final source 3e3a09a7fafefa69ca92c75f9915d41ea7642a9a, run 48957882984, native restart 10.16s Linux / 12.02s Windows. Reviewed exact-cent edits, active rental guard, retirement/reactivation, rollback, immutable history, distinct occupancy, unknown/known reference identity and custom image guard, reopen and restored pixels/credits. E3_VERIFICATION_106.json. Future reservation conflict guards to be implemented with E3-02 before enabling v2 operations. |
 | E3-02 | 3 | Approved customer and reservation scope implemented and accepted | pending | Pending |
 | E3-03 | 3 | Approved rental extension/inspection and maintenance scope implemented and accepted | pending | Pending |
 | E3-04 | 3 | Approved reporting/export/settings scope implemented and accepted | pending | Pending |

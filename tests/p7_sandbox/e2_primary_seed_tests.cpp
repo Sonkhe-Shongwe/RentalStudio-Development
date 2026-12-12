@@ -54,6 +54,49 @@ bool refusal(){
 }
 // E3-01 commands are exercised on an independent copy, retaining the E2
 // test inventory and avoiding changes to its known ID/amount expectations.
+bool schemaEvolution(){
+    QTemporaryDir root;
+    if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path()),"E3 v1 migration seed"))return false;
+    const auto path=e2::SeedWorkspace::location(root.path());
+    const auto dbFile=QDir(path).filePath("fictional.sqlite");
+    const auto before=read(dbFile);
+    {
+        Repository ordinary(path);
+        if(!check(ordinary.ready()&&ordinary.schemaVersion()==1&&!ordinary.upgradeToV2(),
+                  "strict v1 path cannot upgrade"))return false;
+    }
+    {
+        Repository enabled(path,true);
+        enabled.failNextCommitForTest();
+        if(!check(!enabled.upgradeToV2()&&enabled.schemaVersion()==1&&enabled.integrity()&&
+                  !enabled.fictionalProfiles()&&enabled.next("C")==122,
+                  "transactional version and DDL rollback"))return false;
+    }
+    if(!check(!before.isEmpty()&&read(dbFile)==before,
+              "rollback retained exact v1 database bytes"))return false;
+    QString reason;
+    if(!check(e2::WorkspaceRecovery::prepareUpgradeCandidate(root.path(),&reason),
+              "publish verified copy and upgrade candidate")){qCritical()<<reason;return false;}
+    const auto dest=e2::WorkspaceRecovery::upgradeCandidateLocation(root.path());
+    {
+        Repository strict(dest);
+        if(!check(!strict.ready(),"legacy lab refuses v2"))return false;
+    }
+    {
+        Repository upgraded(dest,true);
+        const auto profiles=upgraded.fictionalProfiles();
+        if(!check(upgraded.ready()&&upgraded.schemaVersion()==2&&upgraded.integrity()&&
+                  profiles&&profiles->size()==8&&profiles->first().second=="Fictional Customer 01"&&
+                  upgraded.count("vehicles")==131&&upgraded.count("rentals")==2&&
+                  upgraded.next("C")==122&&upgraded.next("M")==11&&upgraded.next("R")==3&&
+                  upgraded.rental("R001")->totalCents==140000&&upgraded.rental("R002")->totalCents==90000&&
+                  !upgraded.upgradeToV2(),"independent v2 reopen and exact retained records"))return false;
+    }
+    Repository unchanged(path);
+    return check(unchanged.ready()&&unchanged.schemaVersion()==1&&
+                 read(dbFile)==before&&!e2::WorkspaceRecovery::prepareUpgradeCandidate(root.path(),&reason),
+                 "original v1 retained and duplicate candidate refused");
+}
 bool fleetLifecycle(){
     QTemporaryDir root;
     if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path()),"E3 seed"))return false;
@@ -212,7 +255,7 @@ int main(int argc,char **argv){
     const auto args=app.arguments();
     if(args.size()!=2)return 2;
     const auto mode=args[1];
-    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()):false;
+    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()):false;
     if(ok)qInfo()<<"E2 PRIMARY SEED PASS"<<mode;
     return ok?0:1;
 }

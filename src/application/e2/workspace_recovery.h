@@ -98,6 +98,19 @@ class WorkspaceRecovery final {
         return true;
     }
 public:
+    // Distinct verified v1 copy. Never switch or mutate the active workspace.
+    static QString upgradeCandidateLocation(const QString &parent){
+        return QDir(parent).filePath("e3-v2-candidate");
+    }
+    static bool prepareUpgradeCandidate(const QString &parent,QString *reason=nullptr) {
+        if(!publish(parent,"e2-fictional-v1","e3-v2-candidate",reason,false))return false;
+        p7fiction::Repository candidate(upgradeCandidateLocation(parent),true);
+        if(!candidate.ready()||!candidate.upgradeToV2()||!candidate.integrity()){
+            if(reason)*reason="Candidate upgrade refused; active v1 retained.";
+            return false;
+        }
+        return true;
+    }
     static QString backupLocation(const QString &parent){return QDir(parent).filePath("e2-fictional-backup-v1");}
     static QString restoreLocation(const QString &parent){return QDir(parent).filePath("e2-fictional-restore-v1");}
     static bool backup(const QString &parent,QString *reason=nullptr,bool interruptForTest=false) {
