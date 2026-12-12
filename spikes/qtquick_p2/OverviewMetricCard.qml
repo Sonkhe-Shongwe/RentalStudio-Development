@@ -20,31 +20,14 @@ Rectangle {
     DesignTokens { id: colors }
     Layout.fillWidth: true
     Layout.minimumWidth: 170
-    radius: 10
+    radius: 0
     color: colors.surface
-    border.color: colors.cobaltBorder
-    border.width: 1
+    border.width: 0
     Accessible.role: Accessible.StaticText
     Accessible.name: metricLabel + ": " + value + ". " + note
-    Rectangle {
-        x: 13
-        y: card.compact ? 10 : 13
-        width: card.compact ? 29 : 36
-        height: width
-        radius: 10
-        color: colors.cobaltAccent
-        R2LucideIcon {
-            anchors.centerIn: parent
-            width: card.compact ? 19 : 22
-            height: width
-            iconName: card.metricIcon
-            tone: "inverse"
-            Accessible.ignored: true
-        }
-    }
     ColumnLayout {
         anchors.fill: parent
-        anchors.leftMargin: card.compact ? 51 : 59
+        anchors.leftMargin: card.compact ? 12 : 16
         anchors.rightMargin: 10
         anchors.topMargin: card.compact ? 7 : 10
         anchors.bottomMargin: card.compact ? 6 : 9
@@ -64,7 +47,7 @@ Rectangle {
             text: card.displayValue
             color: colors.pageHeading
             font.family: colors.shellFontFamily
-            font.pixelSize: card.value === "Unavailable" ? 14 : (card.compact ? 24 : 27)
+            font.pixelSize: card.value === "Unavailable" ? 14 : (card.displayValue.length > 10 ? (card.compact ? 25 : 29) : (card.compact ? 30 : 36))
             font.weight: Font.DemiBold
             Layout.fillWidth: true
             elide: Text.ElideRight

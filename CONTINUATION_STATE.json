@@ -4,34 +4,42 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e4-verified-windows-qa-kit-owner-handoff-137",
-  "last_verified_parent": "c39c3615550b6bba4f54d277b54f457570e9aa0e",
+  "checkpoint": "e1-visual-reconstruction-shell-overview-138",
+  "last_verified_parent": "228f697dbf8b780e39147100699c9bcc3ba9526a",
   "updated": "2026-12-12",
   "next_task": {
-    "id": "E0-03",
-    "action": "Owner-local physical Windows verification using the independently hash-verified checkpoint 136 QA kit or the existing pinned-source build route; collect E0-03/E4-01/E4-02 raw evidence per E4_PHYSICAL_OWNER_RUNBOOK.md.",
-    "owner_action_required": true
+    "id": "E1-01",
+    "action": "Reconcile automatic native CI, compare real shell/Overview screenshots with recovered Cobalt v1.8, correct issues and continue Fleet, Rentals, booking and dialogs. No owner visual acceptance inferred.",
+    "owner_action_required": false
   },
   "subsequent_task": {
-    "id": "E4-01",
-    "action": "Reconcile actual physical E0-03/E4-01 samples and E4-02 scaling/screen-reader results against original targets, correct observed defects; E4-04 integrated final owner acceptance and release remain separate.",
-    "owner_action_required": true
+    "id": "E1-03",
+    "action": "Reconstruct Fleet/Rentals and booking/dialogs preserving existing C++ commands; review actual native captures.",
+    "owner_action_required": false
   },
   "blockers": [
-    "Physical Windows evidence for E0-03/E4-01/E4-02 requires owner-local execution. One-time checkpoint 136 kit verified and delivered; 134/135/136 automatic CI completed successfully. Application source unchanged from verified 133.",
-    "Final visual, brand/product/release approvals separate."
+    "Owner rejected native Overview/Rentals; E1 and E4-03 reopened. New source needs native CI and visual review. Physical E0-03/E4-01/E4-02 deferred, not waived.",
+    "Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
-    "overall_percentage_points": 0,
-    "phase_percentage_points": 0,
-    "accepted_checks": []
+    "overall_percentage_points": -20,
+    "phase_percentage_points": -100,
+    "accepted_checks": [],
+    "reopened_checks": [
+      "E1-01",
+      "E1-02",
+      "E1-03",
+      "E1-04",
+      "E1-05",
+      "E4-03"
+    ]
   },
   "latest_application_evidence": "docs/engineering/E4_VERIFICATION_133.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
-    "decision_id": "DEC-027",
-    "contract": "docs/engineering/E0_FOUNDATION.md"
+    "decision_id": "DEC-030",
+    "contract": "docs/engineering/E1_VISUAL_RECONSTRUCTION.md"
   },
   "governance": "AGENTS.md",
   "execution_directive": "docs/engineering/RAPID_DIRECTIVE.md",
@@ -42,36 +50,23 @@
       "docs/engineering/RAPID_DIRECTIVE.md"
     ],
     "current_task": [
-      "docs/engineering/E0_FOUNDATION.md",
-      "docs/engineering/E0_RUNTIME_PROBE.md",
+      "docs/engineering/E1_VISUAL_RECONSTRUCTION.md",
       "docs/design/MASTER_DESIGN_BRIEF.md",
-      "docs/engineering/E0_VERIFICATION_78.json",
-      "docs/engineering/E4_DIAGNOSTIC_124.json",
-      "docs/engineering/E4_VERIFICATION_125.json",
-      "docs/engineering/E4_VERIFICATION_126.json",
-      "spikes/qtquick_p2/runtime_probe.cpp",
-      "spikes/qtquick_p2/motion_policy.cpp",
-      "spikes/qtquick_p2/Main.qml",
-      "spikes/qtquick_p2/fleet_photo_store.cpp",
-      "spikes/qtquick_p2/fleet_presentation.h",
-      "spikes/qtquick_p2/e2_native_restart.h",
-      "tools/run_e0_baseline.py",
-      "spikes/qtquick_p2/fleet_photo_store.h",
-      "docs/engineering/E4_VERIFICATION_127.json",
-      "docs/engineering/E4_VERIFICATION_128.json",
-      "spikes/qtquick_p2/native_ui_smoke.cpp",
-      "spikes/qtquick_p2/NativeTests.cmake",
-      "docs/engineering/E4_VERIFICATION_129.json",
-      "docs/engineering/E4_VERIFICATION_130.json",
-      ".github/workflows/native.yml",
-      "spikes/qtquick_p2/AccessibleTextField.qml",
-      "spikes/qtquick_p2/DesignTokens.qml",
-      "docs/engineering/E4_VISUAL_REVIEW_131_LINUX.json",
-      "docs/engineering/E4_VERIFICATION_131.json",
-      "docs/engineering/E4_VERIFICATION_132.json",
-      "docs/engineering/E4_VERIFICATION_133.json",
+      "docs/design/BRAND_EXPLORATION.md",
+      "docs/design/concepts/d1-cobalt-photo-v18/README.md",
+      "docs/design/concepts/d1-cobalt-photo-v18/evidence/verification-57.json",
+      "docs/design/system/d2-native-v01/D2_SYSTEM_REVIEW.md",
+      "docs/engineering/E1_COBALT_IMPLEMENTATION.md",
       "docs/engineering/E4_PHYSICAL_OWNER_RUNBOOK.md",
-      "docs/engineering/E4_QA_KIT_VERIFICATION_136.json"
+      "docs/engineering/E4_QA_KIT_VERIFICATION_136.json",
+      "spikes/qtquick_p2/WorkspaceSidebar.qml",
+      "spikes/qtquick_p2/CMakeLists.txt",
+      "spikes/qtquick_p2/WorkspaceHeader.qml",
+      "spikes/qtquick_p2/Main.qml",
+      "spikes/qtquick_p2/OverviewMetricCard.qml",
+      "spikes/qtquick_p2/OverviewAvailabilityPanel.qml",
+      "spikes/qtquick_p2/EditorialVehiclePreview.qml",
+      "spikes/qtquick_p2/native_ui_smoke.cpp"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

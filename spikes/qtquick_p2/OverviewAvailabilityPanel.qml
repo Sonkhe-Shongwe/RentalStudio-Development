@@ -34,24 +34,18 @@ Rectangle {
     Accessible.name: !fleetSnapshotAvailable ? "Fleet readiness unavailable" : "Fleet readiness: " + availablePercent + "%; " +
         available + " available, " + rented + " rented of " + total + (retired > 0 ? ", " + retired + " retired" : "") + (maintenance > 0 ? ", " + maintenance + " maintenance" : "")
     DesignTokens { id: colors }
-    ColumnLayout {
+    GridLayout {
         anchors.fill: parent
-        anchors.margins: panel.compact ? 11 : 15
-        spacing: panel.compact ? 3 : 5
-        Label {
-            text: "FLEET READINESS"
-            color: colors.cobaltMuted
-            font.pixelSize: 11
-            font.letterSpacing: 1
-            font.weight: Font.DemiBold
-            Layout.fillWidth: true
-        }
+        anchors.margins: 10
+        columns: panel.width < 900 ? 1 : 2
+        rowSpacing: 4
+        columnSpacing: 20
         RowLayout {
             Layout.fillWidth: true
-            spacing: 9
+            spacing: 12
             Item {
-                Layout.preferredHeight: panel.compact ? 60 : 73
-                Layout.preferredWidth: panel.compact ? 70 : 85
+                Layout.preferredHeight: 50
+                Layout.preferredWidth: 58
                 Canvas {
                     id: availabilityRing
                     objectName: "overviewAvailabilityRing"
@@ -81,7 +75,7 @@ Rectangle {
                     objectName: "overviewAvailablePercent"
                     anchors.centerIn: parent
                     text: panel.fleetSnapshotAvailable ? panel.availablePercent + "%" : "—"
-                    font.pixelSize: panel.compact ? 20 : 24
+                    font.pixelSize: 16
                     font.weight: Font.DemiBold
                     color: colors.cobaltSuccess
                     Accessible.name: panel.fleetSnapshotAvailable ? text + " of the fleet available" : "Fleet availability unavailable"
@@ -89,91 +83,80 @@ Rectangle {
             }
             ColumnLayout {
                 Layout.fillWidth: true
-                spacing: 2
+                spacing: 3
                 Label {
-                    text: panel.fleetSnapshotAvailable ? "of the fleet" : "Fleet records"
-                    font.pixelSize: 12
-                    font.weight: Font.DemiBold
-                    color: colors.cobaltInk
-                }
-                Label {
-                    text: panel.fleetSnapshotAvailable ? "is ready to rent" : "unavailable"
-                    font.pixelSize: 12
+                    text: "FLEET READINESS"
                     color: colors.cobaltMuted
+                    font.pixelSize: 10
+                    font.letterSpacing: 1
+                    font.weight: Font.DemiBold
+                }
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 5
+                    radius: 2
+                    color: colors.quietSurface
+                    Rectangle {
+                        width: parent.width * panel.availableShare
+                        height: parent.height
+                        radius: 2
+                        color: colors.cobaltSuccess
+                    }
+                }
+                Label {
+                    text: panel.fleetSnapshotAvailable
+                        ? panel.available + " available · " + panel.rented + " rented" +
+                          (panel.retired > 0 ? " · " + panel.retired + " retired" : "") +
+                          (panel.maintenance > 0 ? " · " + panel.maintenance + " maintenance" : "")
+                        : "Fleet records unavailable"
+                    font.pixelSize: 11
+                    color: colors.cobaltInk
+                    Layout.fillWidth: true
+                    elide: Text.ElideRight
                 }
             }
         }
-        Rectangle {
+        ColumnLayout {
             Layout.fillWidth: true
-            Layout.preferredHeight: 7
-            radius: 4
-            color: colors.quietSurface
-            Rectangle {
-                width: parent.width * panel.availableShare
-                height: parent.height
-                radius: 4
-                color: colors.cobaltSuccess
-            }
-        }
-        RowLayout {
-            Layout.fillWidth: true
+            spacing: 3
             Label {
-                text: panel.fleetSnapshotAvailable ? panel.available + " available" : "Unavailable"
+                text: panel.fleetSnapshotAvailable
+                    ? panel.carCount + " cars · " + panel.motorcycleCount + " motorcycles · " + panel.total + " total"
+                    : "Fleet snapshot unavailable"
+                color: colors.cobaltInk
                 font.pixelSize: 11
-                font.weight: Font.DemiBold
-                color: colors.cobaltSuccess
-                Layout.fillWidth: true
-            }
-            Label {
-                text: panel.fleetSnapshotAvailable ? panel.rented + " rented" + (panel.retired > 0 ? " · " + panel.retired + " retired" : "") + (panel.maintenance > 0 ? " · " + panel.maintenance + " maintenance" : "") : ""
-                font.pixelSize: 11
-                font.weight: Font.DemiBold
-                color: colors.cobaltAccent
-            }
-        }
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 1
-            color: colors.cobaltBorder
-        }
-        Label {
-            text: !panel.fleetSnapshotAvailable ? "Fleet snapshot unavailable" : panel.carCount + " cars · " +
-                  panel.motorcycleCount + " motorcycles · " + panel.total + " total"
-            font.pixelSize: 11
-            color: colors.cobaltInk
-            Layout.fillWidth: true
-            elide: Text.ElideRight
-        }
-        RowLayout {
-            Layout.fillWidth: true
-            Label {
-                objectName: "overviewDueTodayText"
-                text: panel.rentalSnapshotAvailable ? "Due today: " + panel.dueToday : "Due data unavailable"
-                font.pixelSize: 10
-                color: colors.cobaltMuted
-            }
-            Label {
-                objectName: "overviewHistoryText"
-                text: panel.rentalSnapshotAvailable ? "Returned or archived: " + panel.history : ""
-                font.pixelSize: 10
-                color: colors.cobaltMuted
                 Layout.fillWidth: true
                 elide: Text.ElideRight
             }
-        }
-        Label {
-            objectName: "overviewOldestOverdueText"
-            text: !panel.rentalSnapshotAvailable
-                ? "Rental snapshot is unavailable"
-                : panel.oldestOverdueId !== ""
-                ? "Oldest overdue contract: " + panel.oldestOverdueId
-                : "No overdue returns need attention"
-            font.pixelSize: 10
-            font.weight: Font.DemiBold
-            color: panel.oldestOverdueId !== "" ? colors.cobaltWarning : colors.cobaltSuccess
-            Layout.fillWidth: true
-            elide: Text.ElideRight
-            Accessible.name: text
+            RowLayout {
+                Layout.fillWidth: true
+                Label {
+                    objectName: "overviewDueTodayText"
+                    text: panel.rentalSnapshotAvailable ? "Due today: " + panel.dueToday : "Due data unavailable"
+                    color: colors.cobaltMuted
+                    font.pixelSize: 10
+                }
+                Label {
+                    objectName: "overviewHistoryText"
+                    text: panel.rentalSnapshotAvailable ? "Returned or archived: " + panel.history : ""
+                    color: colors.cobaltMuted
+                    font.pixelSize: 10
+                    Layout.fillWidth: true
+                    elide: Text.ElideRight
+                }
+            }
+            Label {
+                objectName: "overviewOldestOverdueText"
+                text: !panel.rentalSnapshotAvailable ? "Rental snapshot is unavailable"
+                    : panel.oldestOverdueId !== "" ? "Oldest overdue contract: " + panel.oldestOverdueId
+                    : "No overdue returns need attention"
+                font.pixelSize: 10
+                font.weight: Font.DemiBold
+                color: !panel.rentalSnapshotAvailable || panel.oldestOverdueId !== "" ? colors.cobaltWarning : colors.cobaltSuccess
+                Layout.fillWidth: true
+                elide: Text.ElideRight
+                Accessible.name: text
+            }
         }
     }
 }

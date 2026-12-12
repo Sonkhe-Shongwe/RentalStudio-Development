@@ -80,3 +80,7 @@ Owner explicit approval, 2026-12-12:
 > I approve the visual consistency and regression captures of checkpoint 133 for E4-03 only. Record acceptance and continue.
 
 Reviewed application source `696957b6e6e05fc79b869334f03bd0b3e8f7d71f`; [checkpoint 133 native evidence](E4_VERIFICATION_133.json), run 48997112804, 154/154 tests per OS and 35 sampled native captures reviewed. Approval recorded and consumed for E4-03 only (+2 points). The 134 handoff changed records only. No waiver, final brand/product approval, physical performance/scaling/accessibility acceptance, final integrated acceptance, release, manual CI dispatch, cost or weight change authorized. DEC-027 continues to govern physical E0-03 sequencing.
+
+## DEC-030 | Owner-directed visual reconstruction (2026-12-12)
+
+Owner reviewed the checkpoint 136 local native app in both modes, rejected actual Overview/Rentals appearance and requested original integrated logo and proper frontend reconstruction; follow-up "yeah please d othat" and "okay next" authorize existing-direction reconstruction, not final brand, expanded scope or release. DEC-029 remains historical for 133, no longer current acceptance. E1 and E4-03 reopened; original weights unchanged, physical tests deferred not waived. [Reconstruction](E1_VISUAL_RECONSTRUCTION.md).

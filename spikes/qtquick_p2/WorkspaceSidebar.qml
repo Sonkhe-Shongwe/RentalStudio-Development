@@ -51,53 +51,47 @@ Rectangle {
         anchors.fill: parent
         anchors.margins: appSidebar.shellCollapsed ? 12 : 14
         spacing: 12
+        // Original archived car/three-stripe artwork, provisional identity.
+        Item {
+            id: brandViewport
+            objectName: "editorialBrandMark"
+            visible: appSidebar.shellProgress < 0.70
+            opacity: Math.max(0, 1 - 1.6 * appSidebar.shellProgress)
+            Layout.fillWidth: true
+            Layout.minimumWidth: 0
+            Layout.preferredHeight: Math.min(78, width * 445 / 1270)
+            clip: true
+            Accessible.role: Accessible.Graphic
+            Accessible.name: "RENTinMOTION, Precision in every mile"
+            Image {
+                objectName: "originalBrandArtwork"
+                source: "qrc:/rim-brand/rent_in_motion_precision_in_every_mile.png"
+                // Exact 1448x1086 source; frame the lockup without changing bytes.
+                width: brandViewport.width * 1448 / 1270
+                height: width * 1086 / 1448
+                x: -width * 95 / 1448
+                y: -height * 290 / 1086
+                fillMode: Image.Stretch
+                smooth: true
+                Accessible.ignored: true
+            }
+        }
         RowLayout {
             Layout.fillWidth: true
-            Layout.bottomMargin: 17
+            Layout.bottomMargin: 5
             spacing: 5
-            Rectangle {
-                visible: appSidebar.shellProgress < 0.70
-                opacity: Math.max(0, 1 - 1.6 * appSidebar.shellProgress)
-                objectName: "editorialBrandMark"
-                Layout.preferredWidth: visible ? 36 : 0
-                Layout.preferredHeight: 36
-                radius: 10
-                color: appSidebar.tokens.shellAction
-                border.width: 1
-                border.color: appSidebar.tokens.shellActionBorder
-                Label {
-                    anchors.centerIn: parent
-                    text: "R"
-                    font.pixelSize: 20
-                    font.bold: true
-                    color: "#FFFFFF"
-                    font.family: appSidebar.tokens.shellFontFamily
-                }
-            }
-            ColumnLayout {
+            Label {
                 visible: appSidebar.shellProgress < 0.70
                 opacity: Math.max(0, 1 - 1.6 * appSidebar.shellProgress)
                 Layout.fillWidth: true
                 Layout.minimumWidth: 0
-                spacing: 1
-                Label {
-                    text: appSidebar.viewportWidth <= 1060 ? "R/M" : "RENTinMOTION"
-                    Layout.fillWidth: true
-                    elide: Text.ElideRight
-                    color: appSidebar.tokens.shellText
-                    font.pixelSize: appSidebar.viewportWidth < 1400 ? 12 : 14
-                    font.family: appSidebar.tokens.shellFontFamily
-                    font.bold: true
-                }
-                Label {
-                    text: "VEHICLE OPERATIONS"
-                    Layout.fillWidth: true
-                    elide: Text.ElideRight
-                    color: appSidebar.tokens.shellMuted
-                    font.pixelSize: 8
-                    font.bold: true
-                    font.letterSpacing: 0.4
-                }
+                text: "OPERATIONS STUDIO"
+                font.family: appSidebar.tokens.shellFontFamily
+                font.pixelSize: 9
+                font.weight: Font.DemiBold
+                font.letterSpacing: 1.1
+                elide: Text.ElideRight
+                color: appSidebar.tokens.shellMuted
             }
             Button {
                 id: sidebarToggle

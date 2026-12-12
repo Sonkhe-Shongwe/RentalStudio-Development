@@ -4,9 +4,9 @@
   "as_of": "2026-12-12",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 86,
-  "overall_percent": 86,
-  "source_revision": "696957b6e6e05fc79b869334f03bd0b3e8f7d71f",
+  "earned_points": 66,
+  "overall_percent": 66,
+  "source_revision": "228f697dbf8b780e39147100699c9bcc3ba9526a",
   "phases": [
     {
       "id": "BOOT",
@@ -226,36 +226,36 @@
           "id": "E1-01",
           "weight": 4,
           "criterion": "Approved native shell/navigation and adaptive layout implemented and accepted",
-          "status": "accepted",
-          "evidence": "Checkpoint 80 dde1530de61a60c5a9d7b265059b140002f8919f, run 48890548490: exact 150/150 tests per OS; verified 40 PNGs and reviewed real wide/compact/minimum and collapsed shell captures. Cobalt graphite/navigation/motion/booking focus and adaptive shell verified; E1_VERIFICATION_80.json. E4 physical/final acceptance separate."
+          "status": "pending",
+          "evidence": "Reopened after owner rejection of actual native UI, 2026-12-12. Historical evidence preserved at checkpoint 137 (228f697dbf8b780e39147100699c9bcc3ba9526a): Checkpoint 80 dde1530de61a60c5a9d7b265059b140002f8919f, run 48890548490: exact 150/150 tests per OS; verified 40 PNGs and reviewed real wide/compact/minimum and collapsed shell captures. Cobalt graphite/navigation/motion/booking focus and adaptive shell verified; E1_VERIFICATION_80.json. E4 physical/final acceptance separate."
         },
         {
           "id": "E1-02",
           "weight": 4,
           "criterion": "Overview redesign accepted against approved visual and behavior criteria",
-          "status": "accepted",
-          "evidence": "Checkpoint 84 run 48926273739: both native suites pass including actual unavailable/multiple-overdue/recovery, exact fixture restoration, verified Overview captures at both target and minimum sizes. E1_VERIFICATION_84.json."
+          "status": "pending",
+          "evidence": "Reopened after owner rejection of actual native UI, 2026-12-12. Historical evidence preserved at checkpoint 137 (228f697dbf8b780e39147100699c9bcc3ba9526a): Checkpoint 84 run 48926273739: both native suites pass including actual unavailable/multiple-overdue/recovery, exact fixture restoration, verified Overview captures at both target and minimum sizes. E1_VERIFICATION_84.json."
         },
         {
           "id": "E1-03",
           "weight": 4,
           "criterion": "Fleet gallery/table/inspector redesign accepted",
-          "status": "accepted",
-          "evidence": "Checkpoint 84 run 48926273739: 131/131 production identity/pixel/credit, 70/70 hashes, real gallery/table/inspector/compact focus and screenshots both OS; former gaps corrected. E1_VERIFICATION_84.json."
+          "status": "pending",
+          "evidence": "Reopened after owner rejection of actual native UI, 2026-12-12. Historical evidence preserved at checkpoint 137 (228f697dbf8b780e39147100699c9bcc3ba9526a): Checkpoint 84 run 48926273739: 131/131 production identity/pixel/credit, 70/70 hashes, real gallery/table/inspector/compact focus and screenshots both OS; former gaps corrected. E1_VERIFICATION_84.json."
         },
         {
           "id": "E1-04",
           "weight": 4,
           "criterion": "Rentals, booking and return flow redesign accepted",
-          "status": "accepted",
-          "evidence": "Checkpoint 88 6af3886 run 48941588618: 150/150 each OS; alignment, narrow focus, contract detail and return cancel focus, authoritative latest return outcome; actual Windows/Linux minimum captures and Windows lifecycle reviewed; E1_VERIFICATION_88.json."
+          "status": "pending",
+          "evidence": "Reopened after owner rejection of actual native UI, 2026-12-12. Historical evidence preserved at checkpoint 137 (228f697dbf8b780e39147100699c9bcc3ba9526a): Checkpoint 88 6af3886 run 48941588618: 150/150 each OS; alignment, narrow focus, contract detail and return cancel focus, authoritative latest return outcome; actual Windows/Linux minimum captures and Windows lifecycle reviewed; E1_VERIFICATION_88.json."
         },
         {
           "id": "E1-05",
           "weight": 2,
           "criterion": "Integrated states, keyboard and regression acceptance across redesigned workspaces",
-          "status": "accepted",
-          "evidence": "Checkpoint 88 exact accepted 150-name inventory on both OS, 150/150 each; Linux focus/modal/outcome and Overview recovery markers; Windows walkthrough/relocation, previous integrated shell/Fleet/Overview evidence preserved; E1_VERIFICATION_88.json. Physical and final assistive review remain E4."
+          "status": "pending",
+          "evidence": "Reopened after owner rejection of actual native UI, 2026-12-12. Historical evidence preserved at checkpoint 137 (228f697dbf8b780e39147100699c9bcc3ba9526a): Checkpoint 88 exact accepted 150-name inventory on both OS, 150/150 each; Linux focus/modal/outcome and Overview recovery markers; Windows walkthrough/relocation, previous integrated shell/Fleet/Overview evidence preserved; E1_VERIFICATION_88.json. Physical and final assistive review remain E4."
         }
       ]
     },
@@ -349,8 +349,8 @@
           "id": "E4-03",
           "weight": 2,
           "criterion": "Visual consistency and regression captures approved",
-          "status": "accepted",
-          "evidence": "DEC-029 explicit owner approval 2026-12-12, limited to checkpoint 133 696957b6e6e05fc79b869334f03bd0b3e8f7d71f, run 48997112804, 154/154 CTests per OS, 35 sampled native captures reviewed; E4_VERIFICATION_133.json. E0-03, E4-01, E4-02, E4-04 and release unchanged."
+          "status": "pending",
+          "evidence": "Reopened after owner rejection of actual native UI, 2026-12-12. Historical evidence preserved at checkpoint 137 (228f697dbf8b780e39147100699c9bcc3ba9526a): DEC-029 explicit owner approval 2026-12-12, limited to checkpoint 133 696957b6e6e05fc79b869334f03bd0b3e8f7d71f, run 48997112804, 154/154 CTests per OS, 35 sampled native captures reviewed; E4_VERIFICATION_133.json. E0-03, E4-01, E4-02, E4-04 and release unchanged."
         },
         {
           "id": "E4-04",

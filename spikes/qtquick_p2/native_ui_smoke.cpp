@@ -4979,8 +4979,9 @@ int runNativeUiSmoke(
                     app.exit(1057);return;
                 }
             }
-            if(rect(metrics).bottom()>rect(hero).top()+2 ||
-               rect(hero).right()>rect(readiness).left()+2) {
+            if(rect(hero).bottom()>rect(metrics).top()+2 ||
+               rect(metrics).bottom()>rect(readiness).top()+2 ||
+               qAbs(rect(hero).width()-rect(metrics).width())>4) {
                 qCritical()<<"R2 Inter lost the approved KPI/hero layout";
                 app.exit(1058);return;
             }
@@ -5105,26 +5106,26 @@ int runNativeUiSmoke(
             const auto heroTopLeft=hero->mapToScene(QPointF(0,0));
             const auto metricsTopLeft=metrics->mapToScene(QPointF(0,0));
             const auto availableTopLeft=availableCard->mapToScene(QPointF(0,0));
-            // R2 composition: KPI strip must precede and fit above the hero.
-            if(metrics->width()<800 || metricsTopLeft.y()>=heroTopLeft.y() ||
+            // Cobalt reconstruction: editorial hero precedes the unified metric strip.
+            if(metrics->width()<800 || heroTopLeft.y()+hero->height()>metricsTopLeft.y()+2 ||
                availableTopLeft.y()<metricsTopLeft.y()-2 ||
                availableCard->width()<170 ||
                availableTopLeft.x()+availableCard->width()>window->width()-5 ||
-               hero->property("color").value<QColor>()!=QColor("#FFFFFF")) {
+               hero->property("color").value<QColor>()!=QColor("#111318") ||
+               qAbs(hero->width()-metrics->width())>4) {
                 qCritical()<<"R2 Overview KPI/hero layout or palette regression";
                 app.exit(1028);return;
             }
             const auto readyTopLeft=ready->mapToScene(QPointF(0,0));
-            // R2 reference specifies a 65/35 hero/readiness composition,
-            // preserved across both real native desktop target resolutions.
-            const qreal heroShare=hero->width()/(hero->width()+donut->width());
+            // Full-width hero, with the image occupying roughly half of it.
+            const qreal heroShare=heroPhotoBox->width()/hero->width();
             const QRectF heroPhotoBounds=heroPhotoBox->mapRectToScene(
                 QRectF(0,0,heroPhotoBox->width(),heroPhotoBox->height()));
             const QRectF heroBounds=hero->mapRectToScene(
                 QRectF(0,0,hero->width(),hero->height()));
-            if(qAbs(heroShare-0.65)>0.045 ||
+            if(qAbs(heroShare-0.51)>0.06 ||
                !heroBounds.contains(heroPhotoBounds) ||
-               heroPhotoBox->width()<(compact?180:250) ||
+               heroPhotoBox->width()<(compact?350:450) ||
                !readyChevron->property("assetReady").toBool() ||
                readyChevron->property("iconName").toString()!="chevron-right" ||
                !activeChevron->property("assetReady").toBool() ||
@@ -5142,7 +5143,7 @@ int runNativeUiSmoke(
                         QRectF(0,0,readyFleetAction->width(),readyFleetAction->height()))) ||
                hero->property("featuredVehicleId").toString()!="C002" ||
                !heroPhoto->property("source").toString().contains("C002")) {
-                qCritical()<<"R2 Overview 65/35 split/photo/right-vector regression"
+                qCritical()<<"Cobalt Overview hero/photo/right-vector regression"
                            <<heroShare<<heroPhotoBounds<<heroBounds
                            <<hero->property("featuredVehicleId");
                 app.exit(1029);return;
@@ -5150,8 +5151,9 @@ int runNativeUiSmoke(
             if(donut->width()<290||recent->width()<440||
                hero->width()<430||ready->width()<290||
                heroTopLeft.x()<0||heroTopLeft.y()<0||
-               availabilityTopLeft.x()<heroTopLeft.x()+hero->width()-2||
-               recentTopLeft.x()<0||recentTopLeft.y()<heroTopLeft.y()||
+               availabilityTopLeft.y()<metricsTopLeft.y()+metrics->height()-2||
+               qAbs(availabilityTopLeft.x()-heroTopLeft.x())>4||
+               recentTopLeft.x()<0||recentTopLeft.y()<availabilityTopLeft.y()+donut->height()-2||
                readyTopLeft.x()<recentTopLeft.x()+recent->width()-2||
                readyTopLeft.x()+ready->width()>window->width()-5) {
                 qCritical()<<"Direction A panels too narrow or clipped"
@@ -5338,6 +5340,7 @@ int runNativeUiSmoke(
             auto *rentalsIcon=get("workspaceIconRentals");
             auto *decorativeWave=get("editorialSidebarWave");
             auto *brandMark=get("editorialBrandMark");
+            auto *brandArtwork=get("originalBrandArtwork");
             auto *clockCard=get("editorialSidebarClock");
             auto *clockHour=get("editorialSidebarClockHour");
             auto *clockMinute=get("editorialSidebarClockMinute");
@@ -5349,12 +5352,12 @@ int runNativeUiSmoke(
             auto *dialog=window->findChild<QObject*>("rentalBookingDialog");
             if(!newRental||!logoActionIcon||!toggle||!sidebar||
                !overviewNav||!overviewIcon||!fleetIcon||!rentalsIcon||
-               !decorativeWave||!brandMark||!clockCard||!clockHour||
+               !decorativeWave||!brandMark||!brandArtwork||!clockCard||!clockHour||
                !clockMinute||!clockDate||!sessionLabel||
                !heading||!subtitle||!bookingField||!dialog||
                !newRental->isVisible()||!logoActionIcon->isVisible()||
                newRental->property("text").toString()!="New rental"||
-               heading->property("text").toString()!="Rental <font color='#174DAB'>Operations.</font>"||
+               heading->property("text").toString()!="Fleet overview"||
                std::abs(sidebar->width()-(window->width()<=1060?180:window->width()<1400?218:236))>3) {
                 qCritical()<<"Precision Automotive initial real Qt shell missing";
                 app.exit(1002);return;
@@ -5393,7 +5396,9 @@ int runNativeUiSmoke(
                     QRectF(0,0,item->width(),item->height()));
             };
             const QRectF shellBounds=sceneRect(sidebar);
-            if(!shellBounds.contains(sceneRect(toggle)) ||
+            if(brandArtwork->property("status").toInt()!=1 ||
+               !brandArtwork->property("source").toString().contains("rent_in_motion_precision_in_every_mile.png") ||
+               !shellBounds.contains(sceneRect(toggle)) ||
                !shellBounds.contains(sceneRect(brandMark)) ||
                !shellBounds.contains(sceneRect(newRental)) ||
                sceneRect(brandMark).intersects(sceneRect(toggle))) {

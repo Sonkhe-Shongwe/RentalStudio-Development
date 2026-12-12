@@ -17,7 +17,7 @@ Button {
     signal selected(string id)
     objectName: "editorialReadyVehicle"
     Layout.fillWidth: true
-    Layout.minimumHeight: compact ? 77 : 93
+    Layout.minimumHeight: compact ? 61 : 70
     padding: 0
     hoverEnabled: true
     activeFocusOnTab: true
@@ -35,8 +35,8 @@ Button {
     contentItem: RowLayout {
         spacing: 12
         Rectangle {
-            Layout.preferredWidth: card.compact ? 77 : 101
-            Layout.preferredHeight: card.compact ? 61 : 75
+            Layout.preferredWidth: card.compact ? 69 : 84
+            Layout.preferredHeight: card.compact ? 49 : 58
             radius: 9
             color: "#262D38"
             clip: true

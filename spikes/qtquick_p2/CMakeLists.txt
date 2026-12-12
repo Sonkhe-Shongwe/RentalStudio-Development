@@ -83,6 +83,11 @@ find_package(Qt6 6.5 COMPONENTS Svg QUIET)
 if(TARGET Qt6::Svg)
     target_link_libraries(rental_studio_qtquick_spike PRIVATE Qt6::Svg)
 endif()
+# Bundle original provisional brand reference without editing its bytes.
+qt_add_resources(rental_studio_qtquick_spike "rim_original_brand"
+    PREFIX "/rim-brand"
+    BASE "${PROJECT_SOURCE_DIR}/docs/design/brand/references"
+    FILES "${PROJECT_SOURCE_DIR}/docs/design/brand/references/rent_in_motion_precision_in_every_mile.png")
 # R0 portfolio: embedded fingerprint-guarded demo and optional local CC0 photos.
 qt_add_resources(rental_studio_qtquick_spike "portfolio_seed"
     PREFIX "/portfolio-demo"

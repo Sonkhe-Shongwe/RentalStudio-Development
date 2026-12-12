@@ -4,7 +4,7 @@
 
 Plan: 0.1-provisional. As of: 2026-12-12.
 
-**86/100 accepted points (86%).** [Authoritative JSON](DEVELOPMENT_PROGRESS.json) · [Current execution state](../../CONTINUATION_STATE.json).
+**66/100 accepted points (66%).** [Authoritative JSON](DEVELOPMENT_PROGRESS.json) · [Current execution state](../../CONTINUATION_STATE.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -15,12 +15,12 @@ Plan: 0.1-provisional. As of: 2026-12-12.
 | D1 | High-fidelity concepts | 10 | 10 | 100.0% |
 | D2 | Design system and motion | 10 | 10 | 100.0% |
 | E0 | Engineering foundation | 10 | 7 | 70.0% |
-| E1 | Core workspace redesign | 18 | 18 | 100.0% |
+| E1 | Core workspace redesign | 18 | 0 | 0.0% |
 | E2 | Unified SQLite persistence | 12 | 12 | 100.0% |
 | E3 | Expanded operations (provisional) | 12 | 12 | 100.0% |
-| E4 | Visual refinement and performance | 10 | 2 | 20.0% |
+| E4 | Visual refinement and performance | 10 | 0 | 0.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 86 | 86.0% |
+| Total | | 100 | 66 | 66.0% |
 
 ## Rules
 
@@ -91,11 +91,11 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
-| E1-01 | 4 | Approved native shell/navigation and adaptive layout implemented and accepted | accepted | Checkpoint 80 dde1530de61a60c5a9d7b265059b140002f8919f, run 48890548490: exact 150/150 tests per OS; verified 40 PNGs and reviewed real wide/compact/minimum and collapsed shell captures. Cobalt graphite/navigation/motion/booking focus and adaptive shell verified; E1_VERIFICATION_80.json. E4 physical/final acceptance separate. |
-| E1-02 | 4 | Overview redesign accepted against approved visual and behavior criteria | accepted | Checkpoint 84 run 48926273739: both native suites pass including actual unavailable/multiple-overdue/recovery, exact fixture restoration, verified Overview captures at both target and minimum sizes. E1_VERIFICATION_84.json. |
-| E1-03 | 4 | Fleet gallery/table/inspector redesign accepted | accepted | Checkpoint 84 run 48926273739: 131/131 production identity/pixel/credit, 70/70 hashes, real gallery/table/inspector/compact focus and screenshots both OS; former gaps corrected. E1_VERIFICATION_84.json. |
-| E1-04 | 4 | Rentals, booking and return flow redesign accepted | accepted | Checkpoint 88 6af3886 run 48941588618: 150/150 each OS; alignment, narrow focus, contract detail and return cancel focus, authoritative latest return outcome; actual Windows/Linux minimum captures and Windows lifecycle reviewed; E1_VERIFICATION_88.json. |
-| E1-05 | 2 | Integrated states, keyboard and regression acceptance across redesigned workspaces | accepted | Checkpoint 88 exact accepted 150-name inventory on both OS, 150/150 each; Linux focus/modal/outcome and Overview recovery markers; Windows walkthrough/relocation, previous integrated shell/Fleet/Overview evidence preserved; E1_VERIFICATION_88.json. Physical and final assistive review remain E4. |
+| E1-01 | 4 | Approved native shell/navigation and adaptive layout implemented and accepted | pending | Reopened after owner rejection of actual native UI, 2026-12-12. Historical evidence preserved at checkpoint 137 (228f697dbf8b780e39147100699c9bcc3ba9526a): Checkpoint 80 dde1530de61a60c5a9d7b265059b140002f8919f, run 48890548490: exact 150/150 tests per OS; verified 40 PNGs and reviewed real wide/compact/minimum and collapsed shell captures. Cobalt graphite/navigation/motion/booking focus and adaptive shell verified; E1_VERIFICATION_80.json. E4 physical/final acceptance separate. |
+| E1-02 | 4 | Overview redesign accepted against approved visual and behavior criteria | pending | Reopened after owner rejection of actual native UI, 2026-12-12. Historical evidence preserved at checkpoint 137 (228f697dbf8b780e39147100699c9bcc3ba9526a): Checkpoint 84 run 48926273739: both native suites pass including actual unavailable/multiple-overdue/recovery, exact fixture restoration, verified Overview captures at both target and minimum sizes. E1_VERIFICATION_84.json. |
+| E1-03 | 4 | Fleet gallery/table/inspector redesign accepted | pending | Reopened after owner rejection of actual native UI, 2026-12-12. Historical evidence preserved at checkpoint 137 (228f697dbf8b780e39147100699c9bcc3ba9526a): Checkpoint 84 run 48926273739: 131/131 production identity/pixel/credit, 70/70 hashes, real gallery/table/inspector/compact focus and screenshots both OS; former gaps corrected. E1_VERIFICATION_84.json. |
+| E1-04 | 4 | Rentals, booking and return flow redesign accepted | pending | Reopened after owner rejection of actual native UI, 2026-12-12. Historical evidence preserved at checkpoint 137 (228f697dbf8b780e39147100699c9bcc3ba9526a): Checkpoint 88 6af3886 run 48941588618: 150/150 each OS; alignment, narrow focus, contract detail and return cancel focus, authoritative latest return outcome; actual Windows/Linux minimum captures and Windows lifecycle reviewed; E1_VERIFICATION_88.json. |
+| E1-05 | 2 | Integrated states, keyboard and regression acceptance across redesigned workspaces | pending | Reopened after owner rejection of actual native UI, 2026-12-12. Historical evidence preserved at checkpoint 137 (228f697dbf8b780e39147100699c9bcc3ba9526a): Checkpoint 88 exact accepted 150-name inventory on both OS, 150/150 each; Linux focus/modal/outcome and Overview recovery markers; Windows walkthrough/relocation, previous integrated shell/Fleet/Overview evidence preserved; E1_VERIFICATION_88.json. Physical and final assistive review remain E4. |
 
 ### E2 | Unified SQLite persistence
 
@@ -121,7 +121,7 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 |---|---:|---|---|---|
 | E4-01 | 3 | Native motion/latency/frame pacing meets agreed measured targets | pending | Pending |
 | E4-02 | 3 | Accessibility, scaling, reduced motion and all state paths verified | pending | Pending |
-| E4-03 | 2 | Visual consistency and regression captures approved | accepted | DEC-029 explicit owner approval 2026-12-12, limited to checkpoint 133 696957b6e6e05fc79b869334f03bd0b3e8f7d71f, run 48997112804, 154/154 CTests per OS, 35 sampled native captures reviewed; E4_VERIFICATION_133.json. E0-03, E4-01, E4-02, E4-04 and release unchanged. |
+| E4-03 | 2 | Visual consistency and regression captures approved | pending | Reopened after owner rejection of actual native UI, 2026-12-12. Historical evidence preserved at checkpoint 137 (228f697dbf8b780e39147100699c9bcc3ba9526a): DEC-029 explicit owner approval 2026-12-12, limited to checkpoint 133 696957b6e6e05fc79b869334f03bd0b3e8f7d71f, run 48997112804, 154/154 CTests per OS, 35 sampled native captures reviewed; E4_VERIFICATION_133.json. E0-03, E4-01, E4-02, E4-04 and release unchanged. |
 | E4-04 | 2 | Owner final visual/interaction quality acceptance and integrated regression | pending | Pending |
 
 ### REL | Release

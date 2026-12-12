@@ -20,14 +20,25 @@ RowLayout {
         Layout.fillWidth: true
         spacing: 3
         Label {
+            visible: workspaceHeader.activeWorkspace === 0
+            text: "RENTINMOTION  /  OPERATIONS"
+            color: workspaceHeader.tokens.cobaltAccent
+            font.pixelSize: 10
+            font.weight: Font.DemiBold
+            font.letterSpacing: 1.6
+            Accessible.ignored: true
+        }
+        Label {
             objectName: "workspacePageHeading"
-            text: workspaceHeader.activeWorkspace === 0 ? "Rental <font color='#174DAB'>Operations.</font>" :
+            text: workspaceHeader.activeWorkspace === 0 ? "Fleet overview" :
                   workspaceHeader.activeWorkspace === 1 ? "Vehicle Management" :
                   workspaceHeader.activeWorkspace === 2 ? "Rentals" : "SQLite Lab"
             textFormat: Text.StyledText
-            Accessible.name: workspaceHeader.activeWorkspace === 0 ? "Rental Operations." : text
-            font.pixelSize: workspaceHeader.viewportHeight < 800 ?
-                workspaceHeader.tokens.pageHeadingSizeCompact : workspaceHeader.tokens.pageHeadingSizeWide
+            Accessible.name: text
+            font.pixelSize: workspaceHeader.activeWorkspace === 0
+                ? (workspaceHeader.viewportHeight < 800 ? 34 : 44)
+                : (workspaceHeader.viewportHeight < 800
+                   ? workspaceHeader.tokens.pageHeadingSizeCompact : workspaceHeader.tokens.pageHeadingSizeWide)
             font.weight: Font.DemiBold
             font.family: workspaceHeader.tokens.shellFontFamily
             color: workspaceHeader.tokens.pageHeading
@@ -37,7 +48,7 @@ RowLayout {
         Label {
             objectName: "workspacePageSubtitle"
             text: workspaceHeader.activeWorkspace === 0
-                ? "A consolidated view of vehicles, rentals and performance."
+                ? "Fleet availability, active contracts and operational priorities"
                 : workspaceHeader.activeWorkspace === 1
                 ? "Search, review and manage vehicles and availability"
                 : workspaceHeader.activeWorkspace === 2

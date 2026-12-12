@@ -1083,59 +1083,9 @@ ApplicationWindow {
                         width: overviewScroll.width
                         spacing: window.height < 800 ? 10 : 12
                     GridLayout {
-                        objectName: "overviewMetricGrid"
-                        Layout.fillWidth: true
-                        columns: overviewScroll.narrowOverview ? 2 : 4
-                        rowSpacing: 8
-                        columnSpacing: 12
-                        OverviewMetricCard {
-                            objectName: "overviewTotalCard"
-                            metricLabel: "Total vehicles"
-                            value: fleet.snapshotAvailable ? String(fleet.totalCount) : "Unavailable"
-                            note: fleet.snapshotAvailable ? fleet.carCount + " cars · " + fleet.motorcycleCount + " motorcycles" : "Fleet read unavailable"
-                            metricIcon: "car-front"
-                            accent: designTokens.cobaltInk
-                            compact: window.height < 800
-                            Layout.preferredHeight: window.height < 800 ? 81 : 94
-                        }
-                        OverviewMetricCard {
-                            objectName: "overviewAvailableCard"
-                            metricLabel: "Available vehicles"
-                            value: fleet.snapshotAvailable ? String(fleet.availableCount) : "Unavailable"
-                            note: !fleet.snapshotAvailable ? "Fleet read unavailable" : fleet.totalCount > 0
-                                ? Math.round(100 * fleet.availableCount / fleet.totalCount) +
-                                  "% of fleet ready"
-                                : "No fleet vehicles"
-                            metricIcon: "layers"
-                            accent: designTokens.cobaltAccent
-                            compact: window.height < 800
-                            Layout.preferredHeight: window.height < 800 ? 81 : 94
-                        }
-                        OverviewMetricCard {
-                            objectName: "overviewActiveCard"
-                            metricLabel: "Active rentals"
-                            value: rentalsModel.snapshotAvailable ? String(rentalsModel.activeCount) : "Unavailable"
-                            note: "Confirmed contracts"
-                            metricIcon: "key-round"
-                            accent: designTokens.cobaltInk
-                            compact: window.height < 800
-                            Layout.preferredHeight: window.height < 800 ? 81 : 94
-                        }
-                        OverviewMetricCard {
-                            objectName: "overviewValueCard"
-                            metricLabel: "Active booked value"
-                            value: rentalsModel.snapshotAvailable ? (rentalsModel.activeBookedValueText === "Unavailable" ? "Unavailable" : "R " + rentalsModel.activeBookedValueText) : "Unavailable"
-                            note: "Contract value, not payments"
-                            metricIcon: "database"
-                            accent: designTokens.cobaltAccent
-                            compact: window.height < 800
-                            Layout.preferredHeight: window.height < 800 ? 81 : 94
-                        }
-                    }
-                    GridLayout {
                         objectName: "overviewHeroGrid"
                         Layout.fillWidth: true
-                        columns: overviewScroll.narrowOverview ? 1 : 2
+                        columns: 1
                         columnSpacing: 12
                         rowSpacing: 12
                     Rectangle {
@@ -1153,11 +1103,9 @@ ApplicationWindow {
                                ? fleet.availableHighlights[0].vehicleId : "")
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
-                        Layout.preferredHeight: window.height < 800 ? 198 : 226
-                        // Fixed readiness fraction below leaves ~65% for the
-                        // source-backed photo/priority hero at both target sizes.
-                        color: designTokens.surface
-                        border.color: designTokens.cobaltBorder
+                        Layout.preferredHeight: window.height < 800 ? 204 : 250
+                        color: "#111318"
+                        border.color: "#262D38"
                         border.width: 1
                         radius: 10
                         clip: true
@@ -1182,9 +1130,9 @@ ApplicationWindow {
                                     text: !rentalsModel.snapshotAvailable
                                         ? "RENTAL SNAPSHOT UNAVAILABLE"
                                         : editorialOverviewHero.needsAttention
-                                        ? "RETURN EXCEPTION  ·  OPERATIONAL PRIORITY"
+                                        ? "01 / PRIORITY ACTION"
                                         : "FLEET OPERATIONS  ·  LIVE SNAPSHOT"
-                                    color: editorialOverviewHero.needsAttention ? designTokens.cobaltDanger : designTokens.cobaltMuted
+                                    color: editorialOverviewHero.needsAttention ? "#A9C8FF" : "#CBD5E1"
                                     font.pixelSize: 11
                                     font.letterSpacing: 1
                                     font.weight: Font.DemiBold
@@ -1194,12 +1142,12 @@ ApplicationWindow {
                                     text: !rentalsModel.snapshotAvailable
                                         ? "Rental records cannot\nbe verified."
                                         : editorialOverviewHero.needsAttention
-                                        ? (rentalsModel.overdueCount === 1 ? "One rental needs\nattention." : rentalsModel.overdueCount + " rentals need\nattention.")
+                                        ? (rentalsModel.overdueCount === 1 ? "1 overdue rental." : rentalsModel.overdueCount + " rentals need attention.")
                                         : "Fleet status\nat a glance."
-                                    font.pixelSize: window.height < 800 ? 24 : 28
-                                    lineHeight: 0.97
+                                    font.pixelSize: overviewScroll.narrowOverview ? 30 : (window.height < 800 ? 35 : 43)
+                                    lineHeight: 1.0
                                     font.weight: Font.DemiBold
-                                    color: designTokens.cobaltInk
+                                    color: "#FFFFFF"
                                     Layout.fillWidth: true
                                     wrapMode: Text.WordWrap
                                 }
@@ -1207,11 +1155,13 @@ ApplicationWindow {
                                     text: !rentalsModel.snapshotAvailable
                                         ? "Check the read-only rental source before acting"
                                         : editorialOverviewHero.needsAttention
-                                        ? editorialOverviewHero.overduePreview.rentalId +
-                                          "  ·  Vehicle " + editorialOverviewHero.overduePreview.vehicleId
+                                        ? (fleet.vehicleNames[editorialOverviewHero.overduePreview.vehicleId] ||
+                                           ("Vehicle " + editorialOverviewHero.overduePreview.vehicleId)) +
+                                          "  ·  " + editorialOverviewHero.overduePreview.rentalId +
+                                          " / " + editorialOverviewHero.overduePreview.vehicleId
                                         : !fleet.snapshotAvailable ? "Fleet records unavailable" : fleet.availableCount + " vehicles ready for the next rental"
-                                    color: designTokens.cobaltInk
-                                    font.pixelSize: 12
+                                    color: "#F1F5F9"
+                                    font.pixelSize: 14
                                     font.weight: Font.DemiBold
                                     Layout.fillWidth: true
                                     elide: Text.ElideRight
@@ -1223,8 +1173,8 @@ ApplicationWindow {
                                         ? "Expected return: " +
                                           editorialOverviewHero.overduePreview.expectedReturnDate
                                         : "Current fleet and confirmed rental records"
-                                    color: designTokens.cobaltMuted
-                                    font.pixelSize: 11
+                                    color: "#CBD5E1"
+                                    font.pixelSize: 12
                                     Layout.fillWidth: true
                                     elide: Text.ElideRight
                                 }
@@ -1250,7 +1200,7 @@ ApplicationWindow {
                                     : overviewOverdueAction.down ? designTokens.cobaltPressed
                                     : overviewOverdueAction.hovered
                                       ? designTokens.cobaltHover : designTokens.cobaltAccent
-                                border.color: overviewOverdueAction.activeFocus ? designTokens.cobaltInk : "transparent"
+                                border.color: overviewOverdueAction.activeFocus ? "#FFFFFF" : "transparent"
                                 border.width: overviewOverdueAction.activeFocus ? 3 : 1
                             }
                             contentItem: Text {
@@ -1290,13 +1240,13 @@ ApplicationWindow {
                             background: Rectangle {
                                 radius: 6
                                 color: overviewFleetButton.hovered
-                                       ? designTokens.cobaltSelection : "#FFFFFF"
-                                border.color: overviewFleetButton.activeFocus ? designTokens.cobaltAccent : designTokens.cobaltBorder
+                                       ? "#34445B" : "#232B36"
+                                border.color: overviewFleetButton.activeFocus ? "#A9C8FF" : "#66758A"
                                 border.width: overviewFleetButton.activeFocus ? 3 : 1
                             }
                             contentItem: Text {
                                 text: overviewFleetButton.text
-                                color: designTokens.cobaltInk
+                                color: "#FFFFFF"
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
                             }
@@ -1325,8 +1275,9 @@ ApplicationWindow {
                             Item {
                                 id: overviewHeroPhotoBox
                                 objectName: "overviewHeroPhotoBox"
-                                Layout.preferredWidth: window.height < 800 ? 191 : 267
-                                Layout.preferredHeight: window.height < 800 ? 152 : 192
+                                Layout.preferredWidth: Math.max(250, editorialOverviewHero.width * (overviewScroll.narrowOverview ? 0.40 : 0.51))
+                                Layout.minimumWidth: 180
+                                Layout.fillHeight: true
                                 Rectangle {
                                     anchors.fill: parent
                                     radius: 10
@@ -1361,7 +1312,7 @@ ApplicationWindow {
                                         anchors.top: parent.top
                                         anchors.left: parent.left
                                         anchors.margins: 8
-                                        text: "MODEL REFERENCE"
+                                        text: "MODEL REFERENCE / NOT A UNIT PHOTO"
                                         font.pixelSize: 9
                                         font.weight: Font.DemiBold
                                         color: "#17324D"
@@ -1375,15 +1326,72 @@ ApplicationWindow {
                             }
                         }
                     }
+                    }
+                    Rectangle {
+                        objectName: "overviewMetricStrip"
+                        Layout.fillWidth: true
+                        implicitHeight: metricGrid.implicitHeight + 2
+                        color: designTokens.cobaltBorder
+                        radius: 8
+                        clip: true
+                    GridLayout {
+                        id: metricGrid
+                        objectName: "overviewMetricGrid"
+                        anchors.fill: parent
+                        anchors.margins: 1
+                        columns: overviewScroll.narrowOverview ? 2 : 4
+                        rowSpacing: 1
+                        columnSpacing: 1
+                        OverviewMetricCard {
+                            objectName: "overviewTotalCard"
+                            metricLabel: "Total vehicles"
+                            value: fleet.snapshotAvailable ? String(fleet.totalCount) : "Unavailable"
+                            note: fleet.snapshotAvailable ? fleet.carCount + " cars · " + fleet.motorcycleCount + " motorcycles" : "Fleet read unavailable"
+                            metricIcon: "car-front"
+                            accent: designTokens.cobaltInk
+                            compact: window.height < 800
+                            Layout.preferredHeight: window.height < 800 ? 80 : 91
+                        }
+                        OverviewMetricCard {
+                            objectName: "overviewAvailableCard"
+                            metricLabel: "Available vehicles"
+                            value: fleet.snapshotAvailable ? String(fleet.availableCount) : "Unavailable"
+                            note: !fleet.snapshotAvailable ? "Fleet read unavailable" : fleet.totalCount > 0
+                                ? Math.round(100 * fleet.availableCount / fleet.totalCount) +
+                                  "% of fleet ready"
+                                : "No fleet vehicles"
+                            metricIcon: "layers"
+                            accent: designTokens.cobaltAccent
+                            compact: window.height < 800
+                            Layout.preferredHeight: window.height < 800 ? 80 : 91
+                        }
+                        OverviewMetricCard {
+                            objectName: "overviewActiveCard"
+                            metricLabel: "Active rentals"
+                            value: rentalsModel.snapshotAvailable ? String(rentalsModel.activeCount) : "Unavailable"
+                            note: "Confirmed contracts"
+                            metricIcon: "key-round"
+                            accent: designTokens.cobaltInk
+                            compact: window.height < 800
+                            Layout.preferredHeight: window.height < 800 ? 80 : 91
+                        }
+                        OverviewMetricCard {
+                            objectName: "overviewValueCard"
+                            metricLabel: "Active booked value"
+                            value: rentalsModel.snapshotAvailable ? (rentalsModel.activeBookedValueText === "Unavailable" ? "Unavailable" : "R " + rentalsModel.activeBookedValueText) : "Unavailable"
+                            note: "Contract value, not payments"
+                            metricIcon: "database"
+                            accent: designTokens.cobaltAccent
+                            compact: window.height < 800
+                            Layout.preferredHeight: window.height < 800 ? 80 : 91
+                        }
+                    }
+                    }
                         OverviewAvailabilityPanel {
                             objectName: "overviewAvailabilityPanel"
-                            // Approved R2 65/35 split, with a safe floor during
-                            // smaller manual window resize. No demo values added.
-                            Layout.preferredWidth: overviewScroll.narrowOverview ? overviewScroll.width : Math.max(290,
-                                (overviewScroll.width - 12) * 0.35)
+                            Layout.fillWidth: true
                             Layout.minimumWidth: 290
-                            Layout.maximumWidth: Layout.preferredWidth
-                            Layout.preferredHeight: window.height < 800 ? 198 : 226
+                            Layout.preferredHeight: overviewScroll.narrowOverview ? 116 : 76
                             total: fleet.totalCount
                             available: fleet.availableCount
                             rented: fleet.rentedCount
@@ -1399,7 +1407,6 @@ ApplicationWindow {
                             bookedValue: rentalsModel.activeBookedValue
                             compact: window.height < 800
                         }
-                    }
                     Label {
                         objectName: "overviewDemoDisclosure"
                         text: "Booked value reflects contract totals, not collected payments."
@@ -1418,7 +1425,7 @@ ApplicationWindow {
                         Layout.minimumWidth: 0
                         Layout.preferredWidth: overviewScroll.narrowOverview ? overviewScroll.width : (overviewScroll.width - 12) * 0.60
                         Layout.maximumWidth: Layout.preferredWidth
-                        Layout.preferredHeight: window.height < 800 ? 272 : 294
+                        Layout.preferredHeight: window.height < 800 ? 236 : 258
                         clip: true
                         radius: 10
                         color: "white"
@@ -1519,7 +1526,7 @@ ApplicationWindow {
                                     Keys.onPressed: (event) => window.overviewRecentKey(event,index)
                                     Layout.fillWidth: true
                                     Layout.minimumWidth: 0
-                                    Layout.minimumHeight: window.height < 800 ? 54 : 62
+                                    Layout.minimumHeight: window.height < 800 ? 48 : 55
                                     hoverEnabled: true
                                     background: Rectangle {
                                         radius: 6
@@ -1633,7 +1640,7 @@ ApplicationWindow {
                         Layout.minimumWidth: 0
                         Layout.preferredWidth: overviewScroll.narrowOverview ? overviewScroll.width : (overviewScroll.width - 12) * 0.40
                         Layout.maximumWidth: Layout.preferredWidth
-                        Layout.preferredHeight: window.height < 800 ? 272 : 294
+                        Layout.preferredHeight: window.height < 800 ? 236 : 258
                         radius: 10
                         color: "white"
                         border.color: designTokens.cobaltBorder
@@ -1648,7 +1655,7 @@ ApplicationWindow {
                                 Layout.fillWidth: true
                                 spacing: 6
                                 Label {
-                                    text: "READY FOR THE NEXT RENTAL"
+                                    text: "Ready for the road"
                                     font.pixelSize: 12
                                     font.weight: Font.DemiBold
                                     font.letterSpacing: 0.5
