@@ -19,6 +19,7 @@ struct FleetVehicleSummary {
     // Exact monetary types are a separate approved P7 change, not P3-A.
     double legacyDailyRate = 0.0;
     bool available = false;
+    qint64 dailyCents = 0; // Exact SQL amount; zero means legacy-only projection.
 
     QString displayName() const { return brand + QLatin1Char(' ') + model; }
 };

@@ -26,6 +26,7 @@ public:
                        QString("%1 CC").arg(v.spec);
             // Existing QML expects legacy display doubles. The database
             // remains authoritative int64 cents; this is display-only.
+            row.dailyCents=v.rateCents;
             row.legacyDailyRate=static_cast<double>(v.rateCents)/100.0;
             row.available=v.state=="ACTIVE"&&!occupied.contains(v.id.toUpper());
             out.append(row);
@@ -44,6 +45,7 @@ public:
             row.rentalId=r.id;row.vehicleId=r.vehicleId;
             row.startDate=r.start;row.expectedReturnDate=r.expected;
             row.actualReturnDate=r.actual;row.rentalDays=r.days;
+            row.dailyCents=r.dailyCents;row.totalCents=r.totalCents;
             row.legacyDailyRate=static_cast<double>(r.dailyCents)/100.0;
             row.legacyTotal=static_cast<double>(r.totalCents)/100.0;
             row.status=r.status=="ACTIVE"?RentalRecordStatus::Active:

@@ -28,6 +28,10 @@ public:
                             RentalQuoteService::Today today =
                                 {});
 
+    RentalBookingController(ApplicationRepository &repository, RentalListModel &rentals,
+                            std::function<void()> refreshFleet, QObject *parent = nullptr,
+                            RentalQuoteService::Today today = {});
+
     void setPersistentFictionalOnly(bool active) { m_persistentFictionalOnly=active; }
     bool canConfirm() const { return m_reviewed.has_value(); }
     bool needsFreshQuote() const { return m_needsFreshQuote; }

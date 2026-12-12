@@ -5,6 +5,7 @@
 #include <functional>
 #include <optional>
 class RentalSystem;
+class ApplicationRepository;
 
 // Immutable-by-value preview, never a booking confirmation.
 // Legacy double is retained until the separately gated money migration.
@@ -16,6 +17,9 @@ struct RentalQuotePreview {
     int days = 0;
     double legacyDailyRate = 0.0;
     double legacyTotal = 0.0;
+    // Present for canonical SQLite quotes; legacy values remain display-compatible.
+    qint64 dailyCents = 0;
+    qint64 totalCents = 0;
 };
 enum class RentalQuoteError {
     None, InvalidDuration, VehicleNotFound, VehicleUnavailable,
@@ -37,9 +41,11 @@ public:
     using Today = std::function<QDate()>;
     explicit RentalQuoteService(const RentalSystem &system,
                                 Today today = {});
+    explicit RentalQuoteService(const ApplicationRepository &repository, Today today = {});
     RentalQuoteResult preview(const QString &vehicleId, int rentalDays) const;
 private:
-    const RentalSystem &m_system;
+    const RentalSystem *m_system = nullptr;
+    const ApplicationRepository *m_repository = nullptr;
     Today m_today;
 };
 #endif

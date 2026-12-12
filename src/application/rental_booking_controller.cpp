@@ -1,6 +1,7 @@
 #include "src/application/rental_booking_controller.h"
 #include "src/application/rental_list_model.h"
 #include "rentalsystem.h"
+#include "src/application/e2/application_repository.h"
 #include <utility>
 
 RentalBookingController::RentalBookingController(
@@ -9,6 +10,14 @@ RentalBookingController::RentalBookingController(
     RentalQuoteService::Today today)
     : QObject(parent), m_quotes(system, std::move(today)),
       m_confirm(system), m_rentals(rentals),
+      m_refreshFleet(std::move(refreshFleet)) {}
+
+RentalBookingController::RentalBookingController(
+    ApplicationRepository &repository, RentalListModel &rentals,
+    std::function<void()> refreshFleet, QObject *parent,
+    RentalQuoteService::Today today)
+    : QObject(parent), m_quotes(repository, std::move(today)),
+      m_confirm(repository), m_rentals(rentals),
       m_refreshFleet(std::move(refreshFleet)) {}
 
 QString RentalBookingController::quoteSummary() const {
@@ -20,8 +29,10 @@ QString RentalBookingController::quoteSummary() const {
                           "Return %6")
         .arg(m_reviewed->vehicleName, m_reviewed->vehicleId)
         .arg(m_reviewed->days)
-        .arg(QString::number(m_reviewed->legacyDailyRate,'f',2))
-        .arg(QString::number(m_reviewed->legacyTotal,'f',2))
+        .arg(m_reviewed->dailyCents > 0 ? formatBookingCents(m_reviewed->dailyCents) :
+             QString::number(m_reviewed->legacyDailyRate,'f',2))
+        .arg(m_reviewed->totalCents > 0 ? formatBookingCents(m_reviewed->totalCents) :
+             QString::number(m_reviewed->legacyTotal,'f',2))
         .arg(m_reviewed->expectedReturnDate.toString(Qt::ISODate));
 }
 

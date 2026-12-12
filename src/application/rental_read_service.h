@@ -27,6 +27,8 @@ struct RentalRecordSummary {
     double legacyTotal = 0.0;
     RentalRecordStatus status = RentalRecordStatus::Active;
     RentalDueState dueState = RentalDueState::Unknown;
+    qint64 dailyCents = 0;
+    qint64 totalCents = 0; // Exact SQL amounts; legacy compatibility fields above.
 };
 
 // Borrows a domain with longer lifetime; returned summaries own only values.

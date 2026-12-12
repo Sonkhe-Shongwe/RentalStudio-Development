@@ -1,5 +1,6 @@
 #include "src/application/rental_confirm_service.h"
 #include "rentalsystem.h"
+#include "src/application/e2/application_repository.h"
 #include "rental.h"
 #include <cmath>
 #include <memory>
@@ -25,9 +26,13 @@ bool sameQuote(const RentalQuotePreview &reviewed, const RentalQuotePreview &fre
 }
 
 RentalConfirmService::RentalConfirmService(RentalSystem &system)
-    : m_system(system) {}
+    : m_system(&system) {}
+
+RentalConfirmService::RentalConfirmService(ApplicationRepository &repository)
+    : m_repository(&repository) {}
 
 RentalConfirmationResult RentalConfirmService::confirm(const RentalConfirmationRequest &request) {
+    if (m_repository) return m_repository->confirm(request);
     if (!validText(request.customerName))
         return {RentalConfirmationError::InvalidCustomerName, std::nullopt};
     if (!validText(request.phoneNumber))
@@ -41,7 +46,7 @@ RentalConfirmationResult RentalConfirmService::confirm(const RentalConfirmationR
 
     // A quote from the review screen is only a snapshot. Recheck today's
     // availability, cost and dates, even if the user confirmed it immediately.
-    const RentalQuoteService quoteService(m_system);
+    const RentalQuoteService quoteService(*m_system);
     const auto fresh = quoteService.preview(request.reviewedQuote.vehicleId,
                                             request.reviewedQuote.days);
     if (!fresh.ok()) {
@@ -60,8 +65,8 @@ RentalConfirmationResult RentalConfirmService::confirm(const RentalConfirmationR
     if (!sameQuote(request.reviewedQuote, *fresh.quote))
         return {RentalConfirmationError::QuoteStale, std::nullopt};
 
-    const QString rentalId = m_system.generateNextRentalId();
-    if (rentalId.isEmpty() || m_system.findRentalById(rentalId) != nullptr)
+    const QString rentalId = m_system->generateNextRentalId();
+    if (rentalId.isEmpty() || m_system->findRentalById(rentalId) != nullptr)
         return {RentalConfirmationError::CommitFailed, std::nullopt};
 
     // Keep ownership until the authoritative domain accepts the rental.
@@ -71,7 +76,7 @@ RentalConfirmationResult RentalConfirmService::confirm(const RentalConfirmationR
         rentalId, request.customerName.trimmed(), request.phoneNumber.trimmed(),
         fresh.quote->vehicleId, fresh.quote->startDate, fresh.quote->expectedReturnDate,
         fresh.quote->days, fresh.quote->legacyDailyRate, fresh.quote->legacyTotal);
-    if (!m_system.createRental(rental.get()))
+    if (!m_system->createRental(rental.get()))
         return {RentalConfirmationError::CommitFailed, std::nullopt};
     rental.release(); // Domain owns the accepted record.
 

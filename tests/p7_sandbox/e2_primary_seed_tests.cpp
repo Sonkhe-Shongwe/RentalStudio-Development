@@ -1,4 +1,6 @@
 #include "src/application/e2/fictional_workspace.h"
+#include "src/application/e2/sqlite_application_repository.h"
+#include "src/application/e2/legacy_application_repository.h"
 #include <QCoreApplication>
 #include <QDebug>
 using p7fiction::Repository;
@@ -62,15 +64,40 @@ bool commands(){
         QString id;
         if(!check(db.vehicle("Car","Fictional","Test","123.45",4,&id)==Status::Ok&&id=="C122",
                   "next issued ID not reused"))return false;
-        const auto quote=db.quote(id,3,today);
-        if(!check(quote&&quote->totalCents==37035,"exact cents booking"))return false;
-        const auto booked=db.book(*quote,today);
-        if(!check(booked.status==Status::Ok&&booked.id=="R003"&&
-                  db.book(*quote,today).status==Status::Unavailable&&
-                  db.returnRental(booked.id,today,today)==Status::Ok&&
-                  db.archive(booked.id)==Status::Ok&&
+        e2::SqliteApplicationRepository adapter(db,[today]{return today;});
+        RentalQuoteService quotes(adapter);
+        RentalConfirmService confirmations(adapter);
+        const auto quote=quotes.preview(" c122 ",3);
+        if(!check(quote.ok()&&quote.quote->totalCents==37035&&
+                  formatBookingCents(quote.quote->totalCents)=="370.35"&&
+                  formatBookingCents(std::numeric_limits<qint64>::max())=="92233720368547758.07",
+                  "actual application quote exact cents and upper formatting"))return false;
+        RentalConfirmationRequest request{*quote.quote,"Fictional Demo Session","0000000000"};
+        auto stale=request; ++stale.reviewedQuote.totalCents;
+        auto invalid=request; invalid.customerName="Not the fixed fictional placeholder";
+        if(!check(confirmations.confirm(stale).error==RentalConfirmationError::QuoteStale&&
+                  confirmations.confirm(invalid).error==RentalConfirmationError::InvalidCustomerName&&
+                  db.next("R")==3,"reject stale cents and non-placeholder contact"))return false;
+        db.failNextCommitForTest();
+        if(!check(confirmations.confirm(request).error==RentalConfirmationError::CommitFailed&&
+                  db.next("R")==3&&db.count("rentals")==2,"application commit failure and ID rollback"))return false;
+        const auto booked=confirmations.confirm(request);
+        if(!check(booked.ok()&&booked.receipt->rentalId=="R003"&&booked.receipt->totalCents==37035&&
+                  confirmations.confirm(request).error==RentalConfirmationError::VehicleUnavailable&&
+                  db.returnRental(booked.receipt->rentalId,today,today)==Status::Ok&&
+                  db.archive(booked.receipt->rentalId)==Status::Ok&&
                   db.removeUnreferenced(id)==Status::Unavailable,"SQL lifecycle and history"))return false;
     }
+    // Exercise the same application interface with the original text domain.
+    QTemporaryDir legacyRoot;
+    if(!check(legacyRoot.isValid(),"legacy fixture directory"))return false;
+    RentalSystem legacy(legacyRoot.path(),{},[]{return QDate(2026,12,12);});
+    if(!check(legacy.addVehicle(new Car("C001","Fictional","Legacy",123.45,4)),"legacy vehicle"))return false;
+    LegacyApplicationRepository legacyAdapter(legacy);
+    const auto legacyQuote=RentalQuoteService(legacyAdapter).preview("C001",3);
+    if(!check(legacyQuote.ok()&&RentalConfirmService(legacyAdapter).confirm(
+        {*legacyQuote.quote,"Fictional Customer","0000000000"}).ok()&&
+        legacyAdapter.rentals()->size()==1,"legacy adapter quote and commit parity"))return false;
     Repository reopened(path);
     return check(reopened.ready()&&reopened.next("C")==123&&reopened.next("R")==4&&
                  reopened.rental("R003")&&reopened.rental("R003")->status=="ARCHIVED"&&

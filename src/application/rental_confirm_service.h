@@ -7,6 +7,7 @@
 #include <optional>
 
 class RentalSystem;
+class ApplicationRepository;
 
 // This is an explicit application command, not navigation or quote preview.
 // The quote is untrusted input and will be checked against today's C++ data.
@@ -23,6 +24,7 @@ struct RentalConfirmationReceipt {
     QDate expectedReturnDate;
     int days = 0;
     double legacyTotal = 0.0;
+    qint64 totalCents = 0;
 };
 
 enum class RentalConfirmationError {
@@ -49,9 +51,11 @@ struct RentalConfirmationResult {
 class RentalConfirmService final {
 public:
     explicit RentalConfirmService(RentalSystem &system);
+    explicit RentalConfirmService(ApplicationRepository &repository);
     RentalConfirmationResult confirm(const RentalConfirmationRequest &request);
 private:
-    RentalSystem &m_system;
+    RentalSystem *m_system = nullptr;
+    ApplicationRepository *m_repository = nullptr;
 };
 
 #endif

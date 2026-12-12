@@ -183,7 +183,16 @@ add_test(NAME rental_studio_p7_qml_read_model
 set_tests_properties(rental_studio_p7_qml_read_model PROPERTIES TIMEOUT 40)
 
 # E2: additional approved primary-workspace seed/repository tests. Baseline names preserved.
-add_executable(rental_studio_e2_primary_seed e2_primary_seed_tests.cpp)
+add_executable(rental_studio_e2_primary_seed e2_primary_seed_tests.cpp
+    ${PROJECT_SOURCE_DIR}/src/application/rental_quote_service.cpp
+    ${PROJECT_SOURCE_DIR}/src/application/rental_confirm_service.cpp
+    ${PROJECT_SOURCE_DIR}/src/application/rental_read_service.cpp
+    ${PROJECT_SOURCE_DIR}/src/application/fleet_read_service.cpp
+    ${PROJECT_SOURCE_DIR}/rentalsystem.cpp
+    ${PROJECT_SOURCE_DIR}/rental.cpp
+    ${PROJECT_SOURCE_DIR}/vehicle.cpp
+    ${PROJECT_SOURCE_DIR}/car.cpp
+    ${PROJECT_SOURCE_DIR}/motorcycle.cpp)
 target_include_directories(rental_studio_e2_primary_seed PRIVATE ${PROJECT_SOURCE_DIR})
 target_link_libraries(rental_studio_e2_primary_seed PRIVATE Qt6::Core Qt6::Sql)
 qt_add_resources(rental_studio_e2_primary_seed e2_bundled_seed

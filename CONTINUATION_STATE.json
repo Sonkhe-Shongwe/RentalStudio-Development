@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "compact-launcher-synchronized-93",
-  "last_verified_parent": "4e8c229d21ab9d93a13228756f35f47a41a0320a",
+  "checkpoint": "e2-booking-service-boundary-94",
+  "last_verified_parent": "eada456d24dd60a4f450736a501e686f01148573",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E2-02",
-    "action": "Implement shared repository read/command interface and canonical integer cents in actual application services/controllers. Preserve existing reset and lab modes. Checkpoint 90 seed and repository tests already passed; do not repeat routine verification or replay owner approval. Then E2-03 backup/restore/interruption proof and E2-04 explicit persistent SQLite UI integration.",
+    "action": "Reconcile checkpoint 94 automatic native CI for the shared booking/read adapter and exact quote cents; complete E2-02 by routing fleet add/remove, return/archive and actual model aggregations through the repository, including exact display and unavailable-state parity. Then E2-03 recovery and E2-04 explicit persistent UI mode.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "E2-02 actual shared service/controller parity and canonical cents; E2-03 interrupted staging and backup/restore; E2-04 explicit persistent mode and integrated restart/imagery/regression.",
+    "E2-02 shared booking/read adapter source staged; automatic native evidence pending; remaining fleet/return/archive commands, aggregate cents and primary controller wiring. E2-03 interrupted stage/backup/restore; E2-04 persistent UI integration.",
     "E0-03 physical requirements retained for E4, unearned."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -54,7 +54,12 @@
       "src/application/rental_confirm_service.h",
       "src/application/rental_read_service.h",
       "src/application/fleet_read_service.h",
-      "spikes/qtquick_p2/Main.qml"
+      "spikes/qtquick_p2/Main.qml",
+      "src/application/e2/application_repository.h",
+      "src/application/e2/legacy_application_repository.h",
+      "src/application/e2/sqlite_application_repository.h",
+      "src/application/rental_booking_controller.cpp",
+      "src/application/rental_list_model.cpp"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
