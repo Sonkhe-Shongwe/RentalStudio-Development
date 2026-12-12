@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E1-overview-unavailable-binding-fix-84",
-  "status": "E1_checkpoint83_linux_photo_pass_overview_state_fix_pending",
-  "last_verified_parent": "8a47cdd021e89441a5bf6f9c62d96915674d2eff",
+  "checkpoint": "E1-cobalt-rentals-source-85",
+  "status": "E1_02_03_accepted_rentals_source_CI_pending",
+  "last_verified_parent": "4035e7c0deb61921e5c42b77f754ccdade0e5d9a",
   "next_task": {
-    "id": "E1-02/E1-03",
-    "action": "Verify checkpoint 84 native CI. Require 150/150 per OS, 131/70 full production reference evidence on both hosts, actual unavailable and same-provider recovery assertions, screenshots and original model restoration. Correct any failures before accepting E1-02/03 and continuing Rentals.",
+    "id": "E1-04",
+    "action": "Verify checkpoint 85 native CI and actual Rentals register, selected contract, quote, confirmation, detail and compact/minimum captures; fix regressions, complete E1-04 and integrated E1-05. Physical E0-03 retained for E4.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -27,10 +27,10 @@
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
     "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
-    "engineering": "Checkpoint 84: checkpoint 83 both builds and 150-name inventories passed, 148/150 tests each OS. Linux both portfolio tests verified 131/131 identity/credit/decoded pixels and 70/70 raw hashes, multiple-overdue passed; unavailable state failed (true false). Windows same two tests failed but detailed assertion output absent, so no Windows image credit claimed. Source defect: overdue button relied on oldest ID metrics signal, which intentionally does not fire on failed read. Explicit snapshot-aware gating and truthful copy, compact unavailable label, per-predicate logs and same-provider recovery verification implemented. Portable CTest log extraction and failure artifact added. Full criteria retained. New CI pending; no points.",
+    "engineering": "Checkpoint 85: checkpoint 84 native 150/150 per OS and exact inventory, production 131/131 identity/credit/decoded pixels and 70/70 hashes passed at both sizes; multiple-overdue, unavailable, recovery and protected bytes passed. Linux detailed predicates true; Windows portfolio tests passed despite omitted detailed output. Both screenshot ZIP digests matched, 80 PNG dimensions checked and 16 actual captures reviewed; previously missing C094, M001 and C121 correct; minimum Fleet and Overview verified in historical five-record fixture. E1-02/03 engineering accepted +8. E1-04 source increment integrates Cobalt register, selected contract matte/contain, metrics, selection/status, booking quote/actions, contract detail and return/archive confirmations; preserved domain guards and original geometry. CI pending. E4 physical/final aesthetic/assistive acceptance separate.",
     "aesthetic": "D2 design and motion system explicitly approved; production E1 and final visual acceptance remain pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 84: checkpoint 83 both builds and 150-name inventories passed, 148/150 tests each OS. Linux both portfolio tests verified 131/131 identity/credit/decoded pixels and 70/70 raw hashes, multiple-overdue passed; unavailable state failed (true false). Windows same two tests failed but detailed assertion output absent, so no Windows image credit claimed. Source defect: overdue button relied on oldest ID metrics signal, which intentionally does not fire on failed read. Explicit snapshot-aware gating and truthful copy, compact unavailable label, per-predicate logs and same-provider recovery verification implemented. Portable CTest log extraction and failure artifact added. Full criteria retained. New CI pending; no points.",
+    "verification": "Checkpoint 85: checkpoint 84 native 150/150 per OS and exact inventory, production 131/131 identity/credit/decoded pixels and 70/70 hashes passed at both sizes; multiple-overdue, unavailable, recovery and protected bytes passed. Linux detailed predicates true; Windows portfolio tests passed despite omitted detailed output. Both screenshot ZIP digests matched, 80 PNG dimensions checked and 16 actual captures reviewed; previously missing C094, M001 and C121 correct; minimum Fleet and Overview verified in historical five-record fixture. E1-02/03 engineering accepted +8. E1-04 source increment integrates Cobalt register, selected contract matte/contain, metrics, selection/status, booking quote/actions, contract detail and return/archive confirmations; preserved domain guards and original geometry. CI pending. E4 physical/final aesthetic/assistive acceptance separate.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -314,11 +314,15 @@
     "spikes/qtquick_p2/fleet_photo_store.h",
     "portfolio/vehicles.txt",
     "docs/engineering/E1_FAILURE_82.json",
-    "docs/engineering/E1_FAILURE_83.json"
+    "docs/engineering/E1_FAILURE_83.json",
+    "docs/engineering/E1_VERIFICATION_84.json",
+    "spikes/qtquick_p2/RentalStatusLabel.qml",
+    "spikes/qtquick_p2/AccessibleTextField.qml",
+    "spikes/qtquick_p2/ConfirmActionDialog.qml"
   ],
   "blockers": [
     "E0-03 physical requirements retained for E4, unearned.",
-    "E1-02/03 checkpoint 83 failed portfolio tests; checkpoint 84 correction pending CI."
+    "E1-04 source pending native verification; E1-05 integrated acceptance pending."
   ],
   "updated": "2026-12-11",
   "migration_evidence": {
@@ -331,27 +335,30 @@
     "showcase_unchanged": true
   },
   "destination_ci": {
-    "source": "8a47cdd021e89441a5bf6f9c62d96915674d2eff",
-    "run_id": 48925114041,
-    "status_at_checkpoint": "completed_failure",
+    "source": "4035e7c0deb61921e5c42b77f754ccdade0e5d9a",
+    "run_id": 48926273739,
+    "status_at_checkpoint": "completed_success",
     "logs_verified": true,
-    "evidence": "148/150 each OS, Linux 131/70 photo pass, multiple-overdue pass/unavailable fail; Windows detailed assertions unavailable. E1_FAILURE_83.json"
+    "evidence": "150/150 each OS; full production photo and Overview state checks; 80 PNGs; E1_VERIFICATION_84.json"
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
-    "earned_points": 46,
+    "earned_points": 54,
     "total_points": 100,
-    "overall_percent": 46,
+    "overall_percent": 54,
     "current_phase": "E1",
-    "phase_earned": 4,
+    "phase_earned": 12,
     "phase_total": 18,
-    "phase_percent": 22.22222222222222,
+    "phase_percent": 66.66666666666667,
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 0,
-    "phase_percentage_points": 0,
-    "accepted_checks": []
+    "overall_percentage_points": 8,
+    "phase_percentage_points": 44.44444444444444,
+    "accepted_checks": [
+      "E1-02",
+      "E1-03"
+    ]
   },
   "approval_gate": "D1/D2 consumed; DEC-027 explicit E0-03 physical verification sequencing to E4 and E1 implementation approval consumed. No requirements waived or points awarded. Final brand/product, scope, data policy, spending, manual CI and release separate.",
   "design_brief_approval": {
@@ -854,7 +861,11 @@
       "spikes/cobalt_d2/catalogue.json",
       "portfolio/vehicles.txt",
       "docs/engineering/E1_FAILURE_82.json",
-      "docs/engineering/E1_FAILURE_83.json"
+      "docs/engineering/E1_FAILURE_83.json",
+      "docs/engineering/E1_VERIFICATION_84.json",
+      "spikes/qtquick_p2/RentalStatusLabel.qml",
+      "spikes/qtquick_p2/AccessibleTextField.qml",
+      "spikes/qtquick_p2/ConfirmActionDialog.qml"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -994,12 +1005,12 @@
     },
     "v18_evidence": "docs/design/concepts/d1-cobalt-photo-v18/evidence/verification-57.json",
     "production": {
-      "status": "checkpoint83_linux_verified_131_70_windows_detail_pending",
-      "source": "404b6266ee1cac5fdbe8f87fd739d7030f5a7bc0",
+      "status": "verified_both_native_hosts_131_records_70_families",
+      "source": "4035e7c0deb61921e5c42b77f754ccdade0e5d9a",
       "expected_records": 131,
       "expected_families": 70,
       "prior_visual_gap": "C094 and other batch06-09 families omitted by legacy production mapping; D2 coverage remains verified",
-      "native_evidence_pending": true
+      "native_evidence_pending": false
     }
   },
   "portfolio_engineering": {

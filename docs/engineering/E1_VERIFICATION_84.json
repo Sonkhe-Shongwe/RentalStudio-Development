@@ -1,0 +1,22 @@
+{
+  "source": "4035e7c0deb61921e5c42b77f754ccdade0e5d9a",
+  "run": 48926273739,
+  "windows": {
+    "job": 150477426333,
+    "tests": 150,
+    "seconds": 235.25,
+    "artifact": 16595503570,
+    "sha256": "5ed174443be23edcf475fdce9367a1644cee24614b4f039553575db9bea56734",
+    "png_count": 40
+  },
+  "linux": {
+    "job": 150477426172,
+    "tests": 150,
+    "seconds": 202.71,
+    "artifact": 16595548297,
+    "sha256": "fb7dab57050d7bc91e9f8cf308be485d6d2eb5b4c848bfd0b5471faf83f6713a",
+    "png_count": 40
+  },
+  "verification": "Exact 150-name inventory and 150/150 tests both OS; portfolio wide/compact tests require 131 live IDs, 70 raw hashes, exact decoded pixels and credit, multiple overdue, unavailable and recovery. Linux detailed logs show all predicates true and recovery true; Windows both tests passed, detailed output still absent. Windows walkthrough/relocation/hosted diagnostic passed. Both archives recovered and SHA256 matched, all 80 PNG dimensions checked. Reviewed 16 actual screenshots (both OS: catalogue gallery, C091 table, M001 and C121 selected, multiple-overdue/unavailable Overview, minimum Fleet and Overview). Formerly missing C094, M001 and C121 now show model references. Historical five-record fixture deliberately retains legacy generic motorcycle fallback, not normal 131-record catalogue. Full physical scaling/presentation and final aesthetic/assistive acceptance remain E4.",
+  "acceptance": "E1-02 and E1-03 engineering accepted, +8. E1-04 source increment pending full native regression and visual review."
+}

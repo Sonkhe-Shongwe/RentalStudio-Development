@@ -11,9 +11,9 @@ Rectangle {
     implicitWidth: Math.max(84, caption.implicitWidth + 22)
     implicitHeight: 28
     radius: 14
-    color: activeRental ? tokens.mint : returnedRental ? tokens.ice :
-           statusValue === "Archived" ? tokens.quietSurface : tokens.surface
-    border.color: activeRental ? tokens.teal : tokens.border
+    color: activeRental ? tokens.cobaltSuccessSoft : returnedRental ? tokens.cobaltSelection :
+           statusValue === "Archived" ? tokens.canvas : tokens.surface
+    border.color: activeRental ? tokens.cobaltSuccess : tokens.cobaltBorder
     border.width: 1
     Accessible.role: Accessible.StaticText
     Accessible.name: statusValue + " rental status"
@@ -21,8 +21,8 @@ Rectangle {
         id: caption
         anchors.centerIn: parent
         text: pill.statusValue
-        color: pill.activeRental ? tokens.teal :
-               pill.returnedRental ? tokens.rented : tokens.navy
+        color: pill.activeRental ? tokens.cobaltSuccess :
+               pill.returnedRental ? tokens.cobaltAccent : tokens.cobaltInk
         font.pixelSize: 12
         font.weight: Font.DemiBold
     }

@@ -3127,26 +3127,27 @@ ApplicationWindow {
                             spacing: 10
                             Label {
                                 text: "VEHICLE  ·  CUSTOMER  ·  REVIEW"
-                                color: teal
+                                color: designTokens.cobaltAccent
                                 font.pixelSize: 12
                                 font.bold: true
                                 Accessible.name: "Vehicle, Customer, Review"
                             }
                             Label {
                                 text: "No booking is created until you confirm the rental."
-                                color: ink; wrapMode: Text.WordWrap
+                                color: designTokens.cobaltMuted; wrapMode: Text.WordWrap
                             }
                             RowLayout {
-                                Label { text: "Vehicle ID"; color: navy; Layout.preferredWidth: 92 }
+                                Label { text: "Vehicle ID"; color: designTokens.cobaltInk; Layout.preferredWidth: 92 }
                                 AccessibleTextField {
                                     id: bookingVehicleId
+                                    cobaltStyle: true
                                     fieldPurpose: "Vehicle ID for rental quote"
                                     objectName: "bookingVehicleId"
                                     Layout.fillWidth: true
                                     placeholderText: "C001"
                                     onTextEdited: bookingActions.discardPreview()
                                 }
-                                Label { text: "Days"; color: navy }
+                                Label { text: "Days"; color: designTokens.cobaltInk }
                                 SpinBox {
                                     id: bookingDays
                                     objectName: "bookingDays"
@@ -3163,14 +3164,14 @@ ApplicationWindow {
                                 Layout.minimumHeight: 44
                                 hoverEnabled: true
                                 background: Rectangle {
-                                    radius: 8
-                                    color: bookingPreviewButton.hovered ? mint : "#FFFFFF"
-                                    border.color: bookingPreviewButton.activeFocus ? navy : teal
+                                    radius: 6
+                                    color: bookingPreviewButton.hovered ? designTokens.cobaltSelection : "#FFFFFF"
+                                    border.color: bookingPreviewButton.activeFocus ? designTokens.cobaltInk : designTokens.cobaltAccent
                                     border.width: bookingPreviewButton.activeFocus ? 3 : 1
                                 }
                                 contentItem: Text {
                                     text: bookingPreviewButton.text
-                                    color: teal
+                                    color: designTokens.cobaltAccent
                                     font.bold: true
                                     horizontalAlignment: Text.AlignHCenter
                                     verticalAlignment: Text.AlignVCenter
@@ -3187,8 +3188,8 @@ ApplicationWindow {
                                 objectName: "bookingQuotePanel"
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: Math.max(76, quotePanelContent.implicitHeight + 24)
-                                color: mint
-                                border.color: designTokens.border
+                                color: designTokens.cobaltSuccessSoft
+                                border.color: designTokens.cobaltBorder
                                 radius: 10
                                 ColumnLayout {
                                     id: quotePanelContent
@@ -3197,7 +3198,7 @@ ApplicationWindow {
                                     spacing: 6
                                     Label {
                                         text: "LIVE QUOTE · NOT A PAYMENT"
-                                        color: teal
+                                        color: designTokens.cobaltAccent
                                         font.bold: true
                                         font.pixelSize: 12
                                     }
@@ -3220,10 +3221,11 @@ ApplicationWindow {
                                 text: persistentFictionalDemo
                                       ? "This session uses a preset contact."
                                       : "Use sample contact details for this booking."
-                                color: ink; wrapMode: Text.WordWrap
+                                color: designTokens.cobaltMuted; wrapMode: Text.WordWrap
                             }
                             AccessibleTextField {
                                 id: bookingCustomer
+                                    cobaltStyle: true
                                 fieldPurpose: "Customer name"
                                 objectName: "bookingCustomer"
                                 Layout.fillWidth: true
@@ -3232,6 +3234,7 @@ ApplicationWindow {
                             }
                             AccessibleTextField {
                                 id: bookingPhone
+                                    cobaltStyle: true
                                 fieldPurpose: "Contact number"
                                 objectName: "bookingPhone"
                                 Layout.fillWidth: true
@@ -3247,14 +3250,14 @@ ApplicationWindow {
                                     Layout.minimumHeight: 44
                                     hoverEnabled: true
                                     background: Rectangle {
-                                        radius: 8
+                                        radius: 6
                                         color: bookingCancelButton.hovered ? ice : "#FFFFFF"
-                                        border.color: bookingCancelButton.activeFocus ? navy : designTokens.border
+                                        border.color: bookingCancelButton.activeFocus ? navy : designTokens.cobaltBorder
                                         border.width: bookingCancelButton.activeFocus ? 3 : 1
                                     }
                                     contentItem: Text {
                                         text: bookingCancelButton.text
-                                        color: navy
+                                        color: designTokens.cobaltInk
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
                                     }
@@ -3270,11 +3273,11 @@ ApplicationWindow {
                                     enabled: bookingActions.canConfirm
                                     hoverEnabled: true
                                     background: Rectangle {
-                                        radius: 8
-                                        color: !bookingConfirmButton.enabled ? "#E6EAEE" :
-                                               bookingConfirmButton.hovered || bookingConfirmButton.down
-                                               ? "#0C625C" : teal
-                                        border.color: navy
+                                        radius: 6
+                                        color: !bookingConfirmButton.enabled ? designTokens.cobaltDisabled :
+                                               bookingConfirmButton.down ? designTokens.cobaltPressed :
+                                               bookingConfirmButton.hovered ? designTokens.cobaltHover : designTokens.cobaltAccent
+                                        border.color: designTokens.cobaltInk
                                         border.width: bookingConfirmButton.activeFocus ? 3 : 0
                                     }
                                     contentItem: Text {
@@ -3310,6 +3313,7 @@ ApplicationWindow {
 
                     ConfirmActionDialog {
                         id: returnConfirmation
+                        cobaltStyle: true
                         objectName: "rentalReturnDialog"
                         // Never let a live selection swap the target reviewed
                         // in this modal. The C++ controller repeats the ID guard.
@@ -3337,6 +3341,7 @@ ApplicationWindow {
                     }
                     ConfirmActionDialog {
                         id: archiveConfirmation
+                        cobaltStyle: true
                         objectName: "rentalArchiveDialog"
                         property string targetId: ""
                         property bool reviewInvalidated: false
@@ -3391,10 +3396,10 @@ ApplicationWindow {
                         spacing: 10
                         Repeater {
                             model: [
-                                { id: "rentalMetricActive", label: "ACTIVE CONTRACTS", count: rentalsModel.activeCount, tint: teal, money: false, icon: "key-round" },
-                                { id: "rentalMetricOverdue", label: "OVERDUE RETURNS", count: rentalsModel.overdueCount, tint: designTokens.warningInk, money: false, icon: "clock-3" },
-                                { id: "rentalMetricHistory", label: "RETURNED / ARCHIVED", count: rentalsModel.historyCount, tint: navy, money: false, icon: "layers" },
-                                { id: "rentalMetricBookedValue", label: "ACTIVE BOOKED VALUE", count: rentalsModel.activeBookedValue, tint: teal, money: true, icon: "database" }
+                                { id: "rentalMetricActive", label: "ACTIVE CONTRACTS", count: rentalsModel.activeCount, tint: designTokens.cobaltAccent, money: false, icon: "key-round" },
+                                { id: "rentalMetricOverdue", label: "OVERDUE RETURNS", count: rentalsModel.overdueCount, tint: designTokens.cobaltWarning, money: false, icon: "clock-3" },
+                                { id: "rentalMetricHistory", label: "RETURNED / ARCHIVED", count: rentalsModel.historyCount, tint: designTokens.cobaltInk, money: false, icon: "layers" },
+                                { id: "rentalMetricBookedValue", label: "ACTIVE BOOKED VALUE", count: rentalsModel.activeBookedValue, tint: designTokens.cobaltAccent, money: true, icon: "database" }
                             ]
                             delegate: Rectangle {
                                 required property var modelData
@@ -3402,13 +3407,15 @@ ApplicationWindow {
                                 readonly property double metricValue: modelData.count
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: window.height < 800 ? 64 : 72
-                                radius: 8
-                                color: designTokens.quietSurface
-                                border.width: 0
+                                radius: 6
+                                color: designTokens.surface
+                                border.color: designTokens.cobaltBorder
+                                border.width: 1
                                 Accessible.role: Accessible.StaticText
                                 Accessible.name: modelData.label + ": " +
-                                    (modelData.money ? window.rentalMoney(modelData.count)
-                                                     : String(modelData.count))
+                                    (!rentalsModel.snapshotAvailable ? "Unavailable" :
+                                     (modelData.money ? window.rentalMoney(modelData.count)
+                                                      : String(modelData.count)))
                                 ColumnLayout {
                                     anchors.fill: parent
                                     anchors.margins: window.height < 800 ? 8 : 10
@@ -3427,13 +3434,13 @@ ApplicationWindow {
                                         
                                     }
                                     Label {
-                                        text: !rentalsModel.snapshotAvailable ? "—" :
+                                        text: !rentalsModel.snapshotAvailable ? "Unavailable" :
                                             modelData.money
                                                 ? window.rentalMoney(modelData.count)
                                                 : String(modelData.count).padStart(2, "0")
                                         color: modelData.tint
                                         font.family: designTokens.shellFontFamily
-                                        font.pixelSize: window.height < 800 ? 22 : 27
+                                        font.pixelSize: !rentalsModel.snapshotAvailable ? 14 : (window.height < 800 ? 22 : 27)
                                         font.weight: Font.DemiBold
                                         Layout.fillWidth: true
                                         elide: Text.ElideRight
@@ -3470,8 +3477,8 @@ ApplicationWindow {
                         // Keep tested scroll and ListView geometry, while the
                         // white surface ends with the final displayed contract.
                         color: sparseRegister ? designTokens.canvas : designTokens.surface
-                        radius: 12
-                        border.color: sparseRegister ? "transparent" : designTokens.border
+                        radius: 10
+                        border.color: sparseRegister ? "transparent" : designTokens.cobaltBorder
                         border.width: sparseRegister ? 0 : 1
                         Rectangle {
                             id: rentalSparseSurface
@@ -3484,8 +3491,8 @@ ApplicationWindow {
                                 Math.max(0, 14 + rentalSelectionRow.y +
                                     rentalSelectionRow.height + 14))
                             color: designTokens.surface
-                            radius: 12
-                            border.color: designTokens.border
+                            radius: 10
+                            border.color: designTokens.cobaltBorder
                             border.width: 1
                             Accessible.ignored: true
                         }
@@ -3499,7 +3506,7 @@ ApplicationWindow {
                                 Label {
                                     objectName: "rentalSectionHeading"
                                     text: "Contract Register"
-                                    color: navy
+                                    color: designTokens.cobaltInk
                                     font.pixelSize: window.height < 800 ? 17 : 20
                                     font.weight: Font.DemiBold
                                 }
@@ -3508,7 +3515,7 @@ ApplicationWindow {
                                     objectName: "rentalRegisterCount"
                                     text: rentalsModel.count + (rentalsModel.count === 1 ?
                                           " record shown" : " records shown")
-                                    color: ink
+                                    color: designTokens.cobaltMuted
                                     font.pixelSize: 12
                                     Accessible.name: text
                                 }
@@ -3535,7 +3542,7 @@ ApplicationWindow {
                             spacing: 8
                             Label {
                                 text: "Status"
-                                color: ink
+                                color: designTokens.cobaltMuted
                                 font.pixelSize: 12
                                 Accessible.name: "Filter rentals by status"
                             }
@@ -3563,16 +3570,16 @@ ApplicationWindow {
                                     Accessible.description: "Filter rentals by lifecycle status"
                                     onClicked: rentalsModel.statusFilter = modelData
                                     background: Rectangle {
-                                        radius: 8
-                                        color: rentalsModel.statusFilter === parent.modelData ? mint :
-                                               parent.hovered ? designTokens.quietSurface : designTokens.ice
+                                        radius: 6
+                                        color: rentalsModel.statusFilter === parent.modelData ? designTokens.cobaltSelection :
+                                               parent.hovered ? designTokens.quietSurface : designTokens.canvas
                                         border.width: parent.activeFocus ? designTokens.focusWidth :
                                                       (rentalsModel.statusFilter === parent.modelData ? 1 : 0)
-                                        border.color: parent.activeFocus ? navy : teal
+                                        border.color: parent.activeFocus ? designTokens.cobaltInk : designTokens.cobaltAccent
                                     }
                                     contentItem: Text {
                                         text: parent.text
-                                        color: rentalsModel.statusFilter === parent.modelData ? teal : navy
+                                        color: rentalsModel.statusFilter === parent.modelData ? designTokens.cobaltAccent : designTokens.cobaltInk
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
                                         font.bold: rentalsModel.statusFilter === parent.modelData
@@ -3589,7 +3596,7 @@ ApplicationWindow {
                                     ? rentalsModel.count + " matching"
                                     : rentalsModel.count + (rentalsModel.count === 1
                                           ? " matching contract" : " matching contracts")
-                                color: ink
+                                color: designTokens.cobaltMuted
                                 font.pixelSize: window.height < 800 ? 10 : 12
                                 Accessible.name: text
                             }
@@ -3606,7 +3613,7 @@ ApplicationWindow {
                             spacing: 8
                             Label {
                                 text: "Return timing"
-                                color: ink
+                                color: designTokens.cobaltMuted
                                 font.pixelSize: 12
                                 Accessible.name: "Filter active rentals by due date"
                             }
@@ -3636,17 +3643,17 @@ ApplicationWindow {
                                     Accessible.description: "Filter active rentals by return timing, without changing records"
                                     onClicked: rentalsModel.statusFilter = modelData.value
                                     background: Rectangle {
-                                        radius: 8
+                                        radius: 6
                                         color: rentalsModel.statusFilter === parent.modelData.value
                                                ? designTokens.warningSurface :
-                                               parent.hovered ? designTokens.quietSurface : designTokens.ice
+                                               parent.hovered ? designTokens.quietSurface : designTokens.canvas
                                         border.width: parent.activeFocus ? designTokens.focusWidth :
                                                       (rentalsModel.statusFilter === parent.modelData.value ? 1 : 0)
-                                        border.color: parent.activeFocus ? navy : designTokens.warningInk
+                                        border.color: parent.activeFocus ? navy : designTokens.cobaltWarning
                                     }
                                     contentItem: Text {
                                         text: parent.text
-                                        color: rentalsModel.statusFilter === parent.modelData.value ? designTokens.warningInk : navy
+                                        color: rentalsModel.statusFilter === parent.modelData.value ? designTokens.cobaltWarning : navy
                                         horizontalAlignment: Text.AlignHCenter
                                         verticalAlignment: Text.AlignVCenter
                                         font.bold: rentalsModel.statusFilter === parent.modelData.value
@@ -3664,12 +3671,13 @@ ApplicationWindow {
                                 spacing: 10
                                 Label {
                                     text: "Search"
-                                    color: ink
+                                    color: designTokens.cobaltMuted
                                     font.pixelSize: 12
                                     Accessible.name: "Find rental by rental or vehicle ID"
                                 }
                                 AccessibleTextField {
                                     id: rentalLookupField
+                                    cobaltStyle: true
                                     objectName: "rentalLookupField"
                                     fieldPurpose: "Find rental by rental or vehicle ID"
                                     placeholderText: "Rental or vehicle ID"
@@ -3698,11 +3706,11 @@ ApplicationWindow {
                                     Layout.minimumHeight: 44
                                     hoverEnabled: true
                                     background: Rectangle {
-                                        radius: 8
-                                        color: parent.hovered ? designTokens.neutralHover : ice
+                                        radius: 6
+                                        color: parent.hovered ? designTokens.cobaltSelection : ice
                                         border.width: parent.activeFocus
                                                       ? designTokens.focusWidth : 1
-                                        border.color: parent.activeFocus ? navy : designTokens.border
+                                        border.color: parent.activeFocus ? navy : designTokens.cobaltBorder
                                     }
                                     Keys.onPressed: (event) => {
                                         if (window.activateFocusedButton(event, rentalLookupButton))
@@ -3728,7 +3736,7 @@ ApplicationWindow {
                                 Layout.fillWidth: true
                                 text: window.rentalLookupFeedback
                                 visible: text !== ""
-                                color: ink
+                                color: designTokens.cobaltMuted
                                 font.pixelSize: 12
                                 wrapMode: Text.WordWrap
                                 Accessible.name: text
@@ -3742,16 +3750,16 @@ ApplicationWindow {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 28
                                 spacing: 16
-                                Label { text: "RENTAL ID"; color: ink; font.pixelSize: 11; Layout.preferredWidth: 74 }
-                                Label { text: "VEHICLE"; color: ink; font.pixelSize: 11; Layout.preferredWidth: 138 }
-                                Label { text: "STATUS"; color: ink; font.pixelSize: 11; Layout.preferredWidth: 100 }
-                                Label { text: "RETURN TIMING"; color: ink; font.pixelSize: 11; Layout.fillWidth: true }
-                                Label { text: "BOOKED VALUE"; color: ink; font.pixelSize: 11 }
+                                Label { text: "RENTAL ID"; color: designTokens.cobaltMuted; font.pixelSize: 11; Layout.preferredWidth: 74 }
+                                Label { text: "VEHICLE"; color: designTokens.cobaltMuted; font.pixelSize: 11; Layout.preferredWidth: 138 }
+                                Label { text: "STATUS"; color: designTokens.cobaltMuted; font.pixelSize: 11; Layout.preferredWidth: 100 }
+                                Label { text: "RETURN TIMING"; color: designTokens.cobaltMuted; font.pixelSize: 11; Layout.fillWidth: true }
+                                Label { text: "BOOKED VALUE"; color: designTokens.cobaltMuted; font.pixelSize: 11 }
                             }
                             Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 1
-                                color: designTokens.border
+                                color: designTokens.cobaltBorder
                             }
                             Item {
                                 id: rentalListViewport
@@ -3805,8 +3813,9 @@ ApplicationWindow {
                                     background: FocusFrame {
                                         hovered: rentalRow.hovered
                                         objectName: "rentalRowFocus"
+                                        cobaltStyle: true
                                         cornerRadius: 10
-                                        idleSurface: designTokens.ice
+                                        idleSurface: designTokens.surface
                                         keyboardFocused: rentalRow.activeFocus ||
                                                          (rentalList.activeFocus &&
                                                           rentalList.currentIndex === index)
@@ -3819,7 +3828,7 @@ ApplicationWindow {
                                             anchors.bottom: parent.bottom
                                             width: 3
                                             radius: 2
-                                            color: teal
+                                            color: designTokens.cobaltAccent
                                         }
                                     }
                                     contentItem: RowLayout {
@@ -3827,7 +3836,7 @@ ApplicationWindow {
                                         spacing: 12
                                         Label {
                                             text: rentalRow.rentalId
-                                            color: navy; font.bold: true
+                                            color: designTokens.cobaltInk; font.bold: true
                                             Layout.preferredWidth: 74
                                         }
                                         ColumnLayout {
@@ -3837,7 +3846,7 @@ ApplicationWindow {
                                             Label {
                                                 text: fleet.vehicleNames[rentalRow.vehicleId] ||
                                                       ("Vehicle " + rentalRow.vehicleId)
-                                                color: ink
+                                                color: designTokens.cobaltMuted
                                                 font.pixelSize: 12
                                                 font.weight: Font.Medium
                                                 elide: Text.ElideRight
@@ -3860,14 +3869,14 @@ ApplicationWindow {
                                             text: window.dueStateLabel(rentalRow.dueState)
                                             color: rentalRow.dueState === "Overdue" ||
                                                    rentalRow.dueState === "DueToday"
-                                                ? designTokens.warningInk : ink
+                                                ? designTokens.cobaltWarning : ink
                                             font.bold: rentalRow.dueState === "Overdue"
                                             Layout.fillWidth: true
                                             Accessible.name: "Return due: " + text
                                         }
                                         Label {
                                             text: window.rentalMoney(rentalRow.total)
-                                            color: navy; font.bold: true
+                                            color: designTokens.cobaltInk; font.bold: true
                                         }
                                     }
                                 }
@@ -3884,7 +3893,7 @@ ApplicationWindow {
                                         Layout.fillWidth: true
                                         horizontalAlignment: Text.AlignHCenter
                                         wrapMode: Text.WordWrap
-                                        color: ink
+                                        color: designTokens.cobaltMuted
                                         font.pixelSize: 14
                                         text: rentalsModel.statusFilter === "All" ?
                                               "No rentals yet. Use New rental to create the first contract." :
@@ -3927,7 +3936,7 @@ ApplicationWindow {
                                     text: rentalsModel.selectedRentalId === "" ?
                                           "No rental selected" :
                                           "Selected rental: " + rentalsModel.selectedRentalId
-                                    color: navy; font.pixelSize: 12
+                                    color: designTokens.cobaltInk; font.pixelSize: 12
                                     Accessible.name: text
                                     Layout.fillWidth: true
                                 }
@@ -3956,9 +3965,9 @@ ApplicationWindow {
                             (rentalPageContent.width - 12) * 0.31)
                         Layout.maximumWidth: Layout.preferredWidth
                         implicitHeight: rentalActionContent.implicitHeight + 28
-                        radius: 12
+                        radius: 10
                         color: designTokens.surface
-                        border.color: designTokens.border
+                        border.color: designTokens.cobaltBorder
                         border.width: 1
                         ColumnLayout {
                             id: rentalActionContent
@@ -3971,11 +3980,7 @@ ApplicationWindow {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 136
                                 radius: 10
-                                color: "#072A28"
-                                 gradient: Gradient {
-                                     GradientStop { position: 0.0; color: "#072A28" }
-                                     GradientStop { position: 1.0; color: "#041A19" }
-                                 }
+                                color: designTokens.cobaltMatte
                                  clip: true
                                  // R2 evergreen selected header; factual details
                                  // and guarded actions below remain on white.
@@ -3997,7 +4002,7 @@ ApplicationWindow {
                                           rentalInspectorHero.selectedVehicleId +
                                           "?v=" + fleetPhotos.revision : ""
                                     asynchronous: true
-                                    fillMode: Image.PreserveAspectCrop
+                                    fillMode: Image.PreserveAspectFit
                                     visible: status === Image.Ready && source !== ""
                                     Accessible.ignored: true
                                 }
@@ -4005,7 +4010,7 @@ ApplicationWindow {
                                     id: rentalInspectorPhotoShade
                                     objectName: "rentalInspectorPhotoShade"
                                     anchors.fill: rentalInspectorPhoto
-                                    color: "#26041A19"
+                                    color: "transparent"
                                     visible: rentalInspectorPhoto.visible
                                     Accessible.ignored: true
                                 }
@@ -4018,7 +4023,7 @@ ApplicationWindow {
                                     spacing: 2
                                     Label {
                                         text: "SELECTED CONTRACT"
-                                        color: "#A9E8D5"
+                                        color: designTokens.shellMuted
                                         font.pixelSize: 10
                                         font.weight: Font.DemiBold
                                     }
@@ -4043,7 +4048,7 @@ ApplicationWindow {
                                                ("Vehicle " + rentalsModel.selectedContract.vehicleId)) +
                                                " · " + rentalsModel.selectedContract.vehicleId)
                                             : "Select a contract from the register"
-                                        color: "#D5E8E2"
+                                        color: designTokens.shellMuted
                                         font.pixelSize: 11
                                         font.weight: Font.DemiBold
                                         Layout.fillWidth: true
@@ -4058,7 +4063,7 @@ ApplicationWindow {
                                     anchors.right: parent.right
                                     anchors.bottom: parent.bottom
                                     anchors.margins: 10
-                                    color: "#C1DAD3"
+                                    color: designTokens.shellMuted
                                     font.pixelSize: 9
                                     elide: Text.ElideRight
                                 }
@@ -4069,7 +4074,7 @@ ApplicationWindow {
                                     ? "Expected return · " +
                                       rentalsModel.selectedContract.expectedReturnDate
                                     : "No rental selected"
-                                color: ink
+                                color: designTokens.cobaltMuted
                                 font.pixelSize: 11
                                 Layout.fillWidth: true
                             }
@@ -4081,7 +4086,7 @@ ApplicationWindow {
                                     : ""
                                 color: rentalsModel.selectedContract.dueState === "Overdue" ||
                                        rentalsModel.selectedContract.dueState === "DueToday"
-                                    ? designTokens.warningInk : ink
+                                    ? designTokens.cobaltWarning : ink
                                 font.pixelSize: 11
                                 font.weight: Font.DemiBold
                                 Layout.fillWidth: true
@@ -4093,7 +4098,7 @@ ApplicationWindow {
                                     ? "Booked value · " +
                                       window.rentalMoney(rentalsModel.selectedContract.total)
                                     : "Contract values are not payments"
-                                color: navy
+                                color: designTokens.cobaltInk
                                 font.pixelSize: 14
                                 font.weight: Font.DemiBold
                                 Layout.fillWidth: true
@@ -4101,11 +4106,11 @@ ApplicationWindow {
                             Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 1
-                                color: designTokens.border
+                                color: designTokens.cobaltBorder
                             }
                             Label {
                                 text: "CONTRACT ACTIONS"
-                                color: navy
+                                color: designTokens.cobaltInk
                                 font.pixelSize: 12
                                 font.weight: Font.DemiBold
                             }
@@ -4120,20 +4125,20 @@ Button {
                                     activeFocusOnTab: true
                                     hoverEnabled: true
                                     background: Rectangle {
-                                        radius: 8
+                                        radius: 6
                                         color: !showContractDetailsButton.enabled
-                                            ? designTokens.disabledSurface
+                                            ? designTokens.cobaltDisabled
                                             : showContractDetailsButton.hovered
-                                              ? designTokens.neutralHover : designTokens.ice
+                                              ? designTokens.cobaltSelection : designTokens.canvas
                                         border.width: showContractDetailsButton.activeFocus
                                                       ? designTokens.focusWidth : 1
                                         border.color: showContractDetailsButton.activeFocus
-                                                      ? navy : designTokens.border
+                                                      ? navy : designTokens.cobaltBorder
                                     }
                                     contentItem: Text {
                                         text: showContractDetailsButton.text
                                         color: showContractDetailsButton.enabled
-                                            ? navy : designTokens.disabledInk
+                                            ? navy : designTokens.cobaltMuted
                                         verticalAlignment: Text.AlignVCenter
                                         horizontalAlignment: Text.AlignHCenter
                                     }
@@ -4159,15 +4164,16 @@ Button {
                             Layout.minimumHeight: 44
                             Layout.fillWidth: true
                             background: Rectangle {
-                                radius: 8
-                                color: !returnSelectedButton.enabled ? designTokens.disabledSurface :
-                                       returnSelectedButton.hovered ? "#0C625C" : teal
-                                border.color: returnSelectedButton.activeFocus ? navy : teal
+                                radius: 6
+                                color: !returnSelectedButton.enabled ? designTokens.cobaltDisabled :
+                                       returnSelectedButton.down ? designTokens.cobaltPressed :
+                                       returnSelectedButton.hovered ? designTokens.cobaltHover : designTokens.cobaltAccent
+                                border.color: returnSelectedButton.activeFocus ? designTokens.cobaltInk : designTokens.cobaltAccent
                                 border.width: returnSelectedButton.activeFocus ? designTokens.focusWidth : 0
                             }
                             contentItem: Text {
                                 text: returnSelectedButton.text
-                                color: returnSelectedButton.enabled ? "#FFFFFF" : designTokens.disabledInk
+                                color: returnSelectedButton.enabled ? "#FFFFFF" : designTokens.cobaltMuted
                                 font.weight: Font.DemiBold
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
@@ -4201,15 +4207,15 @@ Button {
                             Layout.minimumHeight: 44
                             Layout.fillWidth: true
                             background: Rectangle {
-                                radius: 8
-                                color: !archiveActionButton.enabled ? designTokens.disabledSurface :
-                                       archiveActionButton.hovered ? designTokens.neutralHover : designTokens.surface
-                                border.color: archiveActionButton.activeFocus ? navy : designTokens.border
+                                radius: 6
+                                color: !archiveActionButton.enabled ? designTokens.cobaltDisabled :
+                                       archiveActionButton.hovered ? designTokens.cobaltSelection : designTokens.surface
+                                border.color: archiveActionButton.activeFocus ? navy : designTokens.cobaltBorder
                                 border.width: archiveActionButton.activeFocus ? designTokens.focusWidth : 1
                             }
                             contentItem: Text {
                                 text: archiveActionButton.text
-                                color: archiveActionButton.enabled ? navy : designTokens.disabledInk
+                                color: archiveActionButton.enabled ? navy : designTokens.cobaltMuted
                                 font.weight: Font.DemiBold
                                 horizontalAlignment: Text.AlignHCenter
                                 verticalAlignment: Text.AlignVCenter
@@ -4262,6 +4268,7 @@ Button {
 
                         AccessibleTextField {
                             id: returnLookupField
+                                    cobaltStyle: true
                             objectName: "returnLookupField"
                             fieldPurpose: "Find active rental to return by rental ID or vehicle ID"
                             placeholderText: "Rental ID or vehicle ID"
@@ -4319,7 +4326,7 @@ Button {
                             objectName: "returnLookupFeedback"
                             Layout.fillWidth: true
                             text: window.returnLookupFeedback
-                            color: ink
+                            color: designTokens.cobaltMuted
                             font.pixelSize: 12
                             elide: Text.ElideRight
                             Accessible.name: text
@@ -4368,9 +4375,9 @@ Button {
                         }
                         background: Rectangle {
                             color: designTokens.surface
-                            radius: 14
+                            radius: 10
                             border.width: 1
-                            border.color: designTokens.border
+                            border.color: designTokens.cobaltBorder
                         }
                         contentItem: ColumnLayout {
                             spacing: 12
@@ -4383,7 +4390,7 @@ Button {
                                     spacing: 3
                                     Label {
                                         text: "RENTAL CONTRACT"
-                                        color: ink
+                                        color: designTokens.cobaltMuted
                                         font.pixelSize: 12
                                         font.bold: true
                                         Accessible.name: text
@@ -4391,7 +4398,7 @@ Button {
                                     Label {
                                         objectName: "rentalDetailIdentity"
                                         text: rentalsModel.selectedContract.rentalId || "No contract"
-                                        color: navy
+                                        color: designTokens.cobaltInk
                                         font.pixelSize: 26
                                         font.bold: true
                                         Accessible.name: "Rental ID: " + text
@@ -4400,7 +4407,7 @@ Button {
                                         objectName: "rentalDetailVehicle"
                                         text: "Vehicle " +
                                               (rentalsModel.selectedContract.vehicleId || "not selected")
-                                        color: ink
+                                        color: designTokens.cobaltMuted
                                         font.pixelSize: 14
                                         Accessible.name: text
                                     }
@@ -4432,13 +4439,13 @@ Button {
                                         Layout.alignment: Qt.AlignRight
                                         implicitWidth: Math.max(92, dueChipText.implicitWidth + 22)
                                         implicitHeight: 28
-                                        radius: 14
+                                        radius: 10
                                         color: designTokens.warningSurface
                                         Label {
                                             id: dueChipText
                                             anchors.centerIn: parent
                                             text: window.dueStateLabel(rentalsModel.selectedContract.dueState)
-                                            color: designTokens.warningInk
+                                            color: designTokens.cobaltWarning
                                             font.bold: true
                                             font.pixelSize: 12
                                             Accessible.name: "Return timing: " + text
@@ -4449,7 +4456,7 @@ Button {
                             Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 1
-                                color: designTokens.border
+                                color: designTokens.cobaltBorder
                             }
                             GridLayout {
                                 objectName: "rentalDetailGrid"
@@ -4460,17 +4467,17 @@ Button {
                                 Rectangle {
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: 76
-                                    color: ice
-                                    radius: 12
+                                    color: designTokens.canvas
+                                    radius: 10
                                     ColumnLayout {
                                         anchors.fill: parent
                                         anchors.margins: 12
                                         spacing: 4
-                                        Label { text: "Rental duration"; color: ink; font.pixelSize: 12 }
+                                        Label { text: "Rental duration"; color: designTokens.cobaltMuted; font.pixelSize: 12 }
                                         Label {
                                             objectName: "rentalDetailDuration"
                                             text: String(rentalsModel.selectedContract.days || 0) + " days"
-                                            color: navy; font.bold: true; font.pixelSize: 16
+                                            color: designTokens.cobaltInk; font.bold: true; font.pixelSize: 16
                                             Accessible.name: "Rental duration: " + text
                                         }
                                     }
@@ -4478,17 +4485,17 @@ Button {
                                 Rectangle {
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: 76
-                                    color: ice
-                                    radius: 12
+                                    color: designTokens.canvas
+                                    radius: 10
                                     ColumnLayout {
                                         anchors.fill: parent
                                         anchors.margins: 12
                                         spacing: 4
-                                        Label { text: "Daily rate"; color: ink; font.pixelSize: 12 }
+                                        Label { text: "Daily rate"; color: designTokens.cobaltMuted; font.pixelSize: 12 }
                                         Label {
                                             objectName: "rentalDetailRate"
                                             text: window.rentalMoney(rentalsModel.selectedContract.dailyRate)
-                                            color: navy; font.bold: true; font.pixelSize: 16
+                                            color: designTokens.cobaltInk; font.bold: true; font.pixelSize: 16
                                             Accessible.name: "Daily rate: " + text
                                         }
                                     }
@@ -4496,17 +4503,17 @@ Button {
                                 Rectangle {
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: 76
-                                    color: ice
-                                    radius: 12
+                                    color: designTokens.canvas
+                                    radius: 10
                                     ColumnLayout {
                                         anchors.fill: parent
                                         anchors.margins: 12
                                         spacing: 4
-                                        Label { text: "Start date"; color: ink; font.pixelSize: 12 }
+                                        Label { text: "Start date"; color: designTokens.cobaltMuted; font.pixelSize: 12 }
                                         Label {
                                             objectName: "rentalDetailStart"
                                             text: rentalsModel.selectedContract.startDate || "Not recorded"
-                                            color: navy; font.pixelSize: 16
+                                            color: designTokens.cobaltInk; font.pixelSize: 16
                                             Accessible.name: "Start date: " + text
                                         }
                                     }
@@ -4514,17 +4521,17 @@ Button {
                                 Rectangle {
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: 76
-                                    color: ice
-                                    radius: 12
+                                    color: designTokens.canvas
+                                    radius: 10
                                     ColumnLayout {
                                         anchors.fill: parent
                                         anchors.margins: 12
                                         spacing: 4
-                                        Label { text: "Expected return"; color: ink; font.pixelSize: 12 }
+                                        Label { text: "Expected return"; color: designTokens.cobaltMuted; font.pixelSize: 12 }
                                         Label {
                                             objectName: "rentalDetailExpected"
                                             text: rentalsModel.selectedContract.expectedReturnDate || "Not recorded"
-                                            color: navy; font.pixelSize: 16
+                                            color: designTokens.cobaltInk; font.pixelSize: 16
                                             Accessible.name: "Expected return: " + text
                                         }
                                     }
@@ -4533,17 +4540,17 @@ Button {
                             Rectangle {
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 68
-                                color: ice
-                                radius: 12
+                                color: designTokens.canvas
+                                radius: 10
                                 ColumnLayout {
                                     anchors.fill: parent
                                     anchors.margins: 12
                                     spacing: 3
-                                    Label { text: "Actual return"; color: ink; font.pixelSize: 12 }
+                                    Label { text: "Actual return"; color: designTokens.cobaltMuted; font.pixelSize: 12 }
                                     Label {
                                         objectName: "rentalDetailActual"
                                         text: rentalsModel.selectedContract.actualReturnDate || "Not returned"
-                                        color: navy; font.pixelSize: 16
+                                        color: designTokens.cobaltInk; font.pixelSize: 16
                                         Accessible.name: "Actual return: " + text
                                     }
                                 }
@@ -4552,29 +4559,29 @@ Button {
                                 objectName: "rentalDetailTotalPanel"
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 110
-                                color: mint
-                                radius: 12
+                                color: designTokens.cobaltSuccessSoft
+                                radius: 10
                                 ColumnLayout {
                                     anchors.fill: parent
                                     anchors.margins: 14
                                     spacing: 3
                                     Label {
                                         text: "BOOKED CONTRACT TOTAL"
-                                        color: navy
+                                        color: designTokens.cobaltInk
                                         font.pixelSize: 12
                                         font.bold: true
                                     }
                                     Label {
                                         objectName: "rentalDetailTotal"
                                         text: window.rentalMoney(rentalsModel.selectedContract.total)
-                                        color: navy
+                                        color: designTokens.cobaltInk
                                         font.pixelSize: 26
                                         font.bold: true
                                         Accessible.name: "Booked contract total: " + text
                                     }
                                     Label {
                                         text: "Booked value, not a payment receipt"
-                                        color: ink
+                                        color: designTokens.cobaltMuted
                                         font.pixelSize: 12
                                         Accessible.name: text
                                     }
@@ -4586,7 +4593,7 @@ Button {
                                 Label {
                                     Layout.fillWidth: true
                                     text: "Read-only verified rental summary"
-                                    color: ink
+                                    color: designTokens.cobaltMuted
                                     font.pixelSize: 12
                                     wrapMode: Text.WordWrap
                                     Accessible.name: text
@@ -4599,12 +4606,12 @@ Button {
                                     activeFocusOnTab: true
                                     hoverEnabled: true
                                     background: Rectangle {
-                                        radius: 8
+                                        radius: 6
                                         color: detailsCloseButton.hovered
-                                               ? designTokens.neutralHover : ice
+                                               ? designTokens.cobaltSelection : ice
                                         border.width: detailsCloseButton.activeFocus ? 3 : 1
                                         border.color: detailsCloseButton.activeFocus ? navy :
-                                                      designTokens.border
+                                                      designTokens.cobaltBorder
                                     }
                                     Accessible.name: "Close rental contract details"
                                     onClicked: contractDetailsDialog.close()

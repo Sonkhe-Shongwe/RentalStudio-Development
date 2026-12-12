@@ -18,7 +18,7 @@ M0, R0 and D0 are accepted. Cobalt v1.8 direction explicitly accepted; final bra
 
 ## Active delivery path: E1
 
-D2 10/10 accepted; overall 46/100; E0 7/10; E1 4/18 active. DEC-027 explicitly sequences remaining E0-03 physical verification at E4 without waiver or reweighting. [E1 implementation](E1_COBALT_IMPLEMENTATION.md).
+D2 10/10 accepted; overall 54/100; E0 7/10; E1 12/18 active. DEC-027 explicitly sequences remaining E0-03 physical verification at E4 without waiver or reweighting. [E1 implementation](E1_COBALT_IMPLEMENTATION.md).
 
 | Check | Points | Current action |
 |---|---:|---|
@@ -27,4 +27,4 @@ D2 10/10 accepted; overall 46/100; E0 7/10; E1 4/18 active. DEC-027 explicitly s
 | E0-03 | 3 | Deferred verification at E4; unearned; original requirements retained |
 | E0-04 | 2 | Verify regression parity and maintainability |
 
-E1-01 shell engineering accepted; Overview state corrections and Fleet source pending native verification. E2–REL pending. [Progress](DEVELOPMENT_PROGRESS.md) · [current state](../../CONTINUATION_STATE.json).
+E1-01/02/03 engineering accepted; Rentals source pending native verification; integrated E1-05 pending. E2–REL pending. [Progress](DEVELOPMENT_PROGRESS.md) · [current state](../../CONTINUATION_STATE.json).

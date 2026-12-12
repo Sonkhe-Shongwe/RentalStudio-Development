@@ -4707,12 +4707,12 @@ int runNativeUiSmoke(
              }
             if(qAbs(inspectorShare-0.31)>0.05 ||
                !recordsRect.contains(filterRect) ||
-               hero->property("color").value<QColor>()!=QColor("#072A28") ||
+               hero->property("color").value<QColor>()!=QColor("#262D38") ||
                 heroId->property("color").value<QColor>()!=QColor("#FFFFFF") ||
-                heroVehicle->property("color").value<QColor>()!=QColor("#D5E8E2") ||
+                heroVehicle->property("color").value<QColor>()!=QColor("#C3CAD5") ||
                qAbs(bookedMetric->property("metricValue").toDouble()-
                     rentalModel.activeBookedValue())>0.01) {
-                qCritical()<<"R2 Rentals evergreen header/filter geometry or money source wrong"
+                qCritical()<<"E1 Rentals Cobalt header/filter geometry or money source wrong"
                            <<inspectorShare<<recordsRect<<filterRect;
                 app.exit(1085);return;
             }
@@ -5923,7 +5923,7 @@ int runNativeUiSmoke(
             if(!dialog||!dialog->property("visible").toBool()||
                !id||id->property("text").toString()!="R001" ||
                !total||total->property("text").toString()!="R 1,400.00"||
-               !panel||panel->property("color").value<QColor>()!=QColor("#E8F5F0")||
+               !panel||panel->property("color").value<QColor>()!=QColor("#E4F2EB")||
                !close||!close->hasActiveFocus()) {
                 qCritical()<<"UX-CTRL-002 rental Enter or layout failed"
                            <<(dialog?dialog->property("visible"):QVariant{})
@@ -6075,7 +6075,7 @@ int runNativeUiSmoke(
                vehicle->property("text").toString()!="Vehicle C002"||
                duration->property("text").toString()!="2 days"||
                rate->property("text").toString()!="R 700.00"||
-               panel->property("color").value<QColor>()!=QColor("#E8F5F0")||
+               panel->property("color").value<QColor>()!=QColor("#E4F2EB")||
                std::abs(start->mapToScene(QPointF(0,0)).y()-
                         expected->mapToScene(QPointF(0,0)).y())>8.0 ||
                !(actual->mapToScene(QPointF(0,0)).y() >

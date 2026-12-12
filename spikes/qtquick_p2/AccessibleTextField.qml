@@ -5,16 +5,17 @@ import QtQuick.Layouts
 // No custom key handlers: cursor, Tab and selection remain Qt-native.
 TextField {
     property string fieldPurpose: ""
+    property bool cobaltStyle: false
     activeFocusOnTab: true
     Layout.minimumHeight: 44
     leftPadding: 12
     rightPadding: 12
     DesignTokens { id: fieldTokens }
     background: Rectangle {
-        radius: 8
+        radius: parent.cobaltStyle ? 6 : 8
         color: fieldTokens.surface
-        border.color: parent.activeFocus ? fieldTokens.navy : fieldTokens.border
-        border.width: parent.activeFocus ? 2 : 1
+        border.color: parent.cobaltStyle ? (parent.activeFocus ? fieldTokens.cobaltAccent : "#788492") : (parent.activeFocus ? fieldTokens.navy : fieldTokens.border)
+        border.width: parent.activeFocus ? (parent.cobaltStyle ? 3 : 2) : 1
     }
     Accessible.name: fieldPurpose
 }

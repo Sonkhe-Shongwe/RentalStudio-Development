@@ -6,6 +6,7 @@ import QtQuick.Layouts
 Dialog {
     id: dialog
     property string question: ""
+    property bool cobaltStyle: false
     property string acceptText: "Confirm"
     property string cancelName: ""
     property string acceptName: ""
@@ -36,7 +37,7 @@ Dialog {
         spacing: 12
         Label {
             text: dialog.question
-            color: palette.navy
+            color: dialog.cobaltStyle ? palette.cobaltInk : palette.navy
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             Accessible.name: text
@@ -44,6 +45,21 @@ Dialog {
         RowLayout {
             Button {
                 id: cancelButton
+                Layout.minimumHeight: dialog.cobaltStyle ? 44 : implicitHeight
+                hoverEnabled: true
+                background: Rectangle {
+                    radius: dialog.cobaltStyle ? 6 : 4
+                    color: dialog.cobaltStyle ? (parent.hovered ? palette.cobaltSelection : palette.surface) : (parent.down ? palette.neutralHover : palette.ice)
+                    border.color: parent.activeFocus ? palette.cobaltInk : palette.cobaltBorder
+                    border.width: parent.activeFocus ? 3 : 1
+                }
+                contentItem: Text {
+                    text: parent.text
+                    color: dialog.cobaltStyle && false ? "white" : palette.cobaltInk
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    font: parent.font
+                }
                 objectName: dialog.cancelName
                 text: "Cancel"
                 activeFocusOnTab: true
@@ -63,6 +79,21 @@ Dialog {
             Item { Layout.fillWidth: true }
             Button {
                 id: acceptButton
+                Layout.minimumHeight: dialog.cobaltStyle ? 44 : implicitHeight
+                hoverEnabled: true
+                background: Rectangle {
+                    radius: dialog.cobaltStyle ? 6 : 4
+                    color: dialog.cobaltStyle ? (!parent.enabled ? palette.cobaltDisabled : parent.down ? palette.cobaltPressed : parent.hovered ? palette.cobaltHover : palette.cobaltAccent) : (parent.down ? palette.neutralHover : palette.ice)
+                    border.color: parent.activeFocus ? palette.cobaltInk : palette.cobaltBorder
+                    border.width: parent.activeFocus ? 3 : 1
+                }
+                contentItem: Text {
+                    text: parent.text
+                    color: dialog.cobaltStyle && parent.enabled ? "white" : palette.cobaltInk
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    font: parent.font
+                }
                 objectName: dialog.acceptName
                 text: dialog.acceptText
                 activeFocusOnTab: true

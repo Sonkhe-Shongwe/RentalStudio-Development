@@ -4,9 +4,9 @@
   "as_of": "2026-12-11",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 46,
-  "overall_percent": 46,
-  "source_revision": "8a47cdd021e89441a5bf6f9c62d96915674d2eff",
+  "earned_points": 54,
+  "overall_percent": 54,
+  "source_revision": "4035e7c0deb61921e5c42b77f754ccdade0e5d9a",
   "phases": [
     {
       "id": "BOOT",
@@ -233,22 +233,22 @@
           "id": "E1-02",
           "weight": 4,
           "criterion": "Overview redesign accepted against approved visual and behavior criteria",
-          "status": "pending",
-          "evidence": "Checkpoint 83 Linux multiple-overdue pass, unavailable test failed; checkpoint 84 snapshot-aware overdue binding and per-condition/recovery test implemented, pending CI. E1_FAILURE_83.json."
+          "status": "accepted",
+          "evidence": "Checkpoint 84 run 48926273739: both native suites pass including actual unavailable/multiple-overdue/recovery, exact fixture restoration, verified Overview captures at both target and minimum sizes. E1_VERIFICATION_84.json."
         },
         {
           "id": "E1-03",
           "weight": 4,
           "criterion": "Fleet gallery/table/inspector redesign accepted",
-          "status": "pending",
-          "evidence": "Checkpoint 83 both Linux portfolio tests verified 131/131 identity/credit/decoded pixels, 70/70 hashes; Windows assertion detail missing and full CI failed. Checkpoint 84 verification pending."
+          "status": "accepted",
+          "evidence": "Checkpoint 84 run 48926273739: 131/131 production identity/pixel/credit, 70/70 hashes, real gallery/table/inspector/compact focus and screenshots both OS; former gaps corrected. E1_VERIFICATION_84.json."
         },
         {
           "id": "E1-04",
           "weight": 4,
           "criterion": "Rentals, booking and return flow redesign accepted",
           "status": "pending",
-          "evidence": null
+          "evidence": "Checkpoint 85 source integrates Cobalt Rentals register and contract/booking/return/archive presentations; native and visual verification pending."
         },
         {
           "id": "E1-05",
