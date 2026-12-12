@@ -266,6 +266,31 @@ public:
             return fail("Upgraded workspace unavailable; independent v2 backup retained.");
         return true;
     }
+    // Shared explicit primary operator startup. Close the inspection
+    // connection before migration so no reader holds the schema open.
+    // Caller holds the existing workspace lock; recovery-only modes bypass this.
+    static bool activatePrimary(const QString &parent,QString *reason=nullptr){
+        if(reason)reason->clear();
+        const auto path=SeedWorkspace::location(parent);
+        const QFileInfo root(parent),folder(path),file(QDir(path).filePath("fictional.sqlite"));
+        if(!root.isDir()||root.isSymLink()||!folder.isDir()||folder.isSymLink()||
+           !file.isFile()||file.isSymLink()){
+            if(reason)*reason="Unsafe or missing primary workspace.";
+            return false;
+        }
+        int version=0;
+        {
+            p7fiction::Repository current(path,true,true);
+            if(!current.ready()||!current.integrity()||!current.fleetRows()){
+                if(reason)*reason="Primary workspace could not be verified.";
+                return false;
+            }
+            version=current.schemaVersion();
+        }
+        if(version==1&&!activateV2(parent,reason))return false;
+        // v2 and existing v3 use the same verified activation/reopen path.
+        return activateV3(parent,reason);
+    }
     static QString backupLocation(const QString &parent){return QDir(parent).filePath("e2-fictional-backup-v1");}
     static QString restoreLocation(const QString &parent){return QDir(parent).filePath("e2-fictional-restore-v1");}
     static bool backup(const QString &parent,QString *reason=nullptr,bool interruptForTest=false) {

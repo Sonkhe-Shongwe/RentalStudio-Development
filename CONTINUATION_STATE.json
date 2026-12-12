@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-v3-native-operations-116",
-  "last_verified_parent": "d2fed9b3be59e41fd6d7d4a4b833bcad327377ff",
+  "checkpoint": "e3-primary-v3-activation-117",
+  "last_verified_parent": "28e068943fc193a0e26fe5505347bb2f6a6d2b8b",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-03",
-    "action": "Reconcile checkpoint 116 automatic native CI and fix concrete failures. If full isolated v3 operations and recovery pass, enable the same guarded upgrade for explicit normal persistent startup (v1 to v2 to v3, v3 reopen), verify shared operator path, then accept E3-03 only with complete evidence.",
+    "action": "Reconcile checkpoint 117 automatic native CI. If the shared primary path, used v2 migration, fresh v1/v2/v3 startup, independent reopen and full regression pass, accept E3-03 (+3) and immediately start E3-04 reporting/export/settings under DEC-028; fix any concrete failures first.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "Checkpoint 115 native regression passed; checkpoint 116 adds marker-only v3 migration and five-process operator journey. New native evidence pending; normal explicit startup remains v2.",
+    "Checkpoint 116 full isolated native v3 journey passed. Checkpoint 117 enables normal explicit primary v3 and adds fresh-start/reopen proof; latest native CI pending. E3-03 acceptance not yet awarded.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -27,7 +27,7 @@
     "phase_percentage_points": 0,
     "accepted_checks": []
   },
-  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_115.json",
+  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_116.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
     "decision_id": "DEC-028",
@@ -60,8 +60,8 @@
       "src/application/rental_booking_controller.cpp",
       "src/application/rental_return_controller.cpp",
       "spikes/qtquick_p2/ConfirmActionDialog.qml",
-      "docs/engineering/E3_VERIFICATION_115.json",
-      "spikes/qtquick_p2/launch_options.cpp"
+      "spikes/qtquick_p2/launch_options.cpp",
+      "docs/engineering/E3_VERIFICATION_116.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

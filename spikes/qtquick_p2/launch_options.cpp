@@ -21,13 +21,15 @@ void registerLaunchOptions(QCommandLineParser &parser) {
     parser.addOption({"rentals-archive-smoke", "Drive real QML archival confirmation on a returned fictional rental."});
     parser.addOption({"persistent-sqlite-backup", "Create a verified new local fictional SQLite backup; close the workspace first."});
     parser.addOption({"persistent-sqlite-restore-candidate", "Restore backup to a verified separate candidate without switching active records."});
-    parser.addOption({"e2-native-restart", "CI-only five-process fictional primary SQLite verification."});
+    parser.addOption({"e2-native-restart", "CI-only fictional primary SQLite verification including used and fresh v3 workspaces."});
     parser.addOption({"e2-native-child-seed", "CI-only isolated SQLite seed and booking stage."});
     parser.addOption({"e2-native-child-finish", "CI-only isolated SQLite return and archive stage."});
     parser.addOption({"e2-native-child-verify", "CI-only isolated SQLite v2 verification stage."});
     parser.addOption({"e2-native-child-operations", "CI-only isolated v3 migration and operations stage."});
     parser.addOption({"e2-native-child-operations-verify", "CI-only independent v3 restart verification stage."});
-    parser.addOption({"persistent-sqlite-demo", "Explicit persistent fictional SQLite workspace with the 131-vehicle catalogue and reservations (backup-first v2 upgrade)."});
+    parser.addOption({"e2-native-child-fresh-v3", "CI-only fresh primary v3 activation stage."});
+    parser.addOption({"e2-native-child-fresh-v3-verify", "CI-only fresh primary v3 independent reopen stage."});
+    parser.addOption({"persistent-sqlite-demo", "Explicit persistent fictional SQLite workspace with the 131-vehicle catalogue, reservations, extensions, inspections and maintenance (backup-first upgrade to v3)."});
     parser.addOption({"persistent-fictional-demo", "Opt-in fixed app-owned fictional session surviving restart; never real customer storage."});
     parser.addOption({"p5-session-seed-test", "CI-only first process persists a controlled fictional booking."});
     parser.addOption({"p5-session-reopen-test", "CI-only separate process verifies the saved rental and refuses duplicates."});

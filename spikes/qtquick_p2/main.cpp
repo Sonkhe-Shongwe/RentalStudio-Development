@@ -90,7 +90,7 @@ int main(int argc, char *argv[]) {
         return e2::nativeRestartParent();
     }
     QString e2Stage;
-    for(const QString &stage:{QString("seed"),QString("finish"),QString("verify"),QString("operations"),QString("operations-verify")})
+    for(const QString &stage:{QString("seed"),QString("finish"),QString("verify"),QString("operations"),QString("operations-verify"),QString("fresh-v3"),QString("fresh-v3-verify")})
         if(parser.isSet("e2-native-child-"+stage))e2Stage=stage;
     const bool e2Child=!e2Stage.isEmpty();
     const bool operationsChild=e2Stage=="operations"||e2Stage=="operations-verify";
@@ -341,14 +341,16 @@ int main(int argc, char *argv[]) {
         // the same verified backup-first migration, under the existing lock.
         // Backup/restore-only commands return above and never activate a schema.
         QString reason;
-        // Keep the accepted v2 journey intact. Only marked operations stages
-        // activate v3, on the same previously used and verified workspace.
-        const bool activated=operationsChild?e2::WorkspaceRecovery::activateV3(parent,&reason):
+        // The first three marked stages intentionally exercise historical v2
+        // behavior. Normal explicit startup and marked v3 stages share the
+        // same complete backup-first v1/v2/v3 activation path.
+        const bool useV3=!e2Child||operationsChild||e2Stage=="fresh-v3"||e2Stage=="fresh-v3-verify";
+        const bool activated=useV3?e2::WorkspaceRecovery::activatePrimary(parent,&reason):
             e2::WorkspaceRecovery::activateV2(parent,&reason);
         if(!activated){
             qCritical()<<"E3 guarded primary activation refused"<<reason;return 809;
         }
-        sqlRepository=std::make_unique<p7fiction::Repository>(path,true,operationsChild);
+        sqlRepository=std::make_unique<p7fiction::Repository>(path,true,useV3);
         if(!sqlRepository->ready()||!sqlRepository->fleetRows()) {
             qCritical()<<"SQLite workspace unavailable; existing records retained";return 806;
         }

@@ -110,6 +110,46 @@ inline int nativeRestartParent() {
        recoveredReference!=restoredPhotos.imageFor("C001")||
        restoredPhotos.attributionFor("C003")!=restoredPhotos.attributionFor("C001"))return 824;
     qInfo()<<"E2 NATIVE RESTART AND PHOTO RECOVERY PASS";
+    // A distinct marked root exercises a brand-new primary operator launch,
+    // sequential v1/v2 backups, then independent v3 reopening without overwrite.
+    QTemporaryDir fresh(QDir(QDir::tempPath()).filePath("rental-studio-e2-native-XXXXXX"));
+    if(!fresh.isValid())return 862;
+    QFile freshMarker(fresh.filePath("e2-native.marker"));
+    if(!freshMarker.open(QIODevice::WriteOnly|QIODevice::NewOnly)||
+       freshMarker.write(token)!=token.size()||!freshMarker.flush())return 862;
+    freshMarker.close();
+    if(nativeTestRoot(fresh.path()).isEmpty())return 862;
+    const auto readBytes=[](const QString &file){QFile f(file);return f.open(QIODevice::ReadOnly)?f.readAll():QByteArray{};};
+    QByteArray v1Bytes,v2Bytes;
+    const auto v1File=QDir(WorkspaceRecovery::preUpgradeLocation(fresh.path())).filePath("fictional.sqlite");
+    const auto v2File=QDir(WorkspaceRecovery::preOperationsLocation(fresh.path())).filePath("fictional.sqlite");
+    for(const QString &stage:{QString("fresh-v3"),QString("fresh-v3-verify")}){
+        QProcess child;
+        child.setProgram(QCoreApplication::applicationFilePath());
+        child.setWorkingDirectory(fresh.path());
+        child.setArguments({"--persistent-sqlite-demo","--e2-native-child-"+stage});
+        child.start();
+        if(!child.waitForStarted(10000)||!child.waitForFinished(45000)||
+           child.exitStatus()!=QProcess::NormalExit||child.exitCode()!=0){
+            if(child.state()!=QProcess::NotRunning){child.kill();child.waitForFinished(3000);}
+            qCritical()<<"E3 fresh primary stage failed"<<stage<<child.exitCode()<<child.readAllStandardError()<<child.readAllStandardOutput();
+            return 863;
+        }
+        if(stage=="fresh-v3"){v1Bytes=readBytes(v1File);v2Bytes=readBytes(v2File);}
+        else if(v1Bytes!=readBytes(v1File)||v2Bytes!=readBytes(v2File))return 864;
+        qInfo()<<"E3 fresh primary stage PASS"<<stage<<child.readAllStandardOutput()<<child.readAllStandardError();
+    }
+    p7fiction::Repository freshV1(WorkspaceRecovery::preUpgradeLocation(fresh.path()));
+    p7fiction::Repository freshV2(WorkspaceRecovery::preOperationsLocation(fresh.path()),true);
+    p7fiction::Repository freshV3(SeedWorkspace::location(fresh.path()),true,true);
+    const auto freshRows=freshV3.fleetRows();
+    if(v1Bytes.isEmpty()||v2Bytes.isEmpty()||!freshV1.ready()||freshV1.schemaVersion()!=1||
+       !freshV2.ready()||freshV2.schemaVersion()!=2||!freshV3.ready()||freshV3.schemaVersion()!=3||
+       freshV1.next("R")!=3||freshV2.next("R")!=3||freshV3.next("R")!=3||
+       !freshRows||freshRows->vehicles.size()!=131||freshRows->rentals.size()!=2||
+       !freshRows->extensions.isEmpty()||!freshRows->inspections.isEmpty()||
+       freshRows->maintenance.size()!=1||freshRows->maintenance.first().status!="COMPLETED")return 865;
+    qInfo()<<"E3 FRESH PRIMARY V1/V2 BACKUPS AND V3 REOPEN PASS";
     return 0;
 }
 inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
@@ -387,6 +427,24 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                   operations.inspections().last().toMap().value("condition").toString()=="GOOD"&&press("operationsClose"),
                   "converted rental return and both condition snapshots"))return 861;
         qInfo()<<"E3 actual v3 operations and independent restart PASS";
+    } else if(stage=="fresh-v3"||stage=="fresh-v3-verify"){
+        if(!check(operations.supported()&&reservations.supported()&&fleet.totalCount()==131&&fleet.rentedCount()==1&&
+                  metric("overviewValueCard","R 1400.00"),"fresh primary retains original catalogue and commitments"))return 866;
+        workspace(2);
+        const auto today=QDate::fromString(operations.todayText(),Qt::ISODate);
+        if(!check(press("operationsOpen")&&operations.available()&&operations.inspections().isEmpty()&&
+                  operations.extensions().isEmpty(),"fresh primary exposes real operations"))return 867;
+        if(stage=="fresh-v3"){
+            if(!check(operations.maintenance().isEmpty()&&field("maintenanceVehicle",QString("C003"))&&
+                      field("maintenanceReason",0,"currentIndex")&&field("maintenanceEnd",today.addDays(1).toString(Qt::ISODate))&&
+                      press("maintenanceSchedule")&&press("maintenanceSchedule")&&fleet.maintenanceCount()==1&&
+                      fleet.availableCount()==129&&press("operationsClose"),"fresh v3 primary can schedule maintenance"))return 868;
+        }else{
+            if(!check(fleet.maintenanceCount()==1&&operations.maintenance().size()==1&&
+                      field("maintenancePicker",0,"currentIndex")&&press("maintenanceComplete")&&press("maintenanceComplete")&&
+                      fleet.maintenanceCount()==0&&fleet.availableCount()==130&&press("operationsClose"),
+                      "fresh v3 independent reopen and completion"))return 869;
+        }
     } else return 836;
     qInfo()<<"E2 actual Cobalt QML operator controls and bound Overview PASS"<<stage;
     return 0;

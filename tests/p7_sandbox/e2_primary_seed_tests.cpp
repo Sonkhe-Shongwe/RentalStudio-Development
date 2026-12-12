@@ -370,6 +370,24 @@ bool guardedOperationsActivation(){
                  rows->reservations.first().totalCents==80000&&rows->extensions.isEmpty()&&
                  rows->maintenance.isEmpty()&&rows->inspections.isEmpty(),"reopen v3 with exact v2 reservation and empty new tables");
 }
+bool primaryActivation(){
+    QTemporaryDir root;
+    if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path()),"fresh primary seed"))return false;
+    QString reason;
+    if(!check(e2::WorkspaceRecovery::activatePrimary(root.path(),&reason),"shared primary activation from v1")){qCritical()<<reason;return false;}
+    const auto v1=e2::WorkspaceRecovery::preUpgradeLocation(root.path());
+    const auto v2=e2::WorkspaceRecovery::preOperationsLocation(root.path());
+    const auto bytes1=read(QDir(v1).filePath("fictional.sqlite")),bytes2=read(QDir(v2).filePath("fictional.sqlite"));
+    if(!check(!bytes1.isEmpty()&&!bytes2.isEmpty()&&e2::WorkspaceRecovery::activatePrimary(root.path(),&reason)&&
+              bytes1==read(QDir(v1).filePath("fictional.sqlite"))&&bytes2==read(QDir(v2).filePath("fictional.sqlite")),
+              "idempotent v3 startup retains both backups"))return false;
+    Repository original(v1),intermediate(v2,true),active(e2::SeedWorkspace::location(root.path()),true,true);
+    const auto rows=active.fleetRows();
+    return check(original.ready()&&original.schemaVersion()==1&&intermediate.ready()&&intermediate.schemaVersion()==2&&
+                 active.ready()&&active.schemaVersion()==3&&rows&&rows->vehicles.size()==131&&rows->rentals.size()==2&&
+                 active.next("R")==3&&rows->extensions.isEmpty()&&rows->maintenance.isEmpty()&&rows->inspections.isEmpty(),
+                 "fresh v1/v2/v3 independent records");
+}
 bool fleetLifecycle(){
     QTemporaryDir root;
     if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path()),"E3 seed"))return false;
@@ -528,7 +546,7 @@ int main(int argc,char **argv){
     const auto args=app.arguments();
     if(args.size()!=2)return 2;
     const auto mode=args[1];
-    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()&&reservationCommands()&&guardedActivation()&&extensionCommands()&&maintenanceInspectionCommands()&&guardedOperationsActivation()):false;
+    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()&&reservationCommands()&&guardedActivation()&&extensionCommands()&&maintenanceInspectionCommands()&&guardedOperationsActivation()&&primaryActivation()):false;
     if(ok)qInfo()<<"E2 PRIMARY SEED PASS"<<mode;
     return ok?0:1;
 }

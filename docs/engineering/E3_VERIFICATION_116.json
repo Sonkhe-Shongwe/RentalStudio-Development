@@ -1,0 +1,40 @@
+{
+  "checkpoint": 116,
+  "source": "28e068943fc193a0e26fe5505347bb2f6a6d2b8b",
+  "run_id": 48967056906,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact names",
+  "jobs": [
+    {
+      "id": 150609138597,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 238.8,
+      "native_restart_seconds": 21.6,
+      "commands_seconds": 0.37
+    },
+    {
+      "id": 150609138697,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 272.91,
+      "native_restart_seconds": 24.7,
+      "commands_seconds": 2.69
+    }
+  ],
+  "accepted_checks": [],
+  "accepted_delta": 0,
+  "verified_scope": [
+    "Five independently launched native stages including v2 prior journey, backup-first migration of used v2 records, actual extension exact cents, maintenance status/filter/schedule/cancel/complete, direct and converted checkout/return explicit inspection choices, separate restart and restored record/photo parity.",
+    "Disposable transaction tests including rollback, conflict and stale refusal, interruption and retry retaining v2 backup."
+  ],
+  "limitations": [
+    "Normal explicit primary v3 startup newly composed at checkpoint 117, verification pending.",
+    "Hosted native verification is not physical acceptance."
+  ]
+}
