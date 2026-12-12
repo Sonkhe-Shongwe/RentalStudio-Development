@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-native-v2-journey-111",
-  "last_verified_parent": "535bed2e9ab43634496ff249a0517f511da75c49",
+  "checkpoint": "e3-primary-v2-activation-112",
+  "last_verified_parent": "c35ee3fe0bbd9dcaa599317bc2794a0b0d559d7c",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-02",
-    "action": "Reconcile 109–111 CI; fix any actual native journey failures. Only after guarded v2 startup, reservation UI, independent restarts and recovery pass on both OS, enable normal explicit primary startup and verify it. E3-02 acceptance pending.",
+    "action": "Verify checkpoint 112 automatic Windows/Linux CI including explicit primary flag in marker-constrained three-process journey. Reconcile actual results, fix failures, accept E3-02 only when complete, then proceed to E3-03.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "V2 activation now wired only to marked disposable native child, actual QML reservation/create/cancel/convert and restart assertions extended. Normal explicit persistent SQLite mode remains v1 pending full native evidence; 109 Windows/110/111 pending at inspection.",
+    "Checkpoint 111 full native CI passed both OS. Shared explicit persistent SQLite startup now activates verified backup-first v2 and exposes reservations; checkpoint 112 native verification pending. Normal app-local path not independently exercised by marker-constrained CI.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -27,7 +27,7 @@
     "phase_percentage_points": 0,
     "accepted_checks": []
   },
-  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_106.json",
+  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_111.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
     "decision_id": "DEC-028",
@@ -44,7 +44,7 @@
     "current_task": [
       "docs/engineering/E3_EXPANDED_OPERATIONS_PROPOSAL.md",
       "docs/engineering/E3_RESERVATION_CONTRACT.md",
-      "docs/engineering/E3_VERIFICATION_106.json",
+      "docs/engineering/E3_VERIFICATION_111.json",
       "src/application/p7_sandbox/sqlite_repository.h",
       "src/application/e2/workspace_recovery.h",
       "src/application/e2/fictional_workspace.h",
@@ -56,7 +56,8 @@
       "spikes/qtquick_p2/e2_native_restart.h",
       "spikes/qtquick_p2/fleet_remove_controller.cpp",
       "spikes/qtquick_p2/reservation_controller.h",
-      "spikes/qtquick_p2/CMakeLists.txt"
+      "spikes/qtquick_p2/CMakeLists.txt",
+      "spikes/qtquick_p2/launch_options.cpp"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

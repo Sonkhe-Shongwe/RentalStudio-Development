@@ -92,8 +92,11 @@ int main(int argc, char *argv[]) {
     for(const QString &stage:{QString("seed"),QString("finish"),QString("verify")})
         if(parser.isSet("e2-native-child-"+stage))e2Stage=stage;
     const bool e2Child=!e2Stage.isEmpty();
+    const bool explicitPrimary=parser.isSet("persistent-sqlite-demo");
     const QString e2Root=e2Child?e2::nativeTestRoot():QString{};
-    if(e2Child&&(e2Root.isEmpty()||parser.optionNames().size()!=1)) {
+    // A marked CI child may exercise the explicit operator flag. Other
+    // combined modes and unmarked directories are still refused.
+    if(e2Child&&(e2Root.isEmpty()||parser.optionNames().size()!=(explicitPrimary?2:1))) {
         qCritical()<<"E2 child refused: root valid"<<!e2Root.isEmpty()<<"option count"<<parser.optionNames().size();return 819;
     }
     const bool runtimeProbe = parser.isSet("e0-runtime-probe");
@@ -184,8 +187,8 @@ int main(int argc, char *argv[]) {
     const bool persistentDemo=parser.isSet("persistent-fictional-demo") || sessionTest;
     const bool sqlBackup=parser.isSet("persistent-sqlite-backup");
     const bool sqlRestore=parser.isSet("persistent-sqlite-restore-candidate");
-    const bool primarySql=parser.isSet("persistent-sqlite-demo")||sqlBackup||sqlRestore||e2Child;
-    if(primarySql && parser.optionNames().size()!=1) {
+    const bool primarySql=explicitPrimary||sqlBackup||sqlRestore||e2Child;
+    if(primarySql && parser.optionNames().size()!=((e2Child&&explicitPrimary)?2:1)) {
         qCritical()<<"Persistent SQLite mode must run alone";return 801;
     }
     const bool portfolioShowcase=parser.optionNames().isEmpty() ||
@@ -332,15 +335,14 @@ int main(int argc, char *argv[]) {
         }
         const QFileInfo db(QDir(path).filePath("fictional.sqlite"));
         if(!db.isFile()||db.isSymLink()) {qCritical()<<"SQLite database missing or unsafe; no reset performed";return 805;}
-        // Exercise the actual migration/UI composition only in the marked
-        // disposable native test until both-platform acceptance is established.
-        if(e2Child){
-            QString reason;
-            if(!e2::WorkspaceRecovery::activateV2(parent,&reason)){
-                qCritical()<<"E3 guarded native activation refused"<<reason;return 809;
-            }
+        // Explicit primary and marker-constrained native launches share
+        // the same verified backup-first migration, under the existing lock.
+        // Backup/restore-only commands return above and never activate a schema.
+        QString reason;
+        if(!e2::WorkspaceRecovery::activateV2(parent,&reason)){
+            qCritical()<<"E3 guarded primary activation refused"<<reason;return 809;
         }
-        sqlRepository=std::make_unique<p7fiction::Repository>(path,e2Child);
+        sqlRepository=std::make_unique<p7fiction::Repository>(path,true);
         if(!sqlRepository->ready()||!sqlRepository->fleetRows()) {
             qCritical()<<"SQLite workspace unavailable; existing records retained";return 806;
         }

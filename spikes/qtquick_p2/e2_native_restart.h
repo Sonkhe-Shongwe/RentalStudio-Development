@@ -53,7 +53,9 @@ inline int nativeRestartParent() {
         QProcess child;
         child.setProgram(QCoreApplication::applicationFilePath());
         child.setWorkingDirectory(root.path());
-        child.setArguments({"--e2-native-child-"+stage});
+        // Exercise the real explicit operator flag with an independently
+        // validated disposable root and stage-only exit.
+        child.setArguments({"--persistent-sqlite-demo","--e2-native-child-"+stage});
         child.start();
         if(!child.waitForStarted(10000)||!child.waitForFinished(45000)||
            child.exitStatus()!=QProcess::NormalExit||child.exitCode()!=0) {

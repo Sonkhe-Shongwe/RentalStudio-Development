@@ -1,0 +1,54 @@
+{
+  "checkpoint": 111,
+  "source": "c35ee3fe0bbd9dcaa599317bc2794a0b0d559d7c",
+  "run_id": 48960845397,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact names",
+  "jobs": [
+    {
+      "id": 150589441109,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 226.92,
+      "native_restart_seconds": 13.44,
+      "commands_seconds": 0.2
+    },
+    {
+      "id": 150589441476,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 262.55,
+      "native_restart_seconds": 16.09,
+      "commands_seconds": 1.04
+    }
+  ],
+  "prior_runs": [
+    {
+      "checkpoint": 109,
+      "run_id": 48959953989,
+      "status": "completed_success"
+    },
+    {
+      "checkpoint": 110,
+      "run_id": 48960254161,
+      "status": "completed_success",
+      "passed_per_os": 154
+    }
+  ],
+  "accepted_checks": [],
+  "accepted_delta": 0,
+  "criteria": [
+    "Guarded marker-only v2 activation, exact 154-name inventory and full native regression on both platforms.",
+    "Actual QML profile selection, reservation creation, overlapping and direct booking refusal, independent restart, cancellation and same-day conversion; final restart disables duplicate conversion and verifies exact totals.",
+    "Independent competing writer rejection, restored reservation history and original v1 pre-upgrade seed retained."
+  ],
+  "limitations": [
+    "Checkpoint 111 tested only marker-constrained primary children, not normal explicit persistent SQLite launch; no E3-02 acceptance until shared explicit startup revision passes.",
+    "Hosted native verification is not physical visual/performance acceptance; some QML field setup uses property assignment."
+  ]
+}
