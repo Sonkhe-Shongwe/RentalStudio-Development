@@ -4021,7 +4021,37 @@ ApplicationWindow {
                         focus: true
                         parent: Overlay.overlay
                         anchors.centerIn: Overlay.overlay
-                        width: Math.min(620, window.width - 80)
+                        width: Math.min(970, window.width - 64)
+                        padding: 18
+                        background: Rectangle {
+                            radius: 12
+                            color: designTokens.surface
+                            border.color: designTokens.cobaltBorder
+                        }
+                        header: Item {
+                            implicitHeight: 76
+                            ColumnLayout {
+                                anchors.fill: parent
+                                anchors.leftMargin: 18
+                                anchors.rightMargin: 18
+                                anchors.topMargin: 14
+                                anchors.bottomMargin: 6
+                                spacing: 3
+                                Label {
+                                    text: "RENTINMOTION  /  RENTAL OPERATIONS"
+                                    font.pixelSize: 10
+                                    font.letterSpacing: 1.3
+                                    font.weight: Font.DemiBold
+                                    color: designTokens.cobaltAccent
+                                }
+                                Label {
+                                    text: bookingDialog.title
+                                    font.pixelSize: 29
+                                    font.weight: Font.DemiBold
+                                    color: designTokens.cobaltInk
+                                }
+                            }
+                        }
                         standardButtons: Dialog.NoButton
                         closePolicy: Popup.CloseOnEscape
                         onOpened: {
@@ -4044,20 +4074,62 @@ ApplicationWindow {
                             })
                         }
                         contentItem: ColumnLayout {
-                            spacing: 10
-                            Label {
-                                text: "VEHICLE  ·  CUSTOMER  ·  REVIEW"
-                                color: designTokens.cobaltAccent
-                                font.pixelSize: 12
-                                font.bold: true
-                                Accessible.name: "Vehicle, Customer, Review"
-                            }
-                            Label {
-                                text: "No booking is created until you confirm the rental."
-                                color: designTokens.cobaltMuted; wrapMode: Text.WordWrap
-                            }
+                            spacing: 12
                             RowLayout {
-                                Label { text: "Vehicle ID"; color: designTokens.cobaltInk; Layout.preferredWidth: 92 }
+                                Layout.fillWidth: true
+                                Label {
+                                    text: "01 / DETAILS"
+                                    font.weight: Font.DemiBold
+                                    font.pixelSize: 11
+                                    color: designTokens.cobaltAccent
+                                    Layout.fillWidth: true
+                                }
+                                Label {
+                                    text: "02 / REVIEW"
+                                    font.weight: Font.DemiBold
+                                    font.pixelSize: 11
+                                    color: bookingActions.canConfirm ? designTokens.cobaltAccent : designTokens.cobaltMuted
+                                    Layout.fillWidth: true
+                                }
+                                Label {
+                                    text: "03 / CONFIRM"
+                                    font.weight: Font.DemiBold
+                                    font.pixelSize: 11
+                                    color: designTokens.cobaltMuted
+                                }
+                            }
+                            Rectangle {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 1
+                                color: designTokens.cobaltBorder
+                            }
+                            GridLayout {
+                                objectName: "bookingWorkSurface"
+                                Layout.fillWidth: true
+                                columns: 2
+                                columnSpacing: 16
+                                rowSpacing: 10
+                                ColumnLayout {
+                                    objectName: "bookingFormPanel"
+                                    Layout.fillWidth: true
+                                    Layout.alignment: Qt.AlignTop
+                                    Layout.preferredWidth: 510
+                                    Layout.minimumWidth: 360
+                                    spacing: 8
+                                    Label {
+                                        text: "Booking details"
+                                        color: designTokens.cobaltInk
+                                        font.pixelSize: 21
+                                        font.weight: Font.DemiBold
+                                    }
+                                    Label {
+                                        text: "No booking is created until you confirm the rental."
+                                        color: designTokens.cobaltMuted
+                                        Layout.fillWidth: true
+                                        wrapMode: Text.WordWrap
+                                    }
+                            RowLayout {
+                                Label { text: "Vehicle ID"; color: designTokens.cobaltInk; Layout.preferredWidth: 76 }
                                 AccessibleTextField {
                                     id: bookingVehicleId
                                     cobaltStyle: true
@@ -4082,6 +4154,7 @@ ApplicationWindow {
                                 objectName: "bookingPreviewButton"
                                 enabled: !primarySqliteWorkspace || (fleet.snapshotAvailable && rentalsModel.snapshotAvailable)
                                 text: bookingActions.needsFreshQuote ? "Refresh quote" : "Preview quote"
+                                Layout.fillWidth: true
                                 Layout.minimumHeight: 44
                                 hoverEnabled: true
                                 background: Rectangle {
@@ -4105,37 +4178,11 @@ ApplicationWindow {
                                     : "Review the quote before confirming the booking."
                                 onClicked: bookingActions.preview(bookingVehicleId.text, bookingDays.value)
                             }
-                            Rectangle {
-                                objectName: "bookingQuotePanel"
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: Math.max(76, quotePanelContent.implicitHeight + 24)
-                                color: designTokens.cobaltSuccessSoft
-                                border.color: designTokens.cobaltBorder
-                                radius: 10
-                                ColumnLayout {
-                                    id: quotePanelContent
-                                    anchors.fill: parent
-                                    anchors.margins: 12
-                                    spacing: 6
-                                    Label {
-                                        text: "LIVE QUOTE · NOT A PAYMENT"
-                                        color: designTokens.cobaltAccent
-                                        font.bold: true
-                                        font.pixelSize: 12
-                                    }
-                                    DomainMessage {
-                                        objectName: "bookingQuoteSummary"
-                                        emphasized: bookingActions.canConfirm
-                                        text: bookingActions.quoteSummary !== ""
-                                            ? bookingActions.quoteSummary
-                                            : "Enter a vehicle and duration, then preview the current quote."
-                                    }
-                                }
-                            }
                             // A declined confirmation must be explained inside
                             // the still-open dialog, not behind its modal shade.
                             DomainMessage {
                                 objectName: "bookingDialogFeedback"
+                                visible: text !== ""
                                 text: bookingActions.lastMessage
                             }
                             Label {
@@ -4162,14 +4209,121 @@ ApplicationWindow {
                                 placeholderText: "Contact number"
                                 enabled: !persistentFictionalDemo
                             }
+                            Label {
+                                visible: operationsActions.supported
+                                text: "Checkout inspection"
+                                color: designTokens.cobaltInk
+                                font.weight: Font.DemiBold
+                            }
                             ComboBox {
                                 id: bookingCondition
                                 objectName: "bookingInspectionCondition"
                                 visible: operationsActions.supported
                                 Layout.fillWidth: true
+                                Layout.minimumHeight: 44
                                 model: ["Good","Minor wear","Needs attention"]
                                 currentIndex: -1
                                 Accessible.name: "Checkout inspection condition"
+                            }
+                                }
+                                Rectangle {
+                                    id: bookingQuoteCard
+                                    objectName: "bookingQuotePanel"
+                                    Layout.fillWidth: true
+                                    Layout.alignment: Qt.AlignTop
+                                    Layout.preferredWidth: 320
+                                    Layout.minimumWidth: 250
+                                    implicitHeight: quotePanelContent.implicitHeight + 24
+                                    color: "#111318"
+                                    border.color: "#303846"
+                                    radius: 10
+                                    readonly property string vehicleKey: bookingVehicleId.text.trim().toUpperCase()
+                                    readonly property string modelName: fleet.vehicleNames[vehicleKey] || ""
+                                    ColumnLayout {
+                                        id: quotePanelContent
+                                        anchors.left: parent.left
+                                        anchors.right: parent.right
+                                        anchors.top: parent.top
+                                        anchors.margins: 12
+                                        spacing: 8
+                                        Rectangle {
+                                            Layout.fillWidth: true
+                                            Layout.preferredHeight: 126
+                                            color: "#262D38"
+                                            radius: 6
+                                            clip: true
+                                            Image {
+                                                id: bookingReferencePhoto
+                                                objectName: "bookingReferencePhoto"
+                                                anchors.fill: parent
+                                                source: bookingQuoteCard.modelName !== "" &&
+                                                        fleetPhotos.revision >= 0 &&
+                                                        fleetPhotos.hasPhoto(bookingQuoteCard.vehicleKey)
+                                                    ? "image://fleetphotos/" + bookingQuoteCard.vehicleKey +
+                                                      "?v=" + fleetPhotos.revision : ""
+                                                fillMode: Image.PreserveAspectFit
+                                                asynchronous: true
+                                                visible: source !== "" && status === Image.Ready
+                                                Accessible.ignored: true
+                                            }
+                                            Label {
+                                                anchors.centerIn: parent
+                                                width: parent.width - 20
+                                                visible: !bookingReferencePhoto.visible
+                                                text: bookingQuoteCard.modelName === ""
+                                                    ? "Enter a valid vehicle ID"
+                                                    : "Reference photo unavailable"
+                                                horizontalAlignment: Text.AlignHCenter
+                                                wrapMode: Text.WordWrap
+                                                color: "#C3CAD5"
+                                            }
+                                        }
+                                        Label {
+                                            visible: bookingReferencePhoto.visible
+                                            text: "MODEL REFERENCE · NOT A UNIT PHOTO"
+                                            font.pixelSize: 9
+                                            color: "#C3CAD5"
+                                            Layout.fillWidth: true
+                                            wrapMode: Text.WordWrap
+                                        }
+                                        Label {
+                                            text: bookingActions.canConfirm ? "02 / REVIEWED QUOTE" : "01 / QUOTE PREVIEW"
+                                            font.pixelSize: 10
+                                            font.letterSpacing: 1
+                                            font.weight: Font.DemiBold
+                                            color: "#A9C8FF"
+                                        }
+                                        Label {
+                                            objectName: "bookingReferenceName"
+                                            text: bookingQuoteCard.modelName !== "" ? bookingQuoteCard.modelName : "Vehicle not selected"
+                                            color: "#FFFFFF"
+                                            font.pixelSize: 22
+                                            font.weight: Font.DemiBold
+                                            Layout.fillWidth: true
+                                            wrapMode: Text.WordWrap
+                                        }
+                                        DomainMessage {
+                                            objectName: "bookingQuoteSummary"
+                                            emphasized: bookingActions.canConfirm
+                                            color: "#F1F5F9"
+                                            text: bookingActions.quoteSummary !== ""
+                                                ? bookingActions.quoteSummary
+                                                : "Enter a vehicle and duration, then preview the current quote."
+                                        }
+                                        Label {
+                                            text: "Booked value · not a payment"
+                                            color: "#C3CAD5"
+                                            font.pixelSize: 11
+                                            Layout.fillWidth: true
+                                            wrapMode: Text.WordWrap
+                                        }
+                                    }
+                                }
+                            }
+                            Rectangle {
+                                Layout.fillWidth: true
+                                Layout.preferredHeight: 1
+                                color: designTokens.cobaltBorder
                             }
                             RowLayout {
                                 Layout.fillWidth: true
@@ -4177,6 +4331,7 @@ ApplicationWindow {
                                     id: bookingCancelButton
                                     objectName: "bookingCancelButton"
                                     text: "Cancel"
+                                    Layout.minimumWidth: 104
                                     Layout.minimumHeight: 44
                                     hoverEnabled: true
                                     background: Rectangle {
@@ -4199,6 +4354,7 @@ ApplicationWindow {
                                     id: bookingConfirmButton
                                     objectName: "bookingConfirmButton"
                                     text: "Confirm booking"
+                                    Layout.minimumWidth: 168
                                     Layout.minimumHeight: 44
                                     enabled: bookingActions.canConfirm && (!operationsActions.supported || bookingCondition.currentIndex>=0) && (!primarySqliteWorkspace || (fleet.snapshotAvailable && rentalsModel.snapshotAvailable))
                                     hoverEnabled: true
