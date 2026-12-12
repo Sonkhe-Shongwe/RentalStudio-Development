@@ -4,9 +4,9 @@
   "as_of": "2026-12-12",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 60,
-  "overall_percent": 60,
-  "source_revision": "6af3886969ef11a13a34c48a58dcbc3e152c8840",
+  "earned_points": 63,
+  "overall_percent": 63,
+  "source_revision": "649da3d75be33e260687d3b2b71fb4ba0115a7f6",
   "phases": [
     {
       "id": "BOOT",
@@ -267,8 +267,8 @@
           "id": "E2-01",
           "weight": 3,
           "criterion": "Approved schema/repository and migration contract with fictional-only safety",
-          "status": "pending",
-          "evidence": "Proposed bounded primary SQLite contract in E2_PRIMARY_PERSISTENCE_PROPOSAL.md; DEC-007 owner approval pending."
+          "status": "accepted",
+          "evidence": "Explicit owner adoption of checkpoint 89 contract, recorded at checkpoint 90 in DEC-007. P7 schema, exact bundled seed and repository interface reconciled; implementation/runtime gates separate."
         },
         {
           "id": "E2-02",

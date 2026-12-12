@@ -234,3 +234,7 @@ Checkpoint 87 exact source 00b43e3, run 48930169653: 150/150 CTests on each OS; 
 ## Checkpoint 89 | E1 accepted; E2 owner contract gate
 
 Checkpoint 88 source 6af3886, run 48941588618: exact 150/150 CTests on each OS; minimum focus, contract details, cancel and latest authoritative return outcome passed. Verified three archive SHA-256s and decoded 104 PNGs plus 54 walkthrough JPEGs. Reviewed eight minimum modal captures (1024x660) and four real Windows journey frames (1280x720); correct R001 R1,400 booked total and R003 returned banner/vehicle availability. E1-04/05 engineering accepted +6; E1 18/18, overall 60/100. Final visual/physical/accessibility and release acceptance remain separate. E2 primary schema/migration proposal prepared; DEC-007 owner approval required.
+
+## Checkpoint 90 | E2 approved and actual bundled seed repository
+
+Checkpoint 90: explicit owner adoption of checkpoint 89 bounded E2 contract; schema/interface reconciled against existing P7 normalized repository and exact bundled source. E2-01 accepted +3. Source increment: fixed embedded fictional seed hashes, typed strict preflight, transactional seed insertion, per-record exact reconciliation and independent reopen before staged directory publication; unreferenced removal with history guard/rollback and nonreused IDs. Three additional native tests (153 total, original 150 preserved). No new native execution yet, no E2-02/03/04 credit or UI cutover.

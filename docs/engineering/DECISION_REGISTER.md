@@ -54,3 +54,9 @@ Accepted and consumed at checkpoint 79. E0-03 remains 0/3, E0 remains 7/10; no c
 ## DEC-007 | E2 bounded contract submitted for review (checkpoint 89)
 
 E1 engineering acceptance does not grant primary persistence authority. [E2 proposal](E2_PRIMARY_PERSISTENCE_PROPOSAL.md) is ready for explicit owner decision; no data-policy, expanded operations, or primary storage changes are adopted yet. DEC-027 remains consumed.
+
+## DEC-007 | Explicit primary persistence approval (checkpoint 90)
+
+Owner: "I approve the E2 primary SQLite persistence contract in checkpoint 89. Proceed with E2 implementation, preserving the fictional-data safeguards, existing functionality, R0 and separate approval boundaries."
+
+Approved exact contract at 649da3d75be33e260687d3b2b71fb4ba0115a7f6. E2-01 accepted +3; approval consumed, no wider scope or data-policy change. Native seed and command verification, actual primary controller integration and backup/restore remain separate engineering checks.

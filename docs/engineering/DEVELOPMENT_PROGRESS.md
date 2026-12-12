@@ -1,6 +1,6 @@
 # Development progress | plan v0.1 (provisional)
 
-**60/100 accepted points (60%).** E0 7/10; E1 18/18 (100%, engineering accepted); E2 0/12. Checkpoint 89 earns E1-04/05 +6 from verified checkpoint 88. E2 primary contract pending explicit approval. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
+**63/100 accepted points (63%).** E1 18/18; E0 7/10; E2 3/12 (25%). E2-01 owner approval +3. Checkpoint 90 source pending native verification. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -12,11 +12,11 @@
 | D2 | Design system and motion | 10 | 10 | 100.0% |
 | E0 | Engineering foundation | 10 | 7 | 70.0% |
 | E1 | Core workspace redesign | 18 | 18 | 100.0% |
-| E2 | Unified SQLite persistence | 12 | 0 | 0.0% |
+| E2 | Unified SQLite persistence | 12 | 3 | 25.0% |
 | E3 | Expanded operations (provisional) | 12 | 0 | 0.0% |
 | E4 | Visual refinement and performance | 10 | 0 | 0.0% |
 | REL | Release | 3 | 0 | 0.0% |
-| Total | | 100 | 60 | 60.0% |
+| Total | | 100 | 63 | 63.0% |
 
 ## Rules
 
@@ -97,7 +97,7 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 
 | Check | Points | Acceptance criterion | Status | Evidence |
 |---|---:|---|---|---|
-| E2-01 | 3 | Approved schema/repository and migration contract with fictional-only safety | pending | [Proposed contract](E2_PRIMARY_PERSISTENCE_PROPOSAL.md); DEC-007 approval pending. |
+| E2-01 | 3 | Approved schema/repository and migration contract with fictional-only safety | accepted | Explicit owner adoption of checkpoint 89 contract, recorded at checkpoint 90 in DEC-007. P7 schema, exact bundled seed and repository interface reconciled; implementation/runtime gates separate. |
 | E2-02 | 3 | Exact money, IDs, transactional booking and history rules verified | pending | Pending |
 | E2-03 | 3 | Safe migration/recovery with preserved records verified | pending | Pending |
 | E2-04 | 3 | Primary UI and persistent lifecycle integrated and regression-tested | pending | Pending |

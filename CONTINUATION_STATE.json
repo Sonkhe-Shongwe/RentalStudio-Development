@@ -10,27 +10,27 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E1-accepted-E2-contract-proposed-89",
-  "status": "E1_engineering_accepted_E2_primary_persistence_owner_gate",
-  "last_verified_parent": "6af3886969ef11a13a34c48a58dcbc3e152c8840",
+  "checkpoint": "E2-approved-bundled-seed-repository-90",
+  "status": "E2_01_approved_seed_repository_source_pending_CI",
+  "last_verified_parent": "649da3d75be33e260687d3b2b71fb4ba0115a7f6",
   "next_task": {
-    "id": "E2-01",
-    "action": "Obtain explicit owner approval of docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md under DEC-007; then implement approved primary SQLite contract and E2-02/03/04 with synthetic evidence. Do not replay DEC-027 or switch storage before approval.",
-    "owner_action_required": true
+    "id": "E2-02",
+    "action": "Verify checkpoint 90 exact 150 baseline + 3 E2 native cases; correct failures, then integrate shared repository interface and canonical cents in production controllers, backup/restore and explicit SQLite mode. No credit before evidence.",
+    "owner_action_required": false
   },
   "subsequent_task": {
-    "id": "E2-02",
-    "action": "Implement exact cents and transactional repository/controller parity, then staged fictional migration/recovery and UI integration after E2-01 approval.",
+    "id": "E2-03",
+    "action": "Verify migration and backup/restore, then complete E2-04 primary UI parity.",
     "owner_action_required": false
   },
   "progress": {
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
-    "functional": "E1 core production workspaces engineering accepted at checkpoint 88, 150/150 native tests each OS. Primary SQLite and expanded operations not implemented.",
-    "engineering": "Checkpoint 88 source 6af3886, run 48941588618: exact 150/150 CTests on each OS; minimum focus, contract details, cancel and latest authoritative return outcome passed. Verified three archive SHA-256s and decoded 104 PNGs plus 54 walkthrough JPEGs. Reviewed eight minimum modal captures (1024x660) and four real Windows journey frames (1280x720); correct R001 R1,400 booked total and R003 returned banner/vehicle availability. E1-04/05 engineering accepted +6; E1 18/18, overall 60/100. Final visual/physical/accessibility and release acceptance remain separate. E2 primary schema/migration proposal prepared; DEC-007 owner approval required.",
+    "functional": "E1 engineering accepted; E2 staged bundled seed and command source implemented but not yet executed; primary UI still legacy.",
+    "engineering": "Checkpoint 90: explicit owner adoption of checkpoint 89 bounded E2 contract; schema/interface reconciled against existing P7 normalized repository and exact bundled source. E2-01 accepted +3. Source increment: fixed embedded fictional seed hashes, typed strict preflight, transactional seed insertion, per-record exact reconciliation and independent reopen before staged directory publication; unreferenced removal with history guard/rollback and nonreused IDs. Three additional native tests (153 total, original 150 preserved). No new native execution yet, no E2-02/03/04 credit or UI cutover.",
     "aesthetic": "D1/D2 approved and E1 engineering accepted; final aesthetic/physical/assistive and product acceptance separate.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 88 source 6af3886, run 48941588618: exact 150/150 CTests on each OS; minimum focus, contract details, cancel and latest authoritative return outcome passed. Verified three archive SHA-256s and decoded 104 PNGs plus 54 walkthrough JPEGs. Reviewed eight minimum modal captures (1024x660) and four real Windows journey frames (1280x720); correct R001 R1,400 booked total and R003 returned banner/vehicle availability. E1-04/05 engineering accepted +6; E1 18/18, overall 60/100. Final visual/physical/accessibility and release acceptance remain separate. E2 primary schema/migration proposal prepared; DEC-007 owner approval required.",
+    "verification": "Checkpoint 90: explicit owner adoption of checkpoint 89 bounded E2 contract; schema/interface reconciled against existing P7 normalized repository and exact bundled source. E2-01 accepted +3. Source increment: fixed embedded fictional seed hashes, typed strict preflight, transactional seed insertion, per-record exact reconciliation and independent reopen before staged directory publication; unreferenced removal with history guard/rollback and nonreused IDs. Three additional native tests (153 total, original 150 preserved). No new native execution yet, no E2-02/03/04 credit or UI cutover.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -323,10 +323,13 @@
     "docs/engineering/E1_FAILURE_86.json",
     "docs/engineering/E1_VERIFICATION_87.json",
     "docs/engineering/E1_VERIFICATION_88.json",
-    "docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md"
+    "docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md",
+    "src/application/e2/fictional_workspace.h",
+    "tests/p7_sandbox/e2_primary_seed_tests.cpp",
+    "tests/p7_sandbox/CMakeLists.txt"
   ],
   "blockers": [
-    "E2-01 primary SQLite schema/migration contract owner approval (DEC-007).",
+    "E2-02/03/04 native verification, controller integration, backup/restore and explicit persistent UI pending.",
     "E0-03 physical requirements retained for E4, unearned."
   ],
   "updated": "2026-12-12",
@@ -348,24 +351,23 @@
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
-    "earned_points": 60,
+    "earned_points": 63,
     "total_points": 100,
-    "overall_percent": 60,
+    "overall_percent": 63,
     "current_phase": "E2",
-    "phase_earned": 0,
+    "phase_earned": 3,
     "phase_total": 12,
-    "phase_percent": 0,
+    "phase_percent": 25,
     "report": "docs/engineering/DEVELOPMENT_PROGRESS.json"
   },
   "progress_delta": {
-    "overall_percentage_points": 6,
-    "phase_percentage_points": 33.33333333333333,
+    "overall_percentage_points": 3,
+    "phase_percentage_points": 25,
     "accepted_checks": [
-      "E1-04",
-      "E1-05"
+      "E2-01"
     ]
   },
-  "approval_gate": "D1/D2 and DEC-027 consumed. E1 engineering accepted. DEC-007 primary SQLite contract requires separate owner approval; E2 proposal ready. Final brand/product, expanded scope, data policy, spending, manual CI and release remain separate.",
+  "approval_gate": "DEC-007 primary SQLite bounded implementation authorized by explicit owner approval at checkpoint 89, recorded and consumed at checkpoint 90. No E3, data-policy expansion, final product/brand, spending, manual CI or release approval.",
   "design_brief_approval": {
     "version": "0.1",
     "approved_revision": "e6978a8f157e2b7e9bbb31a8b52875f3f482f967",
@@ -835,17 +837,18 @@
       "CONTINUATION_STATE.json"
     ],
     "current_task": [
-      "docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md",
-      "docs/engineering/E1_VERIFICATION_88.json",
-      "docs/engineering/DECISION_REGISTER.md",
-      "docs/product/MASTER_SPECIFICATION.md",
-      "docs/engineering/CAPABILITY_REGISTER.md",
+      "src/application/e2/fictional_workspace.h",
+      "tests/p7_sandbox/e2_primary_seed_tests.cpp",
       "src/application/p7_sandbox/sqlite_repository.h",
+      "tests/p7_sandbox/CMakeLists.txt",
+      "tests/verify_ctest_inventory.py",
+      "docs/engineering/E2_PRIMARY_PERSISTENCE_PROPOSAL.md",
       "src/application/p7_sandbox/sqlite_read_projection.h",
-      "tests/p7_sandbox/p7_legacy_preflight_tests.cpp",
-      "tests/p7_sandbox/p7_normalized_repository_tests.cpp",
-      "tests/p7_sandbox/p7_sqlite_backup_tests.cpp",
       "rentalsystem.h",
+      "src/application/rental_quote_service.h",
+      "src/application/rental_confirm_service.h",
+      "src/application/rental_read_service.h",
+      "src/application/fleet_read_service.h",
       "spikes/qtquick_p2/Main.qml"
     ],
     "acceptance": [

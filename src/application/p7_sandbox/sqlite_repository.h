@@ -19,6 +19,7 @@
 #include <functional>
 #include <utility>
 
+namespace e2 { class SeedWorkspace; }
 namespace p7fiction {
 enum class Status { Ok, Invalid, Unavailable, Stale, Failed };
 struct Quote {
@@ -50,6 +51,7 @@ struct FleetRows {
     QList<RentalRow> rentals;
 };
 class Repository final {
+    friend class e2::SeedWorkspace;
     QString m_root, m_connection;
     QSqlDatabase db;
     bool live=false, rejectNext=false;
@@ -115,6 +117,38 @@ class Repository final {
            value.toLongLong()==std::numeric_limits<qint64>::max())return {};
         if(!run("UPDATE counters SET next_id=next_id+1 WHERE kind=?",{kind}))return {};
         return kind+QString("%1").arg(value.toLongLong(),3,10,QChar('0'));
+    }
+    // E2 seed insertion is deliberately private; only the bundled-seed
+    // workspace can call it after validating exact fictional resource bytes.
+    bool importSeed(const FleetRows &seed) {
+        if(!live || count("vehicles")!=0 || count("rentals")!=0 ||
+           next("C")!=1 || next("M")!=1 || next("R")!=1 || !begin())return false;
+        QHash<QString,qint64> high{{"C",0},{"M",0},{"R",0}};
+        const auto observe=[&](const QString &id,const QString &prefix){
+            bool ok=false;const qint64 n=id.mid(1).toLongLong(&ok);
+            if(!ok || n<1 || n==std::numeric_limits<qint64>::max() ||
+               id!=prefix+QString("%1").arg(n,3,10,QChar('0')))return false;
+            high[prefix]=qMax(high.value(prefix),n);return true;
+        };
+        for(const auto &v:seed.vehicles) {
+            const QString prefix=v.kind=="Car"?"C":"M";
+            if(!observe(v.id,prefix)||!run("INSERT INTO vehicles VALUES(?,?,?,?,?,?,?)",
+                  {v.id,v.kind,v.brand,v.model,v.spec,v.rateCents,v.state})) {
+                rollback();return false;
+            }
+        }
+        for(const auto &r:seed.rentals) {
+            const QVariant actual=r.actual.isValid()?QVariant(r.actual.toString(Qt::ISODate)):QVariant();
+            if(!observe(r.id,"R")||!run("INSERT INTO rentals VALUES(?,?,?,?,?,?,?,?,?)",
+                  {r.id,r.vehicleId,r.start.toString(Qt::ISODate),r.expected.toString(Qt::ISODate),
+                   actual,r.days,r.dailyCents,r.totalCents,r.status})) {
+                rollback();return false;
+            }
+        }
+        for(auto i=high.cbegin();i!=high.cend();++i)if(!run("UPDATE counters SET next_id=? WHERE kind=?",
+            {i.value()+1,i.key()})){rollback();return false;}
+        if(!integrity() || !vehicleRows() || !rentalRows()){rollback();return false;}
+        return commit();
     }
 public:
     explicit Repository(const QString &root)
@@ -320,6 +354,18 @@ public:
         if(!run("UPDATE rentals SET status='ARCHIVED' WHERE id=? AND status='RETURNED'",{id})){
             rollback();return Status::Failed;
         }
+        return commit()?Status::Ok:Status::Failed;
+    }
+    // Preserve existing unreferenced removal, not retirement-by-default.
+    // All historical references block removal and issued IDs stay consumed.
+    Status removeUnreferenced(const QString &id) {
+        if(!live)return Status::Invalid;
+        if(!begin())return Status::Failed;
+        if(!one("SELECT id FROM vehicles WHERE id=?",{id}).isValid() ||
+           one("SELECT 1 FROM rentals WHERE vehicle_id=? COLLATE NOCASE",{id}).isValid()) {
+            rollback();return Status::Unavailable;
+        }
+        if(!run("DELETE FROM vehicles WHERE id=?",{id})){rollback();return Status::Failed;}
         return commit()?Status::Ok:Status::Failed;
     }
     Status retire(const QString &id) {

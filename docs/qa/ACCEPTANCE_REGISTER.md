@@ -1,4 +1,4 @@
-# Acceptance register | E2 owner contract gate
+# Acceptance register | E2 active
 
 The [weighted register](../engineering/DEVELOPMENT_PROGRESS.json) defines unchanged criteria and earned points. Test success, implementation, design approval and release are separate.
 
@@ -15,7 +15,7 @@ The [weighted register](../engineering/DEVELOPMENT_PROGRESS.json) defines unchan
 | VIS-TARGET | Direction selected; production fidelity/final 90/100 target pending. |
 | MOTION | Native reversal and reduced-motion cases pass. Physical frame timing/latency not measured. |
 | ACCESS | Source contrast and targeted keyboard states verified; full scaling, assistive technology, essential-path and rendered accessibility pending. |
-| DATA | Primary SQLite migration/integration not accepted; Lab remains isolated. |
+| DATA | E2 bounded contract approved; staged seed repository source pending native CI; primary SQLite migration/integration not accepted. |
 | REL | Not accepted; final brand and release approvals separate. |
 
 Evidence must contain source revision, environment, command, outcome and limitations. 150 tests per OS are one suite, not 300 distinct tests. Failures are recorded with exact errors when available. Historical upstream logs are not new destination acceptance.
@@ -24,4 +24,4 @@ Evidence must contain source revision, environment, command, outcome and limitat
 
 All previous migration, R0, D0, D1 and failed/passed D2 notes preserved in [pinned pre-audit register](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/blob/26a5bf59c52032c515fe005484a9c096120b9574/docs/qa/ACCEPTANCE_REGISTER.md) and [checkpoint history](../engineering/CHECKPOINT_HISTORY.md). No criteria removed, no source or acceptance change in checkpoint 64. Windows larger screenshot requests clamped; full native quality acceptance not inferred. [Live state](../../CONTINUATION_STATE.json).
 
-E0-01/02/04 accepted (7/10); physical E0-03 retained at E4. E1-01 through E1-05 engineering accepted (18/18); E2-01 pending separate owner approval. Final visual, physical, assistive and release gates remain.
+E0-01/02/04 accepted (7/10); physical E0-03 retained at E4. E1-01 through E1-05 engineering accepted (18/18); E2-01 accepted on explicit owner approval; E2-02/03/04 pending native and integrated evidence. Final visual, physical, assistive and release gates remain.

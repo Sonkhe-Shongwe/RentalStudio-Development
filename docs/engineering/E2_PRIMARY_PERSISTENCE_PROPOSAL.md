@@ -1,6 +1,6 @@
-# E2 | Primary SQLite persistence contract (proposal for owner approval)
+# E2 | Primary SQLite persistence contract (owner approved)
 
-Status: PROPOSED, not approved or implemented. DEC-007 and the separate primary-persistence approval boundary govern. Baseline: 6af3886969ef11a13a34c48a58dcbc3e152c8840, E1 native engineering accepted. No expansion into customer management, reservations, maintenance, reports, cloud, payment, commercial data or showcase changes.
+Status: APPROVED by owner at checkpoint 89, recorded at checkpoint 90; implementation in progress. DEC-007 and the separate primary-persistence approval boundary govern. Baseline: 6af3886969ef11a13a34c48a58dcbc3e152c8840, E1 native engineering accepted. No expansion into customer management, reservations, maintenance, reports, cloud, payment, commercial data or showcase changes.
 
 ## Product outcome
 Offer a local persistent fictional portfolio workspace using the same Cobalt Overview, Vehicles and Rentals UI. Ordinary reset-on-exit demo remains available and visibly distinct. An explicitly selected persistent fictional mode retains verified bookings, returns, archive history, vehicle records and reference images across app restart. No hidden database creation for existing reset-mode sessions. Keep legacy Widgets and original text fixtures as regression baselines. Reuse C++17, Qt Quick, CMake and Qt SQL/QSQLITE already exercised by the isolated P7 lab. R0.
@@ -27,7 +27,7 @@ The isolated p7fiction::Repository currently implements integer cents, transacti
 | E2-03 | 3 | Actual 131-vehicle approved fictional import/reconciliation; corrupt/duplicate/orphan/money failures, interrupted stage, duplicate destination refusal, backup/reopen and verified restore. Preserve source hashes. |
 | E2-04 | 3 | Existing Cobalt UI using SQL in explicit persistent fictional mode: add/search/quote/commit/return/history/archive, restart and retrieve, occupancy/metrics/photos verified, legacy/reset mode parity and full native Windows/Linux regression. |
 
-Existing P7 normalized/legacy-preflight/backup/process/bridge tests provide prior lab evidence only; no E2 points yet. Keep implementation batches focused, no enterprise security expansion. Existing physical E0-03 remains at E4. Final brand/product and E3 scope require independent approval.
+Existing P7 tests provide prior lab evidence only. E2-01 earns 3 points on explicit owner approval; new native source and E2-02/03/04 remain unverified. Keep implementation batches focused, no enterprise security expansion. Existing physical E0-03 remains at E4. Final brand/product and E3 scope require independent approval.
 
-## Approval requested
+## Approved scope (historical request)
 Approve this bounded E2 primary SQLite contract and authorize its implementation, including generated-fictional seed migration only and preservation of existing reset-mode and history safeguards. This does not approve E3, new data policies, final product, showcase publication or spending.
