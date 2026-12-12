@@ -1,0 +1,9 @@
+# E3-04 | Local reports, exports and workspace preferences
+
+Authority: DEC-028 and [bounded E3 proposal](E3_EXPANDED_OPERATIONS_PROPOSAL.md). Noncommercial fictional operations only.
+
+- Three report datasets: rentals, reservations and maintenance. Each comes from one coherent validated v3 snapshot. Optional inclusive start-date boundaries (not activity-overlap dates), status filter specific to dataset. Empty result is valid; invalid filter/read failure is unavailable, not zero. Deterministic start date then identifier order.
+- Rental total is the effective booked commitment, including extensions once, across matching statuses. Reservation outstanding commitment sums matching RESERVED only; converted/cancelled original amount remains visible on its own row but never counted as outstanding. Maintenance is count-only. No payment/revenue claim; no combination of overlapping monetary categories. Exact integer cents, checked addition.
+- CSV exports the reviewed filtered rows in the same deterministic order, fixed identifier/status/date/amount fields only, UTF-8 with quoted cells and CRLF. No contacts, customer names, arbitrary free-text vehicle labels or payment information. Explicit new local .csv destination; existing files refused, no database changes. No silent requery or export on refresh failure.
+- Practical settings: explicitly saved report dataset/status and Fleet gallery/table preference in a small separate app-parent JSON file; defaults for absent file, malformed file unavailable until explicit save. No arbitrary paths, credentials or real data. Preferences are not part of the ledger backup.
+- Checkpoint 118 adds the report/CSV/preferences core and command regression assertions. GUI presentation, explicit local file chooser, preference application and native restart evidence still required. No E3-04 acceptance before full evidence.

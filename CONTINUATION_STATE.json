@@ -4,30 +4,32 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-primary-v3-activation-117",
-  "last_verified_parent": "28e068943fc193a0e26fe5505347bb2f6a6d2b8b",
+  "checkpoint": "e3-reporting-core-118",
+  "last_verified_parent": "a007e7c1473a94eb32c26e1ba033ef3eb118c569",
   "updated": "2026-12-12",
   "next_task": {
-    "id": "E3-03",
-    "action": "Reconcile checkpoint 117 automatic native CI. If the shared primary path, used v2 migration, fresh v1/v2/v3 startup, independent reopen and full regression pass, accept E3-03 (+3) and immediately start E3-04 reporting/export/settings under DEC-028; fix any concrete failures first.",
+    "id": "E3-04",
+    "action": "Reconcile checkpoint 118 native CI and fix failures. Connect report snapshots, inclusive start-date/status filters, exact summaries and explicit new CSV file chooser to Cobalt; apply and persist workspace report/fleet preferences; exercise actual native export and independent settings restart before E3-04 acceptance.",
     "owner_action_required": false
   },
   "subsequent_task": {
-    "id": "E3-04",
-    "action": "After E3-03 acceptance implement approved summaries, filters, fictional CSV exports and practical workspace settings.",
+    "id": "E4-01",
+    "action": "After E3-04 acceptance, execute approved native motion/latency/frame pacing and physical verification requirements, preserving E0-03 and separate final visual/owner acceptance gates.",
     "owner_action_required": false
   },
   "blockers": [
-    "Checkpoint 116 full isolated native v3 journey passed. Checkpoint 117 enables normal explicit primary v3 and adds fresh-start/reopen proof; latest native CI pending. E3-03 acceptance not yet awarded.",
+    "E3-03 accepted from checkpoint 117. E3-04 report/CSV/preferences core implemented; Cobalt report UI, explicit local chooser, preference integration and native evidence pending.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
-    "overall_percentage_points": 0,
-    "phase_percentage_points": 0,
-    "accepted_checks": []
+    "overall_percentage_points": 3,
+    "phase_percentage_points": 25,
+    "accepted_checks": [
+      "E3-03"
+    ]
   },
-  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_116.json",
+  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_117.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
     "decision_id": "DEC-028",
@@ -43,25 +45,17 @@
     ],
     "current_task": [
       "docs/engineering/E3_EXPANDED_OPERATIONS_PROPOSAL.md",
-      "docs/engineering/E3_RESERVATION_CONTRACT.md",
-      "docs/engineering/E3_OPERATIONS_CONTRACT.md",
+      "docs/engineering/E3_REPORTING_CONTRACT.md",
+      "docs/engineering/E3_VERIFICATION_117.json",
+      "src/application/e2/operations_report.h",
       "src/application/p7_sandbox/sqlite_repository.h",
-      "src/application/e2/workspace_recovery.h",
-      "src/application/e2/application_repository.h",
       "src/application/e2/sqlite_application_repository.h",
       "tests/p7_sandbox/e2_primary_seed_tests.cpp",
       "spikes/qtquick_p2/main.cpp",
       "spikes/qtquick_p2/Main.qml",
       "spikes/qtquick_p2/e2_native_restart.h",
-      "spikes/qtquick_p2/reservation_controller.h",
-      "src/application/p7_sandbox/sqlite_read_projection.h",
-      "spikes/qtquick_p2/operations_controller.h",
       "spikes/qtquick_p2/fleet_presentation.h",
-      "src/application/rental_booking_controller.cpp",
-      "src/application/rental_return_controller.cpp",
-      "spikes/qtquick_p2/ConfirmActionDialog.qml",
-      "spikes/qtquick_p2/launch_options.cpp",
-      "docs/engineering/E3_VERIFICATION_116.json"
+      "spikes/qtquick_p2/operations_controller.h"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

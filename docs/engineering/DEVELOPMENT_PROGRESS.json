@@ -4,9 +4,9 @@
   "as_of": "2026-12-12",
   "measurement": "accepted weighted checks only; not application maturity or elapsed time",
   "weights_total": 100,
-  "earned_points": 78,
-  "overall_percent": 78,
-  "source_revision": "3e3a09a7fafefa69ca92c75f9915d41ea7642a9a",
+  "earned_points": 81,
+  "overall_percent": 81,
+  "source_revision": "a007e7c1473a94eb32c26e1ba033ef3eb118c569",
   "phases": [
     {
       "id": "BOOT",
@@ -315,8 +315,8 @@
           "id": "E3-03",
           "weight": 3,
           "criterion": "Approved rental extension/inspection and maintenance scope implemented and accepted",
-          "status": "pending",
-          "evidence": null
+          "status": "accepted",
+          "evidence": "Checkpoint 117 source a007e7c1473a94eb32c26e1ba033ef3eb118c569, run 48970073754, exact 154/154 on both OS; native seven-process restart 25.01s Linux / 27.37s Windows. Used v2 migration and fresh v1/v2/v3 primary startup, explicit checkout/return, extensions at original rate, maintenance lifecycle and conflicts, exact record/backup/media parity, independent restart and recovery. E3_VERIFICATION_117.json. Hosted marked roots, not physical acceptance."
         },
         {
           "id": "E3-04",

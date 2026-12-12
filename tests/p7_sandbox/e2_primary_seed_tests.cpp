@@ -1,6 +1,7 @@
 #include "src/application/e2/fictional_workspace.h"
 #include "src/application/e2/workspace_recovery.h"
 #include "src/application/e2/sqlite_application_repository.h"
+#include "src/application/e2/operations_report.h"
 #include "src/application/e2/legacy_application_repository.h"
 #include "src/application/rental_return_controller.h"
 #include "src/application/rental_archive_controller.h"
@@ -388,6 +389,62 @@ bool primaryActivation(){
                  active.next("R")==3&&rows->extensions.isEmpty()&&rows->maintenance.isEmpty()&&rows->inspections.isEmpty(),
                  "fresh v1/v2/v3 independent records");
 }
+bool reportingCommands(){
+    QTemporaryDir root;
+    if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path())&&
+              e2::WorkspaceRecovery::activatePrimary(root.path()),"reporting v3 seed"))return false;
+    const auto path=e2::SeedWorkspace::location(root.path());
+    const auto dbFile=QDir(path).filePath("fictional.sqlite");
+    const QDate today(2026,12,12);
+    {
+        Repository db(path,true,true);
+        const auto q=db.reservationQuote("C003",1,today,today.addDays(2),today);
+        if(!check(q&&db.reserve(1,*q,today).status==Status::Ok&&
+                  db.scheduleMaintenance("C004","SERVICE",today,today.addDays(1),today).status==Status::Ok,
+                  "report fixtures"))return false;
+        const auto before=read(dbFile);
+        e2::ReportService reports(db);
+        const auto all=reports.read({"RENTALS","ALL",{},{}});
+        const auto active=reports.read({"RENTALS","ACTIVE",{},{}});
+        const auto dated=reports.read({"RESERVATIONS","RESERVED",today,today});
+        const auto empty=reports.read({"RESERVATIONS","ALL",today.addDays(1),{}});
+        const auto maintenance=reports.read({"MAINTENANCE","SCHEDULED",today,today});
+        if(!check(all&&all->rows.size()==2&&all->bookedCents==230000&&all->active==1&&all->returned==1&&
+                  active&&active->rows.size()==1&&active->bookedCents==140000&&
+                  dated&&dated->rows.size()==1&&dated->reservedCents==80000&&dated->bookedCents==0&&
+                  empty&&empty->rows.isEmpty()&&empty->reservedCents==0&&
+                  maintenance&&maintenance->rows.size()==1&&maintenance->scheduled==1&&
+                  !reports.read({"RENTALS","RESERVED",{},{} })&&
+                  !reports.read({"RENTALS","ALL",today,today.addDays(-1)}),
+                  "exact aggregate, date boundary, empty result and invalid filter"))return false;
+        const auto csv=e2::ReportService::csv(*dated);
+        const auto dest=root.filePath("reservations.csv");
+        if(!check(csv.contains("\"80000\"")&&!csv.contains("Customer")&&!csv.contains("0000000000")&&
+                  e2::ReportService::exportNew(*dated,dest)&&read(dest)==csv&&
+                  !e2::ReportService::exportNew(*active,dest)&&read(dest)==csv&&
+                  !e2::ReportService::exportNew(*active,dbFile)&&
+                  e2::ReportService::csv(*reports.read(dated->filter))==csv&&read(dbFile)==before,
+                  "deterministic explicit CSV, no overwrite, no contacts, source bytes unchanged"))return false;
+        const auto converted=db.convertReservation(1,today,"GOOD");
+        if(!check(converted.status==Status::Ok,"report conversion fixture"))return false;
+        const auto review=db.extensionQuote(converted.id,today.addDays(3),today);
+        if(!check(review&&db.extendRental(*review,today)==Status::Ok,"report extension fixture"))return false;
+        const auto post=reports.read({"RENTALS","ALL",{},{}});
+        const auto reservations=reports.read({"RESERVATIONS","ALL",{},{}});
+        if(!check(post&&post->bookedCents==350000&&reservations&&reservations->reservedCents==0&&
+                  reservations->converted==1&&reservations->rows.first().commitmentCents==80000,
+                  "effective contract includes extension once; converted amount retained but excluded from outstanding"))return false;
+    }
+    const auto before=read(dbFile);
+    e2::PreferencesStore prefs(root.path());
+    const auto defaults=prefs.load();
+    if(!check(defaults&&defaults->reportKind=="RENTALS"&&defaults->fleetView=="Gallery"&&
+              prefs.save({"MAINTENANCE","COMPLETED","Table"})&&!prefs.save({"RENTALS","RESERVED","Table"}),
+              "bounded explicit preferences"))return false;
+    const auto loaded=e2::PreferencesStore(root.path()).load();
+    return check(loaded&&loaded->reportKind=="MAINTENANCE"&&loaded->reportStatus=="COMPLETED"&&
+                 loaded->fleetView=="Table"&&read(dbFile)==before,"independent preference reload, original ledger unchanged");
+}
 bool fleetLifecycle(){
     QTemporaryDir root;
     if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path()),"E3 seed"))return false;
@@ -546,7 +603,7 @@ int main(int argc,char **argv){
     const auto args=app.arguments();
     if(args.size()!=2)return 2;
     const auto mode=args[1];
-    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()&&reservationCommands()&&guardedActivation()&&extensionCommands()&&maintenanceInspectionCommands()&&guardedOperationsActivation()&&primaryActivation()):false;
+    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()&&reservationCommands()&&guardedActivation()&&extensionCommands()&&maintenanceInspectionCommands()&&guardedOperationsActivation()&&primaryActivation()&&reportingCommands()):false;
     if(ok)qInfo()<<"E2 PRIMARY SEED PASS"<<mode;
     return ok?0:1;
 }

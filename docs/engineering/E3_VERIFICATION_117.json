@@ -1,0 +1,42 @@
+{
+  "checkpoint": 117,
+  "source": "a007e7c1473a94eb32c26e1ba033ef3eb118c569",
+  "run_id": 48970073754,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact names",
+  "jobs": [
+    {
+      "id": 150618631507,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 240.21,
+      "native_restart_seconds": 25.01,
+      "commands_seconds": 0.35
+    },
+    {
+      "id": 150618631223,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 262.59,
+      "native_restart_seconds": 27.37,
+      "commands_seconds": 3.74
+    }
+  ],
+  "accepted_checks": [
+    "E3-03"
+  ],
+  "accepted_delta": 3,
+  "verified_scope": [
+    "Seven native processes across used and fresh marked roots, normal explicit startup shares activatePrimary, independent v1 and v2 backup preservation and v3 reopening.",
+    "Actual extension exact charges, maintenance state/conflict and scheduling/resolution, direct and converted inspections, independent history/record/photo recovery, stale/rollback/conflict and interruption tests."
+  ],
+  "limitations": [
+    "Marker-constrained disposable roots exercise shared startup, not independent ordinary app-local path.",
+    "Hosted native verification is not physical acceptance."
+  ]
+}
