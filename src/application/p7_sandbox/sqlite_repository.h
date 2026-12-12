@@ -19,7 +19,7 @@
 #include <functional>
 #include <utility>
 
-namespace e2 { class SeedWorkspace; }
+namespace e2 { class SeedWorkspace; class WorkspaceRecovery; }
 namespace p7fiction {
 enum class Status { Ok, Invalid, Unavailable, Stale, Failed };
 struct Quote {
@@ -52,6 +52,16 @@ struct FleetRows {
 };
 class Repository final {
     friend class e2::SeedWorkspace;
+    friend class e2::WorkspaceRecovery;
+    // SQLite itself produces a consistent independent snapshot; never copy a live DB file.
+    bool snapshotTo(const QString &path) const {
+        const QFileInfo dest(path);
+        if(!live||dest.exists()||dest.isSymLink())return false;
+        QSqlQuery q(db);
+        if(!q.prepare("VACUUM INTO ?"))return false;
+        q.addBindValue(path);
+        return q.exec();
+    }
     QString m_root, m_connection;
     QSqlDatabase db;
     bool live=false, rejectNext=false;

@@ -1,4 +1,5 @@
 #include "src/application/e2/fictional_workspace.h"
+#include "src/application/e2/workspace_recovery.h"
 #include "src/application/e2/sqlite_application_repository.h"
 #include "src/application/e2/legacy_application_repository.h"
 #include "src/application/rental_return_controller.h"
@@ -14,7 +15,9 @@ QByteArray read(const QString &path){QFile f(path);return f.open(QIODevice::Read
 bool seed(){
     QTemporaryDir root;QString reason;
     const auto v=read(":/e2seed/portfolio/vehicles.txt"),r=read(":/e2seed/demo/rentals.txt");
-    if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path(),&reason),"publish actual bundled seed")){
+    if(!check(root.isValid()&&!e2::SeedWorkspace::create(root.path(),&reason,":/e2seed/portfolio/vehicles.txt",true)&&
+              !QFileInfo::exists(e2::SeedWorkspace::location(root.path())), "interrupted seed never published"))return false;
+    if(!check(e2::SeedWorkspace::create(root.path(),&reason),"publish actual bundled seed")){
         qCritical()<<reason;return false;
     }
     const auto path=e2::SeedWorkspace::location(root.path());
@@ -110,10 +113,31 @@ bool commands(){
     if(!check(legacyQuote.ok()&&RentalConfirmService(legacyAdapter).confirm(
         {*legacyQuote.quote,"Fictional Customer","0000000000"}).ok()&&
         legacyAdapter.rentals()->size()==1,"legacy adapter quote and commit parity"))return false;
-    Repository reopened(path);
-    return check(reopened.ready()&&reopened.next("C")==123&&reopened.next("R")==4&&
+    {
+        Repository reopened(path);
+        if(!check(reopened.ready()&&reopened.next("C")==123&&reopened.next("R")==4&&
                  reopened.rental("R003")&&reopened.rental("R003")->status=="ARCHIVED"&&
-                 reopened.rental("R003")->totalCents==37035,"independent restart");
+                 reopened.rental("R003")->totalCents==37035,"independent restart"))return false;
+    }
+    const auto sourceBytes=read(QDir(path).filePath("fictional.sqlite"));
+    QString reason;
+    if(!check(!e2::WorkspaceRecovery::backup(root.path(),&reason,true)&&
+              !QFileInfo::exists(e2::WorkspaceRecovery::backupLocation(root.path()))&&
+              sourceBytes==read(QDir(path).filePath("fictional.sqlite")),"interrupted snapshot retained source"))return false;
+    if(!check(e2::WorkspaceRecovery::backup(root.path(),&reason),"verified SQLite backup")){qCritical()<<reason;return false;}
+    const auto backup=e2::WorkspaceRecovery::backupLocation(root.path());
+    const auto backupBytes=read(QDir(backup).filePath("fictional.sqlite"));
+    if(!check(!e2::WorkspaceRecovery::backup(root.path(),&reason)&&
+              backupBytes==read(QDir(backup).filePath("fictional.sqlite"))&&
+              e2::WorkspaceRecovery::restoreCandidate(root.path(),&reason)&&
+              !e2::WorkspaceRecovery::restoreCandidate(root.path(),&reason),
+              "duplicate backup/restore refusal and verified candidate"))return false;
+    Repository restored(e2::WorkspaceRecovery::restoreLocation(root.path()));
+    return check(restored.ready()&&restored.next("C")==123&&restored.next("R")==4&&
+                 restored.rental("R003")&&restored.rental("R003")->status=="ARCHIVED"&&
+                 restored.rental("R003")->totalCents==37035&&
+                 sourceBytes==read(QDir(path).filePath("fictional.sqlite")),
+                 "restored candidate retains lifecycle and counters; source unchanged");
 }
 }
 int main(int argc,char **argv){

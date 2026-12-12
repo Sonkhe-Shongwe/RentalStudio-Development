@@ -120,7 +120,8 @@ public:
     // Only call from an explicitly selected fictional workspace. The fixed
     // seed is compiled into the executable, never supplied by an operator.
     static bool create(const QString &parent,QString *reason=nullptr,
-                       const QString &vehicleResource=QStringLiteral(":/e2seed/portfolio/vehicles.txt")){
+                       const QString &vehicleResource=QStringLiteral(":/e2seed/portfolio/vehicles.txt"),
+                       bool interruptBeforePublishForTest=false){
         const auto fail=[&](const QString &message){if(reason)*reason=message;return false;};
         if(reason)reason->clear();
         const QFileInfo folder(parent), target(location(parent));
@@ -149,6 +150,10 @@ public:
             p7fiction::Repository reopened(stage.path());
             if(!reopened.ready()||!equivalent(*seed,reopened))
                 return fail("Staged database could not be independently reopened.");
+        }
+        if(interruptBeforePublishForTest) {
+            stage.setAutoRemove(false); // Simulate a process interruption after verification.
+            return fail("Test interruption before publication.");
         }
         // A closed, verified directory is published in the same parent.
         // QFile/QDir rename refuses an existing destination.

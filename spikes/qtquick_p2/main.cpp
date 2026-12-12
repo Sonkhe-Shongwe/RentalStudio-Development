@@ -27,6 +27,7 @@
 #include <QSaveFile>
 #include <QLockFile>
 #include "src/application/e2/fictional_workspace.h"
+#include "src/application/e2/workspace_recovery.h"
 #include "src/application/e2/sqlite_application_repository.h"
 #include "p5_synthetic_session.h"
 #include <QVariant>
@@ -167,7 +168,9 @@ int main(int argc, char *argv[]) {
     const bool sessionTest=seedTest || reopenTest || uiSeedTest ||
                            uiReopenTest || cleanupTest || tamperTest || lockProbeTest;
     const bool persistentDemo=parser.isSet("persistent-fictional-demo") || sessionTest;
-    const bool primarySql=parser.isSet("persistent-sqlite-demo");
+    const bool sqlBackup=parser.isSet("persistent-sqlite-backup");
+    const bool sqlRestore=parser.isSet("persistent-sqlite-restore-candidate");
+    const bool primarySql=parser.isSet("persistent-sqlite-demo")||sqlBackup||sqlRestore;
     if(primarySql && parser.optionNames().size()!=1) {
         qCritical()<<"Persistent SQLite mode must run alone";return 801;
     }
@@ -296,6 +299,14 @@ int main(int argc, char *argv[]) {
         }
         sqlLock=std::make_unique<QLockFile>(QDir(parent).filePath("e2-fictional-v1.lock"));
         if(!sqlLock->tryLock(0)) {qCritical()<<"Fictional SQLite workspace is already open";return 803;}
+        if(sqlBackup||sqlRestore) {
+            QString reason;
+            const bool ok=sqlBackup?e2::WorkspaceRecovery::backup(parent,&reason):e2::WorkspaceRecovery::restoreCandidate(parent,&reason);
+            if(!ok){qCritical()<<"SQLite recovery refused"<<reason;return 808;}
+            qInfo()<<"Verified fictional recovery candidate published; active workspace unchanged"
+                <<(sqlBackup?e2::WorkspaceRecovery::backupLocation(parent):e2::WorkspaceRecovery::restoreLocation(parent));
+            return 0;
+        }
         const QString path=e2::SeedWorkspace::location(parent);
         const QFileInfo existing(path);
         if(!existing.exists()&&!existing.isSymLink()) {

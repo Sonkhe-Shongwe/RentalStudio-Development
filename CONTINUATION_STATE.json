@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e2-primary-sqlite-launch-97",
-  "last_verified_parent": "c9d171344fdf3c59f4022c03a244c43bcf55c09e",
+  "checkpoint": "e2-verified-recovery-candidates-98",
+  "last_verified_parent": "b8ef5c8b204f134b58a19fe6995387802ef58540",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E2-02",
-    "action": "Reconcile checkpoint 95/96/97 native CI, verify explicit primary SQLite launch and persistence, complete truthful unavailable-state UI, remaining numeric compatibility, E2-03 staged backup/restore/interruption and E2-04 real native restart and imagery parity.",
+    "action": "Reconcile 96/97/98 native CI and fix regressions first. Verify explicit primary launch, unavailable-state UI, recovery commands and interrupted staging; add native process restart/UI and photo-sidecar evidence. Complete E2-02/03/04 only on acceptance evidence.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "E2-02 primary SQLite launch composition source implemented, native and UI evidence pending. Checkpoint 96 Linux prerequisites HTTP 403 before compilation; CI Ubuntu-source-only update correction pending evidence. E2-03 backup/restore/interruption; E2-04 integrated restart/imagery and regression.",
+    "E2 primary application and verified snapshot/restore-candidate source implemented; native evidence, actual primary restart, unavailable-state display and photo-sidecar recovery tests pending. No active restore switch implemented; candidate remains separate.",
     "E0-03 physical requirements retained for E4, unearned."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -70,7 +70,8 @@
       "spikes/qtquick_p2/workspace_bindings.cpp",
       "spikes/qtquick_p2/launch_options.cpp",
       "spikes/qtquick_p2/CMakeLists.txt",
-      ".github/workflows/native.yml"
+      ".github/workflows/native.yml",
+      "src/application/e2/workspace_recovery.h"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
