@@ -34,6 +34,10 @@ class WorkspaceRecovery final {
             out<<qint64(rows->extensions.size());
             for(const auto &e:rows->extensions)
                 out<<e.rentalId<<e.previousEnd<<e.newEnd<<e.previousTotalCents<<e.dailyCents<<e.additionalCents;
+            out<<qint64(rows->maintenance.size());
+            for(const auto &m:rows->maintenance)out<<m.id<<m.vehicleId<<m.reason<<m.status<<m.start<<m.end;
+            out<<qint64(rows->inspections.size());
+            for(const auto &i:rows->inspections)out<<i.rentalId<<i.phase<<i.condition<<i.date;
         }
         if(out.status()!=QDataStream::Ok)return {};
         return QCryptographicHash::hash(bytes,QCryptographicHash::Sha256);

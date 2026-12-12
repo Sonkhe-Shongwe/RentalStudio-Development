@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-extensions-v3-candidate-113",
-  "last_verified_parent": "1e34c7e30f95bdd4d78633587b3a300db6ee9741",
+  "checkpoint": "e3-maintenance-inspections-114",
+  "last_verified_parent": "5114e8fefa96e3c51a989989adf6dfcb844aeeea",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-03",
-    "action": "Reconcile checkpoint 113 native CI, fix failures, implement maintenance and inspections with transactional availability guards and typed Cobalt operation workflows. Verify backup-first v3 activation only after complete native evidence.",
+    "action": "Reconcile native 113/114 CI, fix concrete failures. Integrate typed operation controls in Cobalt, distinguish maintenance from occupancy, wire inspected booking/conversion/return and guard v3 activation. Verify independent native restart and recovery before E3-03 acceptance.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,16 +18,14 @@
     "owner_action_required": false
   },
   "blockers": [
-    "V3 extension candidate and tests implemented; normal explicit primary stays v2. Maintenance, inspections, typed commands/UI and v3 guarded activation/recovery evidence remain pending.",
+    "V3 candidate now contains extension, maintenance and inspection commands and typed seams; normal explicit startup still v2. Cobalt operation controls, maintenance status projection, guarded activation and native evidence pending.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
-    "overall_percentage_points": 3,
-    "phase_percentage_points": 25,
-    "accepted_checks": [
-      "E3-02"
-    ]
+    "overall_percentage_points": 0,
+    "phase_percentage_points": 0,
+    "accepted_checks": []
   },
   "latest_application_evidence": "docs/engineering/E3_VERIFICATION_112.json",
   "approval_reference": {

@@ -42,6 +42,7 @@ public:
                 history=true;
             }
             for(const auto &r:rows->reservations)if(r.vehicleId==v.id)history=true;
+            for(const auto &m:rows->maintenance)if(m.vehicleId==v.id)history=true;
             if(history)return {FleetWriteError::VehicleReferencedByRental,{}};
             if(v.state!="ACTIVE")return {FleetWriteError::VehicleInUse,{}};
             return m_repo.removeUnreferenced(v.id)==p7fiction::Status::Ok
@@ -115,6 +116,51 @@ public:
         const auto booked=m_repo.convertReservation(id,today());
         return {lifecycleResult(booked.status),id,booked.id};
     }
+    bool supportsOperations()const override {return m_repo.ready()&&m_repo.schemaVersion()==3;}
+    std::optional<QList<ExtensionReview>> extensions()const override {
+        if(!supportsOperations())return {};
+        const auto rows=m_repo.fleetRows();if(!rows)return {};
+        QList<ExtensionReview> out;
+        for(const auto &e:rows->extensions)out.append({e.rentalId,e.previousEnd,e.newEnd,e.previousTotalCents,e.dailyCents,e.additionalCents});
+        return out;
+    }
+    std::optional<ExtensionReview> previewExtension(const QString &id,const QDate &end)const override {
+        const auto e=m_repo.extensionQuote(id,end,today());
+        if(!e)return {};
+        return ExtensionReview{e->rentalId,e->previousEnd,e->newEnd,e->previousTotalCents,e->dailyCents,e->additionalCents};
+    }
+    FleetLifecycleResult confirmExtension(const ExtensionReview &e)override {
+        return lifecycleResult(m_repo.extendRental({e.rentalId,e.previousEnd,e.newEnd,e.previousTotalCents,e.dailyCents,e.additionalCents},today()));
+    }
+    std::optional<QList<MaintenanceSummary>> maintenance()const override {
+        if(!supportsOperations())return {};
+        const auto rows=m_repo.fleetRows();if(!rows)return {};
+        QList<MaintenanceSummary> out;
+        for(const auto &m:rows->maintenance)out.append({m.id,m.vehicleId,m.reason,m.status,m.start,m.end});
+        return out;
+    }
+    ReservationCommandResult scheduleMaintenance(const QString &id,const QString &reason,const QDate &start,const QDate &end)override {
+        const auto saved=m_repo.scheduleMaintenance(id,reason,start,end,today());
+        return {lifecycleResult(saved.status),saved.id,{}};
+    }
+    FleetLifecycleResult resolveMaintenance(qint64 id,bool complete)override {
+        return lifecycleResult(m_repo.resolveMaintenance(id,complete,today()));
+    }
+    std::optional<QList<InspectionSummary>> inspections()const override {
+        if(!supportsOperations())return {};
+        const auto rows=m_repo.fleetRows();if(!rows)return {};
+        QList<InspectionSummary> out;
+        for(const auto &i:rows->inspections)out.append({i.rentalId,i.phase,i.condition,i.date});
+        return out;
+    }
+    ReservationCommandResult convertInspected(qint64 id,const QString &condition)override {
+        if(!supportsOperations()||condition.isEmpty())return {};
+        const auto booked=m_repo.convertReservation(id,today(),condition);
+        return {lifecycleResult(booked.status),id,booked.id};
+    }
+    bool completeInspected(const QString &id,const QDate &date,const QString &condition)override {
+        return supportsOperations()&&!condition.isEmpty()&&m_repo.returnRental(id,date,today(),condition)==p7fiction::Status::Ok;
+    }
     bool completeRental(const QString &id,const QDate &date) override {
         return m_repo.returnRental(id,date,today())==p7fiction::Status::Ok;
     }
@@ -145,6 +191,14 @@ public:
         return {RentalQuoteError::VehicleNotFound,{}};
     }
     RentalConfirmationResult confirm(const RentalConfirmationRequest &request) override {
+        return confirmWithCondition(request,{});
+    }
+    RentalConfirmationResult confirmInspected(const RentalConfirmationRequest &request,const QString &condition)override {
+        if(!supportsOperations()||condition.isEmpty())return {RentalConfirmationError::InvalidQuote,{}};
+        return confirmWithCondition(request,condition);
+    }
+private:
+    RentalConfirmationResult confirmWithCondition(const RentalConfirmationRequest &request,const QString &condition) {
         using Error=RentalConfirmationError;
         // Contact data must not be accepted or stored in this workspace.
         if(request.customerName!=QStringLiteral("Fictional Demo Session"))
@@ -169,7 +223,7 @@ public:
            review.dailyCents!=q.dailyCents||review.totalCents!=q.totalCents)
             return {Error::QuoteStale,{}};
         // Repository repeats availability and price validation atomically.
-        const auto booked=m_repo.book({q.vehicleId,date,q.days,q.dailyCents,q.totalCents},date);
+        const auto booked=m_repo.book({q.vehicleId,date,q.days,q.dailyCents,q.totalCents},date,condition);
         switch(booked.status) {
         case p7fiction::Status::Unavailable:return {Error::VehicleUnavailable,{}};
         case p7fiction::Status::Stale:return {Error::QuoteStale,{}};

@@ -33,6 +33,20 @@ struct ReservationCommandResult {
     QString rentalId;
     bool ok()const{return status==FleetLifecycleResult::Saved;}
 };
+struct ExtensionReview {
+    QString rentalId;
+    QDate previousEnd,newEnd;
+    qint64 previousTotalCents=0,dailyCents=0,additionalCents=0;
+};
+struct MaintenanceSummary {
+    qint64 id=0;
+    QString vehicleId,reason,status;
+    QDate start,end;
+};
+struct InspectionSummary {
+    QString rentalId,phase,condition;
+    QDate date;
+};
 class ApplicationRepository {
 public:
     virtual ~ApplicationRepository() = default;
@@ -54,6 +68,20 @@ public:
     virtual ReservationCommandResult confirmReservation(const ReservationReview &) {return {};}
     virtual ReservationCommandResult cancelReservation(qint64) {return {};}
     virtual ReservationCommandResult convertReservation(qint64) {return {};}
+    virtual bool supportsOperations() const {return false;}
+    virtual std::optional<QList<ExtensionReview>> extensions() const {return {};}
+    virtual std::optional<ExtensionReview> previewExtension(const QString &,const QDate &) const {return {};}
+    virtual FleetLifecycleResult confirmExtension(const ExtensionReview &) {return FleetLifecycleResult::Unsupported;}
+    virtual std::optional<QList<MaintenanceSummary>> maintenance() const {return {};}
+    virtual ReservationCommandResult scheduleMaintenance(const QString &,const QString &,const QDate &,const QDate &) {return {};}
+    virtual FleetLifecycleResult resolveMaintenance(qint64,bool) {return FleetLifecycleResult::Unsupported;}
+    virtual std::optional<QList<InspectionSummary>> inspections() const {return {};}
+    // Explicit condition selections are carried by the inspected transition.
+    virtual RentalConfirmationResult confirmInspected(const RentalConfirmationRequest &,const QString &) {
+        return {RentalConfirmationError::CommitFailed,{}};
+    }
+    virtual ReservationCommandResult convertInspected(qint64,const QString &) {return {};}
+    virtual bool completeInspected(const QString &,const QDate &,const QString &) {return false;}
     virtual bool completeRental(const QString &, const QDate &) = 0;
     virtual bool archiveRental(const QString &) = 0;
 };

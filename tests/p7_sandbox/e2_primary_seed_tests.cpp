@@ -265,6 +265,76 @@ bool extensionCommands(){
                  read(QDir(path).filePath("fictional.sqlite"))==bytes,
                  "independent v3 restart retains extension history and untouched v2");
 }
+bool maintenanceInspectionCommands(){
+    QTemporaryDir root;
+    const QDate today(2026,12,12);
+    if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path())&&
+              e2::WorkspaceRecovery::activateV2(root.path()),"operations seed"))return false;
+    const auto path=e2::SeedWorkspace::location(root.path());
+    {
+        Repository db(path,true,true);
+        if(!check(db.upgradeToV3()&&db.inspectionRows()->isEmpty()&&db.maintenanceRows()->isEmpty(),
+                  "v3 tables empty; legacy history never fabricated"))return false;
+        e2::SqliteApplicationRepository adapter(db,[today]{return today;});
+        const auto from=today.addDays(2),end=today.addDays(4);
+        const auto quote=db.quote("C003",2,today);
+        if(!check(quote&&adapter.supportsOperations()&&
+                  !adapter.scheduleMaintenance("C003","arbitrary",from,end).ok()&&
+                  !adapter.scheduleMaintenance("C002","SERVICE",from,end).ok(),
+                  "invalid reason and overdue rental refused"))return false;
+        db.failNextCommitForTest();
+        if(!check(!adapter.scheduleMaintenance("C003","SERVICE",from,end).ok()&&
+                  adapter.maintenance()->isEmpty(),"maintenance rollback"))return false;
+        const auto saved=adapter.scheduleMaintenance("c003","SERVICE",from,end);
+        if(!check(saved.ok()&&saved.id==1&&
+                  !db.quote("c003",3,today)&&db.quote("C003",2,today)&&
+                  !db.reservationQuote("C003",1,from,end,today)&&
+                  db.reservationQuote("C003",1,end,end.addDays(1),today)&&
+                  !adapter.scheduleMaintenance("C003","TYRES",from.addDays(1),end.addDays(1)).ok()&&
+                  db.retire("C003")==Status::Unavailable&&db.removeUnreferenced("C003")==Status::Unavailable,
+                  "maintenance blocks booking, reservation, overlap, retirement and removal"))return false;
+        if(!check(adapter.resolveMaintenance(1,true)==FleetLifecycleResult::Unavailable,
+                  "cannot complete before scheduled start"))return false;
+        if(!check(db.book(*quote,today,"not allowed").status==Status::Invalid,"unknown condition refused"))return false;
+        db.failNextCommitForTest();
+        if(!check(db.book(*quote,today,"GOOD").status==Status::Failed&&db.inspectionRows()->isEmpty()&&db.next("R")==3,
+                  "checkout inspection and booking roll back together"))return false;
+        const auto rental=db.book(*quote,today,"GOOD");
+        if(!check(rental.status==Status::Ok&&rental.id=="R003"&&
+                  !db.extensionQuote("R003",from.addDays(1),today)&&
+                  !adapter.scheduleMaintenance("C003","REPAIR",today,from).ok()&&
+                  adapter.inspections()->size()==1,"checkout persisted; extension and active rental conflicts"))return false;
+        db.failNextCommitForTest();
+        if(!check(!adapter.completeInspected("R003",today,"MINOR_WEAR")&&
+                  db.rental("R003")->status=="ACTIVE"&&adapter.inspections()->size()==1,
+                  "return inspection rollback"))return false;
+        if(!check(adapter.completeInspected("r003",today,"MINOR_WEAR")&&
+                  !adapter.completeInspected("R003",today,"GOOD")&&
+                  adapter.inspections()->size()==2&&db.rental("R003")->totalCents==80000,
+                  "immutable explicit return condition and exact money"))return false;
+        if(!check(adapter.resolveMaintenance(1,false)==FleetLifecycleResult::Saved&&
+                  adapter.resolveMaintenance(1,false)==FleetLifecycleResult::Unavailable&&
+                  db.quote("C003",3,today),"cancel frees interval and retains history"))return false;
+        const auto m=adapter.scheduleMaintenance("C004","TYRES",today,today.addDays(1));
+        if(!check(m.ok()&&m.id==2&&adapter.resolveMaintenance(2,true)==FleetLifecycleResult::Saved,
+                  "complete scheduled maintenance after start"))return false;
+        const auto reserved=adapter.previewReservation(1,"C004",today,today.addDays(1));
+        if(!check(reserved&&adapter.confirmReservation(*reserved).ok()&&
+                  !adapter.scheduleMaintenance("C004","REPAIR",today,today.addDays(1)).ok()&&
+                  adapter.convertInspected(1,"NEEDS_ATTENTION").ok()&&
+                  adapter.inspections()->size()==3,"reservation conflict and atomic inspected conversion"))return false;
+    }
+    QString reason;
+    if(!check(e2::WorkspaceRecovery::backup(root.path(),&reason)&&
+              e2::WorkspaceRecovery::restoreCandidate(root.path(),&reason),"v3 recovery with inspections and maintenance"))return false;
+    Repository reopened(e2::WorkspaceRecovery::restoreLocation(root.path()),true,true);
+    const auto rows=reopened.fleetRows();
+    return check(reopened.ready()&&rows&&rows->maintenance.size()==2&&rows->inspections.size()==3&&
+                 rows->maintenance.first().status=="CANCELLED"&&rows->maintenance.last().status=="COMPLETED"&&
+                 rows->inspections.last().condition=="NEEDS_ATTENTION"&&
+                 reopened.rental("R003")->status=="RETURNED"&&reopened.rental("R003")->totalCents==80000,
+                 "independent v3 recovery retains operation history and amounts");
+}
 bool fleetLifecycle(){
     QTemporaryDir root;
     if(!check(root.isValid()&&e2::SeedWorkspace::create(root.path()),"E3 seed"))return false;
@@ -423,7 +493,7 @@ int main(int argc,char **argv){
     const auto args=app.arguments();
     if(args.size()!=2)return 2;
     const auto mode=args[1];
-    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()&&reservationCommands()&&guardedActivation()&&extensionCommands()):false;
+    const bool ok=mode=="seed"?seed():mode=="refusal"?refusal():mode=="commands"?(commands()&&fleetLifecycle()&&schemaEvolution()&&reservationCommands()&&guardedActivation()&&extensionCommands()&&maintenanceInspectionCommands()):false;
     if(ok)qInfo()<<"E2 PRIMARY SEED PASS"<<mode;
     return ok?0:1;
 }
