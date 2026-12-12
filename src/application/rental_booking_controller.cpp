@@ -16,7 +16,7 @@ RentalBookingController::RentalBookingController(
     ApplicationRepository &repository, RentalListModel &rentals,
     std::function<void()> refreshFleet, QObject *parent,
     RentalQuoteService::Today today)
-    : QObject(parent), m_quotes(repository, std::move(today)),
+    : QObject(parent), m_repository(&repository), m_quotes(repository, std::move(today)),
       m_confirm(repository), m_rentals(rentals),
       m_refreshFleet(std::move(refreshFleet)) {}
 
@@ -82,6 +82,15 @@ void RentalBookingController::discardPreview() {
 
 bool RentalBookingController::confirm(const QString &customerName,
                                        const QString &phoneNumber) {
+    return confirmWithCondition(customerName,phoneNumber,{});
+}
+
+bool RentalBookingController::confirmInspected(const QString &customerName,const QString &phoneNumber,const QString &condition){
+    if(!m_repository||!m_repository->supportsOperations()||condition.isEmpty())return false;
+    return confirmWithCondition(customerName,phoneNumber,condition);
+}
+
+bool RentalBookingController::confirmWithCondition(const QString &customerName,const QString &phoneNumber,const QString &condition){
     if(m_persistentFictionalOnly &&
        (customerName!=QStringLiteral("Fictional Demo Session") ||
         phoneNumber!=QStringLiteral("0000000000"))) {
@@ -99,7 +108,7 @@ bool RentalBookingController::confirm(const QString &customerName,
     // The service independently recalculates and rejects stale prices,
     // changed availability, old dates, invalid input and failed QSaveFile.
     RentalConfirmationRequest request{*m_reviewed,customerName,phoneNumber};
-    const auto result=m_confirm.confirm(request);
+    const auto result=condition.isEmpty()?m_confirm.confirm(request):m_repository->confirmInspected(request,condition);
     if (!result.ok()) {
         switch (result.error) {
         case RentalConfirmationError::InvalidCustomerName:

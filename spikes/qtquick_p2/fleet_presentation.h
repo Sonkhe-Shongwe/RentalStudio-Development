@@ -18,7 +18,7 @@ class FleetModel final : public QAbstractListModel {
 public:
     enum Role {
         VehicleId = Qt::UserRole + 1,
-        DisplayName, VehicleType, DailyRate, Available, Details, DailyRateText, DailyCents, Retired
+        DisplayName, VehicleType, DailyRate, Available, Details, DailyRateText, DailyCents, Retired, Maintenance
     };
     explicit FleetModel(const FleetReadService &readService, QObject *parent = nullptr)
         : QAbstractListModel(parent), m_readService(readService),
@@ -60,6 +60,7 @@ public:
     int retiredCount() const {
         int count=0; for(const auto &v:m_vehicles)count+=v.retired;return count;
     }
+    int maintenanceCount() const {int count=0;for(const auto &v:m_vehicles)count+=v.maintenance;return count;}
     int availableCount() const {
         int count = 0;
         for (const auto &v : m_vehicles) count += v.available;
@@ -88,6 +89,7 @@ public:
         case DailyCents: return v.dailyCents;
         case Available: return v.available;
         case Retired: return v.retired;
+        case Maintenance: return v.maintenance;
         case Details: return v.details;
         default: return {};
         }
@@ -95,7 +97,7 @@ public:
     QHash<int, QByteArray> roleNames() const override {
         return {{VehicleId,"vehicleId"},{DisplayName,"displayName"},
                 {VehicleType,"vehicleType"},{DailyRate,"dailyRate"},
-                {Available,"available"},{Details,"details"},{DailyRateText,"dailyRateText"},{DailyCents,"dailyCents"},{Retired,"retired"}};
+                {Available,"available"},{Details,"details"},{DailyRateText,"dailyRateText"},{DailyCents,"dailyCents"},{Retired,"retired"},{Maintenance,"maintenance"}};
     }
 private:
     const FleetReadService &m_readService;
@@ -133,11 +135,13 @@ protected:
         const QString name = idx.data(FleetModel::DisplayName).toString();
         const bool available = idx.data(FleetModel::Available).toBool();
         const bool retired=idx.data(FleetModel::Retired).toBool();
+        const bool maintenance=idx.data(FleetModel::Maintenance).toBool();
         const bool queryMatch = id.contains(m_query, Qt::CaseInsensitive) ||
                                 name.contains(m_query, Qt::CaseInsensitive);
         const bool statusMatch = m_status == "All" ||
                                  (m_status == "Available" && available) ||
-                                 (m_status == "Rented" && !available && !retired) ||
+                                 (m_status == "Rented" && !available && !retired && !maintenance) ||
+                                 (m_status == "Maintenance" && maintenance) ||
                                  (m_status == "Retired" && retired);
         return queryMatch && statusMatch;
     }
@@ -173,6 +177,8 @@ class FleetController final : public QObject {
     Q_PROPERTY(bool selectedAvailable READ selectedAvailable NOTIFY selectionChanged)
     Q_PROPERTY(bool selectedRetired READ selectedRetired NOTIFY selectionChanged)
     Q_PROPERTY(int retiredCount READ retiredCount NOTIFY fleetChanged)
+    Q_PROPERTY(bool selectedMaintenance READ selectedMaintenance NOTIFY selectionChanged)
+    Q_PROPERTY(int maintenanceCount READ maintenanceCount NOTIFY fleetChanged)
     Q_PROPERTY(QString editMessage READ editMessage NOTIFY editMessageChanged)
     Q_PROPERTY(bool snapshotAvailable READ snapshotAvailable NOTIFY fleetChanged)
     Q_PROPERTY(int totalCount READ totalCount NOTIFY fleetChanged)
@@ -207,7 +213,8 @@ public:
     }
     void setStatus(const QString &status) {
         if (status != "All" && status != "Available" && status != "Rented" &&
-            !(m_repository && status=="Retired")) return;
+            !(m_repository && status=="Retired") &&
+            !(m_repository && m_repository->supportsOperations() && status=="Maintenance")) return;
         if (status == m_status) return;
         m_status = status;
         m_proxy.setStatus(status);
@@ -259,7 +266,9 @@ public:
     int motorcycleCount() const { return m_source.countType(QStringLiteral("Motorcycle")); }
     bool selectedRetired() const {const auto *v=selectedVehicle();return v&&v->retired;}
     int retiredCount() const {return m_source.retiredCount();}
-    int rentedCount() const { return totalCount() - availableCount() - retiredCount(); }
+    bool selectedMaintenance()const{const auto *v=selectedVehicle();return v&&v->maintenance;}
+    int maintenanceCount()const{return m_source.maintenanceCount();}
+    int rentedCount() const { return totalCount() - availableCount() - retiredCount() - maintenanceCount(); }
     QString editMessage() const {return m_editMessage;}
     void setCustomPhotoGuard(std::function<bool(const QString&)> guard) {m_customPhoto=std::move(guard);}
     Q_INVOKABLE QVariantMap beginEdit(const QString &id) {

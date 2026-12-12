@@ -11,6 +11,7 @@ Rectangle {
     property int available: 0
     property int rented: 0
     property int retired: 0
+    property int maintenance: 0
     property int carCount: 0
     property int motorcycleCount: 0
     property int dueToday: 0
@@ -31,7 +32,7 @@ Rectangle {
     border.color: colors.cobaltBorder
     Accessible.role: Accessible.StaticText
     Accessible.name: !fleetSnapshotAvailable ? "Fleet readiness unavailable" : "Fleet readiness: " + availablePercent + "%; " +
-        available + " available, " + rented + " rented of " + total + (retired > 0 ? ", " + retired + " retired" : "")
+        available + " available, " + rented + " rented of " + total + (retired > 0 ? ", " + retired + " retired" : "") + (maintenance > 0 ? ", " + maintenance + " maintenance" : "")
     DesignTokens { id: colors }
     ColumnLayout {
         anchors.fill: parent
@@ -124,7 +125,7 @@ Rectangle {
                 Layout.fillWidth: true
             }
             Label {
-                text: panel.fleetSnapshotAvailable ? panel.rented + " rented" + (panel.retired > 0 ? " · " + panel.retired + " retired" : "") : ""
+                text: panel.fleetSnapshotAvailable ? panel.rented + " rented" + (panel.retired > 0 ? " · " + panel.retired + " retired" : "") + (panel.maintenance > 0 ? " · " + panel.maintenance + " maintenance" : "") : ""
                 font.pixelSize: 11
                 font.weight: Font.DemiBold
                 color: colors.cobaltAccent

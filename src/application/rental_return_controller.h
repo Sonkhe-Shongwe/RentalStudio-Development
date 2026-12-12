@@ -30,7 +30,7 @@ public:
     RentalReturnService(RentalSystem &system, const RentalReadService &reads,
                         Today today = {});
     RentalReturnService(ApplicationRepository &repository,const RentalReadService &reads,Today today = {});
-    RentalReturnResult returnById(const QString &rentalId);
+    RentalReturnResult returnById(const QString &rentalId,const QString &condition={});
 
 private:
     RentalSystem *m_system = nullptr;
@@ -63,6 +63,7 @@ public:
     // Guard the original ID captured when the confirmation dialog opened.
     // A newly selected eligible contract must never inherit old consent.
     Q_INVOKABLE bool returnSelectedFor(const QString &expectedRentalId);
+    Q_INVOKABLE bool returnInspectedFor(const QString &expectedRentalId,const QString &condition);
 
 signals:
     void stateChanged();
@@ -70,6 +71,7 @@ signals:
     void returnRejected(RentalReturnError error);
 
 private:
+    bool returnSelectedWithCondition(const QString &condition);
     RentalReturnService m_service;
     const RentalReadService &m_reads;
     RentalListModel &m_rentals;

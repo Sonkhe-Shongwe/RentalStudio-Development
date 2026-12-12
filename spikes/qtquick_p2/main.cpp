@@ -58,6 +58,7 @@
 
 #include "fleet_presentation.h"
 #include "reservation_controller.h"
+#include "operations_controller.h"
 
 static bool readFile(const QString &path, QByteArray *bytes) {
     QFile f(path);
@@ -416,6 +417,7 @@ int main(int argc, char *argv[]) {
     auto &archiveActions=*archiveOwner;
     P6ArchivedDeleteController archivedDelete(system,rentalRead,rentalModel,!persistentDemo&&!primarySql);
     ReservationController reservationActions(sqlAdapter.get(),[&]{bookingActions.discardPreview();fleet.refreshAfterCommit();rentalModel.refresh();});
+    OperationsController operationsActions(sqlAdapter.get(),[&]{bookingActions.discardPreview();fleet.refreshAfterCommit();rentalModel.refresh();});
     if(primarySql&&(!fleet.snapshotAvailable()||!rentalModel.snapshotAvailable()))return 807;
 #ifdef RENTAL_STUDIO_P7_SQL_LAB
     // D1 owner authorization is limited to a separate fixed-fictional
@@ -493,6 +495,7 @@ int main(int argc, char *argv[]) {
     );
     engine.rootContext()->setContextProperty("primarySqliteWorkspace",primarySql);
     engine.rootContext()->setContextProperty("reservationActions",&reservationActions);
+    engine.rootContext()->setContextProperty("operationsActions",&operationsActions);
     if(e2Child)qInfo()<<"E2 startup: loading Cobalt QML";
     engine.loadFromModule("RentalStudioSpike", "Main");
     if(e2Child)qInfo()<<"E2 startup: QML loaded";

@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-maintenance-inspections-114",
-  "last_verified_parent": "5114e8fefa96e3c51a989989adf6dfcb844aeeea",
+  "checkpoint": "e3-cobalt-operations-controls-115",
+  "last_verified_parent": "f29b8ad0b0b5c17db4018ffc0cab76a4dc57dad9",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-03",
-    "action": "Reconcile native 113/114 CI, fix concrete failures. Integrate typed operation controls in Cobalt, distinguish maintenance from occupancy, wire inspected booking/conversion/return and guard v3 activation. Verify independent native restart and recovery before E3-03 acceptance.",
+    "action": "Reconcile 114/115 native CI and correct failures; integrate backup-first v3 activation only for marker-constrained native journey, exercise actual operation controls, inspection conditions, maintenance status and independent recovery before normal v3 startup.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "V3 candidate now contains extension, maintenance and inspection commands and typed seams; normal explicit startup still v2. Cobalt operation controls, maintenance status projection, guarded activation and native evidence pending.",
+    "Cobalt operations controls and inspection choices composed with maintenance-specific projection and count; normal explicit startup still v2. Native verification and guarded v3 journey pending.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -55,7 +55,12 @@
       "spikes/qtquick_p2/Main.qml",
       "spikes/qtquick_p2/e2_native_restart.h",
       "spikes/qtquick_p2/reservation_controller.h",
-      "src/application/p7_sandbox/sqlite_read_projection.h"
+      "src/application/p7_sandbox/sqlite_read_projection.h",
+      "spikes/qtquick_p2/operations_controller.h",
+      "spikes/qtquick_p2/fleet_presentation.h",
+      "src/application/rental_booking_controller.cpp",
+      "src/application/rental_return_controller.cpp",
+      "spikes/qtquick_p2/ConfirmActionDialog.qml"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

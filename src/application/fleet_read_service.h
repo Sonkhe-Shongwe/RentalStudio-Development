@@ -23,6 +23,7 @@ struct FleetVehicleSummary {
     qint64 dailyCents = 0; // Exact SQL amount; zero means legacy-only projection.
     bool retired = false; // Distinct from occupied; legacy rows remain in service.
     int specification = 0; // Typed SQL spec for reviewed edits.
+    bool maintenance = false; // Current scheduled maintenance, distinct from occupancy.
 
     QString displayName() const { return brand + QLatin1Char(' ') + model; }
 };

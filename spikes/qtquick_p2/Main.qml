@@ -918,7 +918,7 @@ ApplicationWindow {
     // requiring pointer navigation. Never steal keyboard input from a modal.
     Shortcut {
         sequence: "Ctrl+F"
-        enabled: !bookingDialog.visible &&
+        enabled: !bookingDialog.visible && !reservationDialog.visible && !operationsDialog.visible &&
                  !returnConfirmation.visible && !archiveConfirmation.visible &&
                  !archivedDeleteDialog.visible && !contractDetailsDialog.visible &&
                  !fleetAddDialog.visible && !fleetRemoveDialog.visible && !fleetEditDialog.visible
@@ -934,7 +934,7 @@ ApplicationWindow {
         sequence: "Escape"
         // The topmost modal owns Escape; selection clearing happens afterward.
         enabled: window.canDismissSelection &&
-                 !bookingDialog.visible &&
+                 !bookingDialog.visible && !reservationDialog.visible && !operationsDialog.visible &&
                  !returnConfirmation.visible && !archiveConfirmation.visible &&
                  !archivedDeleteDialog.visible &&
                  !fleetAddDialog.visible && !fleetRemoveDialog.visible && !fleetEditDialog.visible
@@ -960,7 +960,7 @@ ApplicationWindow {
         sequence: "PgDown"
         enabled: (window.workspace === 2 ||
                   (p7SqlLabEnabled && window.workspace === 3)) &&
-                 !bookingDialog.visible && !returnConfirmation.visible &&
+                 !bookingDialog.visible && !reservationDialog.visible && !operationsDialog.visible && !returnConfirmation.visible &&
                  !archiveConfirmation.visible && !archivedDeleteDialog.visible &&
                  !contractDetailsDialog.visible
         onActivated: window.scrollOperationsPage(1)
@@ -969,7 +969,7 @@ ApplicationWindow {
         sequence: "PgUp"
         enabled: (window.workspace === 2 ||
                   (p7SqlLabEnabled && window.workspace === 3)) &&
-                 !bookingDialog.visible && !returnConfirmation.visible &&
+                 !bookingDialog.visible && !reservationDialog.visible && !operationsDialog.visible && !returnConfirmation.visible &&
                  !archiveConfirmation.visible && !archivedDeleteDialog.visible &&
                  !contractDetailsDialog.visible
         onActivated: window.scrollOperationsPage(-1)
@@ -1369,6 +1369,7 @@ ApplicationWindow {
                             available: fleet.availableCount
                             rented: fleet.rentedCount
                             retired: fleet.retiredCount
+                             maintenance: fleet.maintenanceCount
                             carCount: fleet.carCount
                             motorcycleCount: fleet.motorcycleCount
                             dueToday: rentalsModel.dueTodayCount
@@ -1779,7 +1780,7 @@ ApplicationWindow {
                                         border.color: fleetStatusCombo.activeFocus ? designTokens.cobaltAccent : "#788492"
                                         border.width: fleetStatusCombo.activeFocus ? 3 : 1
                                     }
-                                    model: primarySqliteWorkspace ? ["All", "Available", "Rented", "Retired"] : ["All", "Available", "Rented"]
+                                    model: operationsActions.supported ? ["All", "Available", "Rented", "Maintenance", "Retired"] : primarySqliteWorkspace ? ["All", "Available", "Rented", "Retired"] : ["All", "Available", "Rented"]
                                     Connections {
                                         target: fleet
                                         function onStatusChanged() {
@@ -2035,7 +2036,7 @@ ApplicationWindow {
                                     : "Fleet snapshot: " + fleet.carCount + " cars · " +
                                       fleet.motorcycleCount + " motorcycles · " +
                                       fleet.rentedCount + " of " + fleet.totalCount +
-                                      " currently rented" + (fleet.retiredCount > 0 ? " · " + fleet.retiredCount + " retired" : "")
+                                      " currently rented" + (fleet.retiredCount > 0 ? " · " + fleet.retiredCount + " retired" : "") + (fleet.maintenanceCount > 0 ? " · " + fleet.maintenanceCount + " maintenance" : "")
                                 Accessible.name: text
                                 Accessible.description: "Current rental occupancy, not historical fleet utilisation or collected revenue"
                             }
@@ -2136,12 +2137,13 @@ ApplicationWindow {
                                     required property string dailyRateText
                                     required property bool available
                                     required property bool retired
+                                     required property bool maintenance
                                     width: galleryView.cellWidth - 12
                                     height: window.height < 800 ? 219 : 257
                                     activeFocusOnTab: false
                                     Accessible.role: Accessible.ListItem
                                     Accessible.name: displayName + ", " + vehicleId
-                                                    + (retired ? ", retired" : available ? ", available" : ", rented")
+                                                    + (retired ? ", retired" : maintenance ? ", maintenance" : available ? ", available" : ", rented")
                                     hoverEnabled: true
                                     onClicked: {
                                         galleryView.currentIndex = index
@@ -2290,6 +2292,7 @@ ApplicationWindow {
                                                 objectName: "fleetCardStatusPill"
                                                 available: vehicleCard.available
                                                 retired: vehicleCard.retired
+                                                 maintenance: vehicleCard.maintenance
                                             }
                                         }
                                     }
@@ -2408,6 +2411,7 @@ ApplicationWindow {
                                     required property string dailyRateText
                                     required property bool available
                                     required property bool retired
+                                     required property bool maintenance
                                     width: tableView.width
                                     height: 60
                                     leftPadding: 12
@@ -2466,6 +2470,7 @@ ApplicationWindow {
                                             objectName: "fleetTableStatusPill"
                                             available: vehicleRow.available
                                             retired: vehicleRow.retired
+                                             maintenance: vehicleRow.maintenance
                                             Layout.preferredWidth: 80
                                         }
                                     }
@@ -2599,7 +2604,7 @@ ApplicationWindow {
                                 Accessible.role: Accessible.Grouping
                                 Accessible.name: "Selected " + fleet.selectedName +
                                                  ", " + fleet.selectedId + ", " +
-                                                 (fleet.selectedRetired ? "retired" : fleet.selectedAvailable ? "available" : "rented")
+                                                 (fleet.selectedRetired ? "retired" : fleet.selectedMaintenance ? "maintenance" : fleet.selectedAvailable ? "available" : "rented")
                                 Rectangle {
                                     anchors.fill: parent
                                     anchors.topMargin: 43
@@ -2628,7 +2633,7 @@ ApplicationWindow {
                                         objectName: "fleetSelectedHeroIdentity"
                                         width: parent.width
                                         text: fleet.selectedId + " · " + fleet.selectedType +
-                                              " · " + (fleet.selectedRetired ? "Retired" : fleet.selectedAvailable ? "Available" : "Rented")
+                                              " · " + (fleet.selectedRetired ? "Retired" : fleet.selectedMaintenance ? "Maintenance" : fleet.selectedAvailable ? "Available" : "Rented")
                                         color: designTokens.shellMuted
                                         font.pixelSize: window.height < 800 ? 11 : 12
                                         elide: Text.ElideRight
@@ -2984,6 +2989,7 @@ ApplicationWindow {
                                         objectName: "fleetInspectorStatusPill"
                                         available: fleet.selectedAvailable
                                         retired: fleet.selectedRetired
+                                         maintenance: fleet.selectedMaintenance
                                     }
                                 }
                             }
@@ -2998,7 +3004,7 @@ ApplicationWindow {
                                 visible: fleet.selectedId !== "" || window.height < 800
                                 text: fleet.selectedId === ""
                                       ? "Select a vehicle to inspect its details and availability."
-                                      : fleet.selectedRetired ? "Retired. Reactivate before booking." : fleet.selectedAvailable
+                                      : fleet.selectedRetired ? "Retired. Reactivate before booking." : fleet.selectedMaintenance ? "Scheduled maintenance. Review operations before booking." : fleet.selectedAvailable
                                         ? "Available to book."
                                         : "Already rented. Return the active rental before booking this vehicle again."
                                 color: designTokens.cobaltMuted; Layout.fillWidth: true; wrapMode: Text.WordWrap
@@ -3033,7 +3039,7 @@ ApplicationWindow {
                                     ? "Select an available Fleet vehicle first"
                                     : fleet.selectedAvailable
                                       ? "Opens the guided rental quote for " + fleet.selectedId
-                                      : fleet.selectedRetired ? "This vehicle is retired" : "This vehicle is currently rented"
+                                      : fleet.selectedRetired ? "This vehicle is retired" : fleet.selectedMaintenance ? "This vehicle is in maintenance" : "This vehicle is currently rented"
                                 onClicked: window.bookSelectedFleetVehicle()
                             }
                             Button {
@@ -3338,6 +3344,7 @@ ApplicationWindow {
                             reservationStart.text = reservationActions.todayText
                             reservationEnd.text = ""
                             reservationProfile.currentIndex = 0
+                            reservationCondition.currentIndex = -1
                             reservationVehicle.forceActiveFocus(Qt.TabFocusReason)
                         }
                         onClosed: {
@@ -3447,6 +3454,16 @@ ApplicationWindow {
                                         "Select a reservation to review its details."
                                     color: designTokens.cobaltInk
                                 }
+                                ComboBox {
+                                    id: reservationCondition
+                                    objectName: "reservationInspectionCondition"
+                                    visible: operationsActions.supported
+                                    Layout.fillWidth: true
+                                    model: ["Good","Minor wear","Needs attention"]
+                                    currentIndex: -1
+                                    Accessible.name: "Checkout condition for reservation conversion"
+                                    onActivated: reservationDialog.pendingAction=""
+                                }
                                 RowLayout {
                                     Layout.fillWidth: true
                                     Button {
@@ -3462,11 +3479,12 @@ ApplicationWindow {
                                     Button {
                                         objectName: "reservationConvert"
                                         text: reservationDialog.pendingAction==="convert"?"Confirm conversion":"Create rental"
-                                        enabled: reservationActions.available && reservationDialog.selectedRow.canConvert===true
+                                        enabled: reservationActions.available && reservationDialog.selectedRow.canConvert===true && (!operationsActions.supported || reservationCondition.currentIndex>=0)
                                         onClicked: {
                                             if(reservationDialog.pendingAction!=="convert"){reservationDialog.pendingAction="convert";return}
                                             reservationDialog.pendingAction=""
-                                            reservationActions.convert(reservationDialog.selectedId)
+                                            if(operationsActions.supported)reservationActions.convertInspected(reservationDialog.selectedId,["GOOD","MINOR_WEAR","NEEDS_ATTENTION"][reservationCondition.currentIndex])
+                                            else reservationActions.convert(reservationDialog.selectedId)
                                         }
                                     }
                                 }
@@ -3477,6 +3495,180 @@ ApplicationWindow {
                                     color: designTokens.cobaltMuted
                                 }
                                 Button { objectName: "reservationClose"; text: "Close"; Layout.alignment: Qt.AlignRight; onClicked: reservationDialog.close() }
+                            }
+                        }
+                    }
+                    Button {
+                        id: operationsOpen
+                        objectName: "operationsOpen"
+                        visible: operationsActions.supported
+                        Layout.fillWidth: true
+                        text: "Extensions, inspections and maintenance"
+                        onClicked: operationsDialog.open()
+                    }
+                    Dialog {
+                        id: operationsDialog
+                        objectName: "operationsDialog"
+                        parent: Overlay.overlay
+                        anchors.centerIn: Overlay.overlay
+                        width: Math.min(760,window.width-64)
+                        height: Math.min(640,window.height-64)
+                        title: "Rental operations"
+                        modal: true
+                        focus: true
+                        standardButtons: Dialog.NoButton
+                        closePolicy: Popup.CloseOnEscape
+                        property string pending: ""
+                        readonly property string selectedId: maintenancePicker.currentValue || ""
+                        readonly property var selectedMaintenance: {
+                            const rows=operationsActions.maintenance
+                            for(let i=0;i<rows.length;i++)if(rows[i].id===selectedId)return rows[i]
+                            return ({})
+                        }
+                        onSelectedIdChanged: pending=""
+                        onOpened: {
+                            operationsActions.refresh()
+                            extensionRental.currentIndex=-1
+                            extensionEnd.clear()
+                            maintenanceVehicle.clear()
+                            maintenanceStart.text=operationsActions.todayText
+                            maintenanceEnd.clear()
+                            maintenanceReason.currentIndex=-1
+                            maintenancePicker.currentIndex=-1
+                            pending=""
+                        }
+                        onClosed: {
+                            operationsActions.discardReview()
+                            Qt.callLater(function(){if(operationsOpen.visible)operationsOpen.forceActiveFocus(Qt.TabFocusReason)})
+                        }
+                        contentItem: ScrollView {
+                            clip: true
+                            contentWidth: availableWidth
+                            ColumnLayout {
+                                width: parent.width
+                                spacing: 9
+                                Label { Layout.fillWidth: true; wrapMode: Text.WordWrap; color: designTokens.cobaltMuted; text: "Fictional operations only. Charges are booked commitments, not payments. Maintenance dates include the start and exclude the end." }
+                                Button { text: "Refresh records"; objectName: "operationsRefresh"; onClicked: {operationsDialog.pending="";operationsActions.refresh()} }
+                                Label { visible: !operationsActions.available; text: "Operations data unavailable."; color: designTokens.cobaltWarning }
+                                Label { text: "RENTAL EXTENSION"; font.weight: Font.DemiBold; color: designTokens.cobaltInk }
+                                ComboBox {
+                                    id: extensionRental
+                                    objectName: "extensionRental"
+                                    Layout.fillWidth: true
+                                    model: operationsActions.activeRentals
+                                    textRole: "label"; valueRole: "id"
+                                    Accessible.name: "Active rental for extension"
+                                    onActivated: operationsActions.discardReview()
+                                }
+                                AccessibleTextField {
+                                    id: extensionEnd
+                                    objectName: "extensionEnd"
+                                    Layout.fillWidth: true
+                                    fieldPurpose: "New expected return date"
+                                    placeholderText: "New return YYYY-MM-DD"
+                                    onTextEdited: operationsActions.discardReview()
+                                }
+                                RowLayout {
+                                    Button {
+                                        objectName: "extensionPreview"
+                                        text: "Review extension"
+                                        enabled: operationsActions.available && extensionRental.currentIndex>=0
+                                        onClicked: operationsActions.previewExtension(extensionRental.currentValue,extensionEnd.text)
+                                    }
+                                    Button {
+                                        objectName: "extensionConfirm"
+                                        text: "Confirm extension"
+                                        enabled: operationsActions.canConfirm
+                                        onClicked: operationsActions.confirmExtension()
+                                    }
+                                }
+                                Label { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: operationsActions.quoteText; color: designTokens.cobaltInk }
+                                Label { text: "SCHEDULE MAINTENANCE"; font.weight: Font.DemiBold; color: designTokens.cobaltInk }
+                                AccessibleTextField {
+                                    id: maintenanceVehicle
+                                    objectName: "maintenanceVehicle"
+                                    fieldPurpose: "Vehicle ID for maintenance"
+                                    placeholderText: "Vehicle ID, e.g. C003"
+                                    Layout.fillWidth: true
+                                    onTextChanged: operationsDialog.pending=""
+                                }
+                                ComboBox {
+                                    id: maintenanceReason
+                                    objectName: "maintenanceReason"
+                                    Layout.fillWidth: true
+                                    model: ["Service","Tyres","Repair"]
+                                    Accessible.name: "Maintenance reason"
+                                    onCurrentIndexChanged: operationsDialog.pending=""
+                                }
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    AccessibleTextField {
+                                        id: maintenanceStart
+                                        objectName: "maintenanceStart"
+                                        fieldPurpose: "Maintenance start date"
+                                        placeholderText: "Start YYYY-MM-DD"
+                                        Layout.fillWidth: true
+                                        onTextChanged: operationsDialog.pending=""
+                                    }
+                                    AccessibleTextField {
+                                        id: maintenanceEnd
+                                        objectName: "maintenanceEnd"
+                                        fieldPurpose: "Maintenance end date"
+                                        placeholderText: "End YYYY-MM-DD"
+                                        Layout.fillWidth: true
+                                        onTextChanged: operationsDialog.pending=""
+                                    }
+                                }
+                                Button {
+                                    objectName: "maintenanceSchedule"
+                                    text: operationsDialog.pending==="schedule"?"Confirm maintenance":"Review maintenance"
+                                    enabled: operationsActions.available && maintenanceReason.currentIndex>=0 && maintenanceVehicle.text.trim()!=="" && maintenanceStart.text!=="" && maintenanceEnd.text!==""
+                                    onClicked: {
+                                        if(operationsDialog.pending!=="schedule"){operationsDialog.pending="schedule";return}
+                                        operationsDialog.pending=""
+                                        operationsActions.schedule(maintenanceVehicle.text,["SERVICE","TYRES","REPAIR"][maintenanceReason.currentIndex],maintenanceStart.text,maintenanceEnd.text)
+                                    }
+                                }
+                                DomainMessage { Layout.fillWidth: true; text: operationsActions.message }
+                                Label { text: "MAINTENANCE RECORDS"; font.weight: Font.DemiBold; color: designTokens.cobaltInk }
+                                ComboBox {
+                                    id: maintenancePicker
+                                    objectName: "maintenancePicker"
+                                    Layout.fillWidth: true
+                                    model: operationsActions.maintenance.map(function(m){return {id:m.id,label:"#"+m.id+" · "+m.vehicle+" · "+m.reason+" · "+m.status}})
+                                    textRole: "label"; valueRole: "id"
+                                    Accessible.name: "Maintenance record"
+                                    onActivated: operationsDialog.pending=""
+                                }
+                                Label {
+                                    Layout.fillWidth: true; wrapMode: Text.WordWrap; color: designTokens.cobaltInk
+                                    text: operationsDialog.selectedMaintenance.id ? operationsDialog.selectedMaintenance.start+" to "+operationsDialog.selectedMaintenance.end+" · "+operationsDialog.selectedMaintenance.status : "Select a maintenance record."
+                                }
+                                RowLayout {
+                                    Button {
+                                        objectName: "maintenanceCancel"
+                                        text: operationsDialog.pending==="cancel"?"Confirm cancellation":"Cancel maintenance"
+                                        enabled: operationsActions.available&&operationsDialog.selectedMaintenance.canCancel===true
+                                        onClicked: {if(operationsDialog.pending!=="cancel"){operationsDialog.pending="cancel";return}operationsDialog.pending="";operationsActions.resolve(operationsDialog.selectedId,false)}
+                                    }
+                                    Button {
+                                        objectName: "maintenanceComplete"
+                                        text: operationsDialog.pending==="complete"?"Confirm completion":"Complete maintenance"
+                                        enabled: operationsActions.available&&operationsDialog.selectedMaintenance.canComplete===true
+                                        onClicked: {if(operationsDialog.pending!=="complete"){operationsDialog.pending="complete";return}operationsDialog.pending="";operationsActions.resolve(operationsDialog.selectedId,true)}
+                                    }
+                                }
+                                Label { text: "EXTENSION HISTORY"; font.weight: Font.DemiBold; color: designTokens.cobaltInk }
+                                Label {
+                                    Layout.fillWidth: true; wrapMode: Text.WordWrap; color: designTokens.cobaltMuted
+                                    text: operationsActions.extensions.length ? operationsActions.extensions.map(function(e){return e.rental+" · "+e.from+" to "+e.to+" · R "+e.previous+" + R "+e.additional}).join("\n") : "No recorded extensions."
+                                }
+                                Label { text: "INSPECTION HISTORY"; font.weight: Font.DemiBold; color: designTokens.cobaltInk }
+                                Label {
+                                    Layout.fillWidth: true; wrapMode: Text.WordWrap; color: designTokens.cobaltMuted
+                                    text: operationsActions.inspections.length ? operationsActions.inspections.map(function(i){return i.rental+" · "+i.phase+" · "+i.condition+" · "+i.date}).join("\n") : "No recorded inspections. Earlier contracts have no fabricated condition."
+                                }
+                                Button { objectName: "operationsClose"; text: "Close"; Layout.alignment: Qt.AlignRight; onClicked: operationsDialog.close() }
                             }
                         }
                     }
@@ -3491,10 +3683,10 @@ ApplicationWindow {
                         width: Math.min(620, window.width - 80)
                         standardButtons: Dialog.NoButton
                         closePolicy: Popup.CloseOnEscape
-                        onOpened: Qt.callLater(function() {
-                            if (bookingDialog.visible)
-                                bookingVehicleId.forceActiveFocus(Qt.TabFocusReason)
-                        })
+                        onOpened: {
+                            bookingCondition.currentIndex=-1
+                            Qt.callLater(function(){if(bookingDialog.visible)bookingVehicleId.forceActiveFocus(Qt.TabFocusReason)})
+                        }
                         onClosed: {
                             // All exits, including Escape and title-bar dismissal,
                             // must forget uncommitted contact fields and C++ quote.
@@ -3629,6 +3821,15 @@ ApplicationWindow {
                                 placeholderText: "Contact number"
                                 enabled: !persistentFictionalDemo
                             }
+                            ComboBox {
+                                id: bookingCondition
+                                objectName: "bookingInspectionCondition"
+                                visible: operationsActions.supported
+                                Layout.fillWidth: true
+                                model: ["Good","Minor wear","Needs attention"]
+                                currentIndex: -1
+                                Accessible.name: "Checkout inspection condition"
+                            }
                             RowLayout {
                                 Layout.fillWidth: true
                                 Button {
@@ -3658,7 +3859,7 @@ ApplicationWindow {
                                     objectName: "bookingConfirmButton"
                                     text: "Confirm booking"
                                     Layout.minimumHeight: 44
-                                    enabled: bookingActions.canConfirm && (!primarySqliteWorkspace || (fleet.snapshotAvailable && rentalsModel.snapshotAvailable))
+                                    enabled: bookingActions.canConfirm && (!operationsActions.supported || bookingCondition.currentIndex>=0) && (!primarySqliteWorkspace || (fleet.snapshotAvailable && rentalsModel.snapshotAvailable))
                                     hoverEnabled: true
                                     background: Rectangle {
                                         radius: 6
@@ -3677,9 +3878,10 @@ ApplicationWindow {
                                     }
                                     activeFocusOnTab: true
                                     onClicked: {
-                                        if (bookingActions.confirm(
-                                            persistentFictionalDemo ? "Fictional Demo Session" : bookingCustomer.text,
-                                            persistentFictionalDemo ? "0000000000" : bookingPhone.text)) {
+                                        const name=persistentFictionalDemo ? "Fictional Demo Session" : bookingCustomer.text
+                                        const phone=persistentFictionalDemo ? "0000000000" : bookingPhone.text
+                                        const saved=operationsActions.supported ? bookingActions.confirmInspected(name,phone,["GOOD","MINOR_WEAR","NEEDS_ATTENTION"][bookingCondition.currentIndex]) : bookingActions.confirm(name,phone)
+                                        if (saved) {
                                             window.bookingReceiptNotice = bookingActions.lastMessage
                                             bookingCustomer.clear()
                                             bookingPhone.clear()
@@ -3711,6 +3913,7 @@ ApplicationWindow {
                         parent: Overlay.overlay
                         anchors.centerIn: Overlay.overlay
                         title: "Confirm rental return"
+                        conditionRequired: operationsActions.supported
                         question: "Mark " + returnConfirmation.targetId + " as returned today?" +
                                   (returnConfirmation.reviewInvalidated
                                       ? "\n" + returnConfirmation.reviewInvalidationReason +
@@ -3726,7 +3929,7 @@ ApplicationWindow {
                         restoreFocusTo: returnSelectedButton
                         fallbackFocusTo: rentalList
                         onConfirmed: {
-                            const saved = rentalActions.returnSelectedFor(returnConfirmation.targetId)
+                            const saved = operationsActions.supported ? rentalActions.returnInspectedFor(returnConfirmation.targetId,returnConfirmation.conditionCode) : rentalActions.returnSelectedFor(returnConfirmation.targetId)
                             window.returnOutcomeSucceeded = saved
                             window.returnOutcomeNotice = rentalActions.lastReturnMessage
                         }

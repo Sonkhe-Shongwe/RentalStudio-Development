@@ -11,13 +11,16 @@ namespace p7fiction {
 class ReadProjection final {
 public:
     explicit ReadProjection(const Repository &repo):m_repo(repo){}
-    std::optional<QList<FleetVehicleSummary>> fleet() const {
+    std::optional<QList<FleetVehicleSummary>> fleet(const QDate &today=QDate::currentDate()) const {
         auto snapshot=m_repo.fleetRows();
         if(!snapshot)return {};
         QSet<QString> occupied;
         for(const auto &r:snapshot->rentals) {
             if(r.status=="ACTIVE")occupied.insert(r.vehicleId.toUpper());
         }
+        QSet<QString> maintenance;
+        for(const auto &m:snapshot->maintenance)
+            if(m.status=="SCHEDULED"&&m.start<=today&&today<m.end)maintenance.insert(m.vehicleId.toUpper());
         QList<FleetVehicleSummary> out;
         for(const auto &v:snapshot->vehicles) {
             FleetVehicleSummary row;
@@ -30,7 +33,8 @@ public:
             row.legacyDailyRate=static_cast<double>(v.rateCents)/100.0;
             row.retired=v.state=="RETIRED";
             row.specification=v.spec;
-            row.available=!row.retired&&!occupied.contains(v.id.toUpper());
+            row.maintenance=!row.retired&&!occupied.contains(v.id.toUpper())&&maintenance.contains(v.id.toUpper());
+            row.available=!row.retired&&!row.maintenance&&!occupied.contains(v.id.toUpper());
             out.append(row);
         }
         return out;

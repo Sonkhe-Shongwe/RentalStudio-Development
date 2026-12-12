@@ -13,7 +13,7 @@ RentalReturnService::RentalReturnService(
 RentalReturnService::RentalReturnService(ApplicationRepository &repository,const RentalReadService &reads,Today today)
     : m_repository(&repository),m_reads(reads),m_today(std::move(today)) {}
 
-RentalReturnResult RentalReturnService::returnById(const QString &id) {
+RentalReturnResult RentalReturnService::returnById(const QString &id,const QString &condition) {
     const auto snapshot = m_reads.recordById(id);
     if (!snapshot)
         return {RentalReturnError::MissingRental, {}};
@@ -28,7 +28,9 @@ RentalReturnResult RentalReturnService::returnById(const QString &id) {
 
     // Legacy RentalSystem owns persistence AND rollback after QSaveFile
     // failure. A false result cannot distinguish I/O from final rejection.
-    if (!(m_repository ? m_repository->completeRental(snapshot->rentalId,today) : m_system->completeRental(snapshot->rentalId,today)))
+    const bool saved=condition.isEmpty()?(m_repository ? m_repository->completeRental(snapshot->rentalId,today) : m_system->completeRental(snapshot->rentalId,today)):
+        (m_repository&&m_repository->supportsOperations()&&m_repository->completeInspected(snapshot->rentalId,today,condition));
+    if (!saved)
         return {RentalReturnError::CommitFailed, {}};
     return {RentalReturnError::None, snapshot->rentalId};
 }
@@ -83,10 +85,19 @@ bool RentalReturnController::returnSelectedFor(const QString &expectedRentalId) 
         emit returnRejected(RentalReturnError::MissingRental);
         return false;
     }
-    return returnSelected();
+    return returnSelectedWithCondition({});
 }
 
-bool RentalReturnController::returnSelected() {
+bool RentalReturnController::returnInspectedFor(const QString &expectedRentalId,const QString &condition){
+    if(condition.isEmpty()||expectedRentalId.isEmpty()||expectedRentalId!=m_rentals.selectedRentalId()||m_rentals.selectedRow()<0){
+        m_lastMessage="Select a valid return and condition.";emit stateChanged();emit returnRejected(RentalReturnError::MissingRental);return false;
+    }
+    return returnSelectedWithCondition(condition);
+}
+
+bool RentalReturnController::returnSelected() {return returnSelectedWithCondition({});}
+
+bool RentalReturnController::returnSelectedWithCondition(const QString &condition) {
     if (!m_rentals.snapshotAvailable()) {
         m_lastMessage = QStringLiteral(
             "Rental data unavailable. Retry the read before returning.");
@@ -99,7 +110,7 @@ bool RentalReturnController::returnSelected() {
     const RentalReturnResult result =
         (id.isEmpty() || m_rentals.selectedRow() < 0)
             ? RentalReturnResult{RentalReturnError::MissingRental, {}}
-            : m_service.returnById(id);
+            : m_service.returnById(id,condition);
 
     if (!result.ok()) {
         switch (result.error) {

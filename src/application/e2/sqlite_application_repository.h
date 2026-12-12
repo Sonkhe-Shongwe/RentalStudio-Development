@@ -15,7 +15,7 @@ public:
         RentalQuoteService::Today clock = {}):m_repo(repo),m_today(std::move(clock)){}
     QDate today() const override {return m_today?m_today():QDate::currentDate();}
     std::optional<QList<FleetVehicleSummary>> fleet() const override {
-        return p7fiction::ReadProjection(m_repo).fleet();
+        return p7fiction::ReadProjection(m_repo).fleet(today());
     }
     std::optional<QList<RentalRecordSummary>> rentals() const override {
         return p7fiction::ReadProjection(m_repo).rentals(today());

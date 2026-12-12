@@ -69,10 +69,16 @@ public:
         if(!m_available||!ok||n<=0||QString::number(n)!=id)return report("Select a valid reservation.");
         return finish(m_repo->cancelReservation(n),"Reservation cancelled. History retained.");
     }
-    Q_INVOKABLE bool convert(const QString &id){
+    Q_INVOKABLE bool convert(const QString &id){return convertWithCondition(id,{});}
+    Q_INVOKABLE bool convertInspected(const QString &id,const QString &condition){
+        if(condition.isEmpty())return report("Select a checkout condition.");
+        return convertWithCondition(id,condition);
+    }
+private:
+    bool convertWithCondition(const QString &id,const QString &condition){
         bool ok=false;const auto n=id.toLongLong(&ok);
         if(!m_available||!ok||n<=0||QString::number(n)!=id)return report("Select a valid reservation.");
-        const auto result=m_repo->convertReservation(n);
+        const auto result=condition.isEmpty()?m_repo->convertReservation(n):m_repo->convertInspected(n,condition);
         return finish(result,QString("Rental %1 created from the reserved amount.").arg(result.rentalId));
     }
 signals:

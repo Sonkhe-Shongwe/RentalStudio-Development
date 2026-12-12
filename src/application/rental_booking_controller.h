@@ -45,6 +45,7 @@ public:
     Q_INVOKABLE bool preview(const QString &vehicleId, int days);
     Q_INVOKABLE bool confirm(const QString &customerName,
                              const QString &phoneNumber);
+    Q_INVOKABLE bool confirmInspected(const QString &customerName,const QString &phoneNumber,const QString &condition);
     Q_INVOKABLE void discardPreview();
 
 signals:
@@ -54,6 +55,8 @@ signals:
     void bookingRejected(RentalConfirmationError error);
 
 private:
+    bool confirmWithCondition(const QString &,const QString &,const QString &);
+    ApplicationRepository *m_repository=nullptr;
     RentalQuoteService m_quotes;
     RentalConfirmService m_confirm;
     RentalListModel &m_rentals;

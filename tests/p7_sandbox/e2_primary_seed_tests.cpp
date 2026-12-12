@@ -316,7 +316,10 @@ bool maintenanceInspectionCommands(){
                   adapter.resolveMaintenance(1,false)==FleetLifecycleResult::Unavailable&&
                   db.quote("C003",3,today),"cancel frees interval and retains history"))return false;
         const auto m=adapter.scheduleMaintenance("C004","TYRES",today,today.addDays(1));
-        if(!check(m.ok()&&m.id==2&&adapter.resolveMaintenance(2,true)==FleetLifecycleResult::Saved,
+        FleetReadService reads(adapter);
+        const auto maintained=reads.vehicleById("C004");
+        if(!check(m.ok()&&m.id==2&&maintained&&maintained->maintenance&&!maintained->available&&!maintained->retired&&
+                  adapter.resolveMaintenance(2,true)==FleetLifecycleResult::Saved&&reads.vehicleById("C004")->available,
                   "complete scheduled maintenance after start"))return false;
         const auto reserved=adapter.previewReservation(1,"C004",today,today.addDays(1));
         if(!check(reserved&&adapter.confirmReservation(*reserved).ok()&&
