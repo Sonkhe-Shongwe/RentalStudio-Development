@@ -16,6 +16,7 @@
 #include "fleet_presentation.h"
 #include "reservation_controller.h"
 #include "operations_controller.h"
+#include "report_controller.h"
 #include "fleet_add_controller.h"
 #include "fleet_remove_controller.h"
 #include "fleet_photo_store.h"
@@ -156,7 +157,7 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
     FleetController &fleet,FleetAddController &admin,FleetRemoveController &remove,
     FleetPhotoStore &photos,RentalListModel &rentals,RentalBookingController &booking,
     RentalReturnController &returns,RentalArchiveController &archive,
-    P6ArchivedDeleteController &deletion,ReservationController &reservations,OperationsController &operations) {
+    P6ArchivedDeleteController &deletion,ReservationController &reservations,OperationsController &operations,ReportController &reports) {
     const auto check=[](bool ok,const char *message){if(!ok)qCritical()<<"E2 native stage:"<<message;return ok;};
     const auto metric=[&](const char *name,const QString &value) {
         QTest::qWait(100);
@@ -439,11 +440,28 @@ inline int nativeRestartStage(const QString &stage,QQuickWindow &window,
                       field("maintenanceReason",0,"currentIndex")&&field("maintenanceEnd",today.addDays(1).toString(Qt::ISODate))&&
                       press("maintenanceSchedule")&&press("maintenanceSchedule")&&fleet.maintenanceCount()==1&&
                       fleet.availableCount()==129&&press("operationsClose"),"fresh v3 primary can schedule maintenance"))return 868;
+            if(!check(press("reportOpen")&&reports.available()&&reports.rows().size()==2&&
+                      reports.summary().contains("R 2300.00")&&
+                      field("reportKind",2,"currentIndex")&&field("reportStatus",1,"currentIndex")&&
+                      field("reportFrom",today.toString(Qt::ISODate))&&field("reportTo",today.toString(Qt::ISODate))&&
+                      !reports.available()&&press("reportRefresh")&&reports.available()&&reports.rows().size()==1&&
+                      reports.summary().contains("Scheduled 1"),"actual report filters and summary"))return 870;
+            const auto exportPath=QDir::current().filePath("reviewed-maintenance.csv");
+            if(!check(reports.exportReviewed(QUrl::fromLocalFile(exportPath))&&
+                      !reports.exportReviewed(QUrl::fromLocalFile(exportPath))&&
+                      ([&]{QFile f(exportPath);return f.open(QIODevice::ReadOnly)?f.readAll():QByteArray{};}()).contains("\"MAINTENANCE\",\"1\",\"C003\",\"SCHEDULED\"")&&
+                      field("reportFleetView",1,"currentIndex")&&press("reportSavePreferences")&&
+                      reports.fleetView()=="Table"&&!window.property("gallery").toBool()&&press("reportClose"),
+                      "reviewed CSV controller, no overwrite and actual saved preferences"))return 871;
         }else{
             if(!check(fleet.maintenanceCount()==1&&operations.maintenance().size()==1&&
                       field("maintenancePicker",0,"currentIndex")&&press("maintenanceComplete")&&press("maintenanceComplete")&&
                       fleet.maintenanceCount()==0&&fleet.availableCount()==130&&press("operationsClose"),
                       "fresh v3 independent reopen and completion"))return 869;
+            if(!check(!window.property("gallery").toBool()&&reports.kind()=="MAINTENANCE"&&
+                      reports.status()=="SCHEDULED"&&press("reportOpen")&&reports.available()&&
+                      reports.rows().isEmpty()&&press("reportClose"),
+                      "independent restart applies Fleet and report preferences; empty filtered result"))return 872;
         }
     } else return 836;
     qInfo()<<"E2 actual Cobalt QML operator controls and bound Overview PASS"<<stage;

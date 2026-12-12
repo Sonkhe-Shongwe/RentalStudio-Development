@@ -22,7 +22,7 @@ ApplicationWindow {
     readonly property color mint: designTokens.mint
     readonly property color ink: designTokens.ink
     property int workspace: 0
-    property bool gallery: true
+    property bool gallery: reportActions.fleetView !== "Table"
     // Shell presentation only: never changes workspace, selection or C++ records.
     property bool sidebarCollapsed: false
     // Animate one presentation-only progress value, never the workspace or
@@ -918,7 +918,7 @@ ApplicationWindow {
     // requiring pointer navigation. Never steal keyboard input from a modal.
     Shortcut {
         sequence: "Ctrl+F"
-        enabled: !bookingDialog.visible && !reservationDialog.visible && !operationsDialog.visible &&
+        enabled: !bookingDialog.visible && !reservationDialog.visible && !operationsDialog.visible && !reportDialog.visible &&
                  !returnConfirmation.visible && !archiveConfirmation.visible &&
                  !archivedDeleteDialog.visible && !contractDetailsDialog.visible &&
                  !fleetAddDialog.visible && !fleetRemoveDialog.visible && !fleetEditDialog.visible
@@ -934,7 +934,7 @@ ApplicationWindow {
         sequence: "Escape"
         // The topmost modal owns Escape; selection clearing happens afterward.
         enabled: window.canDismissSelection &&
-                 !bookingDialog.visible && !reservationDialog.visible && !operationsDialog.visible &&
+                 !bookingDialog.visible && !reservationDialog.visible && !operationsDialog.visible && !reportDialog.visible &&
                  !returnConfirmation.visible && !archiveConfirmation.visible &&
                  !archivedDeleteDialog.visible &&
                  !fleetAddDialog.visible && !fleetRemoveDialog.visible && !fleetEditDialog.visible
@@ -960,7 +960,7 @@ ApplicationWindow {
         sequence: "PgDown"
         enabled: (window.workspace === 2 ||
                   (p7SqlLabEnabled && window.workspace === 3)) &&
-                 !bookingDialog.visible && !reservationDialog.visible && !operationsDialog.visible && !returnConfirmation.visible &&
+                 !bookingDialog.visible && !reservationDialog.visible && !operationsDialog.visible && !reportDialog.visible && !returnConfirmation.visible &&
                  !archiveConfirmation.visible && !archivedDeleteDialog.visible &&
                  !contractDetailsDialog.visible
         onActivated: window.scrollOperationsPage(1)
@@ -969,7 +969,7 @@ ApplicationWindow {
         sequence: "PgUp"
         enabled: (window.workspace === 2 ||
                   (p7SqlLabEnabled && window.workspace === 3)) &&
-                 !bookingDialog.visible && !reservationDialog.visible && !operationsDialog.visible && !returnConfirmation.visible &&
+                 !bookingDialog.visible && !reservationDialog.visible && !operationsDialog.visible && !reportDialog.visible && !returnConfirmation.visible &&
                  !archiveConfirmation.visible && !archivedDeleteDialog.visible &&
                  !contractDetailsDialog.visible
         onActivated: window.scrollOperationsPage(-1)
@@ -3495,6 +3495,155 @@ ApplicationWindow {
                                     color: designTokens.cobaltMuted
                                 }
                                 Button { objectName: "reservationClose"; text: "Close"; Layout.alignment: Qt.AlignRight; onClicked: reservationDialog.close() }
+                            }
+                        }
+                    }
+                    Button {
+                        id: reportOpen
+                        objectName: "reportOpen"
+                        visible: reportActions.supported
+                        Layout.fillWidth: true
+                        text: "Reports and workspace settings"
+                        onClicked: reportDialog.open()
+                    }
+                    Dialog {
+                        id: reportDialog
+                        objectName: "reportDialog"
+                        parent: Overlay.overlay
+                        anchors.centerIn: Overlay.overlay
+                        width: Math.min(800,window.width-64)
+                        height: Math.min(600,window.height-64)
+                        title: "Operations reports"
+                        modal: true
+                        focus: true
+                        standardButtons: Dialog.NoButton
+                        closePolicy: Popup.CloseOnEscape
+                        onOpened: {
+                            reportKind.currentIndex = reportKind.model.indexOf(reportActions.kind)
+                            reportStatus.currentIndex = reportActions.statuses(reportKind.currentText).indexOf(reportActions.status)
+                            reportFrom.clear()
+                            reportTo.clear()
+                            reportFleetView.currentIndex = window.gallery ? 0 : 1
+                            reportActions.refresh(reportKind.currentText,reportStatus.currentText,reportFrom.text,reportTo.text)
+                        }
+                        onClosed: {
+                            reportActions.invalidate()
+                            Qt.callLater(function(){if(reportOpen.visible)reportOpen.forceActiveFocus(Qt.TabFocusReason)})
+                        }
+                        FileDialog {
+                            id: reportCsvPicker
+                            objectName: "reportCsvPicker"
+                            title: "Save reviewed fictional report to a new CSV"
+                            fileMode: FileDialog.SaveFile
+                            nameFilters: ["CSV files (*.csv)"]
+                            defaultSuffix: "csv"
+                            onAccepted: reportActions.exportReviewed(selectedFile)
+                        }
+                        contentItem: ColumnLayout {
+                            spacing: 10
+                            Label {
+                                Layout.fillWidth: true; wrapMode: Text.WordWrap
+                                text: "Fictional records only. Inclusive start-date filters. Booked commitments are not payments or revenue."
+                                color: designTokens.cobaltMuted
+                            }
+                            RowLayout {
+                                Layout.fillWidth: true
+                                ComboBox {
+                                    id: reportKind; objectName: "reportKind"
+                                    Accessible.name: "Report dataset"
+                                    Layout.fillWidth: true
+                                    model: ["RENTALS","RESERVATIONS","MAINTENANCE"]
+                                    onCurrentIndexChanged: reportActions.invalidate()
+                                }
+                                ComboBox {
+                                    id: reportStatus; objectName: "reportStatus"
+                                    Accessible.name: "Report status"
+                                    Layout.fillWidth: true
+                                    model: reportActions.statuses(reportKind.currentText)
+                                    onCurrentIndexChanged: reportActions.invalidate()
+                                }
+                            }
+                            RowLayout {
+                                Layout.fillWidth: true
+                                AccessibleTextField {
+                                    id: reportFrom; objectName: "reportFrom"
+                                    Accessible.name: "Start date from"
+                                    placeholderText: "From YYYY-MM-DD"; Layout.fillWidth: true
+                                    onTextChanged: reportActions.invalidate()
+                                }
+                                AccessibleTextField {
+                                    id: reportTo; objectName: "reportTo"
+                                    Accessible.name: "Start date to"
+                                    placeholderText: "To YYYY-MM-DD"; Layout.fillWidth: true
+                                    onTextChanged: reportActions.invalidate()
+                                }
+                                Button {
+                                    objectName: "reportRefresh"; text: "Review report"
+                                    onClicked: reportActions.refresh(reportKind.currentText,reportStatus.currentText,reportFrom.text,reportTo.text)
+                                }
+                            }
+                            Label {
+                                objectName: "reportSummary"; Layout.fillWidth: true
+                                wrapMode: Text.WordWrap; font.bold: true
+                                text: reportActions.summary; color: designTokens.cobaltInk
+                            }
+                            ListView {
+                                id: reportRows; objectName: "reportRows"
+                                Layout.fillWidth: true; Layout.fillHeight: true
+                                clip: true; spacing: 6
+                                model: reportActions.rows
+                                ScrollBar.vertical: ScrollBar {}
+                                delegate: Rectangle {
+                                    required property var modelData
+                                    width: reportRows.width
+                                    height: rowText.implicitHeight + 20
+                                    color: window.ice; radius: 6
+                                    Label {
+                                        id: rowText; anchors.fill: parent; anchors.margins: 10
+                                        wrapMode: Text.WordWrap; color: window.ink
+                                        text: modelData.label + "\n" + modelData.dates +
+                                            (modelData.actual ? " | Returned " + modelData.actual : "") +
+                                            (modelData.detail ? " | " + modelData.detail : "")
+                                    }
+                                }
+                            }
+                            Label {
+                                visible: reportActions.available && reportRows.count === 0
+                                text: "No records match the reviewed filters."
+                                color: designTokens.cobaltMuted
+                            }
+                            DomainMessage { Layout.fillWidth: true; text: reportActions.message }
+                            RowLayout {
+                                Layout.fillWidth: true
+                                Button {
+                                    objectName: "reportExport"; text: "Save CSV"
+                                    enabled: reportActions.available
+                                    onClicked: reportCsvPicker.open()
+                                }
+                                Item { Layout.fillWidth: true }
+                                Button { objectName: "reportClose"; text: "Close"; onClicked: reportDialog.close() }
+                            }
+                            Label { text: "Workspace preferences"; font.bold: true; color: designTokens.cobaltInk }
+                            Label {
+                                visible: !reportActions.preferencesAvailable
+                                text: "Saved preferences unavailable. Save explicitly to replace them."
+                                color: designTokens.cobaltMuted
+                                Layout.fillWidth: true; wrapMode: Text.WordWrap
+                            }
+                            RowLayout {
+                                Layout.fillWidth: true
+                                Label { text: "Fleet view"; color: designTokens.cobaltInk }
+                                ComboBox {
+                                    id: reportFleetView; objectName: "reportFleetView"
+                                    Accessible.name: "Preferred Fleet view"; model: ["Gallery","Table"]
+                                }
+                                Button {
+                                    objectName: "reportSavePreferences"; text: "Save report and Fleet preferences"
+                                    onClicked: {
+                                        if(reportActions.savePreferences(reportKind.currentText,reportStatus.currentText,reportFleetView.currentText))
+                                            window.gallery = reportFleetView.currentText === "Gallery"
+                                    }
+                                }
                             }
                         }
                     }

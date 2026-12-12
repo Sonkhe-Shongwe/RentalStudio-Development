@@ -59,6 +59,7 @@
 #include "fleet_presentation.h"
 #include "reservation_controller.h"
 #include "operations_controller.h"
+#include "report_controller.h"
 
 static bool readFile(const QString &path, QByteArray *bytes) {
     QFile f(path);
@@ -311,9 +312,11 @@ int main(int argc, char *argv[]) {
     std::unique_ptr<QLockFile> sqlLock;
     std::unique_ptr<p7fiction::Repository> sqlRepository;
     std::unique_ptr<e2::SqliteApplicationRepository> sqlAdapter;
+    QString sqlParent;
     if(primarySql) {
         if(e2Child)qInfo()<<"E2 startup: isolated SQL workspace";
         const QString parent=e2Child?e2Root:QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+        sqlParent=parent;
         if(parent.isEmpty()||!QDir().mkpath(parent)||QFileInfo(parent).isSymLink()) {
             qCritical()<<"Cannot open local SQLite workspace parent";return 802;
         }
@@ -425,6 +428,7 @@ int main(int argc, char *argv[]) {
     P6ArchivedDeleteController archivedDelete(system,rentalRead,rentalModel,!persistentDemo&&!primarySql);
     ReservationController reservationActions(sqlAdapter.get(),[&]{bookingActions.discardPreview();fleet.refreshAfterCommit();rentalModel.refresh();});
     OperationsController operationsActions(sqlAdapter.get(),[&]{bookingActions.discardPreview();fleet.refreshAfterCommit();rentalModel.refresh();});
+    ReportController reportActions(sqlRepository.get(),sqlParent);
     if(primarySql&&(!fleet.snapshotAvailable()||!rentalModel.snapshotAvailable()))return 807;
 #ifdef RENTAL_STUDIO_P7_SQL_LAB
     // D1 owner authorization is limited to a separate fixed-fictional
@@ -503,6 +507,7 @@ int main(int argc, char *argv[]) {
     engine.rootContext()->setContextProperty("primarySqliteWorkspace",primarySql);
     engine.rootContext()->setContextProperty("reservationActions",&reservationActions);
     engine.rootContext()->setContextProperty("operationsActions",&operationsActions);
+    engine.rootContext()->setContextProperty("reportActions",&reportActions);
     if(e2Child)qInfo()<<"E2 startup: loading Cobalt QML";
     engine.loadFromModule("RentalStudioSpike", "Main");
     if(e2Child)qInfo()<<"E2 startup: QML loaded";
@@ -530,7 +535,7 @@ int main(int argc, char *argv[]) {
         startupArea.y()+std::max(0,(startupArea.height()-startupH)/2));
     if(e2Child)qInfo()<<"E2 startup: entering native operator stage";
     if(e2Child)return e2::nativeRestartStage(e2Stage,*startupWindow,fleet,fleetAdmin,fleetRemove,
-        fleetPhotos,rentalModel,bookingActions,rentalActions,archiveActions,archivedDelete,reservationActions,operationsActions);
+        fleetPhotos,rentalModel,bookingActions,rentalActions,archiveActions,archivedDelete,reservationActions,operationsActions,reportActions);
     if (runtimeProbe || startupProbe)
         return runRuntimeProbe(*startupWindow, startupClock, startupProbe,
             fleet, rentalModel, bookingActions, rentalActions);

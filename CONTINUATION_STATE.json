@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e3-reporting-core-118",
-  "last_verified_parent": "a007e7c1473a94eb32c26e1ba033ef3eb118c569",
+  "checkpoint": "e3-reporting-ui-119",
+  "last_verified_parent": "4d4e569377a6485a79379ba68d71bf2a32eca541",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E3-04",
-    "action": "Reconcile checkpoint 118 native CI and fix failures. Connect report snapshots, inclusive start-date/status filters, exact summaries and explicit new CSV file chooser to Cobalt; apply and persist workspace report/fleet preferences; exercise actual native export and independent settings restart before E3-04 acceptance.",
+    "action": "Reconcile checkpoint 119 automatic native CI. Fix concrete failures and verify report filters, summaries, explicit chooser export and independent workspace preference restart. Native test calls reviewed CSV controller with an isolated destination, not OS chooser interaction; complete that proof before E3-04 acceptance.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,18 +18,16 @@
     "owner_action_required": false
   },
   "blockers": [
-    "E3-03 accepted from checkpoint 117. E3-04 report/CSV/preferences core implemented; Cobalt report UI, explicit local chooser, preference integration and native evidence pending.",
+    "Checkpoint 118 native CI passed; checkpoint 119 connects Cobalt reports, explicit CSV chooser and saved preferences; new CI and chooser interaction proof pending. E3-04 unearned.",
     "E0-03 physical requirements retained for E4, unearned. Final brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {
-    "overall_percentage_points": 3,
-    "phase_percentage_points": 25,
-    "accepted_checks": [
-      "E3-03"
-    ]
+    "overall_percentage_points": 0,
+    "phase_percentage_points": 0,
+    "accepted_checks": []
   },
-  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_117.json",
+  "latest_application_evidence": "docs/engineering/E3_VERIFICATION_118.json",
   "approval_reference": {
     "path": "docs/engineering/DECISION_REGISTER.md",
     "decision_id": "DEC-028",
@@ -46,7 +44,6 @@
     "current_task": [
       "docs/engineering/E3_EXPANDED_OPERATIONS_PROPOSAL.md",
       "docs/engineering/E3_REPORTING_CONTRACT.md",
-      "docs/engineering/E3_VERIFICATION_117.json",
       "src/application/e2/operations_report.h",
       "src/application/p7_sandbox/sqlite_repository.h",
       "src/application/e2/sqlite_application_repository.h",
@@ -55,7 +52,10 @@
       "spikes/qtquick_p2/Main.qml",
       "spikes/qtquick_p2/e2_native_restart.h",
       "spikes/qtquick_p2/fleet_presentation.h",
-      "spikes/qtquick_p2/operations_controller.h"
+      "spikes/qtquick_p2/operations_controller.h",
+      "docs/engineering/E3_VERIFICATION_118.json",
+      "spikes/qtquick_p2/report_controller.h",
+      "spikes/qtquick_p2/CMakeLists.txt"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

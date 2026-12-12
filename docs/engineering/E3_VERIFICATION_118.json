@@ -1,0 +1,38 @@
+{
+  "checkpoint": 118,
+  "source": "4d4e569377a6485a79379ba68d71bf2a32eca541",
+  "run_id": 48971289353,
+  "event": "push",
+  "status": "completed_success",
+  "verified": "2026-12-12",
+  "environment": "Qt 6.8.3 / Linux GCC and Windows MSVC",
+  "inventory": "154 exact names",
+  "jobs": [
+    {
+      "id": 150622482956,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 242.25,
+      "native_restart_seconds": 25.09,
+      "commands_seconds": 0.5
+    },
+    {
+      "id": 150622482715,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 278.22,
+      "native_restart_seconds": 28.79,
+      "commands_seconds": 4.57
+    }
+  ],
+  "accepted_checks": [],
+  "accepted_delta": 0,
+  "verified_scope": [
+    "Existing native restart and full regression; report command assertions for exact totals, filtering, deterministic CSV, no overwrite, source bytes and preference reload."
+  ],
+  "limitations": [
+    "Reporting interface and native chooser not present in tested source; no E3-04 acceptance. Hosted tests are not physical acceptance."
+  ]
+}
