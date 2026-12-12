@@ -226,3 +226,7 @@ Checkpoint 86: checkpoint 85 exact 150/150 tests both OS, Windows diagnostic/wal
 ## Checkpoint 87 | Correct narrow focus reveal
 
 Checkpoint 87: checkpoint 86 both native builds succeeded, 148/150 tests each OS. Linux wide/compact PA Rentals tests passed alignment/stacked assertions then failed focus reveal (viewport y97..642, return y991..1035). Windows same two tests failed, exact GUI assertion detail absent. Existing page reveal helper ran only for custom focusEnabled routes, not ordinary focus changes. Added narrow-only page descendant focus connection with layout-settlement recheck; tests require genuine lookup-to-return focus event, reverse restore and repeated reveal, unchanged geometry and fixture bytes. New CI pending; no points.
+
+## Checkpoint 88 | Rentals lifecycle outcome and minimum modal proof
+
+Checkpoint 87 exact source 00b43e3, run 48930169653: 150/150 CTests on each OS; Linux wide/compact alignment, stacking, repeated focus reveal/restoration and protected fixtures passed. Both screenshot ZIP digests verified; 96 PNGs decoded; 12 reviewed native register/booking/minimum captures and six Windows journey frames from verified archive. Booking/return/history/availability demonstrated. Old booking receipt remains visible after return; checkpoint 88 prioritises the actual C++ return outcome without erasing the retained booking receipt. Added real booking-to-return outcome assertion and minimum contract/return confirmation, cancel and focus restoration captures. New source verification pending; E1-04/05 remain unearned.

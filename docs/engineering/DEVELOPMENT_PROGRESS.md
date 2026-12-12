@@ -1,6 +1,6 @@
 # Development progress | plan v0.1 (provisional)
 
-**54/100 accepted points (54%).** E0 7/10, E1 12/18 (66.7%). Checkpoint 85 earns E1-02/03 +8 on checkpoint 84 verified native/visual evidence. Rentals source pending. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
+**54/100 accepted points (54%).** E0 7/10, E1 12/18 (66.7%). Checkpoint 85 earns E1-02/03 +8 on checkpoint 84 verified native/visual evidence. Checkpoint 87 native pass; checkpoint 88 latest outcome and modal evidence pending. [Authoritative JSON](DEVELOPMENT_PROGRESS.json).
 
 | Phase | Package | Weight | Earned | Completion |
 |---|---|---:|---:|---:|
@@ -90,7 +90,7 @@ Overall = sum of weights of accepted checks / total weights × 100. Phase = acce
 | E1-01 | 4 | Approved native shell/navigation and adaptive layout implemented and accepted | accepted | Checkpoint 80 dde1530de61a60c5a9d7b265059b140002f8919f, run 48890548490: exact 150/150 tests per OS; verified 40 PNGs and reviewed real wide/compact/minimum and collapsed shell captures. Cobalt graphite/navigation/motion/booking focus and adaptive shell verified; E1_VERIFICATION_80.json. E4 physical/final acceptance separate. |
 | E1-02 | 4 | Overview redesign accepted against approved visual and behavior criteria | accepted | Checkpoint 84 run 48926273739: both native suites pass including actual unavailable/multiple-overdue/recovery, exact fixture restoration, verified Overview captures at both target and minimum sizes. E1_VERIFICATION_84.json. |
 | E1-03 | 4 | Fleet gallery/table/inspector redesign accepted | accepted | Checkpoint 84 run 48926273739: 131/131 production identity/pixel/credit, 70/70 hashes, real gallery/table/inspector/compact focus and screenshots both OS; former gaps corrected. E1_VERIFICATION_84.json. |
-| E1-04 | 4 | Rentals, booking and return flow redesign accepted | pending | Checkpoint 86 148/150 each OS; Linux alignment and stacked layout passed, minimum inspector focus reveal failed. Checkpoint 87 connects ordinary focus to existing scroll helper and verifies reverse/repeated reveal. E1_FAILURE_86.json; CI pending. |
+| E1-04 | 4 | Rentals, booking and return flow redesign accepted | pending | Checkpoint 87 150/150 each OS, corrected alignment and minimum focus; verified native visuals and booking/return journey. E1_VERIFICATION_87.json. Checkpoint 88 latest outcome and minimum modal evidence pending. |
 | E1-05 | 2 | Integrated states, keyboard and regression acceptance across redesigned workspaces | pending | Pending |
 
 ### E2 | Unified SQLite persistence

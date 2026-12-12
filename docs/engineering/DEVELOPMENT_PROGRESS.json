@@ -6,7 +6,7 @@
   "weights_total": 100,
   "earned_points": 54,
   "overall_percent": 54,
-  "source_revision": "f70ae86a3077bcb4ec953c60e6ef7e893ab77cc7",
+  "source_revision": "00b43e3822c59835a622f7dc4148a39e748477b2",
   "phases": [
     {
       "id": "BOOT",
@@ -248,7 +248,7 @@
           "weight": 4,
           "criterion": "Rentals, booking and return flow redesign accepted",
           "status": "pending",
-          "evidence": "Checkpoint 86 148/150 each OS; Linux alignment and stacked layout passed, minimum inspector focus reveal failed. Checkpoint 87 connects ordinary focus to existing scroll helper and verifies reverse/repeated reveal. E1_FAILURE_86.json; CI pending."
+          "evidence": "Checkpoint 87 150/150 each OS, corrected alignment and minimum focus; verified native visuals and booking/return journey. E1_VERIFICATION_87.json. Checkpoint 88 latest outcome and minimum modal evidence pending."
         },
         {
           "id": "E1-05",

@@ -3090,6 +3090,27 @@ int runNativeUiSmoke(
                 qCritical()<<"P3 booking saved outside disposable input or was not persisted";
                 app.exit(159);return;
             }
+            // The latest authoritative lifecycle outcome replaces the old
+            // booking banner, but the actual booking receipt remains retained.
+            if(!rentalModel.selectById("R003")) {app.exit(1130);return;}
+            QTest::qWait(80);
+            auto *returnButton=find(find,root,"rentalReturnButton");
+            if(!returnButton || !returnButton->isEnabled()) {app.exit(1130);return;}
+            press(returnButton);
+            auto *returnConfirm=find(find,root,"rentalReturnConfirm");
+            if(!returnConfirm || !returnConfirm->isEnabled()) {app.exit(1131);return;}
+            press(returnConfirm);
+            QTest::qWait(120);
+            if(!system.findRentalById("R003")->getIsReturned() || fleet.availableCount()!=4 ||
+               visibleReceipt->property("text").toString()!="Returned rental R003." ||
+               window->property("bookingReceiptNotice").toString()!="Booking R003 saved." ||
+               !window->property("returnOutcomeSucceeded").toBool() ||
+               !readFile(vehicles,&afterOriginalFleet) || !readFile(rentals,&afterOriginalRentals) ||
+               afterOriginalFleet!=beforeVehicles || afterOriginalRentals!=beforeRentals) {
+                qCritical()<<"E1 latest return outcome or protected fixture regression";
+                app.exit(1132);return;
+            }
+            qInfo()<<"E1 RENTALS LATEST OUTCOME PASS"<<suffix;
             qInfo()<<"P3 actual QML guided booking PASS"<<suffix
                     <<"C++ price/availability, Cancel, confirmed receipt,"
                     <<"no optimistic model write, dual-model refresh and SHA fixture guard";
@@ -4839,6 +4860,53 @@ int runNativeUiSmoke(
                 app.exit(1125);return;
             }
             qInfo()<<"E1 RENTALS MINIMUM FOCUS PASS"<<mode;
+            // Verify the actual read-only contract and cancel-only return modal
+            // at the minimum native viewport, including focus restoration.
+            auto *detailsButton=get("rentalDetailsButton");
+            if(!detailsButton || !detailsButton->isEnabled()) {app.exit(1133);return;}
+            detailsButton->forceActiveFocus(Qt::TabFocusReason);
+            QTest::keyClick(window,Qt::Key_Return);
+            QTest::qWait(180);
+            auto *detailsDialog=window->findChild<QObject*>("rentalContractDetailsDialog");
+            auto *detailId=get("rentalDetailIdentity");
+            auto *detailTotal=get("rentalDetailTotal");
+            auto *closeDetail=get("rentalDetailsClose");
+            if(!detailsDialog || !detailsDialog->property("visible").toBool() ||
+               !detailId || detailId->property("text").toString()!="R001" ||
+               !detailTotal || detailTotal->property("text").toString()!="R 1,400.00" ||
+               !closeDetail || !closeDetail->hasActiveFocus() ||
+               !QRectF(0,0,1024,660).contains(sceneRect(closeDetail)) ||
+               !window->grabWindow().save("e1-rentals-minimum-contract-"+mode+".png","PNG")) {
+                qCritical()<<"E1 minimum contract detail unavailable or clipped";
+                app.exit(1133);return;
+            }
+            QTest::keyClick(window,Qt::Key_Escape);
+            QTest::qWait(150);
+            if(detailsDialog->property("visible").toBool() || !detailsButton->hasActiveFocus() ||
+               !viewport.adjusted(-2,-2,2,2).contains(sceneRect(detailsButton))) {
+                qCritical()<<"E1 minimum contract focus restoration failed";app.exit(1134);return;
+            }
+            returnAction->forceActiveFocus(Qt::TabFocusReason);
+            QTest::keyClick(window,Qt::Key_Return);
+            QTest::qWait(180);
+            auto *returnDialog=window->findChild<QObject*>("rentalReturnDialog");
+            auto *returnCancel=get("rentalReturnCancel");
+            auto *confirmReturn=get("rentalReturnConfirm");
+            if(!returnDialog || !returnDialog->property("visible").toBool() ||
+               !returnDialog->property("question").toString().contains("R001") ||
+               !returnCancel || !returnCancel->hasActiveFocus() ||
+               !confirmReturn || !confirmReturn->isEnabled() ||
+               !QRectF(0,0,1024,660).contains(sceneRect(confirmReturn)) ||
+               !window->grabWindow().save("e1-rentals-minimum-return-confirm-"+mode+".png","PNG")) {
+                qCritical()<<"E1 minimum return confirmation unavailable or clipped";app.exit(1135);return;
+            }
+            QTest::keyClick(window,Qt::Key_Escape);
+            QTest::qWait(150);
+            if(returnDialog->property("visible").toBool() || !returnAction->hasActiveFocus() ||
+               !viewport.adjusted(-2,-2,2,2).contains(sceneRect(returnAction))) {
+                qCritical()<<"E1 minimum return cancel focus restoration failed";app.exit(1136);return;
+            }
+            qInfo()<<"E1 RENTALS MINIMUM MODALS PASS"<<mode;
             QByteArray afterFleet,afterRentals;
             if(!readFile(vehicles,&afterFleet)||!readFile(rentals,&afterRentals)||
                afterFleet!=beforeVehicles||afterRentals!=beforeRentals) {

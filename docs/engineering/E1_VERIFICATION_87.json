@@ -1,0 +1,45 @@
+{
+  "source": "00b43e3822c59835a622f7dc4148a39e748477b2",
+  "run": 48930169653,
+  "environment": "Qt 6.8.3 hosted Windows MSVC and Linux GCC",
+  "linux": {
+    "job": 150490212382,
+    "passed": 150,
+    "total": 150,
+    "seconds": 209.2,
+    "details": "E1 RENTALS MINIMUM FOCUS PASS wide/compact; reference 131/131, 70/70; Overview unavailable and recovery pass"
+  },
+  "windows": {
+    "job": 150490212051,
+    "passed": 150,
+    "total": 150,
+    "seconds": 239.7,
+    "details": "Exact inventory and CTests, hosted diagnostic, screenshot verification, walkthrough and relocation passed. Detailed focus marker absent from Windows log."
+  },
+  "artifacts": [
+    {
+      "id": 16597891778,
+      "sha256": "2d7fc61ca7939aabcd29769d9f2e9c3094c4dd1bad2fbee6d8657aed514cdd31",
+      "decoded_pngs": 48
+    },
+    {
+      "id": 16597962074,
+      "sha256": "cac732165381d6ef650524e76f6a945e75036f836c2cb1429a80ee08dbf25013",
+      "decoded_pngs": 48
+    },
+    {
+      "id": 16598241532,
+      "sha256": "ce82b7798a7444b767af108cb05d480efdda3924e7250dc33d468482914c7096",
+      "reviewed_frames": [
+        "04-quote-5.jpg",
+        "05-booked-5.jpg",
+        "06-return-5.jpg",
+        "07-returned-5.jpg",
+        "08-history-5.jpg",
+        "09-available-again-5.jpg"
+      ]
+    }
+  ],
+  "review": "Both OS wide/compact register, minimum register/inspector, booking and controls captures; actual 1024x660 minimum and 1500x860 / 1280x720 captures. Header alignment and focus correction visible. Windows walkthrough shows booking R003 then returned state and C001 available again; old booking notice remains after return.",
+  "limitations": "No new source execution yet; no physical E0/E4, final brand or release acceptance. Contract details minimum and return cancel visual/focus proof added for next CI."
+}

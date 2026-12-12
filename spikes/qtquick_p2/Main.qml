@@ -69,6 +69,10 @@ ApplicationWindow {
     // Confirmed receipt survives closing the ephemeral preview dialog.
     // Only the C++-verified success branch populates this display string.
     property string bookingReceiptNotice: ""
+    // The latest reviewed return outcome takes precedence in the shared
+    // status lane, without erasing the independently retained booking receipt.
+    property string returnOutcomeNotice: ""
+    property bool returnOutcomeSucceeded: false
     // Cancellation is a separate informational outcome, never a receipt.
     property string bookingCancelledNotice: ""
     property string rentalLookupFeedback: ""
@@ -124,6 +128,8 @@ ApplicationWindow {
         if (bookingDialog.visible) return false
         window.bookingReceiptNotice = ""
         window.bookingCancelledNotice = ""
+        window.returnOutcomeNotice = ""
+        window.returnOutcomeSucceeded = false
         bookingActions.discardPreview()
         window.workspace = 2
         Qt.callLater(function() {
@@ -142,6 +148,8 @@ ApplicationWindow {
         const selectedId = fleet.selectedId
         window.bookingReceiptNotice = ""
         window.bookingCancelledNotice = ""
+        window.returnOutcomeNotice = ""
+        window.returnOutcomeSucceeded = false
         bookingActions.discardPreview()
         window.workspace = 2
         Qt.callLater(function() {
@@ -3113,12 +3121,16 @@ ApplicationWindow {
                             Layout.fillWidth: false
                             Layout.preferredWidth: text === "" ? 0 : Math.min(230, implicitWidth)
                             Layout.maximumWidth: 230
-                            emphasized: window.bookingReceiptNotice !== ""
-                            text: window.bookingReceiptNotice !== ""
-                                  ? window.bookingReceiptNotice
-                                  : window.bookingCancelledNotice !== ""
-                                    ? window.bookingCancelledNotice
-                                    : bookingActions.lastMessage
+                            emphasized: window.returnOutcomeNotice !== ""
+                                        ? window.returnOutcomeSucceeded
+                                        : window.bookingReceiptNotice !== ""
+                            text: window.returnOutcomeNotice !== ""
+                                  ? window.returnOutcomeNotice
+                                  : window.bookingReceiptNotice !== ""
+                                    ? window.bookingReceiptNotice
+                                    : window.bookingCancelledNotice !== ""
+                                      ? window.bookingCancelledNotice
+                                      : bookingActions.lastMessage
                         }
                     }
                     Dialog {
@@ -3365,7 +3377,11 @@ ApplicationWindow {
                                    rentalActions.canReturnSelected
                         restoreFocusTo: returnSelectedButton
                         fallbackFocusTo: rentalList
-                        onConfirmed: rentalActions.returnSelectedFor(returnConfirmation.targetId)
+                        onConfirmed: {
+                            const saved = rentalActions.returnSelectedFor(returnConfirmation.targetId)
+                            window.returnOutcomeSucceeded = saved
+                            window.returnOutcomeNotice = rentalActions.lastReturnMessage
+                        }
                     }
                     ConfirmActionDialog {
                         id: archiveConfirmation

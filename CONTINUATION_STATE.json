@@ -10,12 +10,12 @@
     "date": "2026-11-13",
     "ci_run": 43417462156
   },
-  "checkpoint": "E1-rentals-narrow-focus-reveal-fix-87",
-  "status": "E1_checkpoint86_minimum_focus_failed_correction_pending",
-  "last_verified_parent": "26b08fff47c89ad14384b24be283b7f95fc207a7",
+  "checkpoint": "E1-rentals-latest-outcome-modal-proof-88",
+  "status": "E1_checkpoint87_native_pass_checkpoint88_outcome_modal_proof_pending",
+  "last_verified_parent": "00b43e3822c59835a622f7dc4148a39e748477b2",
   "next_task": {
     "id": "E1-04",
-    "action": "Verify checkpoint 87 native CI, actual narrow focus reveal/restoration, alignment/stacking and minimum captures. Review remaining contract detail/confirmation states; accept E1-04/05 only on verified evidence. E0-03 physical retained for E4.",
+    "action": "Verify checkpoint 88 native CI, latest return outcome, minimum contract/return confirmation screenshots, cancel and focus restoration. Correct defects; accept E1-04/05 only with complete evidence, then E2 under standing authority and approved schema boundary.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -26,11 +26,11 @@
   "progress": {
     "bootstrap": "documentation_initialized",
     "source_import": "accepted_verified_remote_parity_and_ancestry",
-    "functional": "Original application baseline 150/150 per OS; isolated D2 native lab verified 6/6 per OS; production redesign, main persistence and expanded scope pending.",
-    "engineering": "Checkpoint 87: checkpoint 86 both native builds succeeded, 148/150 tests each OS. Linux wide/compact PA Rentals tests passed alignment/stacked assertions then failed focus reveal (viewport y97..642, return y991..1035). Windows same two tests failed, exact GUI assertion detail absent. Existing page reveal helper ran only for custom focusEnabled routes, not ordinary focus changes. Added narrow-only page descendant focus connection with layout-settlement recheck; tests require genuine lookup-to-return focus event, reverse restore and repeated reveal, unchanged geometry and fixture bytes. New CI pending; no points.",
+    "functional": "Checkpoint 87 production Cobalt shell, Overview, Fleet and Rentals native 150/150 per OS; main SQLite integration and expanded scope pending.",
+    "engineering": "Checkpoint 87 exact source 00b43e3, run 48930169653: 150/150 CTests on each OS; Linux wide/compact alignment, stacking, repeated focus reveal/restoration and protected fixtures passed. Both screenshot ZIP digests verified; 96 PNGs decoded; 12 reviewed native register/booking/minimum captures and six Windows journey frames from verified archive. Booking/return/history/availability demonstrated. Old booking receipt remains visible after return; checkpoint 88 prioritises the actual C++ return outcome without erasing the retained booking receipt. Added real booking-to-return outcome assertion and minimum contract/return confirmation, cancel and focus restoration captures. New source verification pending; E1-04/05 remain unearned.",
     "aesthetic": "D2 design and motion system explicitly approved; production E1 and final visual acceptance remain pending.",
     "fluidity": "Native sidebar reversal and normal/reduced motion tests passed on both OS. Physical frame pacing/latency unmeasured.",
-    "verification": "Checkpoint 87: checkpoint 86 both native builds succeeded, 148/150 tests each OS. Linux wide/compact PA Rentals tests passed alignment/stacked assertions then failed focus reveal (viewport y97..642, return y991..1035). Windows same two tests failed, exact GUI assertion detail absent. Existing page reveal helper ran only for custom focusEnabled routes, not ordinary focus changes. Added narrow-only page descendant focus connection with layout-settlement recheck; tests require genuine lookup-to-return focus event, reverse restore and repeated reveal, unchanged geometry and fixture bytes. New CI pending; no points.",
+    "verification": "Checkpoint 87 exact source 00b43e3, run 48930169653: 150/150 CTests on each OS; Linux wide/compact alignment, stacking, repeated focus reveal/restoration and protected fixtures passed. Both screenshot ZIP digests verified; 96 PNGs decoded; 12 reviewed native register/booking/minimum captures and six Windows journey frames from verified archive. Booking/return/history/availability demonstrated. Old booking receipt remains visible after return; checkpoint 88 prioritises the actual C++ return outcome without erasing the retained booking receipt. Added real booking-to-return outcome assertion and minimum contract/return confirmation, cancel and focus restoration captures. New source verification pending; E1-04/05 remain unearned.",
     "release": "not_accepted"
   },
   "constraints": {
@@ -320,13 +320,14 @@
     "spikes/qtquick_p2/AccessibleTextField.qml",
     "spikes/qtquick_p2/ConfirmActionDialog.qml",
     "docs/engineering/E1_VERIFICATION_85.json",
-    "docs/engineering/E1_FAILURE_86.json"
+    "docs/engineering/E1_FAILURE_86.json",
+    "docs/engineering/E1_VERIFICATION_87.json"
   ],
   "blockers": [
     "E0-03 physical requirements retained for E4, unearned.",
-    "E1-04 checkpoint 86 failed narrow focus reveal; checkpoint 87 correction pending native CI. E1-05 pending."
+    "E1-04/05 checkpoint 88 latest outcome and minimum modal evidence pending native CI."
   ],
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "migration_evidence": {
     "merge": "d5ea4073a0ed9483f918617b7055642f7c7a57ff",
     "source_entries": 208,
@@ -337,11 +338,11 @@
     "showcase_unchanged": true
   },
   "destination_ci": {
-    "source": "f70ae86a3077bcb4ec953c60e6ef7e893ab77cc7",
-    "run_id": 48928959362,
-    "status_at_checkpoint": "completed_failure",
+    "source": "00b43e3822c59835a622f7dc4148a39e748477b2",
+    "run_id": 48930169653,
+    "status_at_checkpoint": "completed_success",
     "logs_verified": true,
-    "evidence": "148/150 each OS; Linux focus reveal failure after geometry checks. E1_FAILURE_86.json"
+    "evidence": "150/150 each OS; 96 PNGs decoded and 12 reviewed; six Windows journey frames reviewed; E1_VERIFICATION_87.json."
   },
   "weighted_progress": {
     "plan_version": "0.1-provisional",
@@ -866,7 +867,8 @@
       "spikes/qtquick_p2/AccessibleTextField.qml",
       "spikes/qtquick_p2/ConfirmActionDialog.qml",
       "docs/engineering/E1_VERIFICATION_85.json",
-      "docs/engineering/E1_FAILURE_86.json"
+      "docs/engineering/E1_FAILURE_86.json",
+      "docs/engineering/E1_VERIFICATION_87.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
