@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "draft-e1-booking-reconstruction-141",
+  "checkpoint": "draft-e1-booking-and-operations-141",
   "last_verified_parent": "f50ebcf550ea1df7a04c0bb4f35953f1814de20f",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E1-04",
-    "action": "Draft only: reconcile main checkpoint 140 CI and inspect Fleet captures. If main still at verified parent and 140 passes, review this draft and fast-forward main without force; otherwise diagnose and rebase the independent booking work safely. Then run automatic native CI and review actual booking/primary SQLite captures.",
+    "action": "Draft only: reconcile main 140 native CI and inspect Fleet captures. If main still at verified parent and 140 passes, review and integrate this draft without force; otherwise diagnose and rebase independent booking/operations work. Verify actual booking and primary SQLite operational screenshots in automatic main CI.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,8 +18,8 @@
     "owner_action_required": false
   },
   "blockers": [
-    "Draft branch only; main 140 native verification is still running. Booking source not compiled or rendered.",
-    "Physical E0-03/E4-01/E4-02 and final visual/brand/product/release gates remain."
+    "Draft branch only; 140 native verification has not completed. Booking and operational dialog changes not compiled/rendered.",
+    "Physical and final visual/brand/product/release gates remain."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
   "progress_delta": {

@@ -11,6 +11,68 @@ ApplicationWindow {
     title: p7SqlLabEnabled ? "RENTinMOTION · SQLite Lab" : "RENTinMOTION"
 
     DesignTokens { id: designTokens }
+
+    component StudioOperationButton: Button {
+        id: command
+        property bool primaryCommand: false
+        DesignTokens { id: commandTokens }
+        implicitHeight: 44
+        implicitWidth: Math.max(108, commandText.implicitWidth + 24)
+        hoverEnabled: true
+        activeFocusOnTab: true
+        padding: 12
+        background: Rectangle {
+            radius: 6
+            color: !command.enabled ? commandTokens.cobaltDisabled :
+                   command.primaryCommand ?
+                       (command.down ? commandTokens.cobaltPressed :
+                        command.hovered ? commandTokens.cobaltHover : commandTokens.cobaltAccent) :
+                       (command.down ? commandTokens.cobaltSelection :
+                        command.hovered ? commandTokens.canvas : commandTokens.surface)
+            border.color: command.activeFocus ? commandTokens.cobaltInk : commandTokens.cobaltBorder
+            border.width: command.activeFocus ? commandTokens.focusWidth : 1
+        }
+        contentItem: Text {
+            id: commandText
+            text: command.text
+            font.pixelSize: 13
+            font.weight: Font.DemiBold
+            color: !command.enabled ? commandTokens.disabledInk :
+                   command.primaryCommand ? "#FFFFFF" : commandTokens.cobaltInk
+            horizontalAlignment: Text.AlignHCenter
+            verticalAlignment: Text.AlignVCenter
+            elide: Text.ElideRight
+        }
+    }
+
+    component StudioOperationHeader: Rectangle {
+        id: studioHeader
+        property string heading: ""
+        property string eyebrow: "RENTINMOTION  /  WORKSPACE TOOLS"
+        implicitHeight: 70
+        color: "#111318"
+        radius: 8
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: 12
+            spacing: 3
+            Label {
+                text: studioHeader.eyebrow
+                color: "#A9C8FF"
+                font.pixelSize: 10
+                font.letterSpacing: 1.1
+                font.weight: Font.DemiBold
+            }
+            Label {
+                text: studioHeader.heading
+                color: "#FFFFFF"
+                font.pixelSize: 23
+                font.weight: Font.DemiBold
+                Layout.fillWidth: true
+                elide: Text.ElideRight
+            }
+        }
+    }
     // Keep the native Windows titlebar to preserve window accessibility.
     // MotionPolicy is C++-owned; no OS rules or filesystem access in QML.
     readonly property bool reducedMotion: motionPolicy.reducedMotion
@@ -3503,6 +3565,15 @@ ApplicationWindow {
                         title: "Customers and reservations"
                         modal: true
                         focus: true
+                        padding: 14
+                        background: Rectangle {
+                            color: designTokens.surface
+                            border.color: designTokens.cobaltBorder
+                            radius: 10
+                        }
+                        header: StudioOperationHeader {
+                            heading: reservationDialog.title
+                        }
                         standardButtons: Dialog.NoButton
                         closePolicy: Popup.CloseOnEscape
                         readonly property string selectedId: reservationPicker.currentValue || ""
@@ -3531,7 +3602,7 @@ ApplicationWindow {
                         // Keep cancellation reachable while the form scrolls.
                         footer: Item {
                             implicitHeight: 52
-                            Button {
+                            StudioOperationButton {
                                 objectName: "reservationClose"
                                 text: "Close"
                                 Accessible.name: "Close reservations"
@@ -3554,7 +3625,7 @@ ApplicationWindow {
                                     text: "Generated fictional profiles only. Dates include the start and exclude the return date. Values are commitments, not payments."
                                     color: designTokens.cobaltMuted
                                 }
-                                Button {
+                                StudioOperationButton {
                                     objectName: "reservationRefresh"
                                     text: "Refresh records"
                                     onClicked: { reservationDialog.pendingAction="";reservationActions.refresh() }
@@ -3572,6 +3643,7 @@ ApplicationWindow {
                                     onActivated: reservationActions.discardReview()
                                 }
                                 AccessibleTextField {
+                                    cobaltStyle: true
                                     id: reservationVehicle
                                     objectName: "reservationVehicle"
                                     fieldPurpose: "Vehicle ID"
@@ -3582,6 +3654,7 @@ ApplicationWindow {
                                 RowLayout {
                                     Layout.fillWidth: true
                                     AccessibleTextField {
+                                    cobaltStyle: true
                                         id: reservationStart
                                         objectName: "reservationStart"
                                         fieldPurpose: "Reservation start date"
@@ -3590,6 +3663,7 @@ ApplicationWindow {
                                         onTextEdited: reservationActions.discardReview()
                                     }
                                     AccessibleTextField {
+                                    cobaltStyle: true
                                         id: reservationEnd
                                         objectName: "reservationEnd"
                                         fieldPurpose: "Reservation return date"
@@ -3600,15 +3674,15 @@ ApplicationWindow {
                                 }
                                 RowLayout {
                                     Layout.fillWidth: true
-                                    Button {
+                                    StudioOperationButton {
                                         objectName: "reservationPreview"
                                         text: "Review reservation"
                                         enabled: reservationActions.available
                                         onClicked: reservationActions.preview(reservationProfile.currentValue || 0,
                                             reservationVehicle.text,reservationStart.text,reservationEnd.text)
                                     }
-                                    Button {
-                                        objectName: "reservationConfirm"
+                                    StudioOperationButton {
+                                        objectName: "reservationConfirm"; primaryCommand: true
                                         text: "Save reservation"
                                         enabled: reservationActions.canConfirm
                                         onClicked: reservationActions.confirm()
@@ -3659,7 +3733,7 @@ ApplicationWindow {
                                 }
                                 RowLayout {
                                     Layout.fillWidth: true
-                                    Button {
+                                    StudioOperationButton {
                                         objectName: "reservationCancel"
                                         text: reservationDialog.pendingAction==="cancel"?"Confirm cancellation":"Cancel reservation"
                                         enabled: reservationActions.available && reservationDialog.selectedRow.canCancel===true
@@ -3669,7 +3743,7 @@ ApplicationWindow {
                                             reservationActions.cancel(reservationDialog.selectedId)
                                         }
                                     }
-                                    Button {
+                                    StudioOperationButton {
                                         objectName: "reservationConvert"
                                         text: reservationDialog.pendingAction==="convert"?"Confirm conversion":"Create rental"
                                         enabled: reservationActions.available && reservationDialog.selectedRow.canConvert===true && (!operationsActions.supported || reservationCondition.currentIndex>=0)
@@ -3700,6 +3774,15 @@ ApplicationWindow {
                         title: "Operations reports"
                         modal: true
                         focus: true
+                        padding: 14
+                        background: Rectangle {
+                            color: designTokens.surface
+                            border.color: designTokens.cobaltBorder
+                            radius: 10
+                        }
+                        header: StudioOperationHeader {
+                            heading: reportDialog.title
+                        }
                         standardButtons: Dialog.NoButton
                         closePolicy: Popup.CloseOnEscape
                         onOpened: {
@@ -3742,19 +3825,21 @@ ApplicationWindow {
                             RowLayout {
                                 Layout.fillWidth: true
                                 AccessibleTextField {
+                                    cobaltStyle: true
                                     id: reportFrom; objectName: "reportFrom"
                                     Accessible.name: "Start date from"
                                     placeholderText: "From YYYY-MM-DD"; Layout.fillWidth: true
                                     onTextChanged: reportActions.invalidate()
                                 }
                                 AccessibleTextField {
+                                    cobaltStyle: true
                                     id: reportTo; objectName: "reportTo"
                                     Accessible.name: "Start date to"
                                     placeholderText: "To YYYY-MM-DD"; Layout.fillWidth: true
                                     onTextChanged: reportActions.invalidate()
                                 }
-                                Button {
-                                    objectName: "reportRefresh"; text: "Review report"
+                                StudioOperationButton {
+                                    objectName: "reportRefresh"; primaryCommand: true; text: "Review report"
                                     onClicked: reportActions.refresh(reportKind.currentText,reportStatus.currentText,reportFrom.text,reportTo.text)
                                 }
                             }
@@ -3791,14 +3876,14 @@ ApplicationWindow {
                             DomainMessage { Layout.fillWidth: true; text: reportActions.message }
                             RowLayout {
                                 Layout.fillWidth: true
-                                Button {
+                                StudioOperationButton {
                                     id: reportExportButton
-                                    objectName: "reportExport"; text: "Save CSV"
+                                    objectName: "reportExport"; primaryCommand: true; text: "Save CSV"
                                     enabled: reportActions.available
                                     onClicked: reportCsvPicker.open()
                                 }
                                 Item { Layout.fillWidth: true }
-                                Button { objectName: "reportClose"; text: "Close"; onClicked: reportDialog.close() }
+                                StudioOperationButton { objectName: "reportClose"; text: "Close"; onClicked: reportDialog.close() }
                             }
                             Label { text: "Workspace preferences"; font.bold: true; color: designTokens.cobaltInk }
                             Label {
@@ -3814,7 +3899,7 @@ ApplicationWindow {
                                     id: reportFleetView; objectName: "reportFleetView"
                                     Accessible.name: "Preferred Fleet view"; model: ["Gallery","Table"]
                                 }
-                                Button {
+                                StudioOperationButton {
                                     objectName: "reportSavePreferences"; text: "Save report and Fleet preferences"
                                     onClicked: {
                                         if(reportActions.savePreferences(reportKind.currentText,reportStatus.currentText,reportFleetView.currentText))
@@ -3834,6 +3919,15 @@ ApplicationWindow {
                         title: "Rental operations"
                         modal: true
                         focus: true
+                        padding: 14
+                        background: Rectangle {
+                            color: designTokens.surface
+                            border.color: designTokens.cobaltBorder
+                            radius: 10
+                        }
+                        header: StudioOperationHeader {
+                            heading: operationsDialog.title
+                        }
                         standardButtons: Dialog.NoButton
                         closePolicy: Popup.CloseOnEscape
                         property string pending: ""
@@ -3863,7 +3957,7 @@ ApplicationWindow {
                         // Keep cancellation reachable while the form scrolls.
                         footer: Item {
                             implicitHeight: 52
-                            Button {
+                            StudioOperationButton {
                                 objectName: "operationsClose"
                                 text: "Close"
                                 Accessible.name: "Close rental operations"
@@ -3881,7 +3975,7 @@ ApplicationWindow {
                                 width: parent.width
                                 spacing: 9
                                 Label { Layout.fillWidth: true; wrapMode: Text.WordWrap; color: designTokens.cobaltMuted; text: "Fictional operations only. Charges are booked commitments, not payments. Maintenance dates include the start and exclude the end." }
-                                Button {
+                                StudioOperationButton {
                                     id: operationsRefreshButton
                                     text: "Refresh records"
                                     objectName: "operationsRefresh"
@@ -3901,6 +3995,7 @@ ApplicationWindow {
                                     onActivated: operationsActions.discardReview()
                                 }
                                 AccessibleTextField {
+                                    cobaltStyle: true
                                     id: extensionEnd
                                     objectName: "extensionEnd"
                                     Layout.fillWidth: true
@@ -3909,14 +4004,14 @@ ApplicationWindow {
                                     onTextEdited: operationsActions.discardReview()
                                 }
                                 RowLayout {
-                                    Button {
+                                    StudioOperationButton {
                                         objectName: "extensionPreview"
                                         text: "Review extension"
                                         enabled: operationsActions.available && extensionRental.currentIndex>=0
                                         onClicked: operationsActions.previewExtension(extensionRental.currentValue,extensionEnd.text)
                                     }
-                                    Button {
-                                        objectName: "extensionConfirm"
+                                    StudioOperationButton {
+                                        objectName: "extensionConfirm"; primaryCommand: true
                                         text: "Confirm extension"
                                         enabled: operationsActions.canConfirm
                                         onClicked: operationsActions.confirmExtension()
@@ -3925,6 +4020,7 @@ ApplicationWindow {
                                 Label { Layout.fillWidth: true; wrapMode: Text.WordWrap; text: operationsActions.quoteText; color: designTokens.cobaltInk }
                                 Label { text: "SCHEDULE MAINTENANCE"; font.weight: Font.DemiBold; color: designTokens.cobaltInk }
                                 AccessibleTextField {
+                                    cobaltStyle: true
                                     id: maintenanceVehicle
                                     objectName: "maintenanceVehicle"
                                     fieldPurpose: "Vehicle ID for maintenance"
@@ -3944,6 +4040,7 @@ ApplicationWindow {
                                 RowLayout {
                                     Layout.fillWidth: true
                                     AccessibleTextField {
+                                    cobaltStyle: true
                                         id: maintenanceStart
                                         objectName: "maintenanceStart"
                                         fieldPurpose: "Maintenance start date"
@@ -3952,6 +4049,7 @@ ApplicationWindow {
                                         onTextChanged: operationsDialog.pending=""
                                     }
                                     AccessibleTextField {
+                                    cobaltStyle: true
                                         id: maintenanceEnd
                                         objectName: "maintenanceEnd"
                                         fieldPurpose: "Maintenance end date"
@@ -3960,7 +4058,7 @@ ApplicationWindow {
                                         onTextChanged: operationsDialog.pending=""
                                     }
                                 }
-                                Button {
+                                StudioOperationButton {
                                     objectName: "maintenanceSchedule"
                                     text: operationsDialog.pending==="schedule"?"Confirm maintenance":"Review maintenance"
                                     enabled: operationsActions.available && maintenanceReason.currentIndex>=0 && maintenanceVehicle.text.trim()!=="" && maintenanceStart.text!=="" && maintenanceEnd.text!==""
@@ -3987,13 +4085,13 @@ ApplicationWindow {
                                     text: operationsDialog.selectedMaintenance.id ? operationsDialog.selectedMaintenance.start+" to "+operationsDialog.selectedMaintenance.end+" · "+operationsDialog.selectedMaintenance.status : "Select a maintenance record."
                                 }
                                 RowLayout {
-                                    Button {
+                                    StudioOperationButton {
                                         objectName: "maintenanceCancel"
                                         text: operationsDialog.pending==="cancel"?"Confirm cancellation":"Cancel maintenance"
                                         enabled: operationsActions.available&&operationsDialog.selectedMaintenance.canCancel===true
                                         onClicked: {if(operationsDialog.pending!=="cancel"){operationsDialog.pending="cancel";return}operationsDialog.pending="";operationsActions.resolve(operationsDialog.selectedId,false)}
                                     }
-                                    Button {
+                                    StudioOperationButton {
                                         objectName: "maintenanceComplete"
                                         text: operationsDialog.pending==="complete"?"Confirm completion":"Complete maintenance"
                                         enabled: operationsActions.available&&operationsDialog.selectedMaintenance.canComplete===true
@@ -4248,7 +4346,7 @@ ApplicationWindow {
                                         spacing: 8
                                         Rectangle {
                                             Layout.fillWidth: true
-                                            Layout.preferredHeight: 126
+                                            Layout.preferredHeight: window.height < 740 ? 100 : 126
                                             color: "#262D38"
                                             radius: 6
                                             clip: true
