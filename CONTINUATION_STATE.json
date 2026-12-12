@@ -4,13 +4,13 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e4-one-time-windows-qa-handoff-136",
-  "last_verified_parent": "02654d4be2513831bd8dc604c55668fd976df544",
+  "checkpoint": "e4-verified-windows-qa-kit-owner-handoff-137",
+  "last_verified_parent": "c39c3615550b6bba4f54d277b54f457570e9aa0e",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E0-03",
-    "action": "Reconcile one-time automatic Windows QA kit upload from checkpoint 136; verify run, artifact digest and staged executable provenance; deliver temporary prebuilt kit if verified, then collect physical E0-03/E4-01/E4-02 evidence locally under existing protocol.",
-    "owner_action_required": false
+    "action": "Owner-local physical Windows verification using the independently hash-verified checkpoint 136 QA kit or the existing pinned-source build route; collect E0-03/E4-01/E4-02 raw evidence per E4_PHYSICAL_OWNER_RUNBOOK.md.",
+    "owner_action_required": true
   },
   "subsequent_task": {
     "id": "E4-01",
@@ -18,7 +18,7 @@
     "owner_action_required": true
   },
   "blockers": [
-    "E4-03 accepted. Physical Windows evidence still requires owner-local execution. Existing 134 and 135 documentation-only CI runs in progress at preflight; one-time 136 Windows QA kit staging/upload pending. Application source unchanged from verified 133.",
+    "Physical Windows evidence for E0-03/E4-01/E4-02 requires owner-local execution. One-time checkpoint 136 kit verified and delivered; 134/135/136 automatic CI completed successfully. Application source unchanged from verified 133.",
     "Final visual, brand/product/release approvals separate."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -70,7 +70,8 @@
       "docs/engineering/E4_VERIFICATION_131.json",
       "docs/engineering/E4_VERIFICATION_132.json",
       "docs/engineering/E4_VERIFICATION_133.json",
-      "docs/engineering/E4_PHYSICAL_OWNER_RUNBOOK.md"
+      "docs/engineering/E4_PHYSICAL_OWNER_RUNBOOK.md",
+      "docs/engineering/E4_QA_KIT_VERIFICATION_136.json"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -95,7 +96,8 @@
     "latest_audit": "docs/engineering/DOCUMENT_AUDIT_127.md"
   },
   "open_continuity_items": [
-    "CI artifact bytes are temporary; reproducible source and exact hashes archived, do not claim permanent PNG storage."
+    "CI artifact bytes are temporary; reproducible source and exact hashes archived, do not claim permanent PNG storage.",
+    "Verified one-time QA kit artifact 16628555775 expires 2026-12-15T17:02:14Z; fallback pinned-source build route remains available. No recurring upload or manual dispatch authorized."
   ],
   "governance_advisories": [
     "Audited main unprotected and audited HEAD unsigned; no configuration changes authorized or made.",

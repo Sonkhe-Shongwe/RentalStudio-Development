@@ -1,0 +1,68 @@
+{
+  "checkpoint": 136,
+  "source": "c39c3615550b6bba4f54d277b54f457570e9aa0e",
+  "application_source_baseline": "696957b6e6e05fc79b869334f03bd0b3e8f7d71f",
+  "run_id": 48999932996,
+  "event": "push",
+  "status": "completed_success",
+  "environment": "GitHub-hosted Qt 6.8.3 Release, software rendering",
+  "jobs": [
+    {
+      "id": 150713977413,
+      "os": "Windows",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 277.55,
+      "relocation": "passed",
+      "staging": "passed",
+      "upload": "passed"
+    },
+    {
+      "id": 150713977642,
+      "os": "Linux",
+      "passed": 154,
+      "failed": 0,
+      "seconds": 236.79
+    }
+  ],
+  "earlier_documentation_runs": [
+    {
+      "checkpoint": 134,
+      "run_id": 48998945233,
+      "status": "completed_success"
+    },
+    {
+      "checkpoint": 135,
+      "run_id": 48999456303,
+      "status": "completed_success"
+    }
+  ],
+  "artifact": {
+    "id": 16628555775,
+    "name": "rental-studio-e4-physical-qa-kit",
+    "bytes": 49612046,
+    "sha256": "111fbdce361e4237456b19c12cb34e591a596282653cb9704b4256f40f13d8f1",
+    "expires_at": "2026-12-15T17:02:14Z",
+    "expired_at_verification": false,
+    "archive_entries": 1394,
+    "archive_crc": "all entries passed",
+    "archive_sha256_independently_verified": true,
+    "source_commit_file_verified": true,
+    "required_files_present": true,
+    "notices_present": true,
+    "executable": "RentalStudioP2Review.exe",
+    "executable_sha256": "ad4939f001b7cdd25ff31b4015955941028e5a699138f5602dcd76826e4f7212",
+    "executable_sha256_independently_matches_job_log": true,
+    "storage": "Temporary GitHub Actions artifact; session ZIP delivered separately",
+    "url": "https://github.com/Sonkhe-Shongwe/RentalStudio-Development/actions/runs/48999932996/artifacts/16628555775"
+  },
+  "scope": "Compared 133 to 136; only records and packaging workflow changed, no application source changes. One-time parent-gated upload consumed.",
+  "limitations": [
+    "Hosted CI is not physical Windows evidence.",
+    "No independent execution of downloaded Windows executable in this environment; existing relocated CI checks passed.",
+    "Compatible x64 VC runtime required; Python 3 needed for diagnostic harness.",
+    "Not a final installer or release; artifact expires."
+  ],
+  "accepted_checks": [],
+  "accepted_delta": 0
+}

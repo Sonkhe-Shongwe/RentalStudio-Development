@@ -22,7 +22,7 @@ python .\run_e0_baseline.py --exe .\RentalStudioP2Review.exe --output .\e4-local
 python .\run_e0_baseline.py --exe .\RentalStudioP2Review.exe --output .\e4-local-warm --mode startup --count 5 --condition warm
 ```
 
-Use a shell without developer software-rendering or synthetic scaling overrides. The actual physical test requirements below remain unchanged. If the kit expires or prerequisites are unavailable, use the existing local build instructions. No download or test completion claimed yet.
+Use a shell without developer software-rendering or synthetic scaling overrides. The actual physical test requirements below remain unchanged. If the kit expires or prerequisites are unavailable, use the existing local build instructions. The artifact has now been downloaded and independently verified; see [checkpoint 136 kit evidence](E4_QA_KIT_VERIFICATION_136.json). The temporary [GitHub download](https://github.com/Sonkhe-Shongwe/RentalStudio-Development/actions/runs/48999932996/artifacts/16628555775) expires 15 December 2026 at 19:02 SAST. No physical test completion claimed.
 
 ## 1. Obtain the exact application build
 
