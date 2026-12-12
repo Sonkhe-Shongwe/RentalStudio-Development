@@ -25,6 +25,9 @@
 #include <QTemporaryDir>
 #include <QStandardPaths>
 #include <QSaveFile>
+#include <QLockFile>
+#include "src/application/e2/fictional_workspace.h"
+#include "src/application/e2/sqlite_application_repository.h"
 #include "p5_synthetic_session.h"
 #include <QVariant>
 #include <QVariantList>
@@ -164,6 +167,10 @@ int main(int argc, char *argv[]) {
     const bool sessionTest=seedTest || reopenTest || uiSeedTest ||
                            uiReopenTest || cleanupTest || tamperTest || lockProbeTest;
     const bool persistentDemo=parser.isSet("persistent-fictional-demo") || sessionTest;
+    const bool primarySql=parser.isSet("persistent-sqlite-demo");
+    if(primarySql && parser.optionNames().size()!=1) {
+        qCritical()<<"Persistent SQLite mode must run alone";return 801;
+    }
     const bool portfolioShowcase=parser.optionNames().isEmpty() ||
         parser.isSet("portfolio-catalog-smoke") || portfolioDemoCapture || runtimeProbe || startupProbe;
     if(sessionTest) {
@@ -202,8 +209,8 @@ int main(int argc, char *argv[]) {
     QByteArray beforeVehicles, beforeRentals;
     const QString vehicles = source.filePath("vehicles.txt");
     const QString rentals = source.filePath("rentals.txt");
-    if (!readFile(vehicles, &beforeVehicles) ||
-        !readFile(rentals, &beforeRentals)) {
+    if (!primarySql && (!readFile(vehicles, &beforeVehicles) ||
+        !readFile(rentals, &beforeRentals))) {
         qCritical() << "Cannot read only fictional demo fixtures";
         return 3;
     }
@@ -213,8 +220,8 @@ int main(int argc, char *argv[]) {
         QCryptographicHash::hash(beforeVehicles, QCryptographicHash::Sha256).toHex();
     const QByteArray rentalHash =
         QCryptographicHash::hash(beforeRentals, QCryptographicHash::Sha256).toHex();
-    if (vehicleHash != QByteArray(RENTAL_STUDIO_DEMO_VEHICLES_SHA256) ||
-        rentalHash != QByteArray(RENTAL_STUDIO_DEMO_RENTALS_SHA256)) {
+    if (!primarySql && (vehicleHash != QByteArray(RENTAL_STUDIO_DEMO_VEHICLES_SHA256) ||
+        rentalHash != QByteArray(RENTAL_STUDIO_DEMO_RENTALS_SHA256))) {
         qCritical() << "P2 fixture mismatch: refusing non-demo files";
         return 3;
     }
@@ -248,7 +255,7 @@ int main(int argc, char *argv[]) {
             return 380;
         }
         dataDirectory=P5SyntheticSession::location();
-    } else if(!p6Child && !p6JourneyChild &&
+    } else if(!primarySql && !p6Child && !p6JourneyChild &&
               (!QFile::copy(vehicles, disposable.filePath("vehicles.txt")) ||
                !QFile::copy(rentals, disposable.filePath("rentals.txt")))) {
         qCritical()<<"Cannot create disposable demo copies"; return 3;
@@ -278,16 +285,49 @@ int main(int argc, char *argv[]) {
         failureTest ? std::static_pointer_cast<RentalStorage>(
             std::make_shared<P5RejectWriteStorage>())
             : std::shared_ptr<RentalStorage>{});
-    FleetController fleet(system);
+    // SQL is an explicitly selected primary backend, never a fallback from text.
+    std::unique_ptr<QLockFile> sqlLock;
+    std::unique_ptr<p7fiction::Repository> sqlRepository;
+    std::unique_ptr<e2::SqliteApplicationRepository> sqlAdapter;
+    if(primarySql) {
+        const QString parent=QStandardPaths::writableLocation(QStandardPaths::AppLocalDataLocation);
+        if(parent.isEmpty()||!QDir().mkpath(parent)||QFileInfo(parent).isSymLink()) {
+            qCritical()<<"Cannot open local SQLite workspace parent";return 802;
+        }
+        sqlLock=std::make_unique<QLockFile>(QDir(parent).filePath("e2-fictional-v1.lock"));
+        if(!sqlLock->tryLock(0)) {qCritical()<<"Fictional SQLite workspace is already open";return 803;}
+        const QString path=e2::SeedWorkspace::location(parent);
+        const QFileInfo existing(path);
+        if(!existing.exists()&&!existing.isSymLink()) {
+            QString reason;
+            if(!e2::SeedWorkspace::create(parent,&reason,QStringLiteral(":/portfolio-demo/vehicles.txt"))) {
+                qCritical()<<"SQLite fictional seed refused"<<reason;return 804;
+            }
+        }
+        const QFileInfo db(QDir(path).filePath("fictional.sqlite"));
+        if(!db.isFile()||db.isSymLink()) {qCritical()<<"SQLite database missing or unsafe; no reset performed";return 805;}
+        sqlRepository=std::make_unique<p7fiction::Repository>(path);
+        if(!sqlRepository->ready()||!sqlRepository->fleetRows()) {
+            qCritical()<<"SQLite workspace unavailable; existing records retained";return 806;
+        }
+        sqlAdapter=std::make_unique<e2::SqliteApplicationRepository>(*sqlRepository);
+        dataDirectory=path;
+    }
+    auto fleetOwner=primarySql?std::make_unique<FleetController>(*sqlAdapter):std::make_unique<FleetController>(system);
+    auto &fleet=*fleetOwner;
     // Photo sidecars live only in the already verified fictional session root.
     // The default demo root is disposed on process exit. Domain records are
     // not modified to contain arbitrary file paths or customer media.
     FleetPhotoStore fleetPhotos(dataDirectory);
-    fleetPhotos.setPortfolioShowcase(portfolioShowcase);
+    fleetPhotos.setPortfolioShowcase(portfolioShowcase||primarySql);
     // C++ RentalSystem is the identity authority. No default photo is
     // supplied for an unknown ID, a stale ID, or a mismatched vehicle model.
-    const FleetPhotoStore::IdentityLookup livePhotoIdentity=[&system](
+    const FleetPhotoStore::IdentityLookup livePhotoIdentity=[&system,&sqlAdapter](
         const QString &id)->QPair<QString,QString> {
+        if(sqlAdapter) {
+            const auto row=FleetReadService(*sqlAdapter).vehicleById(id);
+            return row?QPair<QString,QString>{row->brand,row->model}:QPair<QString,QString>{};
+        }
         const Vehicle *vehicle=system.findVehicleById(id);
         return vehicle
             ? QPair<QString,QString>{vehicle->getBrand(),vehicle->getModel()}
@@ -296,31 +336,37 @@ int main(int argc, char *argv[]) {
     fleetPhotos.setVehicleIdentityLookup(livePhotoIdentity);
     // Photo replacement is explicitly unavailable in the fixed fictional session.
     fleetPhotos.setReplacementEnabled(!persistentDemo);
-    FleetAddController fleetAdmin(system,!persistentDemo,
-        [&fleet](const QString &id) {
+    const auto afterAdd=[&fleet](const QString &id) {
             fleet.setQuery(QString{});
             fleet.setStatus(QStringLiteral("All"));
             fleet.refreshAfterCommit();
             fleet.selectById(id);
-        });
+        };
+    auto fleetAdminOwner=primarySql?std::make_unique<FleetAddController>(*sqlAdapter,true,afterAdd):std::make_unique<FleetAddController>(system,!persistentDemo,afterAdd);
+    auto &fleetAdmin=*fleetAdminOwner;
     fleetAdmin.setPhotoStore(&fleetPhotos);
-    FleetRemoveController fleetRemove(system,!persistentDemo,
-        [&fleet,&fleetPhotos] {
+    const auto afterRemove=[&fleet,&fleetPhotos] {
             // Successful domain removal first, then erase its optional
             // fictional media to prevent an ID reused later showing stale art.
             fleetPhotos.forgetVehicle(fleet.selectedId());
             fleet.clearSelection();
             fleet.refreshAfterCommit();
-        });
-    RentalReadService rentalRead(system);
+        };
+    auto fleetRemoveOwner=primarySql?std::make_unique<FleetRemoveController>(*sqlAdapter,true,afterRemove):std::make_unique<FleetRemoveController>(system,!persistentDemo,afterRemove);
+    auto &fleetRemove=*fleetRemoveOwner;
+    auto rentalReadOwner=primarySql?std::make_unique<RentalReadService>(*sqlAdapter):std::make_unique<RentalReadService>(system);
+    auto &rentalRead=*rentalReadOwner;
     RentalListModel rentalModel(rentalRead);
-    RentalReturnController rentalActions(system, rentalRead, rentalModel,
-                                         [&fleet]{ fleet.refreshAfterCommit(); });
-    RentalBookingController bookingActions(system, rentalModel,
-                                            [&fleet]{ fleet.refreshAfterCommit(); });
-    bookingActions.setPersistentFictionalOnly(persistentDemo);
-    RentalArchiveController archiveActions(system, rentalRead, rentalModel);
-    P6ArchivedDeleteController archivedDelete(system,rentalRead,rentalModel,!persistentDemo);
+    const auto refreshFleet=[&fleet]{fleet.refreshAfterCommit();};
+    auto returnOwner=primarySql?std::make_unique<RentalReturnController>(*sqlAdapter,rentalRead,rentalModel,refreshFleet):std::make_unique<RentalReturnController>(system,rentalRead,rentalModel,refreshFleet);
+    auto &rentalActions=*returnOwner;
+    auto bookingOwner=primarySql?std::make_unique<RentalBookingController>(*sqlAdapter,rentalModel,refreshFleet):std::make_unique<RentalBookingController>(system,rentalModel,refreshFleet);
+    auto &bookingActions=*bookingOwner;
+    bookingActions.setPersistentFictionalOnly(persistentDemo||primarySql);
+    auto archiveOwner=primarySql?std::make_unique<RentalArchiveController>(*sqlAdapter,rentalRead,rentalModel):std::make_unique<RentalArchiveController>(system,rentalRead,rentalModel);
+    auto &archiveActions=*archiveOwner;
+    P6ArchivedDeleteController archivedDelete(system,rentalRead,rentalModel,!persistentDemo&&!primarySql);
+    if(primarySql&&(!fleet.snapshotAvailable()||!rentalModel.snapshotAvailable()))return 807;
 #ifdef RENTAL_STUDIO_P7_SQL_LAB
     // D1 owner authorization is limited to a separate fixed-fictional
     // SQLite workspace in this actual Qt Quick executable. The other three
@@ -369,7 +415,7 @@ int main(int argc, char *argv[]) {
            !p7SqlRentals->snapshotAvailable())return 602;
     }
 #endif
-    if (const auto result = runNativePreflightTests(
+    if (!primarySql) if (const auto result = runNativePreflightTests(
             parser, sessionTest, seedTest, tamperTest, reopenTest,
             dataDirectory, marker, vehicles, rentals, beforeVehicles, beforeRentals,
             system, fleet, rentalModel, bookingActions))
@@ -386,7 +432,7 @@ int main(int argc, char *argv[]) {
     QQuickStyle::setStyle("Basic");
     QQmlApplicationEngine engine;
     bindWorkspaceContext(engine, fleetPhotos, motion, r2FontTrialFamily,
-        persistentDemo, portfolioShowcase, fleet, fleetAdmin, fleetRemove,
+        persistentDemo||primarySql, portfolioShowcase, fleet, fleetAdmin, fleetRemove,
         rentalModel, rentalActions, bookingActions, archiveActions, archivedDelete,
         p7SqlLabEnabled,
 #ifdef RENTAL_STUDIO_P7_SQL_LAB
@@ -395,6 +441,7 @@ int main(int argc, char *argv[]) {
         nullptr, nullptr, nullptr, nullptr
 #endif
     );
+    engine.rootContext()->setContextProperty("primarySqliteWorkspace",primarySql);
     engine.loadFromModule("RentalStudioSpike", "Main");
     if (engine.rootObjects().isEmpty()) {
         qCritical() << "Qt Quick did not load the P2 window";
@@ -434,7 +481,7 @@ int main(int argc, char *argv[]) {
         return app.exec();
     }
     // Ordinary default, persistent and SQL Lab modes need no smoke dispatcher.
-    if (parser.optionNames().isEmpty() ||
+    if (parser.optionNames().isEmpty() || primarySql ||
         (persistentDemo && !sessionTest) ||
         (p7SqlLabEnabled && !p7SqlLabSmoke))
         return app.exec();

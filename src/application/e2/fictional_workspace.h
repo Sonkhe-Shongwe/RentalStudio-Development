@@ -119,13 +119,14 @@ public:
     static QString location(const QString &parent){return QDir(parent).filePath("e2-fictional-v1");}
     // Only call from an explicitly selected fictional workspace. The fixed
     // seed is compiled into the executable, never supplied by an operator.
-    static bool create(const QString &parent,QString *reason=nullptr){
+    static bool create(const QString &parent,QString *reason=nullptr,
+                       const QString &vehicleResource=QStringLiteral(":/e2seed/portfolio/vehicles.txt")){
         const auto fail=[&](const QString &message){if(reason)*reason=message;return false;};
         if(reason)reason->clear();
         const QFileInfo folder(parent), target(location(parent));
         if(!folder.isDir()||folder.isSymLink()||target.exists()||target.isSymLink())
             return fail("Workspace already exists or parent is unavailable.");
-        const auto v=bundled(":/e2seed/portfolio/vehicles.txt","d788028c0b762e3316416677b7cc221c688b7b4c");
+        const auto v=bundled(vehicleResource,"d788028c0b762e3316416677b7cc221c688b7b4c");
         const auto r=bundled(":/e2seed/demo/rentals.txt","334f6ca3c0f50b0c42644c433ed8a889f02a0bab");
         if(!v||!r)return fail("Bundled fictional seed does not match its approved identity.");
         const auto seed=parseSeed(*v,*r);

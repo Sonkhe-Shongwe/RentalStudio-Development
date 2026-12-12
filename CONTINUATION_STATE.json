@@ -4,12 +4,12 @@
   "development_repository": "Sonkhe-Shongwe/RentalStudio-Development",
   "branch": "main",
   "showcase_repository": "Sonkhe-Shongwe/VehicleRentalSystem",
-  "checkpoint": "e2-fleet-ui-exact-money-96",
-  "last_verified_parent": "4190c27047eac29c1e8efb6174900557f998fdaa",
+  "checkpoint": "e2-primary-sqlite-launch-97",
+  "last_verified_parent": "c9d171344fdf3c59f4022c03a244c43bcf55c09e",
   "updated": "2026-12-12",
   "next_task": {
     "id": "E2-02",
-    "action": "Reconcile checkpoint 95/96 native CI; wire explicit primary application composition with shared adapters, isolated SQLite workspace and truthful unavailable state. Check remaining numeric compatibility bindings; E2-03 backup/restore/interruption and E2-04 actual persistent UI restart parity follow.",
+    "action": "Reconcile checkpoint 95/96/97 native CI, verify explicit primary SQLite launch and persistence, complete truthful unavailable-state UI, remaining numeric compatibility, E2-03 staged backup/restore/interruption and E2-04 real native restart and imagery parity.",
     "owner_action_required": false
   },
   "subsequent_task": {
@@ -18,7 +18,7 @@
     "owner_action_required": false
   },
   "blockers": [
-    "E2-02 shared fleet UI controllers, read/model constructors and exact aggregate/display source implemented; native evidence, primary composition and unavailable-state display pending. E2-03 recovery; E2-04 restart parity.",
+    "E2-02 primary SQLite launch composition source implemented, native and UI evidence pending. Checkpoint 96 Linux prerequisites HTTP 403 before compilation; CI Ubuntu-source-only update correction pending evidence. E2-03 backup/restore/interruption; E2-04 integrated restart/imagery and regression.",
     "E0-03 physical requirements retained for E4, unearned."
   ],
   "progress_register": "docs/engineering/DEVELOPMENT_PROGRESS.json",
@@ -67,7 +67,10 @@
       "spikes/qtquick_p2/fleet_remove_controller.cpp",
       "spikes/qtquick_p2/fleet_presentation.h",
       "spikes/qtquick_p2/main.cpp",
-      "spikes/qtquick_p2/workspace_bindings.cpp"
+      "spikes/qtquick_p2/workspace_bindings.cpp",
+      "spikes/qtquick_p2/launch_options.cpp",
+      "spikes/qtquick_p2/CMakeLists.txt",
+      ".github/workflows/native.yml"
     ],
     "acceptance": [
       "docs/engineering/DEVELOPMENT_PROGRESS.json",

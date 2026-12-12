@@ -19,6 +19,7 @@ void registerLaunchOptions(QCommandLineParser &parser) {
     parser.addOption({"rentals-return-smoke", "Test real QML confirmed return through C++ domain and model refresh."});
     parser.addOption({"rentals-booking-smoke", "Drive real QML booking review and domain confirm in temporary fixtures."});
     parser.addOption({"rentals-archive-smoke", "Drive real QML archival confirmation on a returned fictional rental."});
+    parser.addOption({"persistent-sqlite-demo", "Explicit persistent fictional SQLite workspace with the 131-vehicle catalogue."});
     parser.addOption({"persistent-fictional-demo", "Opt-in fixed app-owned fictional session surviving restart; never real customer storage."});
     parser.addOption({"p5-session-seed-test", "CI-only first process persists a controlled fictional booking."});
     parser.addOption({"p5-session-reopen-test", "CI-only separate process verifies the saved rental and refuses duplicates."});

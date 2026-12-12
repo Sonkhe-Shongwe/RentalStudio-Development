@@ -167,7 +167,7 @@ ApplicationWindow {
     function applySelectedFleetPhoto(fileUrl) {
         const id = window.photoChangeTargetId
         window.photoChangeTargetId = ""
-        if(persistentFictionalDemo || window.workspace !== 1 || id === "" ||
+        if((persistentFictionalDemo && !primarySqliteWorkspace) || window.workspace !== 1 || id === "" ||
                 fleet.selectedId !== id) {
             window.photoChangeNotice = "Photo unchanged. Select the vehicle again before changing its photo."
             return false
@@ -210,7 +210,7 @@ ApplicationWindow {
     function confirmFleetPhotoReset() {
         const id = window.photoResetTargetId
         window.photoResetTargetId = ""
-        if (persistentFictionalDemo || window.workspace !== 1 || id === "" ||
+        if ((persistentFictionalDemo && !primarySqliteWorkspace) || window.workspace !== 1 || id === "" ||
                 fleet.selectedId !== id) {
             window.photoChangeNotice = "Photo unchanged. Select the vehicle again before restoring the default."
             return false
@@ -987,6 +987,7 @@ ApplicationWindow {
             viewportHeight: window.height
             sqlLab: p7SqlLabEnabled
             showcaseMode: portfolioShowcase
+            primarySqliteMode: primarySqliteWorkspace
             persistentMode: persistentFictionalDemo
             vehicleCount: fleet.totalCount
             returnLookupFocus: function() { return window.focusReturnLookup() }
@@ -1008,6 +1009,7 @@ ApplicationWindow {
                 viewportHeight: window.height
                 sqlLab: p7SqlLabEnabled
                 showcaseMode: portfolioShowcase
+                primarySqliteMode: primarySqliteWorkspace
                 persistentMode: persistentFictionalDemo
                 vehicleCount: fleet.totalCount
                 inkColor: window.ink
@@ -2713,7 +2715,7 @@ ApplicationWindow {
                                     anchors.margins: 6
                                     anchors.topMargin: 50
                                     z: 2
-                                    visible: !persistentFictionalDemo
+                                    visible: (!persistentFictionalDemo || primarySqliteWorkspace)
                                     activeFocusOnTab: true
                                     height: window.height < 800 ? 27 : 32
                                     Accessible.name: "Choose a local photo for the selected vehicle"
@@ -2734,7 +2736,7 @@ ApplicationWindow {
                                     anchors.margins: 6
                                     z: 2
                                     height: window.height < 800 ? 27 : 32
-                                    visible: !persistentFictionalDemo && fleet.selectedId !== "" &&
+                                    visible: (!persistentFictionalDemo || primarySqliteWorkspace) && fleet.selectedId !== "" &&
                                              fleetPhotos.revision >= 0 &&
                                              fleetPhotos.hasCustomPhoto(fleet.selectedId)
                                     activeFocusOnTab: true

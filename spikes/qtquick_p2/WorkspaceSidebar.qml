@@ -13,6 +13,7 @@ Rectangle {
     required property int viewportHeight
     required property bool sqlLab
     required property bool showcaseMode
+    property bool primarySqliteMode: false
     required property bool persistentMode
     required property int vehicleCount
     required property var returnLookupFocus
@@ -285,6 +286,8 @@ Rectangle {
             Layout.fillWidth: true
             text: appSidebar.sqlLab
                   ? "SQLite Lab\nIsolated workspace"
+                  : appSidebar.primarySqliteMode
+                  ? "Fictional SQLite workspace\nChanges survive restart"
                   : appSidebar.showcaseMode
                   ? appSidebar.vehicleCount + " vehicles\nChanges reset when you close"
                   : appSidebar.persistentMode

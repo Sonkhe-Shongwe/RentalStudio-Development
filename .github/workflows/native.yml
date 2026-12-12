@@ -52,7 +52,9 @@ jobs:
             sudo sed -i '/azure[.]archive[.]ubuntu[.]com/d' "$mirrors"
             grep -Eq 'https?://(archive|security)[.]ubuntu[.]com/ubuntu' "$mirrors"
           fi
-          sudo apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=15 update
+          # Only Ubuntu packages are required by this job. The preinstalled
+          # Microsoft package feed has returned HTTP 403 before compilation.
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- -o Acquire::Retries=2 -o Acquire::https::Timeout=15 update
           sudo apt-get -o Acquire::Retries=2 -o Acquire::https::Timeout=15 install -y --no-install-recommends ninja-build g++ cmake libgl1 libxkbcommon-x11-0 libxcb-cursor0
       - uses: jurplel/install-qt-action@v4
         with:

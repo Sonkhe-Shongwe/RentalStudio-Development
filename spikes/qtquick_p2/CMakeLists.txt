@@ -1,5 +1,5 @@
 # Real Qt Quick proof, opt-in only. This does not replace the Qt Widgets target.
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 QuickDialogs2 Test)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui Qml Quick QuickControls2 QuickDialogs2 Test Sql)
 qt_add_executable(rental_studio_qtquick_spike main.cpp
     fleet_presentation.h
     launch_options.h launch_options.cpp
@@ -29,7 +29,7 @@ qt_add_executable(rental_studio_qtquick_spike main.cpp
     ${PROJECT_SOURCE_DIR}/src/application/rental_archive_controller.cpp
     ${PROJECT_SOURCE_DIR}/src/application/rental_admin_commands.cpp)
 target_link_libraries(rental_studio_qtquick_spike
-    PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::QuickDialogs2 Qt6::Test)
+    PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::QuickDialogs2 Qt6::Test Qt6::Sql)
 if(WIN32)
     target_link_libraries(rental_studio_qtquick_spike PRIVATE user32)
 endif()
@@ -118,6 +118,10 @@ qt_add_resources(rental_studio_qtquick_spike "approved_model_references"
     FILES ${APPROVED_REFERENCE_FILES}
         "${PROJECT_SOURCE_DIR}/docs/design/VEHICLE_IMAGE_COVERAGE.tsv"
         "${PROJECT_SOURCE_DIR}/spikes/cobalt_d2/catalogue.json")
+qt_add_resources(rental_studio_qtquick_spike e2_primary_seed
+    PREFIX "/e2seed"
+    BASE "${PROJECT_SOURCE_DIR}"
+    FILES "${PROJECT_SOURCE_DIR}/demo/rentals.txt")
 # Explicit fictional-only integration into this REAL Qt Quick executable.
 # NOT the default workspace, not commercial storage and not a Widgets change.
 if(BUILD_P7_SQLITE_SANDBOX)
